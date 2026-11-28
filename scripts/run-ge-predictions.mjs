@@ -57,7 +57,7 @@ export const GE_MODEL_OPTIONS = Object.freeze({
   applyTacticalVoting: true,
   tacticalOpts: Object.freeze({ competitivenessGap: 0.10, tacticalFloor: 0.05, transferRate: 0.15 }),
   byElectionWeight: 0.30,
-  // 29 Nov 2026 correction: a party that stood somewhere in the UK at the
+  // 28 Nov 2026 correction: a party that stood somewhere in the UK at the
   // 2024 election but in none of a nation's seats gets no share in that
   // nation (Labour and the Conservatives in Northern Ireland, the SNP in
   // England). The engine used to fill such a party in at half its national

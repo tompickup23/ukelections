@@ -132,7 +132,7 @@ export function runLive(inputs, { extraOptsFor = () => ({}), pollingFor = null }
   const byWinner = {};
   const byCountryWinner = {};
   // The live script applies the standing rule when GE_MODEL_OPTIONS says so
-  // (since 29 Nov 2026); extraOptsFor may still override excludeParties.
+  // (since 28 Nov 2026); extraOptsFor may still override excludeParties.
   const stood = GE_MODEL_OPTIONS.standingRule
     ? partiesStoodByNation(I.pcons.map((p) => ({ country: p.country, baseline: liveBaseline(p) })))
     : null;

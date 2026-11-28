@@ -56,7 +56,7 @@ export function canonParty(p) {
 // Democratic & Labour Party". Read it as the SDLP, under the name the 2024
 // results use, or the back-test gives Labour a 2019 vote in Northern Ireland
 // (Belfast South and Mid Down) and the standing rule thinks Labour stood
-// there. Found 29 Nov 2026.
+// there. Found 28 Nov 2026.
 export function candidatePartyName(c) {
   if (c.party === "Labour" && /Social Democratic & Labour/i.test(c.party_dc || "")) return "SDLP (Social Democratic & Labour Party)";
   return c.party_name || c.party;
@@ -216,7 +216,7 @@ export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, poll
   }
 
   // The standing rule (src/lib/geStandingParties.js), on by default since
-  // 29 Nov 2026 because the live forecast uses it: a party that stood
+  // 28 Nov 2026 because the live forecast uses it: a party that stood
   // somewhere at the base election but in none of a nation's seats gets no
   // share there. Read from the base-year results of the seats in this run.
   const stood = standingRule
@@ -386,7 +386,7 @@ function main() {
       base_year: baseYear,
       target_year: targetYear,
       modes: ["uns", "stm", "stm_unwound"],
-      standing_rule: "on: a party that stood at the 2019 election somewhere in the UK but in none of a nation's seats gets no share in that nation (src/lib/geStandingParties.js), as in the live forecast since 29 Nov 2026",
+      standing_rule: "on: a party that stood at the 2019 election somewhere in the UK but in none of a nation's seats gets no share in that nation (src/lib/geStandingParties.js), as in the live forecast since 28 Nov 2026",
       // The headline figure pages quote is summary.stm_real_polling (STM fed
       // the May 2024 polling average). The rows below are a different arm.
       rows_arm: "stm_unwound",

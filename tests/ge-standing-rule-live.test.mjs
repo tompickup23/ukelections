@@ -4,7 +4,7 @@ import path from "node:path";
 import { GE_MODEL_OPTIONS, baselineSharesFor } from "../scripts/run-ge-predictions.mjs";
 import { partiesStoodByNation } from "../src/lib/geStandingParties.js";
 
-// 29 Nov 2026 correction: the live Westminster forecast gives no share to a
+// 28 Nov 2026 correction: the live Westminster forecast gives no share to a
 // party in a nation where it stood no candidate at the 2024 election (the
 // engine used to fill it in at half its national share: Reform UK on about 9%
 // in Northern Ireland seats). A party that stood nowhere in 2024, such as

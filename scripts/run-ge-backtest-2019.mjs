@@ -126,7 +126,7 @@ export function uk2017Result(dcResults) {
 
 /**
  * The standing rule (src/lib/geStandingParties.js), on as in the live
- * forecast since 29 Nov 2026: a party that stood in 2017 somewhere but in
+ * forecast since 28 Nov 2026: a party that stood in 2017 somewhere but in
  * none of a nation's seats gets no share there. Pass standingRule: false for
  * the arm without it.
  */
