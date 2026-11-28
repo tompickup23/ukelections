@@ -449,3 +449,38 @@ export function pollingDaySummary(day: any): string[] {
   }
   return s;
 }
+
+/* ------------------------------------------------------------------ */
+/* Forecast record                                                     */
+/* ------------------------------------------------------------------ */
+
+const fmtN = (n: number) => n.toLocaleString("en-GB");
+const share1 = (called: number, of: number) => ((100 * called) / of).toFixed(1);
+
+/**
+ * The opening of /forecast-record/, from the record the page renders
+ * (data/transparency/model-record.json, with the by-election cards resolved
+ * from the scoreboard ledger). Live figures and back-tests are always named
+ * as such and never added together. Names no individual.
+ */
+export function forecastRecordSummary(tests: any[]): string[] {
+  const byId = Object.fromEntries((tests || []).map((t: any) => [t.id, t]));
+  const s: string[] = [];
+  s.push(
+    "How the UK Elections forecast has done, test by test. Forecasts published before the count are shown apart from back-tests scored afterwards.",
+  );
+  const w = byId["council-wards"];
+  if (w?.live?.called != null) {
+    s.push(
+      `On 7 May 2026 the published forecast named the party that topped the poll in ${fmtN(w.live.called)} of ${fmtN(w.live.of)} council wards: ${share1(w.live.called, w.live.of)}%.`,
+    );
+  }
+  const b = byId["council-byelections"];
+  if (b?.live?.called != null && b.live.of) {
+    s.push(
+      `Since June 2026, forecasts captured before polls opened have named the leading party in ${b.live.called} of ${b.live.of} council by-elections.`,
+    );
+  }
+  s.push("Other forecasters beat the published forecast on several measures. Their own figures are below.");
+  return s;
+}

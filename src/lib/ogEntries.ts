@@ -1,5 +1,6 @@
 import { byElectionResultCards } from "./byElectionCards";
 import { loadScoreboard } from "./byelectionScoreboard";
+import { loadModelRecord } from "./forecastRecord";
 /**
  * ogEntries.ts. single source of truth for which pages get a
  * Satori-rendered Open Graph card, and what goes on it.
@@ -245,6 +246,20 @@ function buildEntries(): OgEntry[] {
     subline: liveBlock
       ? `${liveBlock.name}, forecasts made before polls opened: leading party called in ${liveBlock.score.called} of ${liveBlock.score.contests}`
       : "Every recorded forecast scored on the same contests",
+    accentColour: "#e3d9c3",
+  });
+
+  // Forecast record: counts only, no party data, so no party colours. The
+  // sub-line follows the page's primary data, the live May 2026 ward record.
+  const record = loadModelRecord();
+  const wardsTest = (record.tests || []).find((t: any) => t.id === "council-wards");
+  out.push({
+    slug: "forecast-record",
+    eyebrow: "Forecast record · live and back-tested",
+    headline: "How accurate is the UK Elections forecast?",
+    subline: wardsTest?.live?.called != null
+      ? `Live, 7 May 2026: leading party called in ${wardsTest.live.called.toLocaleString("en-GB")} of ${wardsTest.live.of.toLocaleString("en-GB")} wards. Back-test of the research model: ${wardsTest.backtest.called.toLocaleString("en-GB")} of ${wardsTest.backtest.of.toLocaleString("en-GB")}`
+      : "Live forecasts and back-tests, kept apart",
     accentColour: "#e3d9c3",
   });
 
