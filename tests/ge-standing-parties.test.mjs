@@ -79,3 +79,12 @@ describe("predictConstituencyGE with opts.excludeParties", () => {
     expect(r.methodology.some((m) => m.step === 2.1)).toBe(true);
   });
 });
+
+describe("notional 2019 SDLP label in the back-test", () => {
+  it("reads the notional file's 'Labour' row with party_dc SDLP as the SDLP", async () => {
+    const { candidatePartyName } = await import("../scripts/run-ge-backtest.mjs");
+    expect(candidatePartyName({ party: "Labour", party_dc: "Social Democratic & Labour Party" })).toBe("SDLP (Social Democratic & Labour Party)");
+    expect(candidatePartyName({ party: "Labour", party_dc: "Labour" })).toBe("Labour");
+    expect(candidatePartyName({ party_name: "Labour Party" })).toBe("Labour Party");
+  });
+});

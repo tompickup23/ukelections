@@ -19,6 +19,7 @@ import { predictConstituencyGE } from "../../src/lib/electionModel.js";
 import { buildMpRosterFromGe2024 } from "../../src/lib/incumbencyTracker.js";
 import { UK_WESTMINSTER_2024_GE_RESULT, UK_WESTMINSTER_2026_APRIL_AVERAGE } from "../../src/lib/nationalPolling.js";
 import { GE_MODEL_OPTIONS } from "../run-ge-predictions.mjs";
+import { partiesStoodByNation, excludedPartiesFor } from "../../src/lib/geStandingParties.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = (p) => JSON.parse(readFileSync(join(REPO, p), "utf8"));
@@ -130,6 +131,11 @@ export function runLive(inputs, { extraOptsFor = () => ({}), pollingFor = null }
   const predictions = {};
   const byWinner = {};
   const byCountryWinner = {};
+  // The live script applies the standing rule when GE_MODEL_OPTIONS says so
+  // (since 28 Nov 2026); extraOptsFor may still override excludeParties.
+  const stood = GE_MODEL_OPTIONS.standingRule
+    ? partiesStoodByNation(I.pcons.map((p) => ({ country: p.country, baseline: liveBaseline(p) })))
+    : null;
   for (const pcon of I.pcons) {
     const baseline = liveBaseline(pcon);
     if (!Object.keys(baseline).length) continue;
@@ -143,6 +149,7 @@ export function runLive(inputs, { extraOptsFor = () => ({}), pollingFor = null }
       allowHighIndependent: I.standingDownMap[pcon.slug]?.allow_high_independent === true,
       lad24cd: Array.isArray(pcon.lad24cds) && pcon.lad24cds.length > 0 ? pcon.lad24cds[0] : null,
       localRegister: I.localRegister,
+      ...(stood ? { excludeParties: excludedPartiesFor(stood, pcon.country) } : {}),
       ...extraOptsFor(pcon, baseline),
     };
     const result = predictConstituencyGE(constituency, pollingFor ? pollingFor(pcon) : I.polling, {}, opts);

@@ -102,7 +102,8 @@ describe("model-record.json", () => {
     expect(wards.backtest.called).toBe(rebuild.sets.scheduled_2026.arms.c2.leader_correct);
     const ge = record.tests.find((t: any) => t.id === "westminster");
     expect(ge.live.called).toBeNull();
-    expect([ge.backtest.called, ge.backtest.of]).toEqual([505, 649]);
+    // 506 since 28 Nov 2026: the notional 2019 file's SDLP row in Belfast South and Mid Down is now read as the SDLP, not Labour.
+    expect([ge.backtest.called, ge.backtest.of]).toEqual([506, 649]);
   });
 });
 

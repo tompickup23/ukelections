@@ -25,6 +25,7 @@ import { dirname, resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { predictConstituencyGE } from "../src/lib/electionModel.js";
 import { buildMpRosterFromGe2024 } from "../src/lib/incumbencyTracker.js";
+import { partiesStoodByNation, excludedPartiesFor } from "../src/lib/geStandingParties.js";
 import {
   UK_WESTMINSTER_2024_GE_RESULT,
   UK_WESTMINSTER_2026_APRIL_AVERAGE,
@@ -56,6 +57,13 @@ export const GE_MODEL_OPTIONS = Object.freeze({
   applyTacticalVoting: true,
   tacticalOpts: Object.freeze({ competitivenessGap: 0.10, tacticalFloor: 0.05, transferRate: 0.15 }),
   byElectionWeight: 0.30,
+  // 28 Nov 2026 correction: a party that stood somewhere in the UK at the
+  // 2024 election but in none of a nation's seats gets no share in that
+  // nation (Labour and the Conservatives in Northern Ireland, the SNP in
+  // England). The engine used to fill such a party in at half its national
+  // share. The per-seat list is built in main() by src/lib/geStandingParties.js
+  // and passed as opts.excludeParties; the engine ignores this flag itself.
+  standingRule: true,
 });
 
 /**
@@ -85,6 +93,7 @@ export function buildGeAssumptions(options = GE_MODEL_OPTIONS, generatedAt = new
       tactical_voting_floor: options.tacticalOpts.tacticalFloor,
       tactical_voting_transfer_rate: options.tacticalOpts.transferRate,
       by_election_overlay_weight: options.byElectionWeight,
+      parties_not_standing_in_nation_excluded: options.standingRule === true,
       ...INCUMBENCY_CONSTANTS,
     },
   };
@@ -240,6 +249,16 @@ export function annotateUncertainty(predictions, calibration) {
   };
 }
 
+/** A seat's 2024 result as canonicalised shares, the model's baseline. */
+export function baselineSharesFor(pcon) {
+  const out = {};
+  for (const c of pcon.ge2024?.candidates || []) {
+    const p = canonParty(c.party_name);
+    out[p] = (out[p] || 0) + (c.pct || 0);
+  }
+  return out;
+}
+
 function main() {
   console.log("Loading inputs ...");
   const pcons = readJson("data/identity/pcons-ge-next.json").pcons;
@@ -299,15 +318,22 @@ function main() {
   };
   console.log("  current national:", Object.entries(currentNational).map(([k, v]) => `${k}:${(v * 100).toFixed(1)}%`).join(" "));
 
+  // Standing rule: who stood in each nation at the 2024 election, read from
+  // the same canonicalised baselines the loop below feeds the model.
+  const stood = GE_MODEL_OPTIONS.standingRule
+    ? partiesStoodByNation(pcons.map((pcon) => ({ country: pcon.country, baseline: baselineSharesFor(pcon) })))
+    : null;
+  if (stood) {
+    for (const nation of ["england", "scotland", "wales", "northern_ireland"]) {
+      console.log(`  standing rule, ${nation}: no share for ${excludedPartiesFor(stood, nation).join(", ") || "none"}`);
+    }
+  }
+
   // Predict each PCON
   const predictions = {};
   const tally = { ok: 0, no_baseline: 0, by_country: {}, by_winner: {} };
   for (const pcon of pcons) {
-    const baselineShares = {};
-    for (const c of pcon.ge2024?.candidates || []) {
-      const p = canonParty(c.party_name);
-      baselineShares[p] = (baselineShares[p] || 0) + (c.pct || 0);
-    }
+    const baselineShares = baselineSharesFor(pcon);
     if (Object.keys(baselineShares).length === 0) {
       tally.no_baseline += 1;
       predictions[pcon.slug] = { prediction: null, reason: "no_baseline" };
@@ -330,6 +356,7 @@ function main() {
       // PCON's primary LAD (first of lad24cds); register lookup is per-LAD.
       lad24cd: Array.isArray(pcon.lad24cds) && pcon.lad24cds.length > 0 ? pcon.lad24cds[0] : null,
       localRegister,
+      ...(stood ? { excludeParties: excludedPartiesFor(stood, pcon.country) } : {}),
     };
     const result = predictConstituencyGE(constituency, polling, {}, opts);
     if (!result?.prediction) {

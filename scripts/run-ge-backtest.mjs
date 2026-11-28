@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { predictConstituencyGE } from "../src/lib/electionModel.js";
+import { partiesStoodByNation, excludedPartiesFor } from "../src/lib/geStandingParties.js";
 import { applyAntiAttenuation, computeHistoricSigmas } from "../src/lib/antiAttenuation.js";
 import { UK_WESTMINSTER_2019_GE_RESULT, UK_WESTMINSTER_2024_MAY_AVERAGE } from "../src/lib/nationalPolling.js";
 
@@ -50,12 +51,23 @@ export function canonParty(p) {
   return p;
 }
 
+// The notional 2019 file (data/history/ge-notional-2019.json) labels the
+// SDLP "Labour" in its party field; its own party_dc field says "Social
+// Democratic & Labour Party". Read it as the SDLP, under the name the 2024
+// results use, or the back-test gives Labour a 2019 vote in Northern Ireland
+// (Belfast South and Mid Down) and the standing rule thinks Labour stood
+// there. Found 28 Nov 2026.
+export function candidatePartyName(c) {
+  if (c.party === "Labour" && /Social Democratic & Labour/i.test(c.party_dc || "")) return "SDLP (Social Democratic & Labour Party)";
+  return c.party_name || c.party;
+}
+
 export function pcononicalShares(candidates) {
   const total = candidates.reduce((s, c) => s + (c.votes || 0), 0);
   if (total <= 0) return {};
   const shares = {};
   for (const c of candidates) {
-    const p = canonParty(c.party_name || c.party);
+    const p = canonParty(candidatePartyName(c));
     shares[p] = (shares[p] || 0) + (c.votes || 0) / total;
   }
   return shares;
@@ -71,7 +83,7 @@ export function candidateWinner(candidates) {
   for (const c of candidates || []) {
     if ((c.votes || 0) > (best?.votes || 0)) best = c;
   }
-  return best ? canonParty(best.party_name || best.party) : null;
+  return best ? canonParty(candidatePartyName(best)) : null;
 }
 
 /** The row's actual winner: the per-candidate winner where recorded, else the top share. */
@@ -152,7 +164,7 @@ export function metrics(rows, parties) {
   };
 }
 
-export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, polling, notional2019, useRealPolling, pconDemographics }) {
+export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, polling, notional2019, useRealPolling, pconDemographics, standingRule = true }) {
   const baseIdx = buildIndex(dcResults, baseYear);
   const targetIdx = buildIndex(dcResults, targetYear);
   const baseNational = nationalShares(baseYear, dcResults);
@@ -173,6 +185,7 @@ export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, poll
 
   const rows = [];
   let usedNotional = 0;
+  const inputs = [];
   for (const pcon of pcons) {
     const targetRecord = targetIdx[pcon.slug];
     if (!targetRecord) continue;
@@ -199,7 +212,18 @@ export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, poll
 
     const actualShares = pcononicalShares(targetRecord.candidates || []);
     if (Object.keys(baselineShares).length === 0 || Object.keys(actualShares).length === 0) continue;
+    inputs.push({ pcon, targetRecord, baselineShares, baselineSource, actualShares });
+  }
 
+  // The standing rule (src/lib/geStandingParties.js), on by default since
+  // 28 Nov 2026 because the live forecast uses it: a party that stood
+  // somewhere at the base election but in none of a nation's seats gets no
+  // share there. Read from the base-year results of the seats in this run.
+  const stood = standingRule
+    ? partiesStoodByNation(inputs.map((x) => ({ country: x.pcon.country, baseline: x.baselineShares })))
+    : null;
+
+  for (const { pcon, targetRecord, baselineShares, baselineSource, actualShares } of inputs) {
     // Constituency object expected by predictConstituencyGE
     const constituency = {
       name: pcon.name,
@@ -220,6 +244,7 @@ export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, poll
       demographics: pcon.pcon24cd && pconDemographics
         ? pconDemographics.by_pcon?.[pcon.pcon24cd] || null
         : null,
+      ...(stood ? { excludeParties: excludedPartiesFor(stood, pcon.country) } : {}),
     };
     const result = predictConstituencyGE(constituency, pollingArg, {}, opts);
     if (!result?.prediction) continue;
@@ -361,6 +386,7 @@ function main() {
       base_year: baseYear,
       target_year: targetYear,
       modes: ["uns", "stm", "stm_unwound"],
+      standing_rule: "on: a party that stood at the 2019 election somewhere in the UK but in none of a nation's seats gets no share in that nation (src/lib/geStandingParties.js), as in the live forecast since 28 Nov 2026",
       // The headline figure pages quote is summary.stm_real_polling (STM fed
       // the May 2024 polling average). The rows below are a different arm.
       rows_arm: "stm_unwound",
