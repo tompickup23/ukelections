@@ -35,6 +35,7 @@ import { writeFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import * as H from "./lib/ge-backtest-harness.mjs";
+import { partiesStoodByNation, excludedPartiesFor } from "../src/lib/geStandingParties.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const GB_2019_WINDOW = { from: "2019-09-23", to: "2019-10-09", file: "data/polling/wikipedia/westminster-2019-05-03-to-2019-12-12.json" };
@@ -123,9 +124,17 @@ export function uk2017Result(dcResults) {
   return out;
 }
 
-export function run2019({ dcResults, pollingFor, optsFor } = {}) {
+/**
+ * The standing rule (src/lib/geStandingParties.js), on as in the live
+ * forecast since 29 Nov 2026: a party that stood in 2017 somewhere but in
+ * none of a nation's seats gets no share there. Pass standingRule: false for
+ * the arm without it.
+ */
+export function run2019({ dcResults, pollingFor, optsFor = () => ({}), standingRule = true } = {}) {
   const seats = seats2019(dcResults);
-  return { seats, rows: H.runArm(seats, { pollingFor, optsFor }) };
+  const stood = standingRule ? partiesStoodByNation(seats) : null;
+  const withRule = stood ? (s) => ({ excludeParties: excludedPartiesFor(stood, s.country), ...optsFor(s) }) : optsFor;
+  return { seats, rows: H.runArm(seats, { pollingFor, optsFor: withRule }) };
 }
 
 function byNation(rows) {
@@ -140,7 +149,9 @@ function main() {
   const past = uk2017Result(dcResults);
   const polling = { aggregate: avg.shares, ge2024_baseline: past };
   const { rows } = run2019({ dcResults, pollingFor: () => polling });
-  const uns = H.runArm(seats2019(dcResults), { pollingFor: () => polling, useSTM: false });
+  const seats = seats2019(dcResults);
+  const stood = partiesStoodByNation(seats);
+  const uns = H.runArm(seats, { pollingFor: () => polling, useSTM: false, optsFor: (x) => ({ excludeParties: excludedPartiesFor(stood, x.country) }) });
   const s = H.score(rows);
   const r4 = (x) => Math.round(x * 10000) / 10000;
   const out = {
@@ -149,7 +160,7 @@ function main() {
       script: "scripts/run-ge-backtest-2019.mjs",
       base_year: 2017,
       target_year: 2019,
-      arm: "STM, pre-election GB poll average, 2017 baseline on unchanged boundaries, no demographics",
+      arm: "STM, pre-election GB poll average, 2017 baseline on unchanged boundaries, no demographics, standing rule on (src/lib/geStandingParties.js)",
     },
     polling_now: { shares: Object.fromEntries(Object.entries(avg.shares).map(([k, v]) => [k, r4(v)])), window: GB_2019_WINDOW, source: avg.source, polls: avg.polls.map((p) => ({ fieldwork_end: p.fieldwork_end, pollster: p.pollster, client: p.client, area: p.area, sample: p.sample, shares: p.shares })) },
     polling_past: { shares: Object.fromEntries(Object.entries(past).filter(([, v]) => v >= 0.001).map(([k, v]) => [k, r4(v)])), source: "UK-wide 2017 result summed from data/history/dc-historic-results.json (650 seats)" },

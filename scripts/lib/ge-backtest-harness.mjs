@@ -15,6 +15,7 @@ import {
   readJson,
   canonParty,
   candidateWinner,
+  candidatePartyName,
   actualWinnerOf,
   runBacktest,
 } from "../run-ge-backtest.mjs";
@@ -27,7 +28,7 @@ export function canonicalShares(candidates) {
   if (total <= 0) return {};
   const shares = {};
   for (const c of candidates) {
-    const p = canonParty(c.party_name || c.party);
+    const p = canonParty(candidatePartyName(c));
     shares[p] = (shares[p] || 0) + (c.votes || 0) / total;
   }
   return shares;
@@ -150,7 +151,9 @@ export function score(rows) {
  * same per-seat prediction as runBacktest(mode "stm", useRealPolling true).
  */
 export function assertParity({ pcons, dcResults, notional2019, pconDemographics, rows }) {
-  const ref = runBacktest({ pcons, dcResults, baseYear: 2019, targetYear: 2024, mode: "stm", notional2019, useRealPolling: true, pconDemographics });
+  // The harness's default arm carries no standing rule (research arms pass
+  // excludeParties themselves), so compare it with runBacktest's rule off.
+  const ref = runBacktest({ pcons, dcResults, baseYear: 2019, targetYear: 2024, mode: "stm", notional2019, useRealPolling: true, pconDemographics, standingRule: false });
   const bySlug = Object.fromEntries(rows.map((r) => [r.slug, r]));
   if (ref.rows.length !== rows.length) throw new Error(`parity: ${ref.rows.length} reference rows vs ${rows.length}`);
   for (const r of ref.rows) {
