@@ -45,7 +45,7 @@ function canonParty(p) {
   return p;
 }
 
-function pcononicalShares(candidates) {
+export function pcononicalShares(candidates) {
   const total = candidates.reduce((s, c) => s + (c.votes || 0), 0);
   if (total <= 0) return {};
   const shares = {};
@@ -89,7 +89,7 @@ function nationalShares(year, results) {
   return acc;
 }
 
-function buildIndex(results, year) {
+export function buildIndex(results, year) {
   const out = {};
   for (const r of results) {
     if (r.year !== year || r.tier !== "parl" || r.is_by_election) continue;
@@ -98,7 +98,7 @@ function buildIndex(results, year) {
   return out;
 }
 
-function metrics(rows, parties) {
+export function metrics(rows, parties) {
   const partyMae = {};
   const partyRmse = {};
   const partyN = {};

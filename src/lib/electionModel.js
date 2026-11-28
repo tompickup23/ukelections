@@ -18,6 +18,7 @@ import { applyTacticalVoting as applyTacticalVotingExternal } from './tacticalVo
 import { applyIncumbencyAdjustment as applyIncumbencyAdjustmentExternal } from './incumbencyTracker.js';
 import { applyReformDemographicCeiling, applyIndependentCeiling, applyEnglishIdentityFloor, applyAgeStructureAdjustment } from './pconDemographicCeilings.js';
 import { blendPredecessorShares } from './wardPredecessors.ts';
+import { applyLocalStrength } from './geLocalStrength.js';
 
 // ---------------------------------------------------------------------------
 // Default assumptions (user can override via UI sliders)
@@ -1305,6 +1306,21 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
         step: 2.3, name: 'Incumbency / Retirement',
         description: `${inc.applied.party}: ${inc.applied.reason} → ${(inc.applied.delta * 100).toFixed(1)}pp`,
         data: { mp: opts.mp, applied: inc.applied },
+      });
+    }
+  }
+
+  // Step 2.35: council-results local strength (research, opt-in only).
+  // docs/ge-model-local-strength-spec-2026-11.md. Runs before the tactical
+  // overlay so the overlay picks its challenger from the adjusted shares.
+  if (opts.localStrength?.inputs) {
+    const ls = applyLocalStrength(shares, opts.localStrength);
+    if (ls.applied) {
+      shares = ls.shares;
+      methodology.push({
+        step: 2.35, name: 'Council local strength',
+        description: 'Shares moved towards the pattern of council results in the seat, weighted by measured coverage',
+        data: ls.applied,
       });
     }
   }
