@@ -1217,6 +1217,14 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
     return { prediction: null, methodology: [], confidence: 'none' };
   }
 
+  // Opt-in (Nov 2026 research, off everywhere by default): a nation's own
+  // past result and polling in place of the Great Britain pair, built by
+  // src/lib/geNationSwing.js. Absent, nothing below changes. See
+  // docs/ge-model-nations-spec-2026-11.md.
+  if (opts.nationPolling?.aggregate && opts.nationPolling?.ge2024_baseline) {
+    polling = { ...polling, aggregate: opts.nationPolling.aggregate, ge2024_baseline: opts.nationPolling.ge2024_baseline };
+  }
+
   const methodology = [];
   const ge2024Baseline = {};
   for (const r of constituency.ge2024.results) {
