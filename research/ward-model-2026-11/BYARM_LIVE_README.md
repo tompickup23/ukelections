@@ -18,7 +18,7 @@ Then commit `live/` and push the same day (see "Proving the time" in `LIVE_READM
 - Contest files are always read from `origin/main` (`--ref` to change it). Fetch first.
 - `--dry-run` prints the forecasts and writes nothing except the polls copy.
 - The runner refuses to write if the code in this folder (outside `live/`) has uncommitted changes, and refuses to run unless its three caches have the hashes in `BYARM_LIVE_SPEC.md`.
-- One run took 73 seconds on 28 November 2026 (six lanes, eight council bag members each, four parallel jobs, about 22,400 training contests). `--jobs` sets the parallel jobs; keep it at 4 or fewer.
+- One run took 73 seconds on 28 November 2026 (six lanes, eight council bag members each, four parallel jobs, 20,198 training contests). `--jobs` sets the parallel jobs; keep it at 4 or fewer.
 
 ## Inputs
 
