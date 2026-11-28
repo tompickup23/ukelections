@@ -1,0 +1,108 @@
+{
+ "spec": "ENTRY_SPEC.md",
+ "checks": {
+  "H0_lag_block_reproduces_base": {
+   "ok": true,
+   "rows_differing": {
+    "prev_rel_ref": 0,
+    "prev_rel_lab": 0,
+    "prev_rel_con": 0,
+    "prev_rel_ld": 0,
+    "prev_rel_grn": 0,
+    "prev_rel_oth": 0,
+    "prev_gap_years": 0,
+    "has_prev": 0
+   }
+  },
+  "H1_only_lag_columns_change": {
+   "ok": true,
+   "other_columns_changed": []
+  },
+  "H2_changed_rows_are_later_rows_of_lag_codes": {
+   "ok": true,
+   "rows_outside": 0
+  },
+  "H3_no_row_loses_a_previous_contest": {
+   "ok": true,
+   "rows": 0
+  },
+  "E1_column_equals_prev_rel_ref_off_the_fill": {
+   "ok": true
+  }
+ },
+ "lag_rows": {
+  "report": {
+   "added_2023-05-04": 2677,
+   "added_2023-06-22": 2,
+   "left_out_code_without_feature_row": 7,
+   "added_2023-06-15": 2
+  },
+  "rows": 2681,
+  "by_date": {
+   "2023-05-04": 2677,
+   "2023-06-15": 2,
+   "2023-06-22": 2
+  },
+  "reform_uk_stood": 176
+ },
+ "H": {
+  "rows_with_changed_lags": 268,
+  "by_year_and_type": {
+   "2024 by-election": 95,
+   "2025 by-election": 115,
+   "2026 by-election": 58
+  },
+  "rows_gaining_a_previous_contest": 268,
+  "gaining_by_year_and_type": {
+   "2024 by-election": 95,
+   "2025 by-election": 115,
+   "2026 by-election": 58
+  },
+  "anchored_rows_with_changed_lags": 261,
+  "reform_groups_from_2025-05-01": {
+   "base": {
+    "entry": 2283,
+    "no_prev": 1585,
+    "reform_prev": 510,
+    "not_standing": 36
+   },
+   "H": {
+    "entry": 2417,
+    "no_prev": 1444,
+    "reform_prev": 517,
+    "not_standing": 36
+   }
+  }
+ },
+ "E": {
+  "ge24_mean": 0.16147668216104508,
+  "rows_filled": 2591,
+  "filled_by_year_and_type": {
+   "2024 by-election": 111,
+   "2025 May": 121,
+   "2025 by-election": 234,
+   "2026 May": 2033,
+   "2026 by-election": 92
+  },
+  "filled_where_reform_uk_stood": 2499,
+  "filled_anchored_reform_uk_stood_by_year_and_type": {
+   "2024 by-election": 40,
+   "2025 May": 121,
+   "2025 by-election": 213,
+   "2026 May": 2027,
+   "2026 by-election": 92
+  },
+  "rows_after_ge24_with_previous_contest_reform_absent_but_no_ge24_share": 2
+ },
+ "inputs": {
+  "bridge_level_dataset.pkl": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+  "dataset.pkl": "c2fa5e5272b0fcb68d8679eeb97188e576ea8b791998a2daf072905190f2408b",
+  "wards-2027-baselines.json": "414b844f34ca30c592d974342f0a7b9ea58062a3bd0687ce24ce150742399534",
+  "universe_features_v2.csv": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+ },
+ "outputs": {
+  "cache/entry/H/bridge_level_dataset.pkl": "b85ef598a8032870db7a192bd284931f0aafea04c171f0c2b6888afbafc19714",
+  "cache/entry/history_lag_rows.pkl": "8653951fb4502c37f8bb4279044fc2461d851e40a8ec9ca358b666647ddc3c81"
+ },
+ "failed": []
+}
