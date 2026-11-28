@@ -18,6 +18,9 @@ import { applyTacticalVoting as applyTacticalVotingExternal } from './tacticalVo
 import { applyIncumbencyAdjustment as applyIncumbencyAdjustmentExternal } from './incumbencyTracker.js';
 import { applyReformDemographicCeiling, applyIndependentCeiling, applyEnglishIdentityFloor, applyAgeStructureAdjustment } from './pconDemographicCeilings.js';
 import { blendPredecessorShares } from './wardPredecessors.ts';
+import { applyLocalStrength } from './geLocalStrength.js';
+import { dropExcludedParties } from './geStandingParties.js';
+import { applyTargeting } from './geTargeting.js';
 
 // ---------------------------------------------------------------------------
 // Default assumptions (user can override via UI sliders)
@@ -1217,6 +1220,14 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
     return { prediction: null, methodology: [], confidence: 'none' };
   }
 
+  // Opt-in (Nov 2026 research, off everywhere by default): a nation's own
+  // past result and polling in place of the Great Britain pair, built by
+  // src/lib/geNationSwing.js. Absent, nothing below changes. See
+  // docs/ge-model-nations-spec-2026-11.md.
+  if (opts.nationPolling?.aggregate && opts.nationPolling?.ge2024_baseline) {
+    polling = { ...polling, aggregate: opts.nationPolling.aggregate, ge2024_baseline: opts.nationPolling.ge2024_baseline };
+  }
+
   const methodology = [];
   const ge2024Baseline = {};
   for (const r of constituency.ge2024.results) {
@@ -1280,6 +1291,23 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
     });
   }
 
+  // Step 2.1 (opt-in, Nov 2026; off unless the caller passes
+  // opts.excludeParties): no share for a party that stood somewhere at the
+  // last election but in none of this nation's seats. Built by
+  // src/lib/geStandingParties.js; docs/ge-model-round-two-spec-2026-11.md.
+  // Applied again before normalising, in case a later step re-adds one.
+  if (opts.excludeParties?.length) {
+    const before = Object.keys(shares).filter((p) => opts.excludeParties.includes(p));
+    shares = dropExcludedParties(shares, opts.excludeParties);
+    if (before.length) {
+      methodology.push({
+        step: 2.1, name: 'Parties not standing in this nation',
+        description: `No share for ${before.join(', ')}: stood elsewhere at the last election but not in this nation`,
+        data: { excluded: before },
+      });
+    }
+  }
+
   // Step 2.2: BES regional/demographic prior blend (if provided).
   if (opts.besPrior?.shares) {
     const W = opts.besPriorWeight ?? 0.15;
@@ -1305,6 +1333,35 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
         step: 2.3, name: 'Incumbency / Retirement',
         description: `${inc.applied.party}: ${inc.applied.reason} → ${(inc.applied.delta * 100).toFixed(1)}pp`,
         data: { mp: opts.mp, applied: inc.applied },
+      });
+    }
+  }
+
+  // Step 2.35: council-results local strength (research, opt-in only).
+  // docs/ge-model-local-strength-spec-2026-11.md. Runs before the tactical
+  // overlay so the overlay picks its challenger from the adjusted shares.
+  if (opts.localStrength?.inputs) {
+    const ls = applyLocalStrength(shares, opts.localStrength);
+    if (ls.applied) {
+      shares = ls.shares;
+      methodology.push({
+        step: 2.35, name: 'Council local strength',
+        description: 'Shares moved towards the pattern of council results in the seat, weighted by measured coverage',
+        data: ls.applied,
+      });
+    }
+  }
+
+  // Step 2.36: council-results targeting on the logit scale (research,
+  // opt-in only). docs/ge-model-round-two-spec-2026-11.md, section 3.
+  if (opts.targeting?.inputs) {
+    const tg = applyTargeting(shares, opts.targeting);
+    if (tg.applied) {
+      shares = tg.shares;
+      methodology.push({
+        step: 2.36, name: 'Council targeting (logit)',
+        description: 'Challenger shares moved on the logit scale by how far council results in the seat ran above or below the last general election',
+        data: tg.applied,
       });
     }
   }
@@ -1398,6 +1455,7 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
   // Legacy "Step 2b" (incumbent-loss heuristic). retained for backward
   // compatibility with the existing test suite. Skipped if the caller has
   // supplied `opts.mp` (which uses the canonical incumbencyTracker layer).
+  if (opts.excludeParties?.length) shares = dropExcludedParties(shares, opts.excludeParties);
   if (opts.mp) {
     return finishConstituencyGE(constituency, ge2024Baseline, shares, methodology);
   }

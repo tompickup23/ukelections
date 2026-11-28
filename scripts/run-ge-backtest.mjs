@@ -26,8 +26,12 @@ const REPO = resolve(__dirname, "..");
 
 export function readJson(p) { return JSON.parse(readFileSync(join(REPO, p), "utf8")); }
 
-// Canonicalise party names — DC results carry varied spellings.
-function canonParty(p) {
+// Canonicalise party names: DC results carry varied spellings. "Scottish
+// Green Party" joins "Green Party" (Nov 2026), as it already does in
+// scripts/run-ge-predictions.mjs: the polling's "Green Party" covers both, and
+// leaving it apart gave every Scottish seat a phantom half-national Green
+// share beside the real one. docs/ge-model-round-two-spec-2026-11.md.
+export function canonParty(p) {
   if (!p) return "Unknown";
   if (/^Labour Party$/i.test(p)) return "Labour";
   if (/^Labour and Co-operative Party$/i.test(p)) return "Labour";
@@ -39,13 +43,14 @@ function canonParty(p) {
   if (/^UK Independence Party/i.test(p)) return "Reform UK";
   if (/^Green Party$/i.test(p)) return "Green Party";
   if (/^The Green Party/i.test(p)) return "Green Party";
+  if (/^Scottish Green Party$/i.test(p)) return "Green Party";
   if (/^Plaid Cymru/i.test(p)) return "Plaid Cymru";
   if (/^Scottish National Party/i.test(p)) return "SNP";
   if (/independent/i.test(p)) return "Independent";
   return p;
 }
 
-function pcononicalShares(candidates) {
+export function pcononicalShares(candidates) {
   const total = candidates.reduce((s, c) => s + (c.votes || 0), 0);
   if (total <= 0) return {};
   const shares = {};
@@ -89,7 +94,7 @@ function nationalShares(year, results) {
   return acc;
 }
 
-function buildIndex(results, year) {
+export function buildIndex(results, year) {
   const out = {};
   for (const r of results) {
     if (r.year !== year || r.tier !== "parl" || r.is_by_election) continue;
@@ -98,7 +103,7 @@ function buildIndex(results, year) {
   return out;
 }
 
-function metrics(rows, parties) {
+export function metrics(rows, parties) {
   const partyMae = {};
   const partyRmse = {};
   const partyN = {};
@@ -356,6 +361,10 @@ function main() {
       base_year: baseYear,
       target_year: targetYear,
       modes: ["uns", "stm", "stm_unwound"],
+      // The headline figure pages quote is summary.stm_real_polling (STM fed
+      // the May 2024 polling average). The rows below are a different arm.
+      rows_arm: "stm_unwound",
+      rows_arm_description: "Per-seat rows are the STM arm fed the actual 2024 national shares (perfect polling), then the anti-attenuation step. They are not the stm_real_polling arm the headline seats-called figure describes; that arm is rebuilt with runBacktest({ mode: 'stm', useRealPolling: true }).",
       target_metrics: {
         winner_accuracy_target: 0.92,
         major_party_mae_target_pp: 4.0,

@@ -1,0 +1,2385 @@
+{
+  "snapshot": {
+    "generated_at": "2026-11-28T23:01:07.897Z",
+    "script": "scripts/diagnose-ge-backtest.mjs",
+    "arm": "STM, May 2024 polling average, 2019 baseline (actual by slug, else notional)",
+    "parity_with_run_ge_backtest": {
+      "reference_rows": 649,
+      "reference_correct": 505
+    }
+  },
+  "headline": {
+    "seats": 649,
+    "correct": 505,
+    "accuracy": 0.7781201848998459,
+    "seats_predicted": {
+      "Labour": 457,
+      "SNP": 37,
+      "Conservative": 108,
+      "Liberal Democrats": 26,
+      "Democratic Unionist Party - D.U.P.": 8,
+      "Sinn Féin": 7,
+      "Green Party": 1,
+      "Plaid Cymru": 2,
+      "Speaker seeking re-election": 1,
+      "SDLP (Social Democratic & Labour Party)": 1,
+      "Alliance - Alliance Party of Northern Ireland": 1
+    },
+    "seats_actual": {
+      "Labour": 410,
+      "SNP": 9,
+      "Conservative": 121,
+      "Reform UK": 5,
+      "Liberal Democrats": 72,
+      "Democratic Unionist Party - D.U.P.": 5,
+      "Sinn Féin": 7,
+      "SDLP (Social Democratic & Labour Party)": 2,
+      "Independent": 6,
+      "Green Party": 4,
+      "Plaid Cymru": 4,
+      "Speaker seeking re-election": 1,
+      "Alliance - Alliance Party of Northern Ireland": 1,
+      "Traditional Unionist Voice - TUV": 1,
+      "Ulster Unionist Party": 1
+    },
+    "major_party_mae": 0.05060426831906513,
+    "mae": {
+      "Labour": 0.09686478065997967,
+      "Reform UK": 0.04378283549303439,
+      "Conservative": 0.03379017251338008,
+      "Plaid Cymru": 0.004171830343576278,
+      "Green Party": 0.034626186241773056,
+      "Liberal Democrats": 0.04395736668715847,
+      "Other": 0.00034514637904468426,
+      "SNP": 0.004195675786938319,
+      "Independent": 0.0377000369580251,
+      "Heritage Party": 0.0035210971612194323,
+      "Scottish Green Party": 0.04295049470443894,
+      "Alba Party": 0.015043892717582611,
+      "Scottish Family Party": 0.008556287210580174,
+      "Trade Unionist and Socialist Coalition": 0.008170746514302078,
+      "British Unionist Party": 0.008242586376064402,
+      "The Official Monster Raving Loony Party": 0.0046896984993068,
+      "Workers Party of Britain": 0.034774702088225404,
+      "The Liberal Party": 0.007422065528036602,
+      "Sovereignty": 0.003540128131122048,
+      "Social Democratic Party": 0.0061654973722951815,
+      "Consensus": 0.027440127727514637,
+      "Climate Party": 0.003313134249991086,
+      "Socialist Labour Party": 0.0074834115476610915,
+      "Christian Peoples Alliance": 0.004950986954091887,
+      "The Yorkshire Party": 0.019624999999999997,
+      "Yorkshire Party": 0.012513689727062887,
+      "English Democrats": 0.00839469881475681,
+      "Patriots Alliance - English Democrats and UKIP": 0.002959734706276072,
+      "Party Of Women": 0.007309812770351242,
+      "British Democratic Party": 0.013326154269554363,
+      "Young People's Party": 0.012,
+      "Independence for Scotland Party": 0.007487214275644536,
+      "Rejoin EU": 0.007767393124179462,
+      "Democratic Unionist Party - D.U.P.": 0.08437969048967198,
+      "Alliance - Alliance Party of Northern Ireland": 0.04363568451184993,
+      "Ulster Unionist Party": 0.03752328581755487,
+      "Traditional Unionist Voice - TUV": 0.08234122667997236,
+      "SDLP (Social Democratic & Labour Party)": 0.0437734323897042,
+      "Sinn Féin": 0.1130849041434301,
+      "People Before Profit": 0.018279335403526418,
+      "DUP": 0.253,
+      "Alliance": 0.013294117647058828,
+      "UUP": 0.036,
+      "Aontú": 0.009443351631113579,
+      "Animal Welfare Party": 0.0071291864932030505,
+      "Alliance for Democracy and Freedom": 0.004786727189321636,
+      "Birkenhead Social Justice Party": 0.168,
+      "Freedom Alliance": 0.004067779956507166,
+      "Common Good": 0.005710188037820036,
+      "Yeshua": 0.0025,
+      "Transform Party": 0.007406552802187052,
+      "Communist Party of Britain": 0.004622846581114821,
+      "Liberal": 0.011999999999999999,
+      "Space Navies Party": 0.002,
+      "Blue Revolution": 0.009813372883450747,
+      "Official Monster Raving Loony Party": 0.0066,
+      "Christian Party, Proclaiming Christ's Lordship": 0.005,
+      "Abolish The Welsh Assembly Party": 0.011493194568827336,
+      "The Universal Good Party": 0.007,
+      "Renew": 0.0025,
+      "English Constitution Party": 0.010717856097735713,
+      "Church of the Militant Elvis": 0.003,
+      "Women's Equality Party": 0.0050069928489392375,
+      "Rebooting Democracy": 0.0052945368171021375,
+      "Gwlad Gwlad": 0.006,
+      "The Socialist Party of Great Britain": 0.0018320574778295923,
+      "Propel": 0.023258931563777733,
+      "Libertarian Party": 0.003655776521223019,
+      "Patria": 0.002,
+      "Advance Together": 0.001,
+      "Speaker seeking re-election": 0.15208090919797435,
+      "Democracy for Chorley": 0.07136968554940526,
+      "Scottish Libertarian Party": 0.004052534178541029,
+      "Taking The Initiative Party": 0.013194480877183778,
+      "True & Fair Party": 0.008146558801388825,
+      "Workers Revolutionary Party": 0.0038690232151246725,
+      "The North East Party": 0.017030532571961313,
+      "Communities United Party": 0.0045000000000000005,
+      "The Justice & Anti-Corruption Party": 0.004333333333333334,
+      "Shared Ground": 0.003988730670767742,
+      "Cross-Community Labour Alternative": 0.012217088260631215,
+      "The Citizens Movement Party UK": 0.005,
+      "Fairer Voting Party": 0.005549646210054109,
+      "Save Us Now": 0.0042270681552577264,
+      "Scottish Socialist Party": 0.012940667587000201,
+      "Christian Party \"Proclaiming Christ's Lordship\"": 0.02221686479005438,
+      "Veterans and People’s Party": 0.014,
+      "The Peace Party - Non-violence, Justice, Environment": 0.0023733891981649697,
+      "Socialist Equality Party": 0.00182106024742372,
+      "British National Party": 0.009,
+      "Touch Love Worldwide (UK)": 0.001,
+      "Alliance For Green Socialism": 0.0027142971559784394,
+      "One Leicester": 0.04401835905474728,
+      "National Health Action Party": 0.007627929958926531,
+      "The Best for Luton Party": 0.006,
+      "Communist Future": 0.0032976714915040907,
+      "Communist League Election Campaign": 0.002440423069003291,
+      "The Cynon Valley Party": 0.018,
+      "South Devon Alliance": 0.040090015002500416,
+      "Volt United Kingdom": 0.002559401715295873,
+      "Shropshire Party": 0.019,
+      "Proud of Oldham & Saddleworth": 0.0175,
+      "The Yoruba Party in the UK": 0.006727324277650334,
+      "Cumbria First": 0.008,
+      "Count Binface Party": 0.006347112887936364,
+      "The Mitre TW9": 0.006685183411550618,
+      "Social Justice Party": 0.001718640464937473,
+      "UK Voice": 0.003108550586479877,
+      "Psychedelic Movement": 0.008,
+      "Confelicity": 0.008942048096340159,
+      "The Moon And Serpent Party": 0.0021078180889115995,
+      "Mebyon Kernow - The Party for Cornwall": 0.029,
+      "The Common People": 0.00010834407350434456,
+      "Solidarity": 0.004418194721058535,
+      "New Open Non-Political Organised Leadership": 0.0035121509091939045,
+      "Gwlad": 0.009,
+      "Motherworld Party": 0.005,
+      "The Constitution and Reform Party": 0.003
+    }
+  },
+  "inputs": {
+    "polling_now": {
+      "shares": {
+        "Labour": 0.44,
+        "Conservative": 0.24,
+        "Reform UK": 0.12,
+        "Liberal Democrats": 0.09,
+        "Green Party": 0.07,
+        "SNP": 0.03,
+        "Plaid Cymru": 0.005,
+        "Other": 0.005
+      },
+      "_meta": {
+        "label": "UK Westminster vote intention. May 2024 average (pre-local-elections)",
+        "fieldwork": "2024-04-15 to 2024-05-01",
+        "source": "Cross-pollster average (YouGov, Opinium, Savanta, Redfield). Historical reference.",
+        "source_url": null,
+        "licence": null
+      }
+    },
+    "polling_past": {
+      "shares": {
+        "Conservative": 0.436,
+        "Labour": 0.321,
+        "Liberal Democrats": 0.116,
+        "SNP": 0.039,
+        "Reform UK": 0.02,
+        "Green Party": 0.027,
+        "Plaid Cymru": 0.005,
+        "Other": 0.036
+      },
+      "_meta": {
+        "label": "GE2019 actual UK-wide vote share",
+        "fieldwork": "2019-12-12",
+        "source": "House of Commons Library CBP-8749",
+        "source_url": "https://commonslibrary.parliament.uk/research-briefings/cbp-8749/",
+        "licence": "Open Parliament Licence"
+      }
+    },
+    "note": "polling_now is a Great Britain poll average; polling_past is the UK-wide 2019 result (Northern Ireland included). Same constants as runBacktest(useRealPolling: true)."
+  },
+  "misses_by_nation": {
+    "england": {
+      "seats": 543,
+      "correct": 435,
+      "misses": 108,
+      "miss_rate": 0.1989,
+      "signed_share_error": {
+        "Labour": 0.0913,
+        "Conservative": 0.0015,
+        "Liberal Democrats": -0.0349,
+        "Reform UK": -0.0206,
+        "Green Party": -0.0071,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "northern_ireland": {
+      "seats": 18,
+      "correct": 13,
+      "misses": 5,
+      "miss_rate": 0.2778,
+      "signed_share_error": {
+        "Labour": 0.152,
+        "Conservative": 0.0071,
+        "Reform UK": 0.0387,
+        "Green Party": 0.01,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "scotland": {
+      "seats": 57,
+      "correct": 29,
+      "misses": 28,
+      "miss_rate": 0.4912,
+      "signed_share_error": {
+        "Labour": -0.0623,
+        "Conservative": 0.012,
+        "Liberal Democrats": -0.0202,
+        "Reform UK": 0.0303,
+        "Green Party": 0.0428,
+        "SNP": 0.0437,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "wales": {
+      "seats": 31,
+      "correct": 28,
+      "misses": 3,
+      "miss_rate": 0.0968,
+      "signed_share_error": {
+        "Labour": 0.1105,
+        "Conservative": 0.0168,
+        "Liberal Democrats": -0.0195,
+        "Reform UK": -0.0345,
+        "Green Party": -0.0089,
+        "Plaid Cymru": -0.0474
+      }
+    }
+  },
+  "misses_by_english_region": {
+    "east_midlands": {
+      "seats": 47,
+      "correct": 38,
+      "misses": 9,
+      "miss_rate": 0.1915,
+      "signed_share_error": {
+        "Labour": 0.0714,
+        "Conservative": 0.0066,
+        "Liberal Democrats": -0.0061,
+        "Reform UK": -0.0494,
+        "Green Party": 0.0032,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "east_of_england": {
+      "seats": 61,
+      "correct": 42,
+      "misses": 19,
+      "miss_rate": 0.3115,
+      "signed_share_error": {
+        "Labour": 0.0707,
+        "Conservative": 0.0059,
+        "Liberal Democrats": -0.03,
+        "Reform UK": -0.0384,
+        "Green Party": 0.0058,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "london": {
+      "seats": 75,
+      "correct": 64,
+      "misses": 11,
+      "miss_rate": 0.1467,
+      "signed_share_error": {
+        "Labour": 0.1295,
+        "Conservative": -0.0285,
+        "Liberal Democrats": 0.0047,
+        "Reform UK": -0.0011,
+        "Green Party": -0.043,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "north_east": {
+      "seats": 27,
+      "correct": 26,
+      "misses": 1,
+      "miss_rate": 0.037,
+      "signed_share_error": {
+        "Labour": 0.0445,
+        "Conservative": -0.0001,
+        "Liberal Democrats": -0.0084,
+        "Reform UK": -0.0158,
+        "Green Party": -0.0076,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "north_west": {
+      "seats": 73,
+      "correct": 68,
+      "misses": 5,
+      "miss_rate": 0.0685,
+      "signed_share_error": {
+        "Labour": 0.0978,
+        "Conservative": 0.0175,
+        "Liberal Democrats": -0.0174,
+        "Reform UK": -0.0339,
+        "Green Party": -0.0195,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "south_east": {
+      "seats": 91,
+      "correct": 66,
+      "misses": 25,
+      "miss_rate": 0.2747,
+      "signed_share_error": {
+        "Labour": 0.0938,
+        "Conservative": -0.0087,
+        "Liberal Democrats": -0.0802,
+        "Reform UK": -0.0077,
+        "Green Party": 0.0143,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "south_west": {
+      "seats": 58,
+      "correct": 34,
+      "misses": 24,
+      "miss_rate": 0.4138,
+      "signed_share_error": {
+        "Labour": 0.1052,
+        "Conservative": 0.0087,
+        "Liberal Democrats": -0.1103,
+        "Reform UK": -0.002,
+        "Green Party": 0.0041,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "west_midlands": {
+      "seats": 57,
+      "correct": 46,
+      "misses": 11,
+      "miss_rate": 0.193,
+      "signed_share_error": {
+        "Labour": 0.1029,
+        "Conservative": 0.0167,
+        "Liberal Democrats": -0.0259,
+        "Reform UK": -0.0489,
+        "Green Party": 0.0035,
+        "Plaid Cymru": 0.002
+      }
+    },
+    "yorkshire": {
+      "seats": 54,
+      "correct": 51,
+      "misses": 3,
+      "miss_rate": 0.0556,
+      "signed_share_error": {
+        "Labour": 0.0616,
+        "Conservative": 0.0066,
+        "Liberal Democrats": -0.0091,
+        "Reform UK": 0.0007,
+        "Green Party": -0.0234,
+        "Plaid Cymru": 0.002
+      }
+    }
+  },
+  "misses_by_pair": [
+    {
+      "pair": "Labour called, Conservative won",
+      "misses": 45,
+      "by_nation": {
+        "england": 45
+      },
+      "signed_share_error": {
+        "Labour": 0.0735,
+        "Conservative": -0.0422,
+        "Liberal Democrats": -0.0118,
+        "Reform UK": -0.0258,
+        "Green Party": 0.0217,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Conservative called, Liberal Democrats won",
+      "misses": 28,
+      "by_nation": {
+        "england": 28
+      },
+      "signed_share_error": {
+        "Labour": 0.1711,
+        "Conservative": -0.0033,
+        "Liberal Democrats": -0.231,
+        "Reform UK": 0.0291,
+        "Green Party": 0.038,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "SNP called, Labour won",
+      "misses": 21,
+      "by_nation": {
+        "scotland": 21
+      },
+      "signed_share_error": {
+        "Labour": -0.1339,
+        "Conservative": 0.0342,
+        "Liberal Democrats": 0.0131,
+        "Reform UK": 0.0224,
+        "Green Party": 0.0446,
+        "SNP": 0.0647,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Labour called, Liberal Democrats won",
+      "misses": 17,
+      "by_nation": {
+        "england": 16,
+        "wales": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.1703,
+        "Conservative": -0.0004,
+        "Liberal Democrats": -0.2113,
+        "Reform UK": 0.0206,
+        "Green Party": 0.0248,
+        "Plaid Cymru": 0.0009
+      }
+    },
+    {
+      "pair": "SNP called, Conservative won",
+      "misses": 5,
+      "by_nation": {
+        "scotland": 5
+      },
+      "signed_share_error": {
+        "Labour": 0.0319,
+        "Conservative": -0.0876,
+        "Liberal Democrats": -0.0281,
+        "Reform UK": 0.0497,
+        "Green Party": 0.0516,
+        "SNP": 0.0083,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Labour called, Independent won",
+      "misses": 5,
+      "by_nation": {
+        "england": 5
+      },
+      "signed_share_error": {
+        "Labour": 0.3845,
+        "Conservative": 0.0292,
+        "Liberal Democrats": 0.0165,
+        "Reform UK": -0.0125,
+        "Green Party": -0.0096,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Conservative called, Labour won",
+      "misses": 5,
+      "by_nation": {
+        "england": 5
+      },
+      "signed_share_error": {
+        "Labour": 0.0188,
+        "Conservative": 0.0602,
+        "Liberal Democrats": -0.0162,
+        "Reform UK": -0.0648,
+        "Green Party": 0.0413,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Conservative called, Reform UK won",
+      "misses": 3,
+      "by_nation": {
+        "england": 3
+      },
+      "signed_share_error": {
+        "Labour": 0.093,
+        "Conservative": 0.0964,
+        "Liberal Democrats": 0.0014,
+        "Reform UK": -0.2283,
+        "Green Party": 0.0197,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Labour called, Reform UK won",
+      "misses": 2,
+      "by_nation": {
+        "england": 2
+      },
+      "signed_share_error": {
+        "Labour": 0.0756,
+        "Conservative": 0.1424,
+        "Liberal Democrats": 0.0032,
+        "Reform UK": -0.2184,
+        "Green Party": 0.0264,
+        "Plaid Cymru": 0.0025
+      }
+    },
+    {
+      "pair": "Labour called, Plaid Cymru won",
+      "misses": 2,
+      "by_nation": {
+        "wales": 2
+      },
+      "signed_share_error": {
+        "Labour": 0.1018,
+        "Conservative": -0.0333,
+        "Liberal Democrats": -0.0177,
+        "Reform UK": 0.005,
+        "Green Party": 0.0032,
+        "Plaid Cymru": -0.0499
+      }
+    },
+    {
+      "pair": "SNP called, Liberal Democrats won",
+      "misses": 2,
+      "by_nation": {
+        "scotland": 2
+      },
+      "signed_share_error": {
+        "Labour": 0.0353,
+        "Conservative": 0.0577,
+        "Liberal Democrats": -0.2188,
+        "Reform UK": 0.0606,
+        "Green Party": 0.055,
+        "SNP": 0.0494,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Conservative called, Green Party won",
+      "misses": 2,
+      "by_nation": {
+        "england": 2
+      },
+      "signed_share_error": {
+        "Labour": 0.2251,
+        "Conservative": 0.0302,
+        "Liberal Democrats": 0.0594,
+        "Reform UK": -0.0057,
+        "Green Party": -0.3088,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Labour called, SDLP (Social Democratic & Labour Party) won",
+      "misses": 1,
+      "by_nation": {
+        "northern_ireland": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.532,
+        "Conservative": 0.002,
+        "Reform UK": 0.001,
+        "Green Party": -0.0343,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Labour called, Green Party won",
+      "misses": 1,
+      "by_nation": {
+        "england": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.2871,
+        "Conservative": 0.0329,
+        "Liberal Democrats": -0.0268,
+        "Reform UK": 0.0051,
+        "Green Party": -0.2959,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Liberal Democrats called, Conservative won",
+      "misses": 1,
+      "by_nation": {
+        "england": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.1468,
+        "Conservative": -0.1379,
+        "Liberal Democrats": -0.1196,
+        "Reform UK": 0.064,
+        "Green Party": 0.0453,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Democratic Unionist Party - D.U.P. called, Alliance - Alliance Party of Northern Ireland won",
+      "misses": 1,
+      "by_nation": {
+        "northern_ireland": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.004,
+        "Conservative": 0.012,
+        "Reform UK": 0.011,
+        "Green Party": -0.0068,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Democratic Unionist Party - D.U.P. called, Traditional Unionist Voice - TUV won",
+      "misses": 1,
+      "by_nation": {
+        "northern_ireland": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.167,
+        "Reform UK": 0.046,
+        "Green Party": 0.027,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Alliance - Alliance Party of Northern Ireland called, Independent won",
+      "misses": 1,
+      "by_nation": {
+        "northern_ireland": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.01,
+        "Conservative": 0.026,
+        "Reform UK": 0.02,
+        "Green Party": -0.0248,
+        "Plaid Cymru": 0.002
+      }
+    },
+    {
+      "pair": "Democratic Unionist Party - D.U.P. called, Ulster Unionist Party won",
+      "misses": 1,
+      "by_nation": {
+        "northern_ireland": 1
+      },
+      "signed_share_error": {
+        "Labour": 0.167,
+        "Reform UK": 0.055,
+        "Green Party": 0.0144,
+        "Plaid Cymru": 0.002
+      }
+    }
+  ],
+  "misses_by_margin": [
+    {
+      "band_pp": "0 to 5",
+      "seats": 191,
+      "misses": 96,
+      "miss_rate": 0.5026
+    },
+    {
+      "band_pp": "5 to 10",
+      "seats": 85,
+      "misses": 21,
+      "miss_rate": 0.2471
+    },
+    {
+      "band_pp": "10 to 15",
+      "seats": 60,
+      "misses": 12,
+      "miss_rate": 0.2
+    },
+    {
+      "band_pp": "15 to 20",
+      "seats": 57,
+      "misses": 5,
+      "miss_rate": 0.0877
+    },
+    {
+      "band_pp": "20 to 30",
+      "seats": 75,
+      "misses": 3,
+      "miss_rate": 0.04
+    },
+    {
+      "band_pp": "30 to 100",
+      "seats": 181,
+      "misses": 7,
+      "miss_rate": 0.0387
+    }
+  ],
+  "largest_groups": [
+    {
+      "pair": "Labour called, Conservative won",
+      "misses": 45,
+      "by_nation": {
+        "england": 45
+      },
+      "called_party": {
+        "party": "Labour",
+        "baseline": 0.2478,
+        "predicted": 0.3704,
+        "actual": 0.2969
+      },
+      "winning_party": {
+        "party": "Conservative",
+        "baseline": 0.5864,
+        "predicted": 0.3178,
+        "actual": 0.36
+      },
+      "reform": {
+        "baseline": 0.0031,
+        "predicted": 0.1382,
+        "actual": 0.164,
+        "seats_with_no_brexit_or_ukip_candidate_in_baseline": 36
+      },
+      "winner_rank_in_baseline": {
+        "1": 44,
+        "2": 1
+      },
+      "fixed_by_oracle": {
+        "gb_actual_change": 36,
+        "nation_actual_change": 38,
+        "region_actual_change": 40
+      },
+      "seats": [
+        "beverley-and-holderness",
+        "bridgwater",
+        "broadland-and-fakenham",
+        "bromley-and-biggin-hill",
+        "broxbourne",
+        "central-devon",
+        "chester-south-and-eddisbury",
+        "chingford-and-woodford-green",
+        "croydon-south",
+        "exmouth-and-exeter-east",
+        "fylde",
+        "harborough-oadby-and-wigston",
+        "harrow-east",
+        "harwich-and-north-essex",
+        "hereford-and-south-herefordshire",
+        "herne-bay-and-sandwich",
+        "hertsmere",
+        "hornchurch-and-upminster",
+        "huntingdon",
+        "isle-of-wight-east",
+        "keighley-and-ilkley",
+        "kenilworth-and-southam",
+        "leicester-east",
+        "maidstone-and-malling",
+        "melton-and-syston",
+        "mid-bedfordshire",
+        "mid-leicestershire",
+        "mid-norfolk",
+        "newark",
+        "north-bedfordshire",
+        "old-bexley-and-sidcup",
+        "reigate",
+        "romford",
+        "ruislip-northwood-and-pinner",
+        "runnymede-and-weybridge",
+        "solihull-west-and-shirley",
+        "south-leicestershire",
+        "south-west-devon",
+        "south-west-wiltshire",
+        "spelthorne",
+        "staffordshire-moorlands",
+        "stockton-west",
+        "sutton-coldfield",
+        "tatton",
+        "the-wrekin"
+      ]
+    },
+    {
+      "pair": "Conservative called, Liberal Democrats won",
+      "misses": 28,
+      "by_nation": {
+        "england": 28
+      },
+      "called_party": {
+        "party": "Conservative",
+        "baseline": 0.5718,
+        "predicted": 0.3109,
+        "actual": 0.3141
+      },
+      "winning_party": {
+        "party": "Liberal Democrats",
+        "baseline": 0.2762,
+        "predicted": 0.1957,
+        "actual": 0.4268
+      },
+      "reform": {
+        "baseline": 0.0025,
+        "predicted": 0.1528,
+        "actual": 0.1237,
+        "seats_with_no_brexit_or_ukip_candidate_in_baseline": 24
+      },
+      "winner_rank_in_baseline": {
+        "2": 27,
+        "4": 1
+      },
+      "fixed_by_oracle": {
+        "gb_actual_change": 7,
+        "nation_actual_change": 7,
+        "region_actual_change": 19
+      },
+      "seats": [
+        "chesham-and-amersham",
+        "chichester",
+        "dorking-and-horley",
+        "eastleigh",
+        "glastonbury-and-somerton",
+        "hazel-grove",
+        "henley-and-thame",
+        "honiton-and-sidmouth",
+        "maidenhead",
+        "melksham-and-devizes",
+        "mid-dorset-and-north-poole",
+        "newbury",
+        "newton-abbot",
+        "north-cornwall",
+        "north-devon",
+        "north-east-hampshire",
+        "north-norfolk",
+        "south-cotswolds",
+        "south-devon",
+        "stratford-on-avon",
+        "surrey-heath",
+        "tewkesbury",
+        "thornbury-and-yate",
+        "tiverton-and-minehead",
+        "torbay",
+        "wells-and-mendip-hills",
+        "west-dorset",
+        "yeovil"
+      ]
+    },
+    {
+      "pair": "SNP called, Labour won",
+      "misses": 21,
+      "by_nation": {
+        "scotland": 21
+      },
+      "called_party": {
+        "party": "SNP",
+        "baseline": 0.4798,
+        "predicted": 0.3689,
+        "actual": 0.3042
+      },
+      "winning_party": {
+        "party": "Labour",
+        "baseline": 0.1972,
+        "predicted": 0.3017,
+        "actual": 0.4356
+      },
+      "reform": {
+        "baseline": 0.0046,
+        "predicted": 0.0939,
+        "actual": 0.0715,
+        "seats_with_no_brexit_or_ukip_candidate_in_baseline": 13
+      },
+      "winner_rank_in_baseline": {
+        "2": 10,
+        "3": 11
+      },
+      "fixed_by_oracle": {
+        "gb_actual_change": 0,
+        "nation_actual_change": 17,
+        "region_actual_change": 17
+      },
+      "seats": [
+        "alloa-and-grangemouth",
+        "ayr-carrick-and-cumnock",
+        "bathgate-and-linlithgow",
+        "central-ayrshire",
+        "cumbernauld-and-kirkintilloch",
+        "dunfermline-and-dollar",
+        "east-kilbride-and-strathaven",
+        "east-renfrewshire",
+        "edinburgh-east-and-musselburgh",
+        "edinburgh-north-and-leith",
+        "edinburgh-south-west",
+        "falkirk",
+        "glasgow-west",
+        "glenrothes-and-mid-fife",
+        "kilmarnock-and-loudoun",
+        "livingston",
+        "north-ayrshire-and-arran",
+        "paisley-and-renfrewshire-north",
+        "paisley-and-renfrewshire-south",
+        "stirling-and-strathallan",
+        "west-dunbartonshire"
+      ]
+    }
+  ],
+  "conservative_retention_by_2019_share": [
+    {
+      "con_2019_band": "0 to 30",
+      "seats": 147,
+      "mean_2019": 0.1977,
+      "mean_predicted": 0.1079,
+      "mean_actual": 0.0914,
+      "predicted_retention": 0.5458,
+      "actual_retention": 0.4625
+    },
+    {
+      "con_2019_band": "30 to 45",
+      "seats": 130,
+      "mean_2019": 0.3703,
+      "mean_predicted": 0.1955,
+      "mean_actual": 0.1888,
+      "predicted_retention": 0.528,
+      "actual_retention": 0.5098
+    },
+    {
+      "con_2019_band": "45 to 55.00000000000001",
+      "seats": 141,
+      "mean_2019": 0.5014,
+      "mean_predicted": 0.2749,
+      "mean_actual": 0.287,
+      "predicted_retention": 0.5482,
+      "actual_retention": 0.5725
+    },
+    {
+      "con_2019_band": "55.00000000000001 to 65",
+      "seats": 171,
+      "mean_2019": 0.5988,
+      "mean_predicted": 0.3243,
+      "mean_actual": 0.3265,
+      "predicted_retention": 0.5415,
+      "actual_retention": 0.5453
+    },
+    {
+      "con_2019_band": "65 to 100",
+      "seats": 42,
+      "mean_2019": 0.6847,
+      "mean_predicted": 0.369,
+      "mean_actual": 0.3495,
+      "predicted_retention": 0.5388,
+      "actual_retention": 0.5105
+    }
+  ],
+  "lib_dem_by_2019_rank": [
+    {
+      "ld_2019_rank": "1",
+      "seats": 11,
+      "mean_2019": 0.4838,
+      "mean_predicted": 0.3745,
+      "mean_actual": 0.5304,
+      "ld_won_actual": 11,
+      "ld_called": 11
+    },
+    {
+      "ld_2019_rank": "2",
+      "seats": 98,
+      "mean_2019": 0.2747,
+      "mean_predicted": 0.1966,
+      "mean_actual": 0.3368,
+      "ld_won_actual": 58,
+      "ld_called": 15
+    },
+    {
+      "ld_2019_rank": "3+",
+      "seats": 504,
+      "mean_2019": 0.0786,
+      "mean_predicted": 0.0595,
+      "mean_actual": 0.0677,
+      "ld_won_actual": 3,
+      "ld_called": 0
+    }
+  ],
+  "entry_rule": {
+    "reform_absent_in_baseline": 325,
+    "labour_absent_in_baseline": 18,
+    "green_absent_in_baseline": 135,
+    "reform_absent": {
+      "seats": 309,
+      "misses": 104,
+      "mean_reform_predicted": 0.1318,
+      "mean_reform_actual": 0.1553,
+      "signed_share_error": {
+        "Labour": 0.06,
+        "Conservative": -0.0013,
+        "Liberal Democrats": -0.0474,
+        "Reform UK": -0.0234,
+        "Green Party": 0.0192,
+        "SNP": 0.0438,
+        "Plaid Cymru": 0.0017
+      }
+    },
+    "reform_present": {
+      "seats": 322,
+      "misses": 35,
+      "mean_reform_predicted": 0.1319,
+      "mean_reform_actual": 0.1422,
+      "signed_share_error": {
+        "Labour": 0.0959,
+        "Conservative": 0.0075,
+        "Liberal Democrats": -0.0189,
+        "Reform UK": -0.0103,
+        "Green Party": -0.0238,
+        "SNP": 0.0436,
+        "Plaid Cymru": -0.0025
+      }
+    }
+  },
+  "steps": {
+    "seats_where_step_fired": {
+      "GE2024 Baseline": 649,
+      "National Swing (Strong Transition Model)": 649,
+      "Age-structure adjustment": 246,
+      "Normalise": 649,
+      "Incumbent Loss Effect": 134,
+      "English-identity floor": 456,
+      "Tactical Voting": 58,
+      "Independent ceiling": 7
+    },
+    "ablations": {
+      "default": {
+        "correct": 505,
+        "seats": 649,
+        "major_party_mae": 0.0506,
+        "seats_predicted": {
+          "Labour": 457,
+          "SNP": 37,
+          "Conservative": 108,
+          "Liberal Democrats": 26,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        }
+      },
+      "tactical_off": {
+        "correct": 505,
+        "seats": 649,
+        "major_party_mae": 0.0502,
+        "seats_predicted": {
+          "Labour": 450,
+          "SNP": 37,
+          "Conservative": 119,
+          "Liberal Democrats": 22,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        }
+      },
+      "demographics_off": {
+        "correct": 499,
+        "seats": 649,
+        "major_party_mae": 0.0541,
+        "seats_predicted": {
+          "Labour": 472,
+          "SNP": 37,
+          "Conservative": 91,
+          "Liberal Democrats": 28,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        }
+      },
+      "legacy_incumbent_loss_off": {
+        "correct": 506,
+        "seats": 649,
+        "major_party_mae": 0.0509,
+        "seats_predicted": {
+          "Labour": 457,
+          "SNP": 37,
+          "Conservative": 107,
+          "Liberal Democrats": 27,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        }
+      },
+      "all_three_off": {
+        "correct": 500,
+        "seats": 649,
+        "major_party_mae": 0.0539,
+        "seats_predicted": {
+          "Labour": 462,
+          "SNP": 37,
+          "Conservative": 106,
+          "Liberal Democrats": 23,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        }
+      }
+    },
+    "uns_same_polling": {
+      "correct": 464,
+      "seats": 649
+    }
+  },
+  "oracles": {
+    "gb_actual_change": {
+      "correct": 511,
+      "seats": 649,
+      "major_party_mae": 0.0455,
+      "seats_predicted": {
+        "Labour": 350,
+        "SNP": 36,
+        "Conservative": 190,
+        "Liberal Democrats": 50,
+        "Democratic Unionist Party - D.U.P.": 8,
+        "Sinn Féin": 7,
+        "Green Party": 1,
+        "Plaid Cymru": 3,
+        "Speaker seeking re-election": 1,
+        "Reform UK": 1,
+        "SDLP (Social Democratic & Labour Party)": 1,
+        "Alliance - Alliance Party of Northern Ireland": 1
+      }
+    },
+    "nation_actual_change": {
+      "correct": 514,
+      "seats": 649,
+      "major_party_mae": 0.0431,
+      "seats_predicted": {
+        "Labour": 359,
+        "SNP": 12,
+        "Conservative": 202,
+        "Reform UK": 3,
+        "Liberal Democrats": 50,
+        "Democratic Unionist Party - D.U.P.": 8,
+        "Sinn Féin": 7,
+        "Green Party": 1,
+        "Plaid Cymru": 4,
+        "Speaker seeking re-election": 1,
+        "SDLP (Social Democratic & Labour Party)": 1,
+        "Alliance - Alliance Party of Northern Ireland": 1
+      }
+    },
+    "region_actual_change": {
+      "correct": 548,
+      "seats": 649,
+      "major_party_mae": 0.0399,
+      "seats_predicted": {
+        "Labour": 377,
+        "SNP": 12,
+        "Conservative": 176,
+        "Reform UK": 2,
+        "Liberal Democrats": 59,
+        "Democratic Unionist Party - D.U.P.": 8,
+        "Sinn Féin": 7,
+        "Green Party": 1,
+        "Plaid Cymru": 4,
+        "Speaker seeking re-election": 1,
+        "SDLP (Social Democratic & Labour Party)": 1,
+        "Alliance - Alliance Party of Northern Ireland": 1
+      }
+    }
+  },
+  "oracle_note": "Oracles feed post-election information (actual 2024 shares, as unweighted means of seat shares within the group) and are not forecasts. They show what kind of knowledge would have called the misses.",
+  "baseline_choice": {
+    "source_counts": {
+      "notional": 210,
+      "actual": 439
+    },
+    "default": {
+      "correct": 505,
+      "seats": 649
+    },
+    "notional_everywhere": {
+      "correct": 491,
+      "seats": 649,
+      "major_party_mae": 0.0508
+    }
+  },
+  "seats_actual": {
+    "Labour": 410,
+    "SNP": 9,
+    "Conservative": 121,
+    "Reform UK": 5,
+    "Liberal Democrats": 72,
+    "Democratic Unionist Party - D.U.P.": 5,
+    "Sinn Féin": 7,
+    "SDLP (Social Democratic & Labour Party)": 2,
+    "Independent": 6,
+    "Green Party": 4,
+    "Plaid Cymru": 4,
+    "Speaker seeking re-election": 1,
+    "Alliance - Alliance Party of Northern Ireland": 1,
+    "Traditional Unionist Voice - TUV": 1,
+    "Ulster Unionist Party": 1
+  },
+  "miss_rows": [
+    {
+      "slug": "alloa-and-grangemouth",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.148
+    },
+    {
+      "slug": "ashfield",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Reform UK",
+      "predicted_margin": 0.127
+    },
+    {
+      "slug": "ayr-carrick-and-cumnock",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.08
+    },
+    {
+      "slug": "bathgate-and-linlithgow",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.039
+    },
+    {
+      "slug": "belfast-south-and-mid-down",
+      "country": "northern_ireland",
+      "region": "northern_ireland",
+      "called": "Labour",
+      "won": "SDLP (Social Democratic & Labour Party)",
+      "predicted_margin": 0.279
+    },
+    {
+      "slug": "berwickshire-roxburgh-and-selkirk",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Conservative",
+      "predicted_margin": 0.003
+    },
+    {
+      "slug": "beverley-and-holderness",
+      "country": "england",
+      "region": "yorkshire",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.017
+    },
+    {
+      "slug": "bicester-and-woodstock",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.009
+    },
+    {
+      "slug": "birmingham-perry-barr",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Independent",
+      "predicted_margin": 0.541
+    },
+    {
+      "slug": "blackburn",
+      "country": "england",
+      "region": "north_west",
+      "called": "Labour",
+      "won": "Independent",
+      "predicted_margin": 0.567
+    },
+    {
+      "slug": "boston-and-skegness",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Conservative",
+      "won": "Reform UK",
+      "predicted_margin": 0.112
+    },
+    {
+      "slug": "brecon-radnor-and-cwm-tawe",
+      "country": "wales",
+      "region": "wales",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.031
+    },
+    {
+      "slug": "bridgwater",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.018
+    },
+    {
+      "slug": "bristol-central",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Green Party",
+      "predicted_margin": 0.343
+    },
+    {
+      "slug": "broadland-and-fakenham",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "bromley-and-biggin-hill",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.078
+    },
+    {
+      "slug": "broxbourne",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "bury-st-edmunds-and-stowmarket",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Labour",
+      "predicted_margin": 0.005
+    },
+    {
+      "slug": "caerfyrddin",
+      "country": "wales",
+      "region": "wales",
+      "called": "Labour",
+      "won": "Plaid Cymru",
+      "predicted_margin": 0.045
+    },
+    {
+      "slug": "central-ayrshire",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.089
+    },
+    {
+      "slug": "central-devon",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.055
+    },
+    {
+      "slug": "chelmsford",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.012
+    },
+    {
+      "slug": "chesham-and-amersham",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.012
+    },
+    {
+      "slug": "chester-south-and-eddisbury",
+      "country": "england",
+      "region": "north_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.018
+    },
+    {
+      "slug": "chichester",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.016
+    },
+    {
+      "slug": "chingford-and-woodford-green",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.268
+    },
+    {
+      "slug": "clacton",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Reform UK",
+      "predicted_margin": 0.109
+    },
+    {
+      "slug": "croydon-south",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.145
+    },
+    {
+      "slug": "cumbernauld-and-kirkintilloch",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.038
+    },
+    {
+      "slug": "dewsbury-and-batley",
+      "country": "england",
+      "region": "yorkshire",
+      "called": "Labour",
+      "won": "Independent",
+      "predicted_margin": 0.492
+    },
+    {
+      "slug": "didcot-and-wantage",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.028
+    },
+    {
+      "slug": "dorking-and-horley",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.002
+    },
+    {
+      "slug": "dumfries-and-galloway",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Conservative",
+      "predicted_margin": 0.041
+    },
+    {
+      "slug": "dumfriesshire-clydesdale-and-tweeddale",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Conservative",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "dunfermline-and-dollar",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.006
+    },
+    {
+      "slug": "east-kilbride-and-strathaven",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.046
+    },
+    {
+      "slug": "east-renfrewshire",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.103
+    },
+    {
+      "slug": "eastleigh",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0
+    },
+    {
+      "slug": "edinburgh-east-and-musselburgh",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.026
+    },
+    {
+      "slug": "edinburgh-north-and-leith",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.02
+    },
+    {
+      "slug": "edinburgh-south-west",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.112
+    },
+    {
+      "slug": "ely-and-east-cambridgeshire",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.022
+    },
+    {
+      "slug": "epsom-and-ewell",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.01
+    },
+    {
+      "slug": "exmouth-and-exeter-east",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.062
+    },
+    {
+      "slug": "falkirk",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.177
+    },
+    {
+      "slug": "frome-and-east-somerset",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.057
+    },
+    {
+      "slug": "fylde",
+      "country": "england",
+      "region": "north_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.034
+    },
+    {
+      "slug": "glasgow-west",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.004
+    },
+    {
+      "slug": "glastonbury-and-somerton",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.048
+    },
+    {
+      "slug": "glenrothes-and-mid-fife",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.02
+    },
+    {
+      "slug": "godalming-and-ash",
+      "country": "england",
+      "region": "south_east",
+      "called": "Liberal Democrats",
+      "won": "Conservative",
+      "predicted_margin": 0.002
+    },
+    {
+      "slug": "gordon-and-buchan",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Conservative",
+      "predicted_margin": 0.021
+    },
+    {
+      "slug": "great-yarmouth",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Reform UK",
+      "predicted_margin": 0.019
+    },
+    {
+      "slug": "harborough-oadby-and-wigston",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.071
+    },
+    {
+      "slug": "harpenden-and-berkhamsted",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.02
+    },
+    {
+      "slug": "harrow-east",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.198
+    },
+    {
+      "slug": "harwich-and-north-essex",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.016
+    },
+    {
+      "slug": "hazel-grove",
+      "country": "england",
+      "region": "north_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.002
+    },
+    {
+      "slug": "henley-and-thame",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.018
+    },
+    {
+      "slug": "hereford-and-south-herefordshire",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.009
+    },
+    {
+      "slug": "herne-bay-and-sandwich",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "hertsmere",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "honiton-and-sidmouth",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.033
+    },
+    {
+      "slug": "hornchurch-and-upminster",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.005
+    },
+    {
+      "slug": "horsham",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.003
+    },
+    {
+      "slug": "huntingdon",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.039
+    },
+    {
+      "slug": "inverness-skye-and-west-ross-shire",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.166
+    },
+    {
+      "slug": "isle-of-wight-east",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.027
+    },
+    {
+      "slug": "islington-north",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Independent",
+      "predicted_margin": 0.557
+    },
+    {
+      "slug": "keighley-and-ilkley",
+      "country": "england",
+      "region": "yorkshire",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.235
+    },
+    {
+      "slug": "kenilworth-and-southam",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.014
+    },
+    {
+      "slug": "kilmarnock-and-loudoun",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.094
+    },
+    {
+      "slug": "lagan-valley",
+      "country": "northern_ireland",
+      "region": "northern_ireland",
+      "called": "Democratic Unionist Party - D.U.P.",
+      "won": "Alliance - Alliance Party of Northern Ireland",
+      "predicted_margin": 0.142
+    },
+    {
+      "slug": "leicester-east",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.379
+    },
+    {
+      "slug": "leicester-south",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Independent",
+      "predicted_margin": 0.598
+    },
+    {
+      "slug": "lichfield",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Conservative",
+      "won": "Labour",
+      "predicted_margin": 0.011
+    },
+    {
+      "slug": "livingston",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.041
+    },
+    {
+      "slug": "maidenhead",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.007
+    },
+    {
+      "slug": "maidstone-and-malling",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.004
+    },
+    {
+      "slug": "melksham-and-devizes",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.026
+    },
+    {
+      "slug": "melton-and-syston",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.016
+    },
+    {
+      "slug": "mid-bedfordshire",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.022
+    },
+    {
+      "slug": "mid-dorset-and-north-poole",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.109
+    },
+    {
+      "slug": "mid-dunbartonshire",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.052
+    },
+    {
+      "slug": "mid-leicestershire",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.041
+    },
+    {
+      "slug": "mid-norfolk",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.004
+    },
+    {
+      "slug": "mid-sussex",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.013
+    },
+    {
+      "slug": "newark",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.017
+    },
+    {
+      "slug": "newbury",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.044
+    },
+    {
+      "slug": "newton-abbot",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.005
+    },
+    {
+      "slug": "north-antrim",
+      "country": "northern_ireland",
+      "region": "northern_ireland",
+      "called": "Democratic Unionist Party - D.U.P.",
+      "won": "Traditional Unionist Voice - TUV",
+      "predicted_margin": 0.192
+    },
+    {
+      "slug": "north-ayrshire-and-arran",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.115
+    },
+    {
+      "slug": "north-bedfordshire",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.007
+    },
+    {
+      "slug": "north-cornwall",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.063
+    },
+    {
+      "slug": "north-devon",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.05
+    },
+    {
+      "slug": "north-down",
+      "country": "northern_ireland",
+      "region": "northern_ireland",
+      "called": "Alliance - Alliance Party of Northern Ireland",
+      "won": "Independent",
+      "predicted_margin": 0.101
+    },
+    {
+      "slug": "north-east-hampshire",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.052
+    },
+    {
+      "slug": "north-herefordshire",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Conservative",
+      "won": "Green Party",
+      "predicted_margin": 0.06
+    },
+    {
+      "slug": "north-norfolk",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.071
+    },
+    {
+      "slug": "north-shropshire",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.007
+    },
+    {
+      "slug": "old-bexley-and-sidcup",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.02
+    },
+    {
+      "slug": "paisley-and-renfrewshire-north",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.028
+    },
+    {
+      "slug": "paisley-and-renfrewshire-south",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.036
+    },
+    {
+      "slug": "reigate",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.027
+    },
+    {
+      "slug": "romford",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.047
+    },
+    {
+      "slug": "ruislip-northwood-and-pinner",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.062
+    },
+    {
+      "slug": "runnymede-and-weybridge",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.033
+    },
+    {
+      "slug": "sittingbourne-and-sheppey",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Labour",
+      "predicted_margin": 0.028
+    },
+    {
+      "slug": "solihull-west-and-shirley",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.011
+    },
+    {
+      "slug": "south-antrim",
+      "country": "northern_ireland",
+      "region": "northern_ireland",
+      "called": "Democratic Unionist Party - D.U.P.",
+      "won": "Ulster Unionist Party",
+      "predicted_margin": 0.069
+    },
+    {
+      "slug": "south-basildon-and-east-thurrock",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Reform UK",
+      "predicted_margin": 0.003
+    },
+    {
+      "slug": "south-cotswolds",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.039
+    },
+    {
+      "slug": "south-devon",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.003
+    },
+    {
+      "slug": "south-east-cornwall",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Labour",
+      "predicted_margin": 0.001
+    },
+    {
+      "slug": "south-leicestershire",
+      "country": "england",
+      "region": "east_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.003
+    },
+    {
+      "slug": "south-west-devon",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.011
+    },
+    {
+      "slug": "south-west-norfolk",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Labour",
+      "predicted_margin": 0.055
+    },
+    {
+      "slug": "south-west-wiltshire",
+      "country": "england",
+      "region": "south_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.008
+    },
+    {
+      "slug": "spelthorne",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.028
+    },
+    {
+      "slug": "st-neots-and-mid-cambridgeshire",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.042
+    },
+    {
+      "slug": "staffordshire-moorlands",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.033
+    },
+    {
+      "slug": "stirling-and-strathallan",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.176
+    },
+    {
+      "slug": "stockton-west",
+      "country": "england",
+      "region": "north_east",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.136
+    },
+    {
+      "slug": "stratford-on-avon",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.056
+    },
+    {
+      "slug": "surrey-heath",
+      "country": "england",
+      "region": "south_east",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.05
+    },
+    {
+      "slug": "sutton-and-cheam",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.004
+    },
+    {
+      "slug": "sutton-coldfield",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.031
+    },
+    {
+      "slug": "tatton",
+      "country": "england",
+      "region": "north_west",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.031
+    },
+    {
+      "slug": "tewkesbury",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.009
+    },
+    {
+      "slug": "the-wrekin",
+      "country": "england",
+      "region": "west_midlands",
+      "called": "Labour",
+      "won": "Conservative",
+      "predicted_margin": 0.032
+    },
+    {
+      "slug": "thornbury-and-yate",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.024
+    },
+    {
+      "slug": "tiverton-and-minehead",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.037
+    },
+    {
+      "slug": "torbay",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.035
+    },
+    {
+      "slug": "tunbridge-wells",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.018
+    },
+    {
+      "slug": "waveney-valley",
+      "country": "england",
+      "region": "east_of_england",
+      "called": "Conservative",
+      "won": "Green Party",
+      "predicted_margin": 0.01
+    },
+    {
+      "slug": "wells-and-mendip-hills",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.029
+    },
+    {
+      "slug": "west-aberdeenshire-and-kincardine",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Conservative",
+      "predicted_margin": 0.053
+    },
+    {
+      "slug": "west-dorset",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.038
+    },
+    {
+      "slug": "west-dunbartonshire",
+      "country": "scotland",
+      "region": "scotland",
+      "called": "SNP",
+      "won": "Labour",
+      "predicted_margin": 0.012
+    },
+    {
+      "slug": "wimbledon",
+      "country": "england",
+      "region": "london",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.084
+    },
+    {
+      "slug": "witney",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.018
+    },
+    {
+      "slug": "woking",
+      "country": "england",
+      "region": "south_east",
+      "called": "Labour",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.025
+    },
+    {
+      "slug": "yeovil",
+      "country": "england",
+      "region": "south_west",
+      "called": "Conservative",
+      "won": "Liberal Democrats",
+      "predicted_margin": 0.052
+    },
+    {
+      "slug": "ynys-mon",
+      "country": "wales",
+      "region": "wales",
+      "called": "Labour",
+      "won": "Plaid Cymru",
+      "predicted_margin": 0.068
+    }
+  ]
+}
