@@ -145,8 +145,8 @@ const SOURCES = {
   pollcheck_postmortem: {
     publisher: "PollCheck",
     title: "Post-mortem: 2026 English local elections",
-    location: "data/transparency/may-2026-like-for-like.json",
-    detail: "figures as recorded in the scorecard's reference field and the research plan of 27 November 2026; not re-read",
+    location: "pollcheck.co.uk",
+    detail: "figures as recorded on 27 November 2026 in data/transparency/may-2026-like-for-like.json (reference field) and the research plan; not re-read",
     date: "2026",
     url: "https://www.pollcheck.co.uk/locals-2026-post-mortem",
     accessed: "27 November 2026",
@@ -208,19 +208,19 @@ const STUDIES = [
   { id: "baseline-age", date: "2026-11-27", pr: 189, file: "BASELINE_AGE_RESULTS.md", tried: "Discounting an old previous result in the site engine", rule: "Three tests: engine leaders, engine share error and the blend", verdict: "fail", result: "The engine called fewer leaders with the rule, so it failed one of its three tests." },
   { id: "recency", date: "2026-11-27", pr: 190, file: "RECENCY_RESULTS.md", tried: "Weighting recent contests more heavily in training", rule: "Four rules; the first, on by-elections, needed at least as many leaders", verdict: "fail", result: "It called 427 of 652 by-elections against 428 unweighted, so it failed by one contest." },
   { id: "backtest-b", date: "2026-11-27", pr: 193, file: "BACKTEST_B_RESULTS.md", tried: "The ward model on May 2019 to 2023, against the swing from last time", rule: "The model had to beat the swing benchmark in every year", verdict: "fail", result: "The clean model beat the swing benchmark only in 2023, by 2 wards." },
-  { id: "standing-rates", date: "2026-11-27", pr: 197, file: "BRIDGE_LEVEL_RESULTS.md", tried: "Each party's standing rate as a model input (arm C2)", rule: "More leaders pooled over six Mays, lower share error, at least as many in four years, no year worse by more than 1%", verdict: "pass", result: "Supported: 9,146 leaders against 8,952, but 179 of the 194 extra wards come from May 2025 and May 2026." },
+  { id: "standing-rates", date: "2026-11-27", pr: 197, file: "BRIDGE_LEVEL_RESULTS.md", tried: "Each party's standing rate as a model input (arm C2)", rule: "More leaders pooled over six Mays, lower share error, at least as many in four years, no year worse by more than 1%", verdict: "pass", result: "Supported: 9,146 wards called against 8,952, but 179 of the 194 extra came from May 2025 and May 2026." },
   { id: "byelection-level", date: "2026-11-27", pr: 197, file: "BRIDGE_LEVEL_RESULTS.md", tried: "Correcting May forecasts by the year's by-election error (arm C1)", rule: "The same four rules as C2", verdict: "fail", result: "Not supported: it loses in 2019 (1), 2022 (6) and 2023 (12)." },
   { id: "safe-call", date: "2026-11-27", pr: 195, file: "SAFECALL_RESULTS.md", tried: "A 'safe call' label for wards the model is confident about", rule: "Right at least 87% of the time, on at least 15% of wards", verdict: "fail", result: "Right 285 of 312 times, but 312 wards are 10.8% of 2,897, short of the 15% the rule needs." },
-  { id: "strength", date: "2026-11-27", pr: 202, file: "STRENGTH_RESULTS.md", tried: "Local party strength as model inputs", rule: "The four rules used for C2", verdict: "fail", result: "9,137 leaders pooled against 9,146, and May 2022 worse by 26 wards." },
+  { id: "strength", date: "2026-11-27", pr: 202, file: "STRENGTH_RESULTS.md", tried: "Local party strength as model inputs", rule: "The four rules used for C2", verdict: "fail", result: "9,137 wards called over six Mays against 9,146, and May 2022 worse by 26 wards." },
   { id: "seats", date: "2026-11-27", pr: 203, file: "SEATS_RESULTS.md", tried: "Five ways to turn ward forecasts into national seat totals", rule: "A method had to beat the simpler counts in most of six elections", verdict: "fail", result: "Under C2, no method is supported; every seat to the ward leader has the lowest mean, 98.9." },
   { id: "estate", date: "2026-11-27", pr: 205, file: "ESTATE_RESULTS.md", tried: "Local series from sister sites as explanations of the model's misses", rule: "A series had to line up with the misses in both stages and within region", verdict: "fail", result: "Five of 72 pairs lined up in both stages; one survived taking out region, and it is not a moving series." },
   { id: "oot-census-region", date: "2026-11-28", pr: 214, file: "OOT_CENSUS_REGION_RESULTS.md", tried: "A ward Census correction and a regional level, tested out of time", rule: "More leaders with lower share error on a later election than the one fitted", verdict: "fail", result: "Share error rose on both sets for both; neither is supported." },
   { id: "swing-blend", date: "2026-11-28", pr: 216, branch: "claude/research-swing-blend-0e4f46", commit: "fc20542", file: "SWINGBLEND_RESULTS.md", tried: "Half the ward model, half the swing from last time (M50)", rule: "Six rules against C2, including by-elections and the five Mays without 2026", verdict: "pass", result: "Supported narrowly: 9,169 of 12,175 against 9,135, and 788 of 1,190 by-elections against 786; May 2026 went the wrong way." },
   { id: "party-level", date: "2026-11-28", pr: 218, branch: "claude/research-party-level-95a29d", commit: "a19be73", file: "LEVEL_RESULTS.md", tried: "A per-party level correction (L1 and L2)", rule: "Eight rules against C2", verdict: "fail", result: "Every gain was at May 2026; over the five Mays without it, 7,366 and 7,361 against 7,371." },
   { id: "reform-spread", date: "2026-11-28", pr: 220, branch: "claude/research-reform-spread-1f459d", commit: "7e12700", file: "SPREAD_RESULTS.md", tried: "Ward signals for where Reform UK is strong (S1 and S2)", rule: "Seven rules; the seventh, the point of the study, on Reform UK's first places", verdict: "fail", result: "S1 passed rules 1 to 6 (812 of 1,190 by-elections against 786) and failed rule 7." },
-  { id: "history", date: "2026-11-28", pr: 221, branch: "claude/research-history-2027-a8cb6c", commit: "2332743", file: "HISTORY_RESULTS.md", tried: "Extending the dataset with 2023 contests for the 2027 councils", rule: "Six rules against C2", verdict: "fail", result: "9,104 leaders against 9,135, with share error 6.15 against 6.08." },
+  { id: "history", date: "2026-11-28", pr: 221, branch: "claude/research-history-2027-a8cb6c", commit: "2332743", file: "HISTORY_RESULTS.md", tried: "Extending the dataset with 2023 contests for the 2027 councils", rule: "Six rules against C2", verdict: "fail", result: "9,104 wards called against 9,135, with share error 6.15 against 6.08." },
   { id: "averaging", date: "2026-11-28", pr: 222, branch: "claude/research-fit-averaging-ab8ef6", commit: "1e40bbe", file: "AVERAGING_RESULTS.md", tried: "Averaging several fits of C2 (A1 and A2)", rule: "Far steadier, and no less accurate by five rules", verdict: "fail", result: "Much steadier (81 changed leaders against 243), but all of A2's gain was May 2026: 1,809 against 1,764." },
-  { id: "entry", date: "2026-11-28", pr: 223, branch: "claude/research-entry-2027-6c211a", commit: "e1efe58", file: "ENTRY_RESULTS.md", tried: "2023 contests as previous results, and a Reform UK entry input (H and E)", rule: "Six general rules, and two for wards a party contests for the first time", verdict: "fail", result: "H made by-elections better (831 of 1,190 against 807) but lost 31 wards in May 2025." },
+  { id: "entry", date: "2026-11-28", pr: 223, branch: "claude/research-entry-2027-6c211a", commit: "e1efe58", file: "ENTRY_RESULTS.md", tried: "2023 contests as previous results, and a Reform UK entry input (H and E)", rule: "Six general rules, and two for wards a party contests for the first time", verdict: "fail", result: "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025." },
   { id: "byelection-arm", date: "2026-11-28", pr: 224, branch: "claude/research-byelection-arm-66d26e", commit: "38af1b9", file: "BYARM_RESULTS.md", tried: "A combined arm for by-elections (B1)", rule: "Three rules against the averaged model, including each half year", verdict: "fail", result: "838 of 1,190 against 807, share error 6.56 against 7.19, but 55 of 87 against 59 in 2026 H2, past the limit of 2." },
 ];
 
@@ -319,7 +319,7 @@ export function build() {
       label: "Council control",
       question: "Did the forecast call who controls each council after the election?",
       live: ownCoverage
-        ? { label: "Polling-day forecast, 7 May 2026", called: ownCoverage.control_right, of: ownCoverage.councils_scored, unit: "councils", source: "control", note: `On the ${pubCtrl.councils_scored} councils the back-test can also score, ${pubCtrl.control_right}.` }
+        ? { label: "Polling-day forecast, 7 May 2026", called: ownCoverage.control_right, of: ownCoverage.councils_scored, unit: "councils", source: "control", note: `On the ${pubCtrl.councils_scored} councils the back-test also scores, it called ${pubCtrl.control_right}.` }
         : { label: "Polling-day forecast, 7 May 2026", called: pubCtrl.control_right, of: pubCtrl.councils_scored, unit: "councils", source: "control", note: "On the councils every forecast can score." },
       backtest: { label: "Research blend (first ward model with the autumn engine), back-test", called: blendCtrl.control_right, of: blendCtrl.councils_scored, unit: "councils", source: "control", note: `Same ${blendCtrl.councils_scored} councils. Control could be scored in 87 of the 136 councils that voted.` },
     },
@@ -354,7 +354,7 @@ export function build() {
       date: "2026-05-07",
       changed: "The forecast on the site on polling day: each ward's previous result moved by national and local adjustments.",
       source: "like_for_like",
-      cells: [cell("may26_site", live.correct, "like_for_like", { kind: "live" }), cell("by_since_may26", byWmr.site.leader_correct, "ward_model_research", { kind: "backtest", word: "rebuilt after the poll", note: "The site's by-election forecast as each contest file holds it now; most were rebuilt after polling day because no published copy was kept, so this is not a live record." })],
+      cells: [cell("may26_site", live.correct, "like_for_like", { kind: "live" }), cell("by_since_may26", byWmr.site.leader_correct, "ward_model_research", { kind: "backtest", word: "rebuilt after the poll", note: "Rebuilt after polling day, so not a live record. No published copy was kept, so most contest files were regenerated after the poll." })],
     },
     {
       id: "candidate-autumn",
@@ -412,8 +412,8 @@ export function build() {
     source: "rebuild",
     years,
     pooled: { wards: pooled.wards, called: pooled.leader_correct, pct: pct(pooled.leader_correct, pooled.wards) },
-    note: "May 2021 includes 149 wards the model could not forecast, because Reform UK stood there with too few earlier results to fit; they count as misses.",
-    why_weak: "May 2025 and May 2026 were the first elections with Reform UK standing in almost every ward, so the model had little ward history for the party it most needed to place.",
+    note: "May 2021 includes 149 wards where Reform UK stood but had too few earlier results for the model to fit, so they could not be forecast; they count as misses.",
+    why_weak: "May 2025 and May 2026 were the first elections with Reform UK standing in almost every ward. The model had little ward history for the party it most needed to place.",
   };
 
   const s = nat.seat_totals;
@@ -446,7 +446,7 @@ export function build() {
       label: "Council vote share error, May 2026 (points, lower is better)",
       unit: "pts",
       higher_is_better: false,
-      note: "YouGov's article does not say whether its figure is a mean absolute error; this site's figure is the mean absolute error over five parties, with ward shares weighted by votes.",
+      note: "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes.",
       rows: [
         { forecaster: "YouGov", kind: "rival", value: 3.0, display: "3.0", coverage: "45 councils: 32 London boroughs and 13 in the West Midlands", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_west_midlands.mae_pts, display: cv.london_and_west_midlands.mae_pts.toFixed(2), coverage: `the same ${cv.london_and_west_midlands.councils} councils`, source: "national_measures" },
@@ -455,7 +455,7 @@ export function build() {
         { forecaster: "JL Partners", kind: "rival", value: 4.5, display: "4.5", coverage: "every council contested, as stated by YouGov", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.all_councils.mae_pts, display: cv.all_councils.mae_pts.toFixed(2), coverage: `all ${cv.all_councils.councils} councils with results`, source: "national_measures" },
       ],
-      blank: "The research model's council share errors were computed once on 27 November 2026 by a script that needs the research cache and is not in the repository, so they are left out.",
+      blank: "The research model's council share errors are left out. They were computed once, on 27 November 2026, by a script that is not in the repository.",
     },
     {
       id: "seat-totals",
@@ -488,7 +488,7 @@ export function build() {
 
   const references = [
     { source: "pollcheck_postmortem", text: "PollCheck (2026) Post-mortem: 2026 English local elections. Available at: https://www.pollcheck.co.uk/locals-2026-post-mortem (Accessed 27 November 2026).", sort: "PollCheck 2026" },
-    { source: "week_in_polls_2026", text: "The Week in Polls (2026) 'How did the local election predictions do? A first look', by M. Pack, edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).", sort: "Week in Polls 2026" },
+    { source: "week_in_polls_2026", text: "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).", sort: "Week in Polls 2026" },
     { source: "ukelections_scorecards", text: "UK Elections (2026a) May 2026 local elections: like-for-like scorecard and published forecast on other forecasters' measures. Repository files data/transparency/may-2026-like-for-like.json and may-2026-national-measures.json. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026a" },
     { source: "ukelections_research", text: "UK Elections (2026b) Ward model research, November 2026: results files. Repository folder research/ward-model-2026-11. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026b" },
     { source: "ukelections_ge", text: "UK Elections (2026c) General election 2024 back-test from the 2019 result. Repository file data/backtests/ge-2024.json. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026c" },

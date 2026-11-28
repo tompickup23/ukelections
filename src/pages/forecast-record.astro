@@ -174,9 +174,8 @@ const structuredData = [
   <section class="section" aria-labelledby="studies">
     <h2 id="studies">Tested before it is trusted</h2>
     <p>
-      Between 26 and 28 November 2026 every proposed change to the research model was tested against a rule written down and
-      committed before it was scored. {passed} of the {studies.length} studies below passed and {failed} failed. The failures
-      are the reason the passes mean something: a test that cannot fail tells you nothing.
+      Between 26 and 28 November 2026, {studies.length} changes to the research model were each tested against a rule committed
+      before scoring. {passed} passed and {failed} failed. A test that cannot fail tells you nothing.
     </p>
     <div class="study-tally" aria-hidden="true">
       {studies.map((s) => <span class={`tally-dot tally-dot--${s.verdict}`} title={s.tried}></span>)}

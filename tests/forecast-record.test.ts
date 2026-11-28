@@ -188,7 +188,8 @@ describe("opening summary", () => {
       t.id === "council-byelections" ? { ...t, live: { ...t.live, called: 27, of: 57 } } : t,
     );
     const text = forecastRecordSummary(tests).join(" ");
-    expect(text).toContain("back-test");
+    expect(text).toContain("back-tests");
+    expect(text).not.toContain("68.5");
     expect(text).toContain("1,623 of 2,897");
     expect(text).toContain("27 of 57");
     expect(DASHES.test(text)).toBe(false);

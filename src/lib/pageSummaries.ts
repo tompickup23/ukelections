@@ -467,20 +467,20 @@ export function forecastRecordSummary(tests: any[]): string[] {
   const byId = Object.fromEntries((tests || []).map((t: any) => [t.id, t]));
   const s: string[] = [];
   s.push(
-    "This page sets out how the UK Elections forecast has done on every kind of test it has faced, how the model has changed, and how it compares with other forecasters' own published figures. Forecasts published before the count are kept apart from back-tests, which were scored afterwards.",
+    "How the UK Elections forecast has done, test by test. Forecasts published before the count are shown apart from back-tests scored afterwards.",
   );
   const w = byId["council-wards"];
-  if (w?.live?.called != null && w?.backtest?.called != null) {
+  if (w?.live?.called != null) {
     s.push(
-      `On 7 May 2026 the published forecast named the leading party in ${fmtN(w.live.called)} of ${fmtN(w.live.of)} council wards (${share1(w.live.called, w.live.of)}%). The research ward model, scored afterwards as a back-test on the ${fmtN(w.backtest.of)} of those wards it covers, named ${fmtN(w.backtest.called)} (${share1(w.backtest.called, w.backtest.of)}%).`,
+      `On 7 May 2026 the published forecast named the party that topped the poll in ${fmtN(w.live.called)} of ${fmtN(w.live.of)} council wards: ${share1(w.live.called, w.live.of)}%.`,
     );
   }
   const b = byId["council-byelections"];
   if (b?.live?.called != null && b.live.of) {
     s.push(
-      `Since June 2026 the site's council by-election forecasts captured before polls opened have named the leading party in ${b.live.called} of ${b.live.of} contests with a result.`,
+      `Since June 2026, forecasts captured before polls opened have named the leading party in ${b.live.called} of ${b.live.of} council by-elections.`,
     );
   }
-  s.push("Other forecasters did better than the published forecast on several measures, and the comparison below shows where.");
+  s.push("Other forecasters beat the published forecast on several measures. Their own figures are below.");
   return s;
 }

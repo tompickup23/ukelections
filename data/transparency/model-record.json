@@ -94,8 +94,8 @@
     "pollcheck_postmortem": {
       "publisher": "PollCheck",
       "title": "Post-mortem: 2026 English local elections",
-      "location": "data/transparency/may-2026-like-for-like.json",
-      "detail": "figures as recorded in the scorecard's reference field and the research plan of 27 November 2026; not re-read",
+      "location": "pollcheck.co.uk",
+      "detail": "figures as recorded on 27 November 2026 in data/transparency/may-2026-like-for-like.json (reference field) and the research plan; not re-read",
       "date": "2026",
       "url": "https://www.pollcheck.co.uk/locals-2026-post-mortem",
       "accessed": "27 November 2026"
@@ -151,7 +151,7 @@
         "of": 87,
         "unit": "councils",
         "source": "control",
-        "note": "On the 68 councils the back-test can also score, 48."
+        "note": "On the 68 councils the back-test also scores, it called 48."
       },
       "backtest": {
         "label": "Research blend (first ward model with the autumn engine), back-test",
@@ -256,7 +256,7 @@
           "source": "ward_model_research",
           "kind": "backtest",
           "word": "rebuilt after the poll",
-          "note": "The site's by-election forecast as each contest file holds it now; most were rebuilt after polling day because no published copy was kept, so this is not a live record."
+          "note": "Rebuilt after polling day, so not a live record. No published copy was kept, so most contest files were regenerated after the poll."
         }
       ]
     },
@@ -429,7 +429,7 @@
       "tried": "Each party's standing rate as a model input (arm C2)",
       "rule": "More leaders pooled over six Mays, lower share error, at least as many in four years, no year worse by more than 1%",
       "verdict": "pass",
-      "result": "Supported: 9,146 leaders against 8,952, but 179 of the 194 extra wards come from May 2025 and May 2026.",
+      "result": "Supported: 9,146 wards called against 8,952, but 179 of the 194 extra came from May 2025 and May 2026.",
       "source_file": "research/ward-model-2026-11/BRIDGE_LEVEL_RESULTS.md",
       "url": "https://github.com/tompickup23/ukelections/pull/197",
       "merged": true
@@ -468,7 +468,7 @@
       "tried": "Local party strength as model inputs",
       "rule": "The four rules used for C2",
       "verdict": "fail",
-      "result": "9,137 leaders pooled against 9,146, and May 2022 worse by 26 wards.",
+      "result": "9,137 wards called over six Mays against 9,146, and May 2022 worse by 26 wards.",
       "source_file": "research/ward-model-2026-11/STRENGTH_RESULTS.md",
       "url": "https://github.com/tompickup23/ukelections/pull/202",
       "merged": true
@@ -567,7 +567,7 @@
       "tried": "Extending the dataset with 2023 contests for the 2027 councils",
       "rule": "Six rules against C2",
       "verdict": "fail",
-      "result": "9,104 leaders against 9,135, with share error 6.15 against 6.08.",
+      "result": "9,104 wards called against 9,135, with share error 6.15 against 6.08.",
       "source_file": "research/ward-model-2026-11/HISTORY_RESULTS.md",
       "url": "https://github.com/tompickup23/ukelections/pull/221",
       "merged": false
@@ -597,7 +597,7 @@
       "tried": "2023 contests as previous results, and a Reform UK entry input (H and E)",
       "rule": "Six general rules, and two for wards a party contests for the first time",
       "verdict": "fail",
-      "result": "H made by-elections better (831 of 1,190 against 807) but lost 31 wards in May 2025.",
+      "result": "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025.",
       "source_file": "research/ward-model-2026-11/ENTRY_RESULTS.md",
       "url": "https://github.com/tompickup23/ukelections/pull/223",
       "merged": false
@@ -670,8 +670,8 @@
       "called": 9135,
       "pct": 75
     },
-    "note": "May 2021 includes 149 wards the model could not forecast, because Reform UK stood there with too few earlier results to fit; they count as misses.",
-    "why_weak": "May 2025 and May 2026 were the first elections with Reform UK standing in almost every ward, so the model had little ward history for the party it most needed to place."
+    "note": "May 2021 includes 149 wards where Reform UK stood but had too few earlier results for the model to fit, so they could not be forecast; they count as misses.",
+    "why_weak": "May 2025 and May 2026 were the first elections with Reform UK standing in almost every ward. The model had little ward history for the party it most needed to place."
   },
   "rivals": [
     {
@@ -743,7 +743,7 @@
       "label": "Council vote share error, May 2026 (points, lower is better)",
       "unit": "pts",
       "higher_is_better": false,
-      "note": "YouGov's article does not say whether its figure is a mean absolute error; this site's figure is the mean absolute error over five parties, with ward shares weighted by votes.",
+      "note": "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes.",
       "rows": [
         {
           "forecaster": "YouGov",
@@ -794,7 +794,7 @@
           "source": "national_measures"
         }
       ],
-      "blank": "The research model's council share errors were computed once on 27 November 2026 by a script that needs the research cache and is not in the repository, so they are left out."
+      "blank": "The research model's council share errors are left out. They were computed once, on 27 November 2026, by a script that is not in the repository."
     },
     {
       "id": "seat-totals",
@@ -973,7 +973,7 @@
     },
     {
       "source": "week_in_polls_2026",
-      "text": "The Week in Polls (2026) 'How did the local election predictions do? A first look', by M. Pack, edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).",
+      "text": "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).",
       "sort": "Week in Polls 2026"
     },
     {
