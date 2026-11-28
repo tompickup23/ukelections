@@ -1,0 +1,450 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StatCard from "../components/StatCard.astro";
+import RecordBars from "../components/RecordBars.astro";
+import { buildDataset, type Crumb } from "../lib/seo";
+import { SITE_URL } from "../lib/site";
+import { forecastRecordSummary } from "../lib/pageSummaries";
+import { FORECAST_RECORD_PATH, cite as citeSource, countWithShare, loadModelRecord, resolvedTests, rivalCharts, stageCharts, type RecordRow } from "../lib/forecastRecord";
+import { SCOREBOARD_PATH, countOf, loadScoreboard } from "../lib/byelectionScoreboard";
+
+/**
+ * /forecast-record/: what the model can do, how it has changed and how it
+ * compares with other forecasters. Every figure comes from
+ * data/transparency/model-record.json (scripts/build-model-record.mjs) or,
+ * for council by-elections, from the scoreboard ledger at build time.
+ *
+ * Three kinds never share a style: live (solid accent), back-test (dashed,
+ * hatched, the word "back-test") and another forecaster's own figure (muted).
+ */
+const record = loadModelRecord();
+const board = loadScoreboard();
+const tests = resolvedTests(record, board);
+const summary = forecastRecordSummary(tests);
+const GH = "https://github.com/tompickup23/ukelections";
+const sources = record.sources as Record<string, any>;
+
+const pct = (called: number | null, of: number | null) => (called == null || !of ? null : (100 * called) / of);
+const pctText = (called: number | null, of: number | null) => {
+  const p = pct(called, of);
+  return p == null ? "" : `${p.toFixed(1)}%`;
+};
+const unitWord = (n: number, unit: string) => (n === 1 ? unit.replace(/s$/, "") : unit);
+
+const cite = (key: string | null | undefined) => citeSource(record, key);
+
+// 2. Stages.
+const stages = record.stages as any[];
+const stageChartList = stageCharts(record);
+
+// 3. Studies.
+const studies = record.studies as any[];
+const passed = studies.filter((s) => s.verdict === "pass").length;
+const failed = studies.length - passed;
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+// 4. Year by year.
+const yby = record.year_by_year;
+const yearRows: RecordRow[] = yby.years.map((y: any) => ({
+  label: `May ${y.year}`,
+  value: y.pct,
+  display: countWithShare(y.called, y.wards),
+  kind: "backtest",
+  note: `share error ${y.share_error_pp.toFixed(2)} points`,
+}));
+
+// 5. Rivals: one chart per measure with rows; empty measures do not render.
+const rivalChartList = rivalCharts(record, board);
+
+// 6. Live now, from the ledger.
+const liveBlocks = board.live as any[];
+const c = board.counts;
+
+const references = [...record.references].sort((a: any, b: any) => a.sort.localeCompare(b.sort, "en-GB"));
+
+const url = `${SITE_URL}${FORECAST_RECORD_PATH}`;
+const title = "Forecast record: how accurate is the UK Elections model?";
+const description =
+  "Every test the UK Elections forecast has faced: live forecasts kept apart from back-tests, how the model has changed, the studies that failed, and other forecasters' own published figures.";
+const breadcrumbs: Crumb[] = [
+  { name: "Past results", href: "/past-results/" },
+  { name: "Forecast record", href: FORECAST_RECORD_PATH },
+];
+const structuredData = [
+  buildDataset({
+    name: "UK Elections forecast record",
+    description:
+      "Live forecasts, back-tests and other forecasters' published figures for English local elections, council by-elections and the 2024 general election, each with its source file.",
+    url,
+    spatialCoverage: "United Kingdom",
+    variableMeasured: ["Leading party called", "Council control called", "Council vote share error", "National seat total error"],
+    keywords: ["election forecast accuracy", "forecast record", "local elections 2026", "back-test"],
+    distributionUrl: "https://raw.githubusercontent.com/tompickup23/ukelections/main/data/transparency/model-record.json",
+  } as any),
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} structuredData={structuredData}>
+  <section class="page-hero">
+    <p class="eyebrow">Forecast record · figures as of {record.figures_as_of}</p>
+    <h1>Forecast record</h1>
+    {summary.map((p) => <p class="lede">{p}</p>)}
+  </section>
+
+  <section class="section" aria-labelledby="by-test">
+    <h2 id="by-test">The record, by kind of test</h2>
+    <p>
+      Each card shows the live record first: a forecast published before the count. Beneath it, in a dashed box, is the
+      research model's back-test, scored after the fact. A back-test shows how a model would have done, not how it did.
+    </p>
+    <div class="test-grid">
+      {tests.map((t: any) => {
+        const lc = cite(t.live.source);
+        const bc = cite(t.backtest.source);
+        return (
+          <article class="test-card" data-test={t.id}>
+            <h3>{t.label}</h3>
+            <p class="test-question">{t.question}</p>
+            <div class="test-live" data-kind="live">
+              {t.live.called != null ? (
+                <StatCard
+                  value={pctText(t.live.called, t.live.of)}
+                  label={`Live: ${t.live.called.toLocaleString("en-GB")} of ${t.live.of.toLocaleString("en-GB")} ${unitWord(t.live.of, t.live.unit)}. ${t.live.label}`}
+                  accent="var(--accent)"
+                />
+              ) : (
+                <p class="test-none"><strong>No live record yet.</strong> {t.live.note}</p>
+              )}
+              {t.live.called != null && t.live.note && <p class="test-note">{t.live.note}</p>}
+              {lc.text && <p class="test-source">Source: {lc.href ? <a href={lc.href}>{lc.text}</a> : lc.text}</p>}
+            </div>
+            <div class="test-backtest" data-kind="backtest">
+              <p class="backtest-tag">Back-test</p>
+              {t.backtest.called != null ? (
+                <p class="backtest-value">
+                  <span class="backtest-number">{pctText(t.backtest.called, t.backtest.of)}</span>
+                  <span>{t.backtest.called.toLocaleString("en-GB")} of {t.backtest.of.toLocaleString("en-GB")} {unitWord(t.backtest.of, t.backtest.unit)}. {t.backtest.label}</span>
+                </p>
+              ) : (
+                <p class="backtest-value">No back-test scored yet.</p>
+              )}
+              {t.backtest.note && <p class="test-note">{t.backtest.note}</p>}
+              {bc.text && <p class="test-source">Source: {bc.href ? <a href={bc.href}>{bc.text}</a> : bc.text}</p>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stages">
+    <h2 id="stages">How the model has changed</h2>
+    <p>
+      Six stages in order, from the forecast on the site on polling day to the research models of November 2026. No single
+      measure covers them all, so each chart below scores every stage on one measure and leaves a stage blank where it was
+      never scored on it. Only the first stage was published before the count.
+    </p>
+    <ol class="stage-list">
+      {stages.map((st: any) => {
+        const sc = cite(st.source);
+        return (
+          <li data-kind={st.kind}>
+            <strong>{st.label}</strong>
+            <span class={`kind-tag kind-tag--${st.kind}`}>{st.kind === "live" ? "live" : "back-test"}</span>
+            <span class="stage-text">{st.changed}</span>
+            <span class="stage-source">
+              Source: {sc.href ? <a href={sc.href}>{sc.text}</a> : sc.text}
+              {st.pr && !String(st.source).startsWith("research:") && <> · <a href={`${GH}/pull/${st.pr}`}>PR {st.pr}</a></>}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="stage-charts">
+      {stageChartList.map(({ measure, rows }) => (
+        <div class="stage-chart">
+          <h3>{measure.label}</h3>
+          <RecordBars rows={rows} max={100} label={`Leading party called, ${measure.label}, by model stage`} caption={`Share of ${measure.of.toLocaleString("en-GB")} ${measure.unit} where the party named first topped the poll. ${measure.note}`} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="studies">
+    <h2 id="studies">Tested before it is trusted</h2>
+    <p>
+      Between 26 and 28 November 2026, {studies.length} changes to the research model were each tested against a rule committed
+      before scoring. {passed} passed and {failed} failed. A test that cannot fail tells you nothing.
+    </p>
+    <div class="study-tally" aria-hidden="true">
+      {studies.map((s) => <span class={`tally-dot tally-dot--${s.verdict}`} title={s.tried}></span>)}
+    </div>
+    <p class="caption">One square per study, in date order: filled for a pass, outlined for a fail.</p>
+    <details class="source-drawer">
+    <summary>Each study: what was tried, the rule set first, and the result</summary>
+    <div class="table-scroll" role="region" aria-label="Research studies and their rules" tabindex="0">
+      <table class="seat-table study-table">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">What was tried</th><th scope="col">Rule set first</th><th scope="col">Verdict</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          {studies.map((s) => (
+            <tr>
+              <td>{longDate(s.date)}</td>
+              <td class="row-label">{s.tried}<span class="cell-note"><a href={s.url}>PR {s.pr}</a> · <a href={`${GH}/blob/main/${s.source_file}`}>results</a></span></td>
+              <td>{s.rule}</td>
+              <td><span class={`verdict verdict--${s.verdict}`}>{s.verdict === "pass" ? "Passed" : "Failed"}</span></td>
+              <td>{s.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="years">
+    <h2 id="years">Year by year</h2>
+    <p>
+      The corrected research ward model, back-tested on six May elections: {countWithShare(yby.pooled.called, yby.pooled.wards)} of ward leaders
+      over all six. {yby.why_weak}
+    </p>
+    <RecordBars rows={yearRows} max={100} label="Ward leaders called by the research ward model, May 2019 to May 2026" caption={`${yby.note} Source: ${cite(yby.source).text}.`} />
+  </section>
+
+  <section class="section" aria-labelledby="rivals">
+    <h2 id="rivals">Beside other forecasters</h2>
+    <p class="rival-warning">
+      Each figure here is that forecaster's own, or a named independent count of its forecast, on its own wards, councils or
+      seats, so these are not like for like unless a row says it is comparable. The site's live figure and its research back-test are shown as separate marks.
+    </p>
+    {rivalChartList.map(({ m, rows }) => (
+      <div class="rival-chart">
+        <h3>{m.label}</h3>
+        {m.note && <p>{m.note}</p>}
+        <RecordBars rows={rows} max={m.unit === "%" ? 100 : null} lowerIsBetter={!m.higher_is_better} label={m.label} />
+        {m.blank && <p class="caption">{m.blank}</p>}
+      </div>
+    ))}
+    <p class="caption">
+      Other forecasters appear here only with a dated public source. PollCheck's figures and The Week in Polls ranking are as
+      recorded on 27 November 2026 and were not re-read. Where the site trails, the chart shows it.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="live-now">
+    <h2 id="live-now">What is being tested live now</h2>
+    <p>
+      Council by-election forecasts are recorded before polls open and scored when results arrive, on the
+      <a href={SCOREBOARD_PATH}>forecaster scoreboard</a>. Only entries captured before 07:00 on polling day count as live.
+    </p>
+    <RecordBars
+      rows={liveBlocks.map((b: any): RecordRow => ({
+        label: b.name,
+        value: b.score.contests ? (100 * b.score.called) / b.score.contests : null,
+        display: b.score.contests ? countOf(b.score.called, b.score.contests) : null,
+        kind: "live",
+        note: `${b.research ? "research model, not this site's published forecast; " : ""}${b.pending} waiting for a result`,
+        blank: "no result yet",
+      }))}
+      max={100}
+      label="Live council by-election record, leading party called"
+      caption={`Live entries only, read from the scoreboard ledger when this page was built: ${c.live_scored} scored, ${c.live_pending} waiting.`}
+    />
+  </section>
+
+  <section class="section" aria-labelledby="method">
+    <h2 id="method">How these figures are worked out</h2>
+    <ul>
+      <li><strong>Live, back-test and other forecasters.</strong> {record.kinds.live} {record.kinds.backtest} {record.kinds.rival}</li>
+      <li><strong>Leading party called.</strong> Votes are pooled into six lanes: Reform UK, Labour, Conservative, Liberal Democrats, Green Party and Others. In wards electing more than one councillor every candidate's votes count. A forecast is right when the party it named first topped the poll. A ward or contest a forecast does not cover counts as a miss.</li>
+      <li><strong>Council control.</strong> The party holding more than half of all seats after the election, from ward results plus the seats not up, with every seat in a ward given to the forecast leader.</li>
+      <li><strong>Seat totals.</strong> Every seat in a ward goes to the forecast leader; the error is the root mean square, in seats, over Reform UK, Labour, Conservative, Liberal Democrats and Green Party.</li>
+      <li><strong>Council vote share.</strong> Ward shares weighted by valid votes into one share per council, then the mean absolute error in points over the same five parties.</li>
+      <li><strong>Why the back-tests are weaker evidence.</strong> May 2025 and May 2026 shaped the ideas being tested and have been scored many times. The sealed test is the May 2027 elections.</li>
+      <li><strong>No claim of "most accurate".</strong> Nothing on this page supports one, and the page makes none.</li>
+    </ul>
+    <details class="source-drawer">
+    <summary>Every source on this page, and the references</summary>
+    <h3>Every source on this page</h3>
+    <ul class="source-list">
+      {Object.entries(sources).map(([key, s]: [string, any]) => (
+        <li>
+          <strong>{s.publisher}</strong>, {s.title}. {s.url ? <a href={s.url}>{s.location}</a> : <a href={`${GH}/blob/main/${s.location}`}>{s.location}</a>}; {s.detail}; {s.date}.
+        </li>
+      ))}
+      {Object.entries(record.research_figures).map(([key, r]: [string, any]) => (
+        <li>
+          <strong>Research figure:</strong> {r.value.toLocaleString("en-GB")}, from <a href={r.url}>{r.file}</a>, field {r.path} (<a href={`${GH}/pull/${r.pr}`}>PR {r.pr}</a>).
+        </li>
+      ))}
+    </ul>
+    <h3>References</h3>
+    <ul class="reference-list">
+      {references.map((r: any) => <li>{r.text}</li>)}
+    </ul>
+    </details>
+    <p>
+      The data: <a href={`${GH}/blob/main/data/transparency/model-record.json`}>model-record.json</a>, written by
+      <code>scripts/build-model-record.mjs</code>. Related: <a href="/data-quality/">the accuracy record, with every forecast graded</a>,
+      <a href="/past-results/">past results</a>, <a href="/methodology/">methodology</a> and <a href="/changelog/">the changelog</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-md);
+  }
+  .test-card {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--space-xs);
+  }
+  .test-card h3 {
+    margin: 0;
+  }
+  .test-question,
+  .test-note,
+  .test-source {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .test-none {
+    margin: 0;
+  }
+  .test-backtest {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-sm);
+    border: 2px dashed var(--ink-soft);
+    border-radius: var(--space-xs);
+    background: repeating-linear-gradient(45deg, transparent 0 var(--space-xs), var(--surface-muted) var(--space-xs) var(--space-sm));
+  }
+  .backtest-tag,
+  .kind-tag {
+    display: inline-block;
+    margin: 0;
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .backtest-value {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .backtest-number {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    color: var(--ink-soft);
+  }
+  .stage-list {
+    display: grid;
+    gap: var(--space-sm);
+    padding-left: var(--space-lg);
+  }
+  .stage-list li > * {
+    margin-right: var(--space-xs);
+  }
+  .kind-tag {
+    padding: 0 var(--space-2xs);
+    border-radius: var(--space-2xs);
+    border: 1px solid var(--accent);
+  }
+  .kind-tag--backtest {
+    border: 1px dashed var(--ink-soft);
+  }
+  .stage-text,
+  .stage-source {
+    display: block;
+  }
+  .stage-source {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .stage-charts {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+  .stage-chart h3,
+  .rival-chart h3 {
+    margin-bottom: var(--space-xs);
+  }
+  .study-tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+  .tally-dot {
+    width: var(--space-md);
+    height: var(--space-md);
+    border-radius: var(--space-2xs);
+    border: 2px solid var(--ink-soft);
+  }
+  .tally-dot--pass {
+    background: var(--ink-soft);
+  }
+  .study-table .row-label {
+    text-align: left;
+    font-weight: 600;
+    min-width: 12rem;
+  }
+  .study-table td {
+    text-align: left;
+    vertical-align: top;
+  }
+  .cell-note {
+    display: block;
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .verdict {
+    display: inline-block;
+    padding: 0 var(--space-2xs);
+    border-radius: var(--space-2xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .verdict--pass {
+    color: var(--status-good-text);
+    border: 1px solid currentColor;
+  }
+  .verdict--fail {
+    color: var(--status-bad-text);
+    border: 1px solid currentColor;
+  }
+  .rival-warning {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--status-warn-bg);
+    border: 1px solid var(--status-warn-border);
+    color: var(--status-warn-text);
+    border-radius: var(--space-xs);
+  }
+  .rival-chart {
+    margin-top: var(--space-lg);
+  }
+  .source-drawer summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: var(--space-md);
+  }
+  .source-list,
+  .reference-list {
+    display: grid;
+    gap: var(--space-xs);
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+  }
+</style>
