@@ -1,0 +1,163 @@
+---
+/**
+ * RecordBars.astro. Horizontal bars for the forecast record page, with three
+ * kinds that never share a style:
+ *
+ *   live      solid accent fill: a forecast published before the count
+ *   backtest  hatched fill, dashed outline and the word "back-test": scored
+ *             after the fact, never to be read as a live record
+ *   rival     solid muted fill: another forecaster's own published figure
+ *
+ * The kind is also printed in words, so it never rests on colour alone. A row
+ * with a null value renders as a blank with its reason, not as a zero bar.
+ * Not party data, so no party colours.
+ *
+ * Props:
+ *   rows: [{ label, value, display, kind, note?, blank? }]
+ *   max: the value a full bar stands for (default: the largest value)
+ *   lowerIsBetter: say so beside the chart
+ *   label, caption
+ */
+export type RecordKind = "live" | "backtest" | "rival";
+export interface RecordRow {
+  label: string;
+  value: number | null;
+  display?: string | null;
+  kind: RecordKind;
+  note?: string | null;
+  blank?: string | null;
+  /** Replaces the kind word for a non-live row, e.g. "rebuilt after the poll". Ignored on live rows. */
+  word?: string | null;
+}
+interface Props {
+  rows: RecordRow[];
+  max?: number | null;
+  lowerIsBetter?: boolean;
+  label: string;
+  caption?: string | null;
+}
+const { rows, max = null, lowerIsBetter = false, label, caption = null } = Astro.props;
+const top = max ?? Math.max(1, ...rows.map((r) => r.value ?? 0));
+const width = (r: RecordRow) => (r.value == null ? 0 : Math.max(0, Math.min(100, (100 * r.value) / top)));
+const KIND_WORD: Record<RecordKind, string> = { live: "live", backtest: "back-test", rival: "own figure" };
+---
+
+<figure class="record-bars">
+  <ul class="record-bars-list" aria-label={label}>
+    {rows.map((r) => (
+      <li class={`record-row record-row--${r.kind}${r.value == null ? " record-row--blank" : ""}`} data-kind={r.kind}>
+        <span class="record-label">
+          {r.label}
+          <span class="record-kind">{r.kind !== "live" && r.word ? r.word : KIND_WORD[r.kind]}</span>
+          {r.note && <span class="record-note">{r.note}</span>}
+        </span>
+        {r.value == null ? (
+          <span class="record-blank">{r.blank ?? "not scored on this measure"}</span>
+        ) : (
+          <>
+            <span class="record-track" aria-hidden="true">
+              <span class="record-fill" style={`width:${width(r).toFixed(1)}%`}></span>
+            </span>
+            <span class="record-value">{r.display ?? String(r.value)}</span>
+          </>
+        )}
+      </li>
+    ))}
+  </ul>
+  {(caption || lowerIsBetter) && (
+    <figcaption class="caption">
+      {lowerIsBetter && <strong>Shorter bars are better here. </strong>}
+      {caption}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .record-bars {
+    margin: 0 0 var(--space-md);
+  }
+  .record-bars-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .record-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 18rem) 1fr minmax(5rem, auto);
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .record-label {
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .record-kind,
+  .record-note {
+    display: block;
+    font-weight: 400;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .record-kind {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--text-eyebrow);
+  }
+  .record-row--live .record-kind {
+    color: var(--ink);
+  }
+  .record-track {
+    position: relative;
+    height: var(--space-md);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--space-2xs);
+    overflow: hidden;
+  }
+  .record-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+  .record-row--live .record-fill {
+    background: var(--accent);
+  }
+  .record-row--rival .record-fill {
+    background: var(--muted);
+    opacity: 0.55;
+  }
+  .record-row--backtest .record-track {
+    border-style: dashed;
+    border-color: var(--ink-soft);
+  }
+  .record-row--backtest .record-fill {
+    background: repeating-linear-gradient(45deg, var(--ink-soft) 0 var(--space-2xs), transparent var(--space-2xs) var(--space-xs));
+    border-right: 2px solid var(--ink-soft);
+  }
+  .record-value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .record-blank {
+    grid-column: 2 / -1;
+    font-size: var(--text-small);
+    color: var(--muted);
+    font-style: italic;
+  }
+  @media (max-width: 560px) {
+    .record-row {
+      grid-template-columns: 1fr auto;
+    }
+    .record-track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .record-blank {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

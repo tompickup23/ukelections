@@ -1,0 +1,81 @@
+{
+  "about": "This site's published May 2026 local forecast (polling-day version) scored on the measures other forecasters published for themselves. These are indications: each rival's own definition may differ, so they are not a common-basis score.",
+  "generated_by": "scripts/score-may-2026-national-measures.mjs",
+  "forecast": {
+    "label": "Polling-day version, 7 May 2026",
+    "commit": "5e85c84",
+    "sha256": "566868149ccbdf67015bcf8d70656f2f34a300b16bf3b964cd9835f8e00139e5",
+    "file": "data/predictions/may-2026/local-and-mayor.json"
+  },
+  "actuals": "data/results/may-2026/local-and-mayor.merged.json",
+  "parties": [
+    "Reform UK",
+    "Labour",
+    "Conservative",
+    "Liberal Democrats",
+    "Green Party"
+  ],
+  "seat_totals": {
+    "rule": "Every seat in a ward goes to the forecast ward leader; a ward is scored when it has a forecast, a vote share result and a list of winners.",
+    "measure": "Root mean square error in seats over the five parties.",
+    "wards": 2877,
+    "seats_scored": 4884,
+    "seats_in_results_file": 4884,
+    "forecast_seats": {
+      "Reform UK": 1870,
+      "Labour": 1282,
+      "Conservative": 798,
+      "Liberal Democrats": 454,
+      "Green Party": 274,
+      "Others": 206
+    },
+    "actual_seats": {
+      "Reform UK": 1448,
+      "Labour": 996,
+      "Conservative": 793,
+      "Liberal Democrats": 835,
+      "Green Party": 572,
+      "Others": 240
+    },
+    "error_by_party": {
+      "Reform UK": 422,
+      "Labour": 286,
+      "Conservative": 5,
+      "Liberal Democrats": -381,
+      "Green Party": -298,
+      "Others": -34
+    },
+    "rmse_five": 314.3
+  },
+  "council_vote_share": {
+    "rule": "Ward shares weighted by valid votes into one share per council; mean absolute error in points over the five parties, over every council in the set.",
+    "region_source": "data/identity/ukplaces-places.json",
+    "unmapped_councils": [
+      "city-of-lincoln",
+      "east-surrey",
+      "east-sussex",
+      "essex",
+      "hampshire",
+      "kingston-upon-hull",
+      "norfolk",
+      "suffolk",
+      "west-surrey",
+      "west-sussex"
+    ],
+    "all_councils": {
+      "councils": 136,
+      "mae_pts": 4.96,
+      "largest_party_right": 98
+    },
+    "london_and_west_midlands": {
+      "councils": 45,
+      "mae_pts": 5.64,
+      "largest_party_right": 35
+    },
+    "london_and_birmingham": {
+      "councils": 33,
+      "mae_pts": 5.92,
+      "largest_party_right": 27
+    }
+  }
+}
