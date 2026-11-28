@@ -33,7 +33,7 @@ function decode(s) {
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;|&#160;/g, " ")
     .replace(/&amp;/g, "&")
-    .replace(/&#8211;|&ndash;|–|—/g, "-")
+    .replace(/&#8211;|&ndash;|\u2013|\u2014/g, "-")
     .replace(/&#91;|&#93;/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -126,7 +126,7 @@ export function extractNationPolls(html, { section, next }) {
         pollster = pollster.slice(0, k).trim();
       }
       polls.push({
-        fieldwork_cell: cells[0],
+        fieldwork_cell: cells[0].replace(/\s*-\s*/g, " to "),
         fieldwork_start: fw.start,
         fieldwork_end: fw.end,
         pollster,

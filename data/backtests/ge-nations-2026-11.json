@@ -1,0 +1,1270 @@
+{
+  "snapshot": {
+    "generated_at": "2026-11-28T23:08:48.192Z",
+    "script": "scripts/run-ge-backtest-nations.mjs",
+    "specification": "docs/ge-model-nations-spec-2026-11.md",
+    "parity_with_run_ge_backtest": {
+      "reference_rows": 649,
+      "reference_correct": 505
+    },
+    "note": "Research back-test only. The live forecast does not use this."
+  },
+  "inputs": {
+    "2019": {
+      "cutoff": "2019-10-09",
+      "base_year": 2017,
+      "weights_share_of_gb_valid_votes": {
+        "scotland": 0.0844,
+        "wales": 0.0502
+      },
+      "gb_now": {
+        "Conservative": 0.335,
+        "Labour": 0.24,
+        "Liberal Democrats": 0.198,
+        "Green Party": 0.045,
+        "SNP": 0.038,
+        "Plaid Cymru": 0.008,
+        "Reform UK": 0.128,
+        "Other": 0.008
+      },
+      "england": {
+        "now": {
+          "Conservative": 0.3581,
+          "Labour": 0.2468,
+          "Liberal Democrats": 0.212,
+          "Green Party": 0.0474,
+          "Reform UK": 0.1311,
+          "Other": 0.0046,
+          "SNP": 0,
+          "Plaid Cymru": 0
+        },
+        "past": {
+          "Conservative": 0.4545,
+          "Labour": 0.4193,
+          "Liberal Democrats": 0.0781,
+          "Reform UK": 0.0205,
+          "Green Party": 0.0187,
+          "SNP": 0,
+          "Plaid Cymru": 0,
+          "Other": 0.009
+        }
+      },
+      "scotland": {
+        "now": {
+          "Conservative": 0.1867,
+          "Labour": 0.17,
+          "Liberal Democrats": 0.1167,
+          "Green Party": 0.03,
+          "SNP": 0.3967,
+          "Reform UK": 0.0833,
+          "Other": 0.0167
+        },
+        "past": {
+          "Conservative": 0.2861,
+          "Labour": 0.2706,
+          "Liberal Democrats": 0.0676,
+          "Reform UK": 0.002,
+          "Green Party": 0,
+          "SNP": 0.3689,
+          "Plaid Cymru": 0,
+          "Other": 0.0048
+        },
+        "window_from": "2019-07-11",
+        "extended_to_min_polls": true,
+        "polls": [
+          {
+            "fieldwork": "30 Aug to 3 Sep 2019",
+            "fieldwork_end": "2019-09-03",
+            "pollster": "YouGov",
+            "client": "The Times",
+            "sample": 1059,
+            "shares": {
+              "SNP": 0.43,
+              "Conservative": 0.2,
+              "Labour": 0.15,
+              "Liberal Democrats": 0.12,
+              "Green Party": 0.04,
+              "UKIP": 0,
+              "Brexit Party": 0.06,
+              "Other": 0
+            }
+          },
+          {
+            "fieldwork": "18-20 Jun 2019",
+            "fieldwork_end": "2019-06-20",
+            "pollster": "Panelbase",
+            "client": "The Sunday Times",
+            "sample": 1024,
+            "shares": {
+              "SNP": 0.38,
+              "Conservative": 0.18,
+              "Labour": 0.17,
+              "Liberal Democrats": 0.13,
+              "Green Party": 0.02,
+              "Brexit Party": 0.09
+            }
+          },
+          {
+            "fieldwork": "14-17 May 2019",
+            "fieldwork_end": "2019-05-17",
+            "pollster": "Panelbase",
+            "client": "The Sunday Times",
+            "sample": 1021,
+            "shares": {
+              "SNP": 0.38,
+              "Conservative": 0.18,
+              "Labour": 0.19,
+              "Liberal Democrats": 0.1,
+              "Green Party": 0.03,
+              "UKIP": 0.01,
+              "Brexit Party": 0.09
+            }
+          }
+        ]
+      },
+      "wales": {
+        "now": {
+          "Conservative": 0.2233,
+          "Labour": 0.2667,
+          "Liberal Democrats": 0.1167,
+          "Green Party": 0.0333,
+          "Plaid Cymru": 0.1433,
+          "Reform UK": 0.1633,
+          "Other": 0.0533
+        },
+        "past": {
+          "Conservative": 0.3356,
+          "Labour": 0.4895,
+          "Liberal Democrats": 0.0451,
+          "Reform UK": 0.0199,
+          "Green Party": 0.0033,
+          "SNP": 0,
+          "Plaid Cymru": 0.1044,
+          "Other": 0.0023
+        },
+        "window_from": "2019-07-11",
+        "extended_to_min_polls": true,
+        "polls": [
+          {
+            "fieldwork": "23-28 July 2019",
+            "fieldwork_end": "2019-07-28",
+            "pollster": "YouGov",
+            "client": "ITV Cymru Wales/Cardiff University",
+            "sample": 1071,
+            "shares": {
+              "Labour": 0.22,
+              "Conservative": 0.24,
+              "Plaid Cymru": 0.15,
+              "Liberal Democrats": 0.16,
+              "Green Party": 0.03,
+              "Brexit Party": 0.18,
+              "Other": 0.01
+            }
+          },
+          {
+            "fieldwork": "16-20 May 2019",
+            "fieldwork_end": "2019-05-20",
+            "pollster": "YouGov",
+            "client": "ITV Cymru Wales/Cardiff University",
+            "sample": 1009,
+            "shares": {
+              "Labour": 0.25,
+              "Conservative": 0.17,
+              "Plaid Cymru": 0.13,
+              "Liberal Democrats": 0.12,
+              "UKIP": 0.01,
+              "Green Party": 0.05,
+              "Brexit Party": 0.23,
+              "Other": 0.02
+            }
+          },
+          {
+            "fieldwork": "2-5 Apr 2019",
+            "fieldwork_end": "2019-04-05",
+            "pollster": "YouGov",
+            "client": "ITV Cymru Wales/Cardiff University",
+            "sample": 1025,
+            "shares": {
+              "Labour": 0.33,
+              "Conservative": 0.26,
+              "Plaid Cymru": 0.15,
+              "Liberal Democrats": 0.07,
+              "UKIP": 0.03,
+              "Green Party": 0.02,
+              "Brexit Party": 0.04,
+              "Other": 0.01
+            }
+          }
+        ]
+      },
+      "gb_past_for_decomposition": {
+        "Conservative": 0.4343,
+        "Labour": 0.4102,
+        "Liberal Democrats": 0.0756,
+        "Reform UK": 0.0189,
+        "Green Party": 0.0163,
+        "SNP": 0.0311,
+        "Plaid Cymru": 0.0052,
+        "Other": 0.0083
+      },
+      "sources": {
+        "scotland": {
+          "file": "data/polling/nations/scotland-westminster-2018-01-01-to-2019-10-09.json",
+          "publisher": "Wikipedia",
+          "page": "Opinion polling for the 2019 United Kingdom general election",
+          "section": "Scotland",
+          "revision_id": 1374586459,
+          "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_the_2019_United_Kingdom_general_election&oldid=1374586459",
+          "licence": "CC BY-SA 4.0; each row names the pollster, whose published tables are the primary source",
+          "read_from": "rendered /wiki/ page saved to disk; robots.txt disallows /w/ for general crawlers"
+        },
+        "wales": {
+          "file": "data/polling/nations/wales-westminster-2018-01-01-to-2019-10-09.json",
+          "publisher": "Wikipedia",
+          "page": "Opinion polling for the 2019 United Kingdom general election",
+          "section": "Wales",
+          "revision_id": 1374586459,
+          "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_the_2019_United_Kingdom_general_election&oldid=1374586459",
+          "licence": "CC BY-SA 4.0; each row names the pollster, whose published tables are the primary source",
+          "read_from": "rendered /wiki/ page saved to disk; robots.txt disallows /w/ for general crawlers"
+        }
+      }
+    },
+    "2024": {
+      "cutoff": "2024-05-01",
+      "base_year": 2019,
+      "weights_share_of_gb_valid_votes": {
+        "scotland": 0.0884,
+        "wales": 0.0495
+      },
+      "gb_now": {
+        "Labour": 0.44,
+        "Conservative": 0.24,
+        "Reform UK": 0.12,
+        "Liberal Democrats": 0.09,
+        "Green Party": 0.07,
+        "SNP": 0.03,
+        "Plaid Cymru": 0.005,
+        "Other": 0.005
+      },
+      "england": {
+        "now": {
+          "Labour": 0.4506,
+          "Conservative": 0.2515,
+          "Reform UK": 0.1253,
+          "Liberal Democrats": 0.0934,
+          "Green Party": 0.0749,
+          "Other": 0.0043,
+          "SNP": 0,
+          "Plaid Cymru": 0
+        },
+        "past": {
+          "Conservative": 0.4722,
+          "Labour": 0.3392,
+          "Liberal Democrats": 0.1241,
+          "Reform UK": 0.021,
+          "Green Party": 0.0304,
+          "SNP": 0,
+          "Plaid Cymru": 0,
+          "Other": 0.013
+        }
+      },
+      "scotland": {
+        "now": {
+          "Conservative": 0.1571,
+          "Labour": 0.3329,
+          "Liberal Democrats": 0.0771,
+          "Green Party": 0.035,
+          "SNP": 0.3329,
+          "Reform UK": 0.05,
+          "Other": 0.015
+        },
+        "past": {
+          "Conservative": 0.2512,
+          "Labour": 0.1855,
+          "Liberal Democrats": 0.0955,
+          "Reform UK": 0.006,
+          "Green Party": 0,
+          "SNP": 0.4503,
+          "Plaid Cymru": 0,
+          "Other": 0.0116
+        },
+        "window_from": "2024-02-01",
+        "extended_to_min_polls": false,
+        "polls": [
+          {
+            "fieldwork": "26-29 Apr 2024",
+            "fieldwork_end": "2024-04-29",
+            "pollster": "YouGov",
+            "client": "N/A",
+            "sample": 1043,
+            "shares": {
+              "SNP": 0.33,
+              "Conservative": 0.14,
+              "Labour": 0.34,
+              "Liberal Democrats": 0.08,
+              "Green Party": 0.04,
+              "Reform UK": 0.05,
+              "Other": 0.02
+            }
+          },
+          {
+            "fieldwork": "9-12 Apr 2024",
+            "fieldwork_end": "2024-04-12",
+            "pollster": "Norstat",
+            "client": "The Sunday Times",
+            "sample": 1086,
+            "shares": {
+              "SNP": 0.32,
+              "Conservative": 0.16,
+              "Labour": 0.32,
+              "Liberal Democrats": 0.09,
+              "Green Party": 0.04,
+              "Reform UK": 0.05
+            }
+          },
+          {
+            "fieldwork": "6-7 Apr 2024",
+            "fieldwork_end": "2024-04-07",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 1000,
+            "shares": {
+              "SNP": 0.32,
+              "Conservative": 0.17,
+              "Labour": 0.33,
+              "Liberal Democrats": 0.08,
+              "Green Party": 0.02,
+              "Reform UK": 0.05
+            }
+          },
+          {
+            "fieldwork": "25 Mar to 2 Apr 2024",
+            "fieldwork_end": "2024-04-02",
+            "pollster": "YouGov",
+            "client": "N/A",
+            "sample": 1100,
+            "shares": {
+              "SNP": 0.31,
+              "Conservative": 0.14,
+              "Labour": 0.33,
+              "Liberal Democrats": 0.07,
+              "Green Party": 0.05,
+              "Reform UK": 0.07,
+              "Other": 0.01
+            }
+          },
+          {
+            "fieldwork": "10-11 Mar 2024",
+            "fieldwork_end": "2024-03-11",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 1000,
+            "shares": {
+              "SNP": 0.34,
+              "Conservative": 0.16,
+              "Labour": 0.34,
+              "Liberal Democrats": 0.06,
+              "Green Party": 0.04,
+              "Reform UK": 0.04
+            }
+          },
+          {
+            "fieldwork": "14-20 Feb 2024",
+            "fieldwork_end": "2024-02-20",
+            "pollster": "Survation",
+            "client": "Quantum Communications",
+            "sample": 1043,
+            "shares": {
+              "SNP": 0.38,
+              "Conservative": 0.15,
+              "Labour": 0.33,
+              "Liberal Democrats": 0.08,
+              "Other": 0.07
+            }
+          },
+          {
+            "fieldwork": "3-4 Feb 2024",
+            "fieldwork_end": "2024-02-04",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 1000,
+            "shares": {
+              "SNP": 0.33,
+              "Conservative": 0.18,
+              "Labour": 0.34,
+              "Liberal Democrats": 0.08,
+              "Green Party": 0.02,
+              "Reform UK": 0.04
+            }
+          }
+        ]
+      },
+      "wales": {
+        "now": {
+          "Conservative": 0.1867,
+          "Labour": 0.4467,
+          "Liberal Democrats": 0.0533,
+          "Green Party": 0.0467,
+          "Plaid Cymru": 0.1133,
+          "Reform UK": 0.1533,
+          "Other": 0
+        },
+        "past": {
+          "Conservative": 0.3608,
+          "Labour": 0.4093,
+          "Liberal Democrats": 0.0597,
+          "Reform UK": 0.0543,
+          "Green Party": 0.0102,
+          "SNP": 0,
+          "Plaid Cymru": 0.0992,
+          "Other": 0.0064
+        },
+        "window_from": "2024-02-01",
+        "extended_to_min_polls": false,
+        "polls": [
+          {
+            "fieldwork": "22-23 Apr 2024",
+            "fieldwork_end": "2024-04-23",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 840,
+            "shares": {
+              "Labour": 0.4,
+              "Conservative": 0.18,
+              "Plaid Cymru": 0.14,
+              "Liberal Democrats": 0.06,
+              "Reform UK": 0.18,
+              "Green Party": 0.04,
+              "Other": 0
+            }
+          },
+          {
+            "fieldwork": "23-24 Mar 2024",
+            "fieldwork_end": "2024-03-24",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 878,
+            "shares": {
+              "Labour": 0.49,
+              "Conservative": 0.16,
+              "Plaid Cymru": 0.1,
+              "Liberal Democrats": 0.05,
+              "Reform UK": 0.15,
+              "Green Party": 0.05,
+              "Other": 0.01
+            }
+          },
+          {
+            "fieldwork": "18 Feb 2024",
+            "fieldwork_end": "2024-02-18",
+            "pollster": "Redfield & Wilton",
+            "client": "N/A",
+            "sample": 874,
+            "shares": {
+              "Labour": 0.45,
+              "Conservative": 0.22,
+              "Plaid Cymru": 0.1,
+              "Liberal Democrats": 0.05,
+              "Reform UK": 0.13,
+              "Green Party": 0.05,
+              "Other": 0.01
+            }
+          }
+        ]
+      },
+      "gb_past_for_decomposition": {
+        "Conservative": 0.4472,
+        "Labour": 0.3291,
+        "Liberal Democrats": 0.1184,
+        "Reform UK": 0.0213,
+        "Green Party": 0.0267,
+        "SNP": 0.0398,
+        "Plaid Cymru": 0.0049,
+        "Other": 0.0125
+      },
+      "sources": {
+        "scotland": {
+          "file": "data/polling/nations/scotland-westminster-2023-11-01-to-2024-05-01.json",
+          "publisher": "Wikipedia",
+          "page": "Sub-national opinion polling for the 2024 United Kingdom general election",
+          "section": "Scotland",
+          "revision_id": 1379471958,
+          "url": "https://en.wikipedia.org/w/index.php?title=Sub-national_opinion_polling_for_the_2024_United_Kingdom_general_election&oldid=1379471958",
+          "licence": "CC BY-SA 4.0; each row names the pollster, whose published tables are the primary source",
+          "read_from": "rendered /wiki/ page saved to disk; robots.txt disallows /w/ for general crawlers"
+        },
+        "wales": {
+          "file": "data/polling/nations/wales-westminster-2023-11-01-to-2024-05-01.json",
+          "publisher": "Wikipedia",
+          "page": "Sub-national opinion polling for the 2024 United Kingdom general election",
+          "section": "Wales",
+          "revision_id": 1379471958,
+          "url": "https://en.wikipedia.org/w/index.php?title=Sub-national_opinion_polling_for_the_2024_United_Kingdom_general_election&oldid=1379471958",
+          "licence": "CC BY-SA 4.0; each row names the pollster, whose published tables are the primary source",
+          "read_from": "rendered /wiki/ page saved to disk; robots.txt disallows /w/ for general crawlers"
+        }
+      }
+    }
+  },
+  "verdict": {
+    "rules": [
+      {
+        "rule": "1. More seats called than the current arm overall (2024)",
+        "current": 505,
+        "nations": 514,
+        "pass": true
+      },
+      {
+        "rule": "2. No nation worse (2024): england",
+        "current": 435,
+        "nations": 427,
+        "pass": false
+      },
+      {
+        "rule": "2. No nation worse (2024): scotland",
+        "current": 29,
+        "nations": 44,
+        "pass": true
+      },
+      {
+        "rule": "2. No nation worse (2024): wales",
+        "current": 28,
+        "nations": 30,
+        "pass": true
+      },
+      {
+        "rule": "2. No nation worse (2024): northern_ireland",
+        "current": 13,
+        "nations": 13,
+        "pass": true
+      },
+      {
+        "rule": "3a. Major-party share MAE no higher (2024)",
+        "current": 0.05060426831906513,
+        "nations": 0.04926972830063343,
+        "pass": true
+      },
+      {
+        "rule": "3b. SNP share MAE in Scottish seats no higher (2024)",
+        "current": 0.047771817293385414,
+        "nations": 0.03790700327945259,
+        "pass": true
+      },
+      {
+        "rule": "3c. Plaid Cymru share MAE in Welsh seats no higher (2024)",
+        "current": 0.047371544934872646,
+        "nations": 0.03701343720218004,
+        "pass": true
+      },
+      {
+        "rule": "4a. 2019: seats called no fewer",
+        "current": 593,
+        "nations": 582,
+        "pass": false
+      },
+      {
+        "rule": "4b. 2019: major-party share MAE no higher",
+        "current": 0.07902476310069431,
+        "nations": 0.08361464140236789,
+        "pass": false
+      }
+    ],
+    "passed": false
+  },
+  "results": {
+    "2019": {
+      "current": {
+        "seats": 650,
+        "correct": 593,
+        "major_party_mae": 0.07902476310069431,
+        "seats_predicted": {
+          "Labour": 215,
+          "Conservative": 334,
+          "SNP": 45,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 32,
+          "Democratic Unionist Party - D.U.P.": 10,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Independent": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 533,
+            "correct": 490,
+            "major_party_mae": 0.08447259821375361,
+            "snp_mae": 0.007454033771106913,
+            "plaid_mae": 0.0028011257035647033
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 14,
+            "major_party_mae": 0.022431818149178915,
+            "snp_mae": 0.009777777777777781,
+            "plaid_mae": 0.001833333333333333
+          },
+          "scotland": {
+            "seats": 59,
+            "correct": 56,
+            "major_party_mae": 0.045533449783220846,
+            "snp_mae": 0.07658595455057113,
+            "plaid_mae": 0.0018305084745762726
+          },
+          "wales": {
+            "seats": 40,
+            "correct": 33,
+            "major_party_mae": 0.08129887259063456,
+            "snp_mae": 0.007350000000000005,
+            "plaid_mae": 0.02127520647043472
+          }
+        }
+      },
+      "nations": {
+        "seats": 650,
+        "correct": 582,
+        "major_party_mae": 0.08361464140236789,
+        "seats_predicted": {
+          "Labour": 219,
+          "Conservative": 320,
+          "SNP": 54,
+          "Plaid Cymru": 5,
+          "Liberal Democrats": 32,
+          "Democratic Unionist Party - D.U.P.": 10,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Independent": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 533,
+            "correct": 484,
+            "major_party_mae": 0.08845901552168103,
+            "snp_mae": 0,
+            "plaid_mae": 0
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 14,
+            "major_party_mae": 0.022431818149178915,
+            "snp_mae": 0.009777777777777781,
+            "plaid_mae": 0.001833333333333333
+          },
+          "scotland": {
+            "seats": 59,
+            "correct": 51,
+            "major_party_mae": 0.05105725624796954,
+            "snp_mae": 0.05487963153655144,
+            "plaid_mae": null
+          },
+          "wales": {
+            "seats": 40,
+            "correct": 33,
+            "major_party_mae": 0.0946177698291931,
+            "snp_mae": null,
+            "plaid_mae": 0.04924066046403153
+          }
+        }
+      },
+      "gb_consistent_reported_only": {
+        "seats": 650,
+        "correct": 590,
+        "major_party_mae": 0.08426150164806093,
+        "seats_predicted": {
+          "Labour": 217,
+          "Conservative": 331,
+          "SNP": 45,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 32,
+          "Democratic Unionist Party - D.U.P.": 10,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Independent": 1,
+          "Reform UK": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 533,
+            "correct": 488,
+            "major_party_mae": 0.09013285956560475,
+            "snp_mae": 0.007161350844277656,
+            "plaid_mae": 0.0028499061913695787
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 14,
+            "major_party_mae": 0.022431818149178915,
+            "snp_mae": 0.009777777777777781,
+            "plaid_mae": 0.001833333333333333
+          },
+          "scotland": {
+            "seats": 59,
+            "correct": 56,
+            "major_party_mae": 0.04846127584027836,
+            "snp_mae": 0.07684019183870677,
+            "plaid_mae": 0.0018474576271186455
+          },
+          "wales": {
+            "seats": 40,
+            "correct": 32,
+            "major_party_mae": 0.08665434803776544,
+            "snp_mae": 0.007125000000000005,
+            "plaid_mae": 0.021300206470434718
+          }
+        }
+      },
+      "seats_changed": [
+        {
+          "slug": "aberdeen-south",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "SNP"
+        },
+        {
+          "slug": "banff-and-buchan",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "berwickshire-roxburgh-and-selkirk",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "blackpool-south",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "bolsover",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "burnley",
+          "country": "england",
+          "current": "Labour",
+          "nations": "Liberal Democrats",
+          "won": "Conservative"
+        },
+        {
+          "slug": "ceredigion",
+          "country": "wales",
+          "current": "Liberal Democrats",
+          "nations": "Plaid Cymru",
+          "won": "Plaid Cymru"
+        },
+        {
+          "slug": "dewsbury",
+          "country": "england",
+          "current": "Labour",
+          "nations": "Conservative",
+          "won": "Conservative"
+        },
+        {
+          "slug": "dumfries-and-galloway",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "dumfriesshire-clydesdale-and-tweeddale",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "east-renfrewshire",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "SNP"
+        },
+        {
+          "slug": "great-grimsby",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "hyndburn",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "moray",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "north-east-fife",
+          "country": "scotland",
+          "current": "Liberal Democrats",
+          "nations": "SNP",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "scunthorpe",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "vauxhall",
+          "country": "england",
+          "current": "Labour",
+          "nations": "Liberal Democrats",
+          "won": "Labour"
+        },
+        {
+          "slug": "west-aberdeenshire-and-kincardine",
+          "country": "scotland",
+          "current": "Conservative",
+          "nations": "SNP",
+          "won": "Conservative"
+        },
+        {
+          "slug": "wolverhampton-north-east",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "wrexham",
+          "country": "wales",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        }
+      ]
+    },
+    "2024": {
+      "current": {
+        "seats": 649,
+        "correct": 505,
+        "major_party_mae": 0.05060426831906513,
+        "seats_predicted": {
+          "Labour": 457,
+          "SNP": 37,
+          "Conservative": 108,
+          "Liberal Democrats": 26,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 543,
+            "correct": 435,
+            "major_party_mae": 0.05125359273291576,
+            "snp_mae": 0,
+            "plaid_mae": 0.0020055248618784547
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 13,
+            "major_party_mae": 0.04258030599103818,
+            "snp_mae": 0,
+            "plaid_mae": 0.002000000000000001
+          },
+          "scotland": {
+            "seats": 57,
+            "correct": 29,
+            "major_party_mae": 0.04843706980334607,
+            "snp_mae": 0.047771817293385414,
+            "plaid_mae": 0.0020000000000000013
+          },
+          "wales": {
+            "seats": 31,
+            "correct": 28,
+            "major_party_mae": 0.047874541886148474,
+            "snp_mae": 0,
+            "plaid_mae": 0.047371544934872646
+          }
+        }
+      },
+      "nations": {
+        "seats": 649,
+        "correct": 514,
+        "major_party_mae": 0.04926972830063343,
+        "seats_predicted": {
+          "Labour": 483,
+          "SNP": 20,
+          "Conservative": 97,
+          "Liberal Democrats": 27,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 3,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 543,
+            "correct": 427,
+            "major_party_mae": 0.05083310480773937,
+            "snp_mae": 0,
+            "plaid_mae": 0
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 13,
+            "major_party_mae": 0.04258030599103818,
+            "snp_mae": 0,
+            "plaid_mae": 0.002000000000000001
+          },
+          "scotland": {
+            "seats": 57,
+            "correct": 44,
+            "major_party_mae": 0.04358548681596973,
+            "snp_mae": 0.03790700327945259,
+            "plaid_mae": null
+          },
+          "wales": {
+            "seats": 31,
+            "correct": 30,
+            "major_party_mae": 0.0362212741986984,
+            "snp_mae": null,
+            "plaid_mae": 0.03701343720218004
+          }
+        }
+      },
+      "gb_consistent_reported_only": {
+        "seats": 649,
+        "correct": 500,
+        "major_party_mae": 0.050646441946092545,
+        "seats_predicted": {
+          "Labour": 476,
+          "SNP": 35,
+          "Conservative": 90,
+          "Liberal Democrats": 27,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "by_nation": {
+          "england": {
+            "seats": 543,
+            "correct": 428,
+            "major_party_mae": 0.051167312616525594,
+            "snp_mae": 0,
+            "plaid_mae": 0.000003683241252302026
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 13,
+            "major_party_mae": 0.04258030599103818,
+            "snp_mae": 0,
+            "plaid_mae": 0.002000000000000001
+          },
+          "scotland": {
+            "seats": 57,
+            "correct": 31,
+            "major_party_mae": 0.05010602694723981,
+            "snp_mae": 0.04305251904777139,
+            "plaid_mae": 0
+          },
+          "wales": {
+            "seats": 31,
+            "correct": 28,
+            "major_party_mae": 0.047200033174493526,
+            "snp_mae": 0,
+            "plaid_mae": 0.047242512676808124
+          }
+        }
+      },
+      "seats_changed": [
+        {
+          "slug": "aberdeenshire-north-and-moray-east",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Conservative",
+          "won": "SNP"
+        },
+        {
+          "slug": "bathgate-and-linlithgow",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "berwickshire-roxburgh-and-selkirk",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Conservative",
+          "won": "Conservative"
+        },
+        {
+          "slug": "brecon-radnor-and-cwm-tawe",
+          "country": "wales",
+          "current": "Labour",
+          "nations": "Liberal Democrats",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "bromsgrove",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "bury-st-edmunds-and-stowmarket",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "caerfyrddin",
+          "country": "wales",
+          "current": "Labour",
+          "nations": "Plaid Cymru",
+          "won": "Plaid Cymru"
+        },
+        {
+          "slug": "central-suffolk-and-north-ipswich",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "cumbernauld-and-kirkintilloch",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "dumfries-and-galloway",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Conservative",
+          "won": "Conservative"
+        },
+        {
+          "slug": "dumfriesshire-clydesdale-and-tweeddale",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Conservative",
+          "won": "Conservative"
+        },
+        {
+          "slug": "dunfermline-and-dollar",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "east-kilbride-and-strathaven",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "eastleigh",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "edinburgh-east-and-musselburgh",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "edinburgh-north-and-leith",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "ely-and-east-cambridgeshire",
+          "country": "england",
+          "current": "Labour",
+          "nations": "Conservative",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "glasgow-west",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "glenrothes-and-mid-fife",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "gordon-and-buchan",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Conservative",
+          "won": "Conservative"
+        },
+        {
+          "slug": "livingston",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "maidenhead",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "meriden-and-solihull-east",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "newton-abbot",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "north-cotswolds",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "north-west-norfolk",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "paisley-and-renfrewshire-north",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "paisley-and-renfrewshire-south",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "romsey-and-southampton-north",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "salisbury",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "south-basildon-and-east-thurrock",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Reform UK"
+        },
+        {
+          "slug": "south-devon",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Liberal Democrats"
+        },
+        {
+          "slug": "south-east-cornwall",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "south-northamptonshire",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "west-dunbartonshire",
+          "country": "scotland",
+          "current": "SNP",
+          "nations": "Labour",
+          "won": "Labour"
+        },
+        {
+          "slug": "windsor",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        },
+        {
+          "slug": "wyre-forest",
+          "country": "england",
+          "current": "Conservative",
+          "nations": "Labour",
+          "won": "Conservative"
+        }
+      ]
+    }
+  }
+}
