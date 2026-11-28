@@ -36,6 +36,17 @@
       "permission": "Own research.",
       "export": "data/scoreboard/research-ward-model-live.json",
       "export_note": "Copied unchanged from research/ward-model-2026-11/live/live_forecasts.json on the research branch that holds the live runner, then imported with node scripts/scoreboard-log.mjs --import-research-live. See data/scoreboard/README.md."
+    },
+    "uk-elections-research-model-b1-live": {
+      "name": "UK Elections research arm B1 (live)",
+      "short_name": "Research arm B1 (live)",
+      "kind": "forecaster",
+      "research": true,
+      "description": "Research, not this site's published forecast. Arm B1 of the all-party ward model: the average of eight fits on council bootstrap samples, trained on a history extended with the May 2023 council results and given each ward's 2024 general election shares. In its back-test it missed one of its three pre-set rules (in the second half of 2026 it called 55 of 87 by-election leaders, against 59 for the arm it was measured against, when the rule allowed 2 fewer), and it runs live by the owner's decision so that only its live record counts. It is run each week on the coming council by-elections in England; each forecast is written and pushed to GitHub before polls open and is frozen once they do.",
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/BYARM_LIVE_SPEC.md",
+      "permission": "Own research.",
+      "export": "data/scoreboard/research-ward-model-b1-live.json",
+      "export_note": "Copied unchanged from research/ward-model-2026-11/live/live_forecasts_b1.json on the research branch that holds the B1 live runner, then imported with node scripts/scoreboard-log.mjs --import-research-live. See data/scoreboard/README.md."
     }
   },
   "entries": [
@@ -6265,6 +6276,39 @@
       "polling_day": "2026-12-03",
       "council": "Gosport",
       "ward": "Hardway",
+      "forecaster": "uk-elections-research-model-b1-live",
+      "called_party": "Reform UK",
+      "win_chance": 0.3927,
+      "shares": {
+        "Reform UK": 0.3004,
+        "Labour": 0.0867,
+        "Conservative": 0.2599,
+        "Liberal Democrats": 0.2484,
+        "Green Party": 0.053,
+        "Others": 0.0516
+      },
+      "captured_at": "2026-11-28T22:07:16Z",
+      "source": "data/scoreboard/research-ward-model-b1-live.json",
+      "capture_method": "research_live",
+      "basis": "research_live",
+      "research": {
+        "model_version": "ward-model-2026-11/B1",
+        "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+        "contest_files_commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba",
+        "polls_file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+        "polls_sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+        "polls_latest_poll_date": "2026-11-23"
+      },
+      "note": "Research model, not this site's published forecast. Written by research/ward-model-2026-11/byarm_live_forecast.py (ward-model-2026-11/B1) before polls opened, with national polls to 2026-11-23.",
+      "called_leader": "Reform UK",
+      "status": "live"
+    },
+    {
+      "contest": "gosport-hardway-2026-12-03",
+      "ballot_paper_id": "local.gosport.hardway.by.2026-12-03",
+      "polling_day": "2026-12-03",
+      "council": "Gosport",
+      "ward": "Hardway",
       "forecaster": "uk-elections-research-model-live",
       "called_party": "Reform UK",
       "win_chance": 0.4566,
@@ -6315,6 +6359,39 @@
       "capture_method": "site_snapshot",
       "basis": "as_published",
       "note": null,
+      "called_leader": "Reform UK",
+      "status": "live"
+    },
+    {
+      "contest": "oldham-royton-north-2026-12-03",
+      "ballot_paper_id": "local.oldham.royton-north.by.2026-12-03",
+      "polling_day": "2026-12-03",
+      "council": "Oldham",
+      "ward": "Royton North",
+      "forecaster": "uk-elections-research-model-b1-live",
+      "called_party": "Reform UK",
+      "win_chance": 0.6865,
+      "shares": {
+        "Reform UK": 0.4007,
+        "Labour": 0.28,
+        "Conservative": 0.1508,
+        "Liberal Democrats": 0.0468,
+        "Green Party": 0.0489,
+        "Others": 0.0727
+      },
+      "captured_at": "2026-11-28T22:07:16Z",
+      "source": "data/scoreboard/research-ward-model-b1-live.json",
+      "capture_method": "research_live",
+      "basis": "research_live",
+      "research": {
+        "model_version": "ward-model-2026-11/B1",
+        "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+        "contest_files_commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba",
+        "polls_file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+        "polls_sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+        "polls_latest_poll_date": "2026-11-23"
+      },
+      "note": "Research model, not this site's published forecast. Written by research/ward-model-2026-11/byarm_live_forecast.py (ward-model-2026-11/B1) before polls opened, with national polls to 2026-11-23.",
       "called_leader": "Reform UK",
       "status": "live"
     },
@@ -6381,6 +6458,39 @@
       "polling_day": "2026-12-10",
       "council": "Bolton",
       "ward": "Westhoughton South",
+      "forecaster": "uk-elections-research-model-b1-live",
+      "called_party": "Liberal Democrats",
+      "win_chance": 0.4743,
+      "shares": {
+        "Reform UK": 0.3128,
+        "Labour": 0.1748,
+        "Conservative": 0.1004,
+        "Liberal Democrats": 0.3185,
+        "Green Party": 0.0354,
+        "Others": 0.0582
+      },
+      "captured_at": "2026-11-28T22:07:16Z",
+      "source": "data/scoreboard/research-ward-model-b1-live.json",
+      "capture_method": "research_live",
+      "basis": "research_live",
+      "research": {
+        "model_version": "ward-model-2026-11/B1",
+        "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+        "contest_files_commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba",
+        "polls_file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+        "polls_sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+        "polls_latest_poll_date": "2026-11-23"
+      },
+      "note": "Research model, not this site's published forecast. Written by research/ward-model-2026-11/byarm_live_forecast.py (ward-model-2026-11/B1) before polls opened, with national polls to 2026-11-23.",
+      "called_leader": "Liberal Democrats",
+      "status": "live"
+    },
+    {
+      "contest": "bolton-westhoughton-south-2026-12-10",
+      "ballot_paper_id": "local.bolton.westhoughton-south.by.2026-12-10",
+      "polling_day": "2026-12-10",
+      "council": "Bolton",
+      "ward": "Westhoughton South",
       "forecaster": "uk-elections-research-model-live",
       "called_party": "Reform UK",
       "win_chance": 0.454,
@@ -6406,6 +6516,39 @@
       },
       "note": "Research model, not this site's published forecast. Written by research/ward-model-2026-11/live_forecast.py (ward-model-2026-11/C2) before polls opened, with national polls to 2026-11-23.",
       "called_leader": "Reform UK",
+      "status": "live"
+    },
+    {
+      "contest": "leeds-cross-gates-whinmoor-2026-12-10",
+      "ballot_paper_id": "local.leeds.cross-gates-whinmoor.by.2026-12-10",
+      "polling_day": "2026-12-10",
+      "council": "Leeds",
+      "ward": "Cross Gates & Whinmoor",
+      "forecaster": "uk-elections-research-model-b1-live",
+      "called_party": "Labour",
+      "win_chance": 0.7023,
+      "shares": {
+        "Reform UK": 0.2893,
+        "Labour": 0.3982,
+        "Conservative": 0.1417,
+        "Liberal Democrats": 0.0434,
+        "Green Party": 0.0641,
+        "Others": 0.0632
+      },
+      "captured_at": "2026-11-28T22:07:16Z",
+      "source": "data/scoreboard/research-ward-model-b1-live.json",
+      "capture_method": "research_live",
+      "basis": "research_live",
+      "research": {
+        "model_version": "ward-model-2026-11/B1",
+        "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+        "contest_files_commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba",
+        "polls_file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+        "polls_sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+        "polls_latest_poll_date": "2026-11-23"
+      },
+      "note": "Research model, not this site's published forecast. Written by research/ward-model-2026-11/byarm_live_forecast.py (ward-model-2026-11/B1) before polls opened, with national polls to 2026-11-23.",
+      "called_leader": "Labour",
       "status": "live"
     },
     {
@@ -6442,5 +6585,5 @@
       "status": "live"
     }
   ],
-  "updated_at": "2026-11-27T23:54:42.429Z"
+  "updated_at": "2026-11-28T22:09:04.846Z"
 }

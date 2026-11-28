@@ -17,6 +17,7 @@ import {
 } from "../scripts/lib/byelection-scoreboard.mjs";
 import {
   RESEARCH,
+  RESEARCH_B1_LIVE,
   RESEARCH_LIVE,
   SITE,
   addOutsideEntry,
@@ -86,7 +87,7 @@ describe("the ledger", () => {
   });
 
   it("holds no outside forecaster yet", () => {
-    expect(Object.keys(ledger.forecasters).sort()).toEqual([SITE, RESEARCH, RESEARCH_LIVE].sort());
+    expect(Object.keys(ledger.forecasters).sort()).toEqual([SITE, RESEARCH, RESEARCH_LIVE, RESEARCH_B1_LIVE].sort());
     expect(ledger.entries.filter((e) => ["hand_recorded", "supplied_by_forecaster"].includes(e.capture_method))).toEqual([]);
   });
 
