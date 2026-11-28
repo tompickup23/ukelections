@@ -5,7 +5,7 @@
   "kinds": {
     "live": "Published before the count and scored afterwards.",
     "backtest": "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",
-    "rival": "Another forecaster's own published figure, on its own wards or councils. Not like for like unless the row is marked comparable."
+    "rival": "Another forecaster's figure, as it published it or as a named independent source counted it, on its own wards, councils or seats. Not like for like unless the row is marked comparable."
   },
   "sources": {
     "like_for_like": {
@@ -113,9 +113,44 @@
       "publisher": "The Week in Polls",
       "title": "How did the local election predictions do? A first look",
       "location": "theweekinpolls.substack.com",
-      "detail": "edition 212, ranking by root mean square error of seat predictions; organisations only shown here",
+      "detail": "edition 212, ranking by root mean square error of seat predictions; organisations only shown here; figures as recorded on 27 November 2026, not re-read",
       "date": "10 May 2026",
       "url": "https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions",
+      "accessed": "27 November 2026"
+    },
+    "competitors": {
+      "publisher": "UK Elections",
+      "title": "How other UK forecasters have done, and where UK Elections stands",
+      "location": "research/competitors-2026-11/COMPETITORS.md",
+      "detail": "section 3, '2024: seats called correctly' and 'What the site's 77.5% is'",
+      "date": "28 November 2026",
+      "pr": 225
+    },
+    "apogee_2024": {
+      "publisher": "apogee",
+      "title": "Evaluating Predictions for the General Election: 2024 Leaderboard",
+      "location": "inglesp.github.io/apogee",
+      "detail": "'Correct seat calls'; a predicted tie counts as wrong; Great Britain seats",
+      "date": "undated",
+      "url": "https://inglesp.github.io/apogee/leaderboard/",
+      "accessed": "28 November 2026"
+    },
+    "rosenbaum_2024": {
+      "publisher": "rosenbaum.org.uk",
+      "title": "Election prediction models: how they fared",
+      "location": "rosenbaum.org.uk",
+      "detail": "wrong winners for 13 models; each reconciles with the leaderboard as 631 seats less the number wrong",
+      "date": "6 July 2024",
+      "url": "https://rosenbaum.org.uk/election-prediction-models-how-they-fared/",
+      "accessed": "28 November 2026"
+    },
+    "politicshome_2018": {
+      "publisher": "PoliticsHome",
+      "title": "By-election Breakdown 19/04/2018",
+      "location": "politicshome.com",
+      "detail": "the column's own running tally of its calls",
+      "date": "19 April 2018",
+      "url": "https://www.politicshome.com/members/article/new-byelection-breakdown-19042018",
       "accessed": "28 November 2026"
     }
   },
@@ -197,11 +232,11 @@
       },
       "backtest": {
         "label": "Seat model, 2024 from the 2019 result on May 2024 polls",
-        "called": 503,
+        "called": 505,
         "of": 649,
         "unit": "seats",
         "source": "ge_backtest",
-        "note": "Uniform swing on the same polls: 462 of 649."
+        "note": "Uniform swing on the same polls: 464 of 649."
       }
     }
   ],
@@ -366,8 +401,7 @@
       "verdict": "fail",
       "result": "The pooled model beat both two-layer versions on every by-election measure.",
       "source_file": "research/ward-model-2026-11/TWO_LAYER_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/186",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/186"
     },
     {
       "id": "engine-notional",
@@ -379,8 +413,7 @@
       "verdict": "fail",
       "result": "The engine improved (121 of 220 wards, from 110) but the blend fell from 143 to 132.",
       "source_file": "research/ward-model-2026-11/ENGINE_NOTIONAL_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/188",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/188"
     },
     {
       "id": "baseline-age",
@@ -392,8 +425,7 @@
       "verdict": "fail",
       "result": "The engine called fewer leaders with the rule, so it failed one of its three tests.",
       "source_file": "research/ward-model-2026-11/BASELINE_AGE_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/189",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/189"
     },
     {
       "id": "recency",
@@ -405,8 +437,7 @@
       "verdict": "fail",
       "result": "It called 427 of 652 by-elections against 428 unweighted, so it failed by one contest.",
       "source_file": "research/ward-model-2026-11/RECENCY_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/190",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/190"
     },
     {
       "id": "backtest-b",
@@ -418,8 +449,7 @@
       "verdict": "fail",
       "result": "The clean model beat the swing benchmark only in 2023, by 2 wards.",
       "source_file": "research/ward-model-2026-11/BACKTEST_B_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/193",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/193"
     },
     {
       "id": "standing-rates",
@@ -431,8 +461,7 @@
       "verdict": "pass",
       "result": "Supported: 9,146 wards called against 8,952, but 179 of the 194 extra came from May 2025 and May 2026.",
       "source_file": "research/ward-model-2026-11/BRIDGE_LEVEL_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/197",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/197"
     },
     {
       "id": "byelection-level",
@@ -444,8 +473,7 @@
       "verdict": "fail",
       "result": "Not supported: it loses in 2019 (1), 2022 (6) and 2023 (12).",
       "source_file": "research/ward-model-2026-11/BRIDGE_LEVEL_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/197",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/197"
     },
     {
       "id": "safe-call",
@@ -457,8 +485,7 @@
       "verdict": "fail",
       "result": "Right 285 of 312 times, but 312 wards are 10.8% of 2,897, short of the 15% the rule needs.",
       "source_file": "research/ward-model-2026-11/SAFECALL_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/195",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/195"
     },
     {
       "id": "strength",
@@ -470,8 +497,7 @@
       "verdict": "fail",
       "result": "9,137 wards called over six Mays against 9,146, and May 2022 worse by 26 wards.",
       "source_file": "research/ward-model-2026-11/STRENGTH_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/202",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/202"
     },
     {
       "id": "seats",
@@ -483,8 +509,7 @@
       "verdict": "fail",
       "result": "Under C2, no method is supported; every seat to the ward leader has the lowest mean, 98.9.",
       "source_file": "research/ward-model-2026-11/SEATS_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/203",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/203"
     },
     {
       "id": "estate",
@@ -496,8 +521,7 @@
       "verdict": "fail",
       "result": "Five of 72 pairs lined up in both stages; one survived taking out region, and it is not a moving series.",
       "source_file": "research/ward-model-2026-11/ESTATE_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/205",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/205"
     },
     {
       "id": "oot-census-region",
@@ -509,113 +533,91 @@
       "verdict": "fail",
       "result": "Share error rose on both sets for both; neither is supported.",
       "source_file": "research/ward-model-2026-11/OOT_CENSUS_REGION_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/214",
-      "merged": true
+      "url": "https://github.com/tompickup23/ukelections/pull/214"
     },
     {
       "id": "swing-blend",
       "date": "2026-11-28",
       "pr": 216,
-      "branch": "claude/research-swing-blend-0e4f46",
-      "commit": "fc20542",
       "file": "SWINGBLEND_RESULTS.md",
       "tried": "Half the ward model, half the swing from last time (M50)",
       "rule": "Six rules against C2, including by-elections and the five Mays without 2026",
       "verdict": "pass",
       "result": "Supported narrowly: 9,169 of 12,175 against 9,135, and 788 of 1,190 by-elections against 786; May 2026 went the wrong way.",
       "source_file": "research/ward-model-2026-11/SWINGBLEND_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/216",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/216"
     },
     {
       "id": "party-level",
       "date": "2026-11-28",
       "pr": 218,
-      "branch": "claude/research-party-level-95a29d",
-      "commit": "a19be73",
       "file": "LEVEL_RESULTS.md",
       "tried": "A per-party level correction (L1 and L2)",
       "rule": "Eight rules against C2",
       "verdict": "fail",
       "result": "Every gain was at May 2026; over the five Mays without it, 7,366 and 7,361 against 7,371.",
       "source_file": "research/ward-model-2026-11/LEVEL_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/218",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/218"
     },
     {
       "id": "reform-spread",
       "date": "2026-11-28",
       "pr": 220,
-      "branch": "claude/research-reform-spread-1f459d",
-      "commit": "7e12700",
       "file": "SPREAD_RESULTS.md",
       "tried": "Ward signals for where Reform UK is strong (S1 and S2)",
       "rule": "Seven rules; the seventh, the point of the study, on Reform UK's first places",
       "verdict": "fail",
       "result": "S1 passed rules 1 to 6 (812 of 1,190 by-elections against 786) and failed rule 7.",
       "source_file": "research/ward-model-2026-11/SPREAD_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/220",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/220"
     },
     {
       "id": "history",
       "date": "2026-11-28",
       "pr": 221,
-      "branch": "claude/research-history-2027-a8cb6c",
-      "commit": "2332743",
       "file": "HISTORY_RESULTS.md",
       "tried": "Extending the dataset with 2023 contests for the 2027 councils",
       "rule": "Six rules against C2",
       "verdict": "fail",
       "result": "9,104 wards called against 9,135, with share error 6.15 against 6.08.",
       "source_file": "research/ward-model-2026-11/HISTORY_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/221",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/221"
     },
     {
       "id": "averaging",
       "date": "2026-11-28",
       "pr": 222,
-      "branch": "claude/research-fit-averaging-ab8ef6",
-      "commit": "1e40bbe",
       "file": "AVERAGING_RESULTS.md",
       "tried": "Averaging several fits of C2 (A1 and A2)",
       "rule": "Far steadier, and no less accurate by five rules",
       "verdict": "fail",
       "result": "Much steadier (81 changed leaders against 243), but all of A2's gain was May 2026: 1,809 against 1,764.",
       "source_file": "research/ward-model-2026-11/AVERAGING_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/222",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/222"
     },
     {
       "id": "entry",
       "date": "2026-11-28",
       "pr": 223,
-      "branch": "claude/research-entry-2027-6c211a",
-      "commit": "e1efe58",
       "file": "ENTRY_RESULTS.md",
       "tried": "2023 contests as previous results, and a Reform UK entry input (H and E)",
       "rule": "Six general rules, and two for wards a party contests for the first time",
       "verdict": "fail",
       "result": "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025.",
       "source_file": "research/ward-model-2026-11/ENTRY_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/223",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/223"
     },
     {
       "id": "byelection-arm",
       "date": "2026-11-28",
       "pr": 224,
-      "branch": "claude/research-byelection-arm-66d26e",
-      "commit": "38af1b9",
       "file": "BYARM_RESULTS.md",
       "tried": "A combined arm for by-elections (B1)",
       "rule": "Three rules against the averaged model, including each half year",
       "verdict": "fail",
       "result": "838 of 1,190 against 807, share error 6.56 against 7.19, but 55 of 87 against 59 in 2026 H2, past the limit of 2.",
       "source_file": "research/ward-model-2026-11/BYARM_RESULTS.md",
-      "url": "https://github.com/tompickup23/ukelections/pull/224",
-      "merged": false
+      "url": "https://github.com/tompickup23/ukelections/pull/224"
     }
   ],
   "year_by_year": {
@@ -743,7 +745,7 @@
       "label": "Council vote share error, May 2026 (points, lower is better)",
       "unit": "pts",
       "higher_is_better": false,
-      "note": "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes.",
+      "note": "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes. Each pollster's error is over its own councils, as YouGov describes them; the site's figure beside it is on the councils that description names.",
       "rows": [
         {
           "forecaster": "YouGov",
@@ -766,7 +768,7 @@
           "kind": "rival",
           "value": 3.5,
           "display": "3.5",
-          "coverage": "London boroughs and Birmingham, as stated by YouGov",
+          "coverage": "“all London boroughs, plus Birmingham”, in YouGov's words; YouGov gives no count",
           "source": "yougov_2026"
         },
         {
@@ -774,7 +776,7 @@
           "kind": "site_live",
           "value": 5.92,
           "display": "5.92",
-          "coverage": "the same 33 councils",
+          "coverage": "the 32 London boroughs and Birmingham, 33 councils",
           "source": "national_measures"
         },
         {
@@ -782,7 +784,7 @@
           "kind": "rival",
           "value": 4.5,
           "display": "4.5",
-          "coverage": "every council contested, as stated by YouGov",
+          "coverage": "“every council being contested”, in YouGov's words; YouGov gives no count",
           "source": "yougov_2026"
         },
         {
@@ -887,82 +889,202 @@
     },
     {
       "id": "byelections",
-      "label": "Council by-elections",
+      "label": "Council by-elections, leading party called",
       "unit": "%",
       "higher_is_better": true,
-      "rows": []
+      "note": "No forecaster was found publishing a council by-election hit rate for 2025 or 2026. The only published tally found is eight years old, on different contests, and is the column's own count. The site's figure is its live record from the scoreboard.",
+      "rows": [
+        {
+          "forecaster": "PoliticsHome By-election Breakdown",
+          "kind": "rival",
+          "value": 79.2,
+          "display": "80 of 101 (79.2%)",
+          "coverage": "its own calls, late 2017 to 19 April 2018",
+          "source": "politicshome_2018"
+        },
+        {
+          "forecaster": "UK Elections, published",
+          "kind": "site_live",
+          "from_ledger": "live",
+          "ledger_forecaster": "uk-elections",
+          "value": null,
+          "display": null,
+          "coverage": "live entries captured before polls opened, read from the scoreboard when the page is built",
+          "source": "scoreboard"
+        }
+      ]
     },
     {
       "id": "general-elections",
-      "label": "General elections",
+      "label": "General election 2024, seats where the winner was called",
       "unit": "%",
       "higher_is_better": true,
-      "rows": []
+      "note": "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only the 13 organisations whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk are shown. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test run in 2026 on polls taken from mid April to 1 May 2024, before the campaign, with an engine designed after the result, so it is not a forecast and is weaker evidence.",
+      "rows": [
+        {
+          "forecaster": "YouGov",
+          "kind": "rival",
+          "value": 90.8,
+          "display": "573 seats (90.8%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "electionmaps",
+          "kind": "rival",
+          "value": 90.2,
+          "display": "569 seats (90.2%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "The Economist",
+          "kind": "rival",
+          "value": 88,
+          "display": "555 seats (88.0%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Britain Predicts (New Statesman)",
+          "kind": "rival",
+          "value": 87.3,
+          "display": "551 seats (87.3%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Focaldata",
+          "kind": "rival",
+          "value": 87.3,
+          "display": "551 seats (87.3%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "More in Common",
+          "kind": "rival",
+          "value": 86.8,
+          "display": "548 seats (86.8%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "JL Partners",
+          "kind": "rival",
+          "value": 85.6,
+          "display": "540 seats (85.6%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Financial Times",
+          "kind": "rival",
+          "value": 85.3,
+          "display": "538 seats (85.3%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Ipsos (18 June MRP, mid campaign)",
+          "kind": "rival",
+          "value": 85.3,
+          "display": "538 seats (85.3%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Survation",
+          "kind": "rival",
+          "value": 84.2,
+          "display": "531 seats (84.2%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Electoral Calculus MRP",
+          "kind": "rival",
+          "value": 80.5,
+          "display": "508 seats (80.5%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "Savanta (mid campaign)",
+          "kind": "rival",
+          "value": 78.8,
+          "display": "497 seats (78.8%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "We Think",
+          "kind": "rival",
+          "value": 78.8,
+          "display": "497 seats (78.8%)",
+          "coverage": "Great Britain seats, forecast before polling day",
+          "source": "apogee_2024"
+        },
+        {
+          "forecaster": "UK Elections seat model, back-test",
+          "kind": "site_backtest",
+          "value": 77.9,
+          "display": "491 of 630 (77.9%)",
+          "coverage": "630 Great Britain seats (less the Speaker's and Montgomeryshire and Glyndwr), on pre-campaign polls",
+          "source": "competitors"
+        }
+      ]
     }
   ],
   "research_figures": {
     "averaged_may26": {
       "value": 1809,
       "pr": 222,
-      "branch": "claude/research-fit-averaging-ab8ef6",
-      "commit": "1e40bbe",
       "file": "research/ward-model-2026-11/results/averaging_summary.json",
       "path": "scores.corrected.scheduled_2026.arms.a2.leader_correct",
-      "url": "https://github.com/tompickup23/ukelections/pull/222"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/averaging_summary.json"
     },
     "averaged_by": {
       "value": 807,
       "pr": 222,
-      "branch": "claude/research-fit-averaging-ab8ef6",
-      "commit": "1e40bbe",
       "file": "research/ward-model-2026-11/results/averaging_summary.json",
       "path": "scores.corrected.byelections_all.arms.a2.leader_correct",
-      "url": "https://github.com/tompickup23/ukelections/pull/222"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/averaging_summary.json"
     },
     "averaged_six": {
       "value": 9139,
       "pr": 222,
-      "branch": "claude/research-fit-averaging-ab8ef6",
-      "commit": "1e40bbe",
       "file": "research/ward-model-2026-11/results/averaging_summary.json",
       "path": "scores.corrected.scheduled_pooled_six.arms.a2.leader_correct",
-      "url": "https://github.com/tompickup23/ukelections/pull/222"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/averaging_summary.json"
     },
     "byarm_by": {
       "value": 838,
       "pr": 224,
-      "branch": "claude/research-byelection-arm-66d26e",
-      "commit": "38af1b9",
       "file": "research/ward-model-2026-11/results/byarm_summary.json",
       "path": "scores.byelections_all.arms.B1.leader_correct",
-      "url": "https://github.com/tompickup23/ukelections/pull/224"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/byarm_summary.json"
     },
     "byarm_by_err": {
       "value": 6.56,
       "pr": 224,
-      "branch": "claude/research-byelection-arm-66d26e",
-      "commit": "38af1b9",
       "file": "research/ward-model-2026-11/results/byarm_summary.json",
       "path": "scores.byelections_all.arms.B1.share_mae_pp_all_lanes",
-      "url": "https://github.com/tompickup23/ukelections/pull/224"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/byarm_summary.json"
     },
     "byarm_c2_by": {
       "value": 786,
       "pr": 224,
-      "branch": "claude/research-byelection-arm-66d26e",
-      "commit": "38af1b9",
       "file": "research/ward-model-2026-11/results/byarm_summary.json",
       "path": "scores.byelections_all.arms.C2.leader_correct",
-      "url": "https://github.com/tompickup23/ukelections/pull/224"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/byarm_summary.json"
     },
     "swingblend_six": {
       "value": 9169,
       "pr": 216,
-      "branch": "claude/research-swing-blend-0e4f46",
-      "commit": "fc20542",
       "file": "research/ward-model-2026-11/results/swingblend_summary.json",
       "path": "rules.m50.pooled_six.m50",
-      "url": "https://github.com/tompickup23/ukelections/pull/216"
+      "url": "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/results/swingblend_summary.json"
     }
   },
   "references": [
@@ -973,7 +1095,7 @@
     },
     {
       "source": "week_in_polls_2026",
-      "text": "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).",
+      "text": "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 27 November 2026).",
       "sort": "Week in Polls 2026"
     },
     {
@@ -990,6 +1112,26 @@
       "source": "ukelections_ge",
       "text": "UK Elections (2026c) General election 2024 back-test from the 2019 result. Repository file data/backtests/ge-2024.json. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).",
       "sort": "UK Elections 2026c"
+    },
+    {
+      "source": "apogee_2024",
+      "text": "apogee (n.d.) Evaluating Predictions for the General Election: 2024 Leaderboard, 'Correct seat calls'. Available at: https://inglesp.github.io/apogee/leaderboard/ (Accessed 28 November 2026).",
+      "sort": "apogee n.d."
+    },
+    {
+      "source": "politicshome_2018",
+      "text": "PoliticsHome (2018) By-election Breakdown 19/04/2018. Available at: https://www.politicshome.com/members/article/new-byelection-breakdown-19042018 (Accessed 28 November 2026).",
+      "sort": "PoliticsHome 2018"
+    },
+    {
+      "source": "rosenbaum_2024",
+      "text": "rosenbaum.org.uk (2024) 'Election prediction models: how they fared', 6 July. Available at: https://rosenbaum.org.uk/election-prediction-models-how-they-fared/ (Accessed 28 November 2026).",
+      "sort": "rosenbaum.org.uk 2024"
+    },
+    {
+      "source": "ukelections_competitors",
+      "text": "UK Elections (2026d) How other UK forecasters have done, and where UK Elections stands. Repository file research/competitors-2026-11/COMPETITORS.md. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).",
+      "sort": "UK Elections 2026d"
     },
     {
       "source": "yougov_2026",

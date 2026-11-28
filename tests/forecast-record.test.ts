@@ -78,20 +78,18 @@ describe("model-record.json", () => {
     for (const s of record.studies) {
       expect(["pass", "fail"]).toContain(s.verdict);
       expect(s.url).toMatch(/\/pull\/\d+$/);
-      if (s.merged) expect(existsSync(s.source_file), s.source_file).toBe(true);
-      else expect(s.commit, s.id).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(existsSync(s.source_file), s.source_file).toBe(true);
+      expect(s.commit, s.id).toBeUndefined();
     }
     expect(record.studies.some((s: any) => s.verdict === "fail")).toBe(true);
   });
 
-  it("names a branch, commit, file and field for every unmerged research figure", () => {
+  it("reads every research figure back from its results file on main", () => {
     for (const [key, r] of Object.entries(record.research_figures) as [string, any][]) {
-      for (const field of ["branch", "commit", "file", "path", "pr", "url"]) expect(r[field], `${key} ${field}`).toBeTruthy();
-      if (hasCommit(r.commit)) {
-        const text = execFileSync("git", ["show", `${r.commit}:${r.file}`]).toString("utf8");
-        const value = r.path.split(".").reduce((o: any, k: string) => o?.[k], JSON.parse(text));
-        expect(value, key).toBe(r.value);
-      }
+      for (const field of ["file", "path", "pr", "url"]) expect(r[field], `${key} ${field}`).toBeTruthy();
+      expect(r.commit, key).toBeUndefined();
+      const value = r.path.split(".").reduce((o: any, k: string) => o?.[k], JSON.parse(readFileSync(r.file, "utf8")));
+      expect(value, key).toBe(r.value);
     }
   });
 
@@ -104,7 +102,7 @@ describe("model-record.json", () => {
     expect(wards.backtest.called).toBe(rebuild.sets.scheduled_2026.arms.c2.leader_correct);
     const ge = record.tests.find((t: any) => t.id === "westminster");
     expect(ge.live.called).toBeNull();
-    expect([ge.backtest.called, ge.backtest.of]).toEqual([503, 649]);
+    expect([ge.backtest.called, ge.backtest.of]).toEqual([505, 649]);
   });
 });
 
@@ -172,13 +170,52 @@ describe("the page with no rival rows", () => {
     expect(cite(empty, "yougov_2026").text).toBe("YouGov (2026)");
   });
 
-  it("keeps the by-election and general election placeholders empty until a source is recorded", () => {
+  it("renders the by-election and general election charts once rows are recorded", () => {
     const ids = rivalCharts(record).map((c) => c.m.id);
     for (const id of ["byelections", "general-elections"]) {
       const m = record.rivals.find((x: any) => x.id === id);
       expect(m).toBeTruthy();
       expect(ids.includes(id)).toBe(m.rows.length > 0);
     }
+  });
+});
+
+describe("rival rows from the competitor research", () => {
+  it("puts the site's general election figure on Great Britain, as a back-test, below the leaderboard", () => {
+    const ge = record.rivals.find((m: any) => m.id === "general-elections");
+    const site = ge.rows.filter((r: any) => r.kind !== "rival");
+    expect(site).toHaveLength(1);
+    expect(site[0].kind).toBe("site_backtest");
+    expect(site[0].display).toBe("491 of 630 (77.9%)");
+    expect(ge.note).toMatch(/back-test/);
+    expect(ge.note).toMatch(/before the campaign/);
+    const rivals = ge.rows.filter((r: any) => r.kind === "rival");
+    expect(rivals).toHaveLength(13);
+    for (const r of rivals) expect(r.value).toBeGreaterThan(site[0].value);
+    // No individual forecaster is named.
+    expect(rivals.map((r: any) => r.forecaster)).not.toContain("Sam Freedman");
+  });
+
+  it("labels More in Common and JL Partners coverage in YouGov's words, with no invented count", () => {
+    const cv = record.rivals.find((m: any) => m.id === "council-vote-share");
+    const mic = cv.rows.find((r: any) => r.forecaster === "More in Common");
+    const jlp = cv.rows.find((r: any) => r.forecaster === "JL Partners");
+    expect(mic.coverage).toContain("all London boroughs, plus Birmingham");
+    expect(jlp.coverage).toContain("every council being contested");
+    expect(`${mic.coverage} ${jlp.coverage}`).not.toMatch(/\b(33|136)\b/);
+  });
+
+  it("fills the site's by-election rival row from the live ledger only", () => {
+    const by = record.rivals.find((m: any) => m.id === "byelections");
+    const board = {
+      live: [{ forecaster: "uk-elections", score: { called: 3, contests: 4 } }],
+      retrospective: [{ forecaster: "uk-elections", score: { called: 9, contests: 10 } }],
+    };
+    const rows = rivalCharts({ ...record, rivals: [by] }, board)[0].rows;
+    const site = rows.find((r) => r.kind === "live");
+    expect(site?.display).toBe("3 of 4 (75.0%)");
+    const none = rivalCharts({ ...record, rivals: [by] }, { live: [] })[0].rows.find((r) => r.kind === "live");
+    expect(none?.value).toBeNull();
   });
 });
 

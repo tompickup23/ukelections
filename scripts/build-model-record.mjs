@@ -8,13 +8,12 @@
  *   backtest   a model scored after the fact on contests it could not see
  *   rival      another forecaster's own published figure, on its own wards
  *
- * Where a figure exists on main, it is read from the repo's own results file
- * here, so it cannot drift. Figures that exist only on unmerged research
- * branches are hand entered in RESEARCH below, each naming its pull request,
- * branch, commit, file and JSON path. When that commit is present locally the
- * script reads the figure back and fails on any disagreement; when it is not
- * (a shallow CI clone) it says so and carries on. Every number written into a
- * study's result text must also appear in that study's results file.
+ * Every figure is read from, or checked against, a file on main, so it cannot
+ * drift. Research figures with no other reader are listed in RESEARCH below,
+ * each naming its pull request, file and JSON path, and the script fails if
+ * the file disagrees. Every number written into a study's result text, and
+ * every number in a rival row taken from the competitor research, must also
+ * appear in its source file.
  *
  * The council by-election live record is not written here: the page reads it
  * from the scoreboard ledger at build time, so it moves as results land.
@@ -24,7 +23,6 @@
  *   node scripts/build-model-record.mjs          # write
  *   node scripts/build-model-record.mjs --check  # fail if the file is stale
  */
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,14 +44,6 @@ export function expectEqual(label, actual, expected) {
   if (actual !== expected) fail(`${label}: source says ${JSON.stringify(actual)}, record holds ${JSON.stringify(expected)}`);
 }
 
-/** Read a file at a commit, or null when the commit is not in this clone. */
-function gitShow(commit, path) {
-  try {
-    return execFileSync("git", ["show", `${commit}:${path}`], { cwd: REPO, stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-  } catch {
-    return null;
-  }
-}
 
 /* ------------------------------------------------------------------ sources */
 
@@ -164,38 +154,66 @@ const SOURCES = {
     publisher: "The Week in Polls",
     title: "How did the local election predictions do? A first look",
     location: "theweekinpolls.substack.com",
-    detail: "edition 212, ranking by root mean square error of seat predictions; organisations only shown here",
+    detail: "edition 212, ranking by root mean square error of seat predictions; organisations only shown here; figures as recorded on 27 November 2026, not re-read",
     date: "10 May 2026",
     url: "https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions",
+    accessed: "27 November 2026",
+  },
+  competitors: {
+    publisher: "UK Elections",
+    title: "How other UK forecasters have done, and where UK Elections stands",
+    location: "research/competitors-2026-11/COMPETITORS.md",
+    detail: "section 3, '2024: seats called correctly' and 'What the site's 77.5% is'",
+    date: "28 November 2026",
+    pr: 225,
+  },
+  apogee_2024: {
+    publisher: "apogee",
+    title: "Evaluating Predictions for the General Election: 2024 Leaderboard",
+    location: "inglesp.github.io/apogee",
+    detail: "'Correct seat calls'; a predicted tie counts as wrong; Great Britain seats",
+    date: "undated",
+    url: "https://inglesp.github.io/apogee/leaderboard/",
+    accessed: "28 November 2026",
+  },
+  rosenbaum_2024: {
+    publisher: "rosenbaum.org.uk",
+    title: "Election prediction models: how they fared",
+    location: "rosenbaum.org.uk",
+    detail: "wrong winners for 13 models; each reconciles with the leaderboard as 631 seats less the number wrong",
+    date: "6 July 2024",
+    url: "https://rosenbaum.org.uk/election-prediction-models-how-they-fared/",
+    accessed: "28 November 2026",
+  },
+  politicshome_2018: {
+    publisher: "PoliticsHome",
+    title: "By-election Breakdown 19/04/2018",
+    location: "politicshome.com",
+    detail: "the column's own running tally of its calls",
+    date: "19 April 2018",
+    url: "https://www.politicshome.com/members/article/new-byelection-breakdown-19042018",
     accessed: "28 November 2026",
   },
 };
 
 /* ---------------------------------------------------- research branch block */
 
-// Figures that exist only on unmerged research branches. Each is read back
-// from its commit when the commit is in this clone.
+// Research figures with no reader of their own on the site. Each is read back
+// from its results file on main, and the build fails on any disagreement.
 const RESEARCH = {
-  averaged_may26: { value: 1809, pr: 222, branch: "claude/research-fit-averaging-ab8ef6", commit: "1e40bbe", file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.scheduled_2026.arms.a2.leader_correct" },
-  averaged_by: { value: 807, pr: 222, branch: "claude/research-fit-averaging-ab8ef6", commit: "1e40bbe", file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.byelections_all.arms.a2.leader_correct" },
-  averaged_six: { value: 9139, pr: 222, branch: "claude/research-fit-averaging-ab8ef6", commit: "1e40bbe", file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.scheduled_pooled_six.arms.a2.leader_correct" },
-  byarm_by: { value: 838, pr: 224, branch: "claude/research-byelection-arm-66d26e", commit: "38af1b9", file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.B1.leader_correct" },
-  byarm_by_err: { value: 6.56, pr: 224, branch: "claude/research-byelection-arm-66d26e", commit: "38af1b9", file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.B1.share_mae_pp_all_lanes" },
-  byarm_c2_by: { value: 786, pr: 224, branch: "claude/research-byelection-arm-66d26e", commit: "38af1b9", file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.C2.leader_correct" },
-  swingblend_six: { value: 9169, pr: 216, branch: "claude/research-swing-blend-0e4f46", commit: "fc20542", file: `${RW}/results/swingblend_summary.json`, path: "rules.m50.pooled_six.m50" },
+  averaged_may26: { value: 1809, pr: 222, file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.scheduled_2026.arms.a2.leader_correct" },
+  averaged_by: { value: 807, pr: 222, file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.byelections_all.arms.a2.leader_correct" },
+  averaged_six: { value: 9139, pr: 222, file: `${RW}/results/averaging_summary.json`, path: "scores.corrected.scheduled_pooled_six.arms.a2.leader_correct" },
+  byarm_by: { value: 838, pr: 224, file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.B1.leader_correct" },
+  byarm_by_err: { value: 6.56, pr: 224, file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.B1.share_mae_pp_all_lanes" },
+  byarm_c2_by: { value: 786, pr: 224, file: `${RW}/results/byarm_summary.json`, path: "scores.byelections_all.arms.C2.leader_correct" },
+  swingblend_six: { value: 9169, pr: 216, file: `${RW}/results/swingblend_summary.json`, path: "rules.m50.pooled_six.m50" },
 };
 
 function verifyResearch() {
-  const notes = [];
   for (const [key, r] of Object.entries(RESEARCH)) {
-    const text = gitShow(r.commit, r.file);
-    if (text == null) {
-      notes.push(`${key}: commit ${r.commit} not in this clone, not re-read`);
-      continue;
-    }
-    expectEqual(`${key} (${r.commit}:${r.file} ${r.path})`, get(JSON.parse(text), r.path), r.value);
+    expectEqual(`${key} (${r.file} ${r.path})`, get(readJson(r.file), r.path), r.value);
   }
-  return notes;
 }
 
 /* ------------------------------------------------------------------ studies */
@@ -215,18 +233,17 @@ const STUDIES = [
   { id: "seats", date: "2026-11-27", pr: 203, file: "SEATS_RESULTS.md", tried: "Five ways to turn ward forecasts into national seat totals", rule: "A method had to beat the simpler counts in most of six elections", verdict: "fail", result: "Under C2, no method is supported; every seat to the ward leader has the lowest mean, 98.9." },
   { id: "estate", date: "2026-11-27", pr: 205, file: "ESTATE_RESULTS.md", tried: "Local series from sister sites as explanations of the model's misses", rule: "A series had to line up with the misses in both stages and within region", verdict: "fail", result: "Five of 72 pairs lined up in both stages; one survived taking out region, and it is not a moving series." },
   { id: "oot-census-region", date: "2026-11-28", pr: 214, file: "OOT_CENSUS_REGION_RESULTS.md", tried: "A ward Census correction and a regional level, tested out of time", rule: "More leaders with lower share error on a later election than the one fitted", verdict: "fail", result: "Share error rose on both sets for both; neither is supported." },
-  { id: "swing-blend", date: "2026-11-28", pr: 216, branch: "claude/research-swing-blend-0e4f46", commit: "fc20542", file: "SWINGBLEND_RESULTS.md", tried: "Half the ward model, half the swing from last time (M50)", rule: "Six rules against C2, including by-elections and the five Mays without 2026", verdict: "pass", result: "Supported narrowly: 9,169 of 12,175 against 9,135, and 788 of 1,190 by-elections against 786; May 2026 went the wrong way." },
-  { id: "party-level", date: "2026-11-28", pr: 218, branch: "claude/research-party-level-95a29d", commit: "a19be73", file: "LEVEL_RESULTS.md", tried: "A per-party level correction (L1 and L2)", rule: "Eight rules against C2", verdict: "fail", result: "Every gain was at May 2026; over the five Mays without it, 7,366 and 7,361 against 7,371." },
-  { id: "reform-spread", date: "2026-11-28", pr: 220, branch: "claude/research-reform-spread-1f459d", commit: "7e12700", file: "SPREAD_RESULTS.md", tried: "Ward signals for where Reform UK is strong (S1 and S2)", rule: "Seven rules; the seventh, the point of the study, on Reform UK's first places", verdict: "fail", result: "S1 passed rules 1 to 6 (812 of 1,190 by-elections against 786) and failed rule 7." },
-  { id: "history", date: "2026-11-28", pr: 221, branch: "claude/research-history-2027-a8cb6c", commit: "2332743", file: "HISTORY_RESULTS.md", tried: "Extending the dataset with 2023 contests for the 2027 councils", rule: "Six rules against C2", verdict: "fail", result: "9,104 wards called against 9,135, with share error 6.15 against 6.08." },
-  { id: "averaging", date: "2026-11-28", pr: 222, branch: "claude/research-fit-averaging-ab8ef6", commit: "1e40bbe", file: "AVERAGING_RESULTS.md", tried: "Averaging several fits of C2 (A1 and A2)", rule: "Far steadier, and no less accurate by five rules", verdict: "fail", result: "Much steadier (81 changed leaders against 243), but all of A2's gain was May 2026: 1,809 against 1,764." },
-  { id: "entry", date: "2026-11-28", pr: 223, branch: "claude/research-entry-2027-6c211a", commit: "e1efe58", file: "ENTRY_RESULTS.md", tried: "2023 contests as previous results, and a Reform UK entry input (H and E)", rule: "Six general rules, and two for wards a party contests for the first time", verdict: "fail", result: "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025." },
-  { id: "byelection-arm", date: "2026-11-28", pr: 224, branch: "claude/research-byelection-arm-66d26e", commit: "38af1b9", file: "BYARM_RESULTS.md", tried: "A combined arm for by-elections (B1)", rule: "Three rules against the averaged model, including each half year", verdict: "fail", result: "838 of 1,190 against 807, share error 6.56 against 7.19, but 55 of 87 against 59 in 2026 H2, past the limit of 2." },
+  { id: "swing-blend", date: "2026-11-28", pr: 216, file: "SWINGBLEND_RESULTS.md", tried: "Half the ward model, half the swing from last time (M50)", rule: "Six rules against C2, including by-elections and the five Mays without 2026", verdict: "pass", result: "Supported narrowly: 9,169 of 12,175 against 9,135, and 788 of 1,190 by-elections against 786; May 2026 went the wrong way." },
+  { id: "party-level", date: "2026-11-28", pr: 218, file: "LEVEL_RESULTS.md", tried: "A per-party level correction (L1 and L2)", rule: "Eight rules against C2", verdict: "fail", result: "Every gain was at May 2026; over the five Mays without it, 7,366 and 7,361 against 7,371." },
+  { id: "reform-spread", date: "2026-11-28", pr: 220, file: "SPREAD_RESULTS.md", tried: "Ward signals for where Reform UK is strong (S1 and S2)", rule: "Seven rules; the seventh, the point of the study, on Reform UK's first places", verdict: "fail", result: "S1 passed rules 1 to 6 (812 of 1,190 by-elections against 786) and failed rule 7." },
+  { id: "history", date: "2026-11-28", pr: 221, file: "HISTORY_RESULTS.md", tried: "Extending the dataset with 2023 contests for the 2027 councils", rule: "Six rules against C2", verdict: "fail", result: "9,104 wards called against 9,135, with share error 6.15 against 6.08." },
+  { id: "averaging", date: "2026-11-28", pr: 222, file: "AVERAGING_RESULTS.md", tried: "Averaging several fits of C2 (A1 and A2)", rule: "Far steadier, and no less accurate by five rules", verdict: "fail", result: "Much steadier (81 changed leaders against 243), but all of A2's gain was May 2026: 1,809 against 1,764." },
+  { id: "entry", date: "2026-11-28", pr: 223, file: "ENTRY_RESULTS.md", tried: "2023 contests as previous results, and a Reform UK entry input (H and E)", rule: "Six general rules, and two for wards a party contests for the first time", verdict: "fail", result: "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025." },
+  { id: "byelection-arm", date: "2026-11-28", pr: 224, file: "BYARM_RESULTS.md", tried: "A combined arm for by-elections (B1)", rule: "Three rules against the averaged model, including each half year", verdict: "fail", result: "838 of 1,190 against 807, share error 6.56 against 7.19, but 55 of 87 against 59 in 2026 H2, past the limit of 2." },
 ];
 
 function studyText(s) {
-  if (!s.commit) return readText(`${RW}/${s.file}`);
-  return gitShow(s.commit, `${RW}/${s.file}`);
+  return readText(`${RW}/${s.file}`);
 }
 
 /** The numbers in `result` that are missing from `text`. */
@@ -238,18 +255,51 @@ export function missingNumbers(result, text) {
 
 /** Every number in the result text must appear in the results file. */
 function verifyStudies() {
-  const notes = [];
   for (const s of STUDIES) {
     const text = studyText(s);
-    if (text == null) {
-      notes.push(`study ${s.id}: commit ${s.commit} not in this clone, numbers not re-read`);
-      continue;
-    }
     for (const n of missingNumbers(s.result, text)) {
-      fail(`study ${s.id}: "${n}" is not in ${s.file}${s.commit ? ` at ${s.commit}` : ""}`);
+      fail(`study ${s.id}: "${n}" is not in ${s.file}`);
     }
   }
-  return notes;
+}
+
+/* ------------------------------------------------- general election rivals */
+
+// Seats called correctly at the 2024 general election, from the apogee
+// leaderboard, for the 13 organisations whose counts also reconcile with the
+// wrong winner tally on rosenbaum.org.uk (6 July 2024). Recorded in
+// research/competitors-2026-11/COMPETITORS.md, section 3; every count and rate
+// is checked against that file below.
+const GE_LEADERBOARD = [
+  ["YouGov", 573, 90.8],
+  ["electionmaps", 569, 90.2],
+  ["The Economist", 555, 88.0],
+  ["Britain Predicts (New Statesman)", 551, 87.3],
+  ["Focaldata", 551, 87.3],
+  ["More in Common", 548, 86.8],
+  ["JL Partners", 540, 85.6],
+  ["Financial Times", 538, 85.3],
+  ["Ipsos (18 June MRP, mid campaign)", 538, 85.3],
+  ["Survation", 531, 84.2],
+  ["Electoral Calculus MRP", 508, 80.5],
+  ["Savanta (mid campaign)", 497, 78.8],
+  ["We Think", 497, 78.8],
+];
+// The site's 2024 back-test on Great Britain alone, with the two seats PR 227
+// corrected, from the same file.
+const GE_GB = { called: 491, of: 630 };
+const COMPETITORS_FILE = "research/competitors-2026-11/COMPETITORS.md";
+
+function verifyGeRivals() {
+  const text = readText(COMPETITORS_FILE);
+  for (const [name, called, rate] of GE_LEADERBOARD) {
+    const row = `| ${name} | ${called} (${rate.toFixed(1)}%) |`;
+    if (!text.includes(row)) fail(`GE leaderboard row not in ${COMPETITORS_FILE}: ${row}`);
+    if (!new RegExp(`\\| ${name.replace(/[()]/g, "\\$&")} \\| ${called} \\([0-9.]+%\\) \\| [^|]*\\| \\[15\\], \\[16\\] \\|`).test(text)) fail(`${name}: not cited to both the leaderboard and rosenbaum.org.uk in ${COMPETITORS_FILE}`);
+  }
+  const gb = `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`;
+  if (!text.includes(`it is ${gb}`)) fail(`GE Great Britain back-test "${gb}" not in ${COMPETITORS_FILE}`);
+  if (!text.includes("80 of 101")) fail(`PoliticsHome tally not in ${COMPETITORS_FILE}`);
 }
 
 /* ---------------------------------------------------------------- the build */
@@ -301,8 +351,9 @@ export function build() {
 
   const seatC2 = seatsSummary.arms.c2.scores.M0["2026"].rmse_five;
 
-  const research = verifyResearch();
-  const studyNotes = verifyStudies();
+  verifyResearch();
+  verifyStudies();
+  verifyGeRivals();
 
   const byWmr = wmr.byelections_after_7_may_2026.results.all_scorable;
 
@@ -446,13 +497,13 @@ export function build() {
       label: "Council vote share error, May 2026 (points, lower is better)",
       unit: "pts",
       higher_is_better: false,
-      note: "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes.",
+      note: "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes. Each pollster's error is over its own councils, as YouGov describes them; the site's figure beside it is on the councils that description names.",
       rows: [
         { forecaster: "YouGov", kind: "rival", value: 3.0, display: "3.0", coverage: "45 councils: 32 London boroughs and 13 in the West Midlands", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_west_midlands.mae_pts, display: cv.london_and_west_midlands.mae_pts.toFixed(2), coverage: `the same ${cv.london_and_west_midlands.councils} councils`, source: "national_measures" },
-        { forecaster: "More in Common", kind: "rival", value: 3.5, display: "3.5", coverage: "London boroughs and Birmingham, as stated by YouGov", source: "yougov_2026" },
-        { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_birmingham.mae_pts, display: cv.london_and_birmingham.mae_pts.toFixed(2), coverage: `the same ${cv.london_and_birmingham.councils} councils`, source: "national_measures" },
-        { forecaster: "JL Partners", kind: "rival", value: 4.5, display: "4.5", coverage: "every council contested, as stated by YouGov", source: "yougov_2026" },
+        { forecaster: "More in Common", kind: "rival", value: 3.5, display: "3.5", coverage: "\u201call London boroughs, plus Birmingham\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
+        { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_birmingham.mae_pts, display: cv.london_and_birmingham.mae_pts.toFixed(2), coverage: `the 32 London boroughs and Birmingham, ${cv.london_and_birmingham.councils} councils`, source: "national_measures" },
+        { forecaster: "JL Partners", kind: "rival", value: 4.5, display: "4.5", coverage: "\u201cevery council being contested\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.all_councils.mae_pts, display: cv.all_councils.mae_pts.toFixed(2), coverage: `all ${cv.all_councils.councils} councils with results`, source: "national_measures" },
       ],
       blank: "The research model's council share errors are left out. They were computed once, on 27 November 2026, by a script that is not in the repository.",
@@ -478,20 +529,44 @@ export function build() {
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: seatC2, display: seatC2.toFixed(1), coverage: `${(seatsCoverage ?? 4266).toLocaleString("en-GB")} seats in the research dataset, before the input correction of 28 November`, source: "seats" },
       ],
     },
-    { id: "byelections", label: "Council by-elections", unit: "%", higher_is_better: true, rows: [] },
-    { id: "general-elections", label: "General elections", unit: "%", higher_is_better: true, rows: [] },
+    {
+      id: "byelections",
+      label: "Council by-elections, leading party called",
+      unit: "%",
+      higher_is_better: true,
+      note: "No forecaster was found publishing a council by-election hit rate for 2025 or 2026. The only published tally found is eight years old, on different contests, and is the column's own count. The site's figure is its live record from the scoreboard.",
+      rows: [
+        { forecaster: "PoliticsHome By-election Breakdown", kind: "rival", value: pct(80, 101), display: "80 of 101 (79.2%)", coverage: "its own calls, late 2017 to 19 April 2018", source: "politicshome_2018" },
+        { forecaster: "UK Elections, published", kind: "site_live", from_ledger: "live", ledger_forecaster: "uk-elections", value: null, display: null, coverage: "live entries captured before polls opened, read from the scoreboard when the page is built", source: "scoreboard" },
+      ],
+    },
+    {
+      id: "general-elections",
+      label: "General election 2024, seats where the winner was called",
+      unit: "%",
+      higher_is_better: true,
+      note: "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only the 13 organisations whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk are shown. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test run in 2026 on polls taken from mid April to 1 May 2024, before the campaign, with an engine designed after the result, so it is not a forecast and is weaker evidence.",
+      rows: [
+        ...GE_LEADERBOARD.map(([forecaster, called, rate]) => ({ forecaster, kind: "rival", value: rate, display: `${called} seats (${rate.toFixed(1)}%)`, coverage: "Great Britain seats, forecast before polling day", source: "apogee_2024" })),
+        { forecaster: "UK Elections seat model, back-test", kind: "site_backtest", value: pct(GE_GB.called, GE_GB.of), display: `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`, coverage: "630 Great Britain seats (less the Speaker's and Montgomeryshire and Glyndwr), on pre-campaign polls", source: "competitors" },
+      ],
+    },
   ];
 
   const research_figures = Object.fromEntries(
-    Object.entries(RESEARCH).map(([k, r]) => [k, { value: r.value, pr: r.pr, branch: r.branch, commit: r.commit, file: r.file, path: r.path, url: `${GH}/pull/${r.pr}` }]),
+    Object.entries(RESEARCH).map(([k, r]) => [k, { value: r.value, pr: r.pr, file: r.file, path: r.path, url: `${GH}/blob/main/${r.file}` }]),
   );
 
   const references = [
     { source: "pollcheck_postmortem", text: "PollCheck (2026) Post-mortem: 2026 English local elections. Available at: https://www.pollcheck.co.uk/locals-2026-post-mortem (Accessed 27 November 2026).", sort: "PollCheck 2026" },
-    { source: "week_in_polls_2026", text: "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 28 November 2026).", sort: "Week in Polls 2026" },
+    { source: "week_in_polls_2026", text: "The Week in Polls (2026) 'How did the local election predictions do? A first look', edition 212, 10 May. Available at: https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions (Accessed 27 November 2026).", sort: "Week in Polls 2026" },
     { source: "ukelections_scorecards", text: "UK Elections (2026a) May 2026 local elections: like-for-like scorecard and published forecast on other forecasters' measures. Repository files data/transparency/may-2026-like-for-like.json and may-2026-national-measures.json. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026a" },
     { source: "ukelections_research", text: "UK Elections (2026b) Ward model research, November 2026: results files. Repository folder research/ward-model-2026-11. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026b" },
     { source: "ukelections_ge", text: "UK Elections (2026c) General election 2024 back-test from the 2019 result. Repository file data/backtests/ge-2024.json. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026c" },
+    { source: "apogee_2024", text: "apogee (n.d.) Evaluating Predictions for the General Election: 2024 Leaderboard, 'Correct seat calls'. Available at: https://inglesp.github.io/apogee/leaderboard/ (Accessed 28 November 2026).", sort: "apogee n.d." },
+    { source: "politicshome_2018", text: "PoliticsHome (2018) By-election Breakdown 19/04/2018. Available at: https://www.politicshome.com/members/article/new-byelection-breakdown-19042018 (Accessed 28 November 2026).", sort: "PoliticsHome 2018" },
+    { source: "rosenbaum_2024", text: "rosenbaum.org.uk (2024) 'Election prediction models: how they fared', 6 July. Available at: https://rosenbaum.org.uk/election-prediction-models-how-they-fared/ (Accessed 28 November 2026).", sort: "rosenbaum.org.uk 2024" },
+    { source: "ukelections_competitors", text: "UK Elections (2026d) How other UK forecasters have done, and where UK Elections stands. Repository file research/competitors-2026-11/COMPETITORS.md. Available at: https://github.com/tompickup23/ukelections (Accessed 28 November 2026).", sort: "UK Elections 2026d" },
     { source: "yougov_2026", text: "YouGov (2026) How YouGov accurately called the 2026 local elections, 29 May. Available at: https://yougov.com/en-gb/articles/54868-how-yougov-accurately-called-the-2026-local-elections (Accessed 28 November 2026).", sort: "YouGov 2026" },
   ];
 
@@ -503,7 +578,7 @@ export function build() {
     kinds: {
       live: "Published before the count and scored afterwards.",
       backtest: "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",
-      rival: "Another forecaster's own published figure, on its own wards or councils. Not like for like unless the row is marked comparable.",
+      rival: "Another forecaster's figure, as it published it or as a named independent source counted it, on its own wards, councils or seats. Not like for like unless the row is marked comparable.",
     },
     sources: SOURCES,
     tests,
@@ -513,23 +588,16 @@ export function build() {
       ...st,
       source_file: `${RW}/${st.file}`,
       url: `${GH}/pull/${st.pr}`,
-      merged: !st.commit,
     })),
     year_by_year: yearByYear,
     rivals,
     research_figures,
     references,
-    checks: { research_not_reread: research, studies_not_reread: studyNotes },
   };
 }
 
 function main() {
   const record = build();
-  // Notes about commits absent from a shallow clone are reported, not stored,
-  // so the file does not depend on how deep the clone is.
-  const notes = [...record.checks.research_not_reread, ...record.checks.studies_not_reread];
-  delete record.checks;
-  for (const n of notes) console.warn(`note: ${n}`);
   const out = `${JSON.stringify(record, null, 2)}\n`;
   const path = join(REPO, OUT);
   if (process.argv.includes("--check")) {

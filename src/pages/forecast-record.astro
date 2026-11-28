@@ -55,7 +55,7 @@ const yearRows: RecordRow[] = yby.years.map((y: any) => ({
 }));
 
 // 5. Rivals: one chart per measure with rows; empty measures do not render.
-const rivalChartList = rivalCharts(record);
+const rivalChartList = rivalCharts(record, board);
 
 // 6. Live now, from the ledger.
 const liveBlocks = board.live as any[];
@@ -181,6 +181,8 @@ const structuredData = [
       {studies.map((s) => <span class={`tally-dot tally-dot--${s.verdict}`} title={s.tried}></span>)}
     </div>
     <p class="caption">One square per study, in date order: filled for a pass, outlined for a fail.</p>
+    <details class="source-drawer">
+    <summary>Each study: what was tried, the rule set first, and the result</summary>
     <div class="table-scroll" role="region" aria-label="Research studies and their rules" tabindex="0">
       <table class="seat-table study-table">
         <thead>
@@ -190,7 +192,7 @@ const structuredData = [
           {studies.map((s) => (
             <tr>
               <td>{longDate(s.date)}</td>
-              <td class="row-label">{s.tried}<span class="cell-note"><a href={s.url}>PR {s.pr}</a>{s.merged ? "" : ", not yet merged"} · <a href={s.merged ? `${GH}/blob/main/${s.source_file}` : `${GH}/blob/${s.commit}/${s.source_file}`}>results</a></span></td>
+              <td class="row-label">{s.tried}<span class="cell-note"><a href={s.url}>PR {s.pr}</a> · <a href={`${GH}/blob/main/${s.source_file}`}>results</a></span></td>
               <td>{s.rule}</td>
               <td><span class={`verdict verdict--${s.verdict}`}>{s.verdict === "pass" ? "Passed" : "Failed"}</span></td>
               <td>{s.result}</td>
@@ -199,6 +201,7 @@ const structuredData = [
         </tbody>
       </table>
     </div>
+    </details>
   </section>
 
   <section class="section" aria-labelledby="years">
@@ -213,8 +216,8 @@ const structuredData = [
   <section class="section" aria-labelledby="rivals">
     <h2 id="rivals">Beside other forecasters</h2>
     <p class="rival-warning">
-      Each figure here is that forecaster's own, on its own wards or councils, so these are not like for like unless a row says
-      it is comparable. The site's live figure and its research back-test are shown as separate marks.
+      Each figure here is that forecaster's own, or a named independent count of its forecast, on its own wards, councils or
+      seats, so these are not like for like unless a row says it is comparable. The site's live figure and its research back-test are shown as separate marks.
     </p>
     {rivalChartList.map(({ m, rows }) => (
       <div class="rival-chart">
@@ -225,8 +228,8 @@ const structuredData = [
       </div>
     ))}
     <p class="caption">
-      No council by-election or general election figures from other forecasters are held yet; those charts appear here when a
-      dated public source is recorded. PollCheck's figures are as recorded on 27 November 2026 and were not re-read.
+      Other forecasters appear here only with a dated public source. PollCheck's figures and The Week in Polls ranking are as
+      recorded on 27 November 2026 and were not re-read. Where the site trails, the chart shows it.
     </p>
   </section>
 
@@ -254,7 +257,7 @@ const structuredData = [
   <section class="section" aria-labelledby="method">
     <h2 id="method">How these figures are worked out</h2>
     <ul>
-      <li><strong>Live, back-test and own figure.</strong> {record.kinds.live} {record.kinds.backtest} {record.kinds.rival}</li>
+      <li><strong>Live, back-test and other forecasters.</strong> {record.kinds.live} {record.kinds.backtest} {record.kinds.rival}</li>
       <li><strong>Leading party called.</strong> Votes are pooled into six lanes: Reform UK, Labour, Conservative, Liberal Democrats, Green Party and Others. In wards electing more than one councillor every candidate's votes count. A forecast is right when the party it named first topped the poll. A ward or contest a forecast does not cover counts as a miss.</li>
       <li><strong>Council control.</strong> The party holding more than half of all seats after the election, from ward results plus the seats not up, with every seat in a ward given to the forecast leader.</li>
       <li><strong>Seat totals.</strong> Every seat in a ward goes to the forecast leader; the error is the root mean square, in seats, over Reform UK, Labour, Conservative, Liberal Democrats and Green Party.</li>
@@ -262,6 +265,8 @@ const structuredData = [
       <li><strong>Why the back-tests are weaker evidence.</strong> May 2025 and May 2026 shaped the ideas being tested and have been scored many times. The sealed test is the May 2027 elections.</li>
       <li><strong>No claim of "most accurate".</strong> Nothing on this page supports one, and the page makes none.</li>
     </ul>
+    <details class="source-drawer">
+    <summary>Every source on this page, and the references</summary>
     <h3>Every source on this page</h3>
     <ul class="source-list">
       {Object.entries(sources).map(([key, s]: [string, any]) => (
@@ -271,7 +276,7 @@ const structuredData = [
       ))}
       {Object.entries(record.research_figures).map(([key, r]: [string, any]) => (
         <li>
-          <strong>Research figure, not yet merged:</strong> {r.value.toLocaleString("en-GB")}, from {r.file}, field {r.path}, at commit {r.commit} on branch {r.branch} (<a href={r.url}>PR {r.pr}</a>).
+          <strong>Research figure:</strong> {r.value.toLocaleString("en-GB")}, from <a href={r.url}>{r.file}</a>, field {r.path} (<a href={`${GH}/pull/${r.pr}`}>PR {r.pr}</a>).
         </li>
       ))}
     </ul>
@@ -279,6 +284,7 @@ const structuredData = [
     <ul class="reference-list">
       {references.map((r: any) => <li>{r.text}</li>)}
     </ul>
+    </details>
     <p>
       The data: <a href={`${GH}/blob/main/data/transparency/model-record.json`}>model-record.json</a>, written by
       <code>scripts/build-model-record.mjs</code>. Related: <a href="/data-quality/">the accuracy record, with every forecast graded</a>,
@@ -428,6 +434,11 @@ const structuredData = [
   }
   .rival-chart {
     margin-top: var(--space-lg);
+  }
+  .source-drawer summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: var(--space-md);
   }
   .source-list,
   .reference-list {

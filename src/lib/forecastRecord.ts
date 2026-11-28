@@ -62,7 +62,7 @@ export function cite(record: any, key: string | null | undefined): { text: strin
   if (key.startsWith("research:")) {
     const r = record.research_figures?.[key.slice(9)];
     if (!r) return { text: key, href: null };
-    return { text: `${r.file} at ${r.commit}, PR ${r.pr} (not yet merged)`, href: r.url };
+    return { text: `${r.file}, PR ${r.pr}`, href: r.url };
   }
   const s = record.sources?.[key];
   if (!s) return { text: key, href: null };
@@ -93,18 +93,29 @@ export function stageCharts(record: any): { measure: any; rows: RecordRow[] }[] 
 
 const RIVAL_KIND: Record<string, RecordKind> = { rival: "rival", site_live: "live", site_backtest: "backtest" };
 
+/** A rival row that reads the site's live record from the ledger, filled at build time. */
+export function resolveRivalRow(r: any, board: any): any {
+  if (!r?.from_ledger) return r;
+  const block = (board?.[r.from_ledger] || []).find((b: any) => b.forecaster === r.ledger_forecaster);
+  if (!block || !block.score?.contests) return { ...r, value: null, display: null };
+  const { called, contests } = block.score;
+  return { ...r, value: (100 * called) / contests, display: countWithShare(called, contests) };
+}
+
 /** One chart per rival measure that has rows; a measure with none renders nothing. */
-export function rivalCharts(record: any): { m: any; rows: RecordRow[] }[] {
+export function rivalCharts(record: any, board: any = null): { m: any; rows: RecordRow[] }[] {
   return (record.rivals || [])
     .filter((m: any) => (m.rows || []).length > 0)
     .map((m: any) => ({
       m,
-      rows: m.rows.map((r: any): RecordRow => {
+      rows: m.rows.map((raw: any): RecordRow => {
+        const r = resolveRivalRow(raw, board);
         const c = cite(record, r.source);
         return {
           label: r.forecaster,
           value: r.value,
           display: r.display,
+          blank: "no scored entries yet",
           kind: RIVAL_KIND[r.kind] ?? "rival",
           note: `${r.coverage}${r.comparable_with_uke ? "; comparable with this site's figure" : ""}. Source: ${c.text}`,
         };
