@@ -56,6 +56,24 @@ function pcononicalShares(candidates) {
   return shares;
 }
 
+// The actual winner is the candidate with the most votes, not the largest
+// party bucket: pcononicalShares() folds every independent in a seat into one
+// "Independent" entry, and two or three independents together can outpoll the
+// candidate who actually won (Birmingham Hall Green and Moseley, Bradford West
+// in 2024). Shares stay bucketed; only the winner is taken per candidate.
+export function candidateWinner(candidates) {
+  let best = null;
+  for (const c of candidates || []) {
+    if ((c.votes || 0) > (best?.votes || 0)) best = c;
+  }
+  return best ? canonParty(best.party_name || best.party) : null;
+}
+
+/** The row's actual winner: the per-candidate winner where recorded, else the top share. */
+export function actualWinnerOf(row) {
+  return row.actual_winner || Object.entries(row.actual).sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 function nationalShares(year, results) {
   const acc = {};
   for (const r of results) {
@@ -101,7 +119,7 @@ function metrics(rows, parties) {
     }
     // Winner accuracy + Brier
     const predWinner = Object.entries(row.predicted).sort((a, b) => b[1] - a[1])[0]?.[0];
-    const actWinner = Object.entries(row.actual).sort((a, b) => b[1] - a[1])[0]?.[0];
+    const actWinner = actualWinnerOf(row);
     if (predWinner === actWinner) winnerCorrect += 1;
     // Brier: did we put high probability mass on the actual winner? Use
     // predicted share of the actual winner as our probability proxy.
@@ -213,6 +231,7 @@ export function runBacktest({ pcons, dcResults, baseYear, targetYear, mode, poll
       baseline_source: baselineSource,
       predicted,
       actual: actualShares,
+      actual_winner: candidateWinner(targetRecord.candidates),
       methodology_steps: result.methodology.length,
     });
   }
@@ -360,6 +379,7 @@ function main() {
       slug: r.slug, name: r.name, country: r.country, region: r.region,
       predicted: Object.fromEntries(Object.entries(r.predicted).map(([p, v]) => [p, Number(v.toFixed(4))])),
       actual: Object.fromEntries(Object.entries(r.actual).map(([p, v]) => [p, Number(v.toFixed(4))])),
+      actual_winner: r.actual_winner,
     })),
   };
   const outPath = `data/backtests/ge-${targetYear}.json`;
