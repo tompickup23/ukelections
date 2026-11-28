@@ -1,0 +1,824 @@
+{
+ "snapshot": {
+  "generated_at": "2026-11-28T23:02:33.461Z",
+  "generator": "scripts/describe-ge-local-strength-signal.mjs",
+  "signal": "data/features/ge-local-strength-signal-2024.json",
+  "arm": "STM, May 2024 polling average, notional 2019 baselines, Census demographics (run-ge-backtest.mjs stm_real_polling)",
+  "note": "Shares are 0 to 1. D = council share minus 2019 GE share; A = 2024 GE share minus 2019 GE share; E = 2024 GE share minus the current arm's forecast. Seats in England and Wales with the given coverage."
+ },
+ "seats_joined": 574,
+ "parties": {
+  "Liberal Democrats": {
+   "coverage_ge_0.5": {
+    "seats": 466,
+    "mean_council_share": 0.165,
+    "mean_ge2019_share": 0.12,
+    "mean_ge2024_share": 0.121,
+    "mean_forecast_share": 0.089,
+    "D_vs_A": {
+     "n": 466,
+     "mean_x": 0.045,
+     "mean_y": 0.001,
+     "r": 0.387,
+     "slope": 0.252
+    },
+    "D_vs_E": {
+     "n": 466,
+     "mean_x": 0.045,
+     "mean_y": 0.032,
+     "r": 0.353,
+     "slope": 0.282
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.165,
+     "mean_y": 0.121,
+     "r": 0.784,
+     "slope": 0.713
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.089,
+     "mean_y": 0.121,
+     "r": 0.865,
+     "slope": 1.501
+    }
+   },
+   "coverage_ge_0.5_stood_ge_0.9": {
+    "seats": 246,
+    "mean_council_share": 0.225,
+    "mean_ge2019_share": 0.151,
+    "mean_ge2024_share": 0.153,
+    "mean_forecast_share": 0.112,
+    "D_vs_A": {
+     "n": 246,
+     "mean_x": 0.074,
+     "mean_y": 0.002,
+     "r": 0.423,
+     "slope": 0.285
+    },
+    "D_vs_E": {
+     "n": 246,
+     "mean_x": 0.074,
+     "mean_y": 0.041,
+     "r": 0.319,
+     "slope": 0.261
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 246,
+     "mean_x": 0.225,
+     "mean_y": 0.153,
+     "r": 0.778,
+     "slope": 0.779
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 246,
+     "mean_x": 0.112,
+     "mean_y": 0.153,
+     "r": 0.86,
+     "slope": 1.467
+    }
+   },
+   "coverage_ge_0.9_stood_ge_0.9": {
+    "seats": 233,
+    "mean_council_share": 0.224,
+    "mean_ge2019_share": 0.153,
+    "mean_ge2024_share": 0.155,
+    "mean_forecast_share": 0.113,
+    "D_vs_A": {
+     "n": 233,
+     "mean_x": 0.071,
+     "mean_y": 0.002,
+     "r": 0.422,
+     "slope": 0.294
+    },
+    "D_vs_E": {
+     "n": 233,
+     "mean_x": 0.071,
+     "mean_y": 0.041,
+     "r": 0.317,
+     "slope": 0.268
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 233,
+     "mean_x": 0.224,
+     "mean_y": 0.155,
+     "r": 0.788,
+     "slope": 0.8
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 233,
+     "mean_x": 0.113,
+     "mean_y": 0.155,
+     "r": 0.862,
+     "slope": 1.464
+    }
+   },
+   "quintiles_of_D_coverage_ge_0_5": [
+    {
+     "quintile": 1,
+     "seats": 93,
+     "D_min": -0.169,
+     "D_max": -0.027,
+     "mean_D": -0.057,
+     "mean_A": -0.029,
+     "mean_E": 0.004
+    },
+    {
+     "quintile": 2,
+     "seats": 93,
+     "D_min": -0.027,
+     "D_max": 0.005,
+     "mean_D": -0.013,
+     "mean_A": -0.011,
+     "mean_E": 0.009
+    },
+    {
+     "quintile": 3,
+     "seats": 93,
+     "D_min": 0.005,
+     "D_max": 0.044,
+     "mean_D": 0.023,
+     "mean_A": -0.009,
+     "mean_E": 0.018
+    },
+    {
+     "quintile": 4,
+     "seats": 93,
+     "D_min": 0.044,
+     "D_max": 0.112,
+     "mean_D": 0.074,
+     "mean_A": 0.01,
+     "mean_E": 0.043
+    },
+    {
+     "quintile": 5,
+     "seats": 94,
+     "D_min": 0.112,
+     "D_max": 0.418,
+     "mean_D": 0.198,
+     "mean_A": 0.042,
+     "mean_E": 0.084
+    }
+   ]
+  },
+  "Green Party": {
+   "coverage_ge_0.5": {
+    "seats": 466,
+    "mean_council_share": 0.085,
+    "mean_ge2019_share": 0.03,
+    "mean_ge2024_share": 0.075,
+    "mean_forecast_share": 0.067,
+    "D_vs_A": {
+     "n": 466,
+     "mean_x": 0.055,
+     "mean_y": 0.045,
+     "r": 0.477,
+     "slope": 0.312
+    },
+    "D_vs_E": {
+     "n": 466,
+     "mean_x": 0.055,
+     "mean_y": 0.008,
+     "r": 0.452,
+     "slope": 0.353
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.085,
+     "mean_y": 0.075,
+     "r": 0.614,
+     "slope": 0.445
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.067,
+     "mean_y": 0.075,
+     "r": 0.373,
+     "slope": 0.607
+    }
+   },
+   "coverage_ge_0.5_stood_ge_0.9": {
+    "seats": 161,
+    "mean_council_share": 0.128,
+    "mean_ge2019_share": 0.034,
+    "mean_ge2024_share": 0.1,
+    "mean_forecast_share": 0.064,
+    "D_vs_A": {
+     "n": 161,
+     "mean_x": 0.094,
+     "mean_y": 0.066,
+     "r": 0.544,
+     "slope": 0.401
+    },
+    "D_vs_E": {
+     "n": 161,
+     "mean_x": 0.094,
+     "mean_y": 0.036,
+     "r": 0.496,
+     "slope": 0.421
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 161,
+     "mean_x": 0.128,
+     "mean_y": 0.1,
+     "r": 0.688,
+     "slope": 0.624
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 161,
+     "mean_x": 0.064,
+     "mean_y": 0.1,
+     "r": 0.574,
+     "slope": 0.85
+    }
+   },
+   "coverage_ge_0.9_stood_ge_0.9": {
+    "seats": 157,
+    "mean_council_share": 0.129,
+    "mean_ge2019_share": 0.034,
+    "mean_ge2024_share": 0.101,
+    "mean_forecast_share": 0.064,
+    "D_vs_A": {
+     "n": 157,
+     "mean_x": 0.095,
+     "mean_y": 0.067,
+     "r": 0.539,
+     "slope": 0.395
+    },
+    "D_vs_E": {
+     "n": 157,
+     "mean_x": 0.095,
+     "mean_y": 0.037,
+     "r": 0.489,
+     "slope": 0.412
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 157,
+     "mean_x": 0.129,
+     "mean_y": 0.101,
+     "r": 0.685,
+     "slope": 0.62
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 157,
+     "mean_x": 0.064,
+     "mean_y": 0.101,
+     "r": 0.58,
+     "slope": 0.853
+    }
+   },
+   "quintiles_of_D_coverage_ge_0_5": [
+    {
+     "quintile": 1,
+     "seats": 93,
+     "D_min": -0.189,
+     "D_max": 0.003,
+     "mean_D": -0.014,
+     "mean_A": 0.024,
+     "mean_E": -0.015
+    },
+    {
+     "quintile": 2,
+     "seats": 93,
+     "D_min": 0.003,
+     "D_max": 0.027,
+     "mean_D": 0.014,
+     "mean_A": 0.033,
+     "mean_E": -0.007
+    },
+    {
+     "quintile": 3,
+     "seats": 93,
+     "D_min": 0.027,
+     "D_max": 0.056,
+     "mean_D": 0.041,
+     "mean_A": 0.042,
+     "mean_E": 0.004
+    },
+    {
+     "quintile": 4,
+     "seats": 93,
+     "D_min": 0.056,
+     "D_max": 0.104,
+     "mean_D": 0.078,
+     "mean_A": 0.049,
+     "mean_E": 0.013
+    },
+    {
+     "quintile": 5,
+     "seats": 94,
+     "D_min": 0.105,
+     "D_max": 0.342,
+     "mean_D": 0.154,
+     "mean_A": 0.077,
+     "mean_E": 0.045
+    }
+   ]
+  },
+  "Labour": {
+   "coverage_ge_0.5": {
+    "seats": 466,
+    "mean_council_share": 0.362,
+    "mean_ge2019_share": 0.353,
+    "mean_ge2024_share": 0.356,
+    "mean_forecast_share": 0.451,
+    "D_vs_A": {
+     "n": 466,
+     "mean_x": 0.01,
+     "mean_y": 0.003,
+     "r": 0.4,
+     "slope": 0.396
+    },
+    "D_vs_E": {
+     "n": 466,
+     "mean_x": 0.01,
+     "mean_y": -0.096,
+     "r": 0.403,
+     "slope": 0.339
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.362,
+     "mean_y": 0.356,
+     "r": 0.821,
+     "slope": 0.599
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.451,
+     "mean_y": 0.356,
+     "r": 0.823,
+     "slope": 0.784
+    }
+   },
+   "coverage_ge_0.5_stood_ge_0.9": {
+    "seats": 377,
+    "mean_council_share": 0.418,
+    "mean_ge2019_share": 0.395,
+    "mean_ge2024_share": 0.391,
+    "mean_forecast_share": 0.485,
+    "D_vs_A": {
+     "n": 377,
+     "mean_x": 0.023,
+     "mean_y": -0.004,
+     "r": 0.479,
+     "slope": 0.493
+    },
+    "D_vs_E": {
+     "n": 377,
+     "mean_x": 0.023,
+     "mean_y": -0.094,
+     "r": 0.436,
+     "slope": 0.374
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 377,
+     "mean_x": 0.418,
+     "mean_y": 0.391,
+     "r": 0.764,
+     "slope": 0.568
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 377,
+     "mean_x": 0.485,
+     "mean_y": 0.391,
+     "r": 0.784,
+     "slope": 0.684
+    }
+   },
+   "coverage_ge_0.9_stood_ge_0.9": {
+    "seats": 359,
+    "mean_council_share": 0.42,
+    "mean_ge2019_share": 0.398,
+    "mean_ge2024_share": 0.391,
+    "mean_forecast_share": 0.488,
+    "D_vs_A": {
+     "n": 359,
+     "mean_x": 0.022,
+     "mean_y": -0.006,
+     "r": 0.485,
+     "slope": 0.504
+    },
+    "D_vs_E": {
+     "n": 359,
+     "mean_x": 0.022,
+     "mean_y": -0.096,
+     "r": 0.435,
+     "slope": 0.376
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 359,
+     "mean_x": 0.42,
+     "mean_y": 0.391,
+     "r": 0.761,
+     "slope": 0.572
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 359,
+     "mean_x": 0.488,
+     "mean_y": 0.391,
+     "r": 0.784,
+     "slope": 0.682
+    }
+   },
+   "quintiles_of_D_coverage_ge_0_5": [
+    {
+     "quintile": 1,
+     "seats": 93,
+     "D_min": -0.37,
+     "D_max": -0.072,
+     "mean_D": -0.122,
+     "mean_A": -0.056,
+     "mean_E": -0.144
+    },
+    {
+     "quintile": 2,
+     "seats": 93,
+     "D_min": -0.071,
+     "D_max": -0.024,
+     "mean_D": -0.046,
+     "mean_A": -0.014,
+     "mean_E": -0.113
+    },
+    {
+     "quintile": 3,
+     "seats": 93,
+     "D_min": -0.024,
+     "D_max": 0.026,
+     "mean_D": 0,
+     "mean_A": 0.002,
+     "mean_E": -0.104
+    },
+    {
+     "quintile": 4,
+     "seats": 93,
+     "D_min": 0.028,
+     "D_max": 0.097,
+     "mean_D": 0.059,
+     "mean_A": 0.023,
+     "mean_E": -0.074
+    },
+    {
+     "quintile": 5,
+     "seats": 94,
+     "D_min": 0.098,
+     "D_max": 0.626,
+     "mean_D": 0.156,
+     "mean_A": 0.058,
+     "mean_E": -0.043
+    }
+   ]
+  },
+  "Conservative": {
+   "coverage_ge_0.5": {
+    "seats": 466,
+    "mean_council_share": 0.298,
+    "mean_ge2019_share": 0.462,
+    "mean_ge2024_share": 0.248,
+    "mean_forecast_share": 0.249,
+    "D_vs_A": {
+     "n": 466,
+     "mean_x": -0.164,
+     "mean_y": -0.214,
+     "r": 0.749,
+     "slope": 0.634
+    },
+    "D_vs_E": {
+     "n": 466,
+     "mean_x": -0.164,
+     "mean_y": -0.001,
+     "r": 0.35,
+     "slope": 0.152
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.298,
+     "mean_y": 0.248,
+     "r": 0.835,
+     "slope": 0.675
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.249,
+     "mean_y": 0.248,
+     "r": 0.897,
+     "slope": 1.016
+    }
+   },
+   "coverage_ge_0.5_stood_ge_0.9": {
+    "seats": 439,
+    "mean_council_share": 0.305,
+    "mean_ge2019_share": 0.467,
+    "mean_ge2024_share": 0.252,
+    "mean_forecast_share": 0.253,
+    "D_vs_A": {
+     "n": 439,
+     "mean_x": -0.162,
+     "mean_y": -0.216,
+     "r": 0.751,
+     "slope": 0.627
+    },
+    "D_vs_E": {
+     "n": 439,
+     "mean_x": -0.162,
+     "mean_y": -0.001,
+     "r": 0.354,
+     "slope": 0.158
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 439,
+     "mean_x": 0.305,
+     "mean_y": 0.252,
+     "r": 0.831,
+     "slope": 0.679
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 439,
+     "mean_x": 0.253,
+     "mean_y": 0.252,
+     "r": 0.889,
+     "slope": 1.024
+    }
+   },
+   "coverage_ge_0.9_stood_ge_0.9": {
+    "seats": 417,
+    "mean_council_share": 0.305,
+    "mean_ge2019_share": 0.464,
+    "mean_ge2024_share": 0.25,
+    "mean_forecast_share": 0.251,
+    "D_vs_A": {
+     "n": 417,
+     "mean_x": -0.159,
+     "mean_y": -0.214,
+     "r": 0.761,
+     "slope": 0.651
+    },
+    "D_vs_E": {
+     "n": 417,
+     "mean_x": -0.159,
+     "mean_y": -0.001,
+     "r": 0.355,
+     "slope": 0.163
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 417,
+     "mean_x": 0.305,
+     "mean_y": 0.25,
+     "r": 0.839,
+     "slope": 0.695
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 417,
+     "mean_x": 0.251,
+     "mean_y": 0.25,
+     "r": 0.888,
+     "slope": 1.024
+    }
+   },
+   "quintiles_of_D_coverage_ge_0_5": [
+    {
+     "quintile": 1,
+     "seats": 93,
+     "D_min": -0.506,
+     "D_max": -0.247,
+     "mean_D": -0.303,
+     "mean_A": -0.293,
+     "mean_E": -0.021
+    },
+    {
+     "quintile": 2,
+     "seats": 93,
+     "D_min": -0.247,
+     "D_max": -0.196,
+     "mean_D": -0.22,
+     "mean_A": -0.258,
+     "mean_E": -0.007
+    },
+    {
+     "quintile": 3,
+     "seats": 93,
+     "D_min": -0.195,
+     "D_max": -0.143,
+     "mean_D": -0.172,
+     "mean_A": -0.231,
+     "mean_E": -0.004
+    },
+    {
+     "quintile": 4,
+     "seats": 93,
+     "D_min": -0.143,
+     "D_max": -0.074,
+     "mean_D": -0.11,
+     "mean_A": -0.179,
+     "mean_E": 0
+    },
+    {
+     "quintile": 5,
+     "seats": 94,
+     "D_min": -0.074,
+     "D_max": 0.251,
+     "mean_D": -0.018,
+     "mean_A": -0.108,
+     "mean_E": 0.025
+    }
+   ]
+  },
+  "Reform UK": {
+   "coverage_ge_0.5": {
+    "seats": 466,
+    "mean_council_share": 0.004,
+    "mean_ge2019_share": 0.023,
+    "mean_ge2024_share": 0.155,
+    "mean_forecast_share": 0.132,
+    "D_vs_A": {
+     "n": 466,
+     "mean_x": -0.019,
+     "mean_y": 0.132,
+     "r": 0.345,
+     "slope": 0.681
+    },
+    "D_vs_E": {
+     "n": 466,
+     "mean_x": -0.019,
+     "mean_y": 0.022,
+     "r": 0.14,
+     "slope": 0.21
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.004,
+     "mean_y": 0.155,
+     "r": 0.302,
+     "slope": 1.874
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 466,
+     "mean_x": 0.132,
+     "mean_y": 0.155,
+     "r": 0.641,
+     "slope": 1.094
+    }
+   },
+   "coverage_ge_0.5_stood_ge_0.9": {
+    "seats": 6,
+    "mean_council_share": 0.068,
+    "mean_ge2019_share": 0.058,
+    "mean_ge2024_share": 0.236,
+    "mean_forecast_share": 0.175,
+    "D_vs_A": {
+     "n": 6,
+     "mean_x": 0.01,
+     "mean_y": 0.178,
+     "r": 0.892,
+     "slope": 0.594
+    },
+    "D_vs_E": {
+     "n": 6,
+     "mean_x": 0.01,
+     "mean_y": 0.06,
+     "r": 0.781,
+     "slope": 0.385
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 6,
+     "mean_x": 0.068,
+     "mean_y": 0.236,
+     "r": 0.594,
+     "slope": 0.856
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 6,
+     "mean_x": 0.175,
+     "mean_y": 0.236,
+     "r": 0.704,
+     "slope": 0.67
+    }
+   },
+   "coverage_ge_0.9_stood_ge_0.9": {
+    "seats": 5,
+    "mean_council_share": 0.072,
+    "mean_ge2019_share": 0.067,
+    "mean_ge2024_share": 0.251,
+    "mean_forecast_share": 0.183,
+    "D_vs_A": {
+     "n": 5,
+     "mean_x": 0.005,
+     "mean_y": 0.184,
+     "r": 0.969,
+     "slope": 0.631
+    },
+    "D_vs_E": {
+     "n": 5,
+     "mean_x": 0.005,
+     "mean_y": 0.068,
+     "r": 0.965,
+     "slope": 0.426
+    },
+    "council_share_vs_ge2024_share": {
+     "n": 5,
+     "mean_x": 0.072,
+     "mean_y": 0.251,
+     "r": 0.578,
+     "slope": 0.624
+    },
+    "forecast_share_vs_ge2024_share": {
+     "n": 5,
+     "mean_x": 0.183,
+     "mean_y": 0.251,
+     "r": 0.711,
+     "slope": 0.513
+    }
+   },
+   "quintiles_of_D_coverage_ge_0_5": [
+    {
+     "quintile": 1,
+     "seats": 93,
+     "D_min": -0.295,
+     "D_max": -0.036,
+     "mean_D": -0.075,
+     "mean_A": 0.111,
+     "mean_E": 0.027
+    },
+    {
+     "quintile": 2,
+     "seats": 93,
+     "D_min": -0.036,
+     "D_max": -0.014,
+     "mean_D": -0.024,
+     "mean_A": 0.083,
+     "mean_E": 0.006
+    },
+    {
+     "quintile": 3,
+     "seats": 93,
+     "D_min": -0.014,
+     "D_max": 0,
+     "mean_D": -0.004,
+     "mean_A": 0.125,
+     "mean_E": 0.013
+    },
+    {
+     "quintile": 4,
+     "seats": 93,
+     "D_min": 0,
+     "D_max": 0.002,
+     "mean_D": 0.001,
+     "mean_A": 0.155,
+     "mean_E": 0.017
+    },
+    {
+     "quintile": 5,
+     "seats": 94,
+     "D_min": 0.002,
+     "D_max": 0.141,
+     "mean_D": 0.01,
+     "mean_A": 0.187,
+     "mean_E": 0.049
+    }
+   ]
+  }
+ },
+ "coverage_of_2024_winners": {
+  "Labour": {
+   "seats": 373,
+   "coverage_ge_0_5": 299,
+   "coverage_zero": 67
+  },
+  "Conservative": {
+   "seats": 116,
+   "coverage_ge_0_5": 97,
+   "coverage_zero": 12
+  },
+  "Reform UK": {
+   "seats": 5,
+   "coverage_ge_0_5": 5,
+   "coverage_zero": 0
+  },
+  "Liberal Democrats": {
+   "seats": 66,
+   "coverage_ge_0_5": 56,
+   "coverage_zero": 9
+  },
+  "Independent": {
+   "seats": 5,
+   "coverage_ge_0_5": 5,
+   "coverage_zero": 0
+  },
+  "Green Party": {
+   "seats": 4,
+   "coverage_ge_0_5": 3,
+   "coverage_zero": 1
+  },
+  "Plaid Cymru": {
+   "seats": 4,
+   "coverage_ge_0_5": 0,
+   "coverage_zero": 4
+  },
+  "Speaker seeking re-election": {
+   "seats": 1,
+   "coverage_ge_0_5": 1,
+   "coverage_zero": 0
+  }
+ }
+}
