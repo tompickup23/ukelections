@@ -20,6 +20,7 @@ import { applyReformDemographicCeiling, applyIndependentCeiling, applyEnglishIde
 import { blendPredecessorShares } from './wardPredecessors.ts';
 import { applyLocalStrength } from './geLocalStrength.js';
 import { dropExcludedParties } from './geStandingParties.js';
+import { applyTargeting } from './geTargeting.js';
 
 // ---------------------------------------------------------------------------
 // Default assumptions (user can override via UI sliders)
@@ -1347,6 +1348,20 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
         step: 2.35, name: 'Council local strength',
         description: 'Shares moved towards the pattern of council results in the seat, weighted by measured coverage',
         data: ls.applied,
+      });
+    }
+  }
+
+  // Step 2.36: council-results targeting on the logit scale (research,
+  // opt-in only). docs/ge-model-round-two-spec-2026-11.md, section 3.
+  if (opts.targeting?.inputs) {
+    const tg = applyTargeting(shares, opts.targeting);
+    if (tg.applied) {
+      shares = tg.shares;
+      methodology.push({
+        step: 2.36, name: 'Council targeting (logit)',
+        description: 'Challenger shares moved on the logit scale by how far council results in the seat ran above or below the last general election',
+        data: tg.applied,
       });
     }
   }
