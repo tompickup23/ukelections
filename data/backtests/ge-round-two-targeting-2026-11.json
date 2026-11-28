@@ -1,0 +1,1533 @@
+{
+  "snapshot": {
+    "generated_at": "2026-11-28T23:29:27.682Z",
+    "script": "scripts/run-ge-round-two.mjs",
+    "phase": "targeting",
+    "specification": "docs/ge-model-round-two-spec-2026-11.md",
+    "note": "Research back-test only. No page reads this file and the live forecast does not use it."
+  },
+  "arms": {
+    "T1": {
+      "parties": [
+        "Liberal Democrats",
+        "Green Party"
+      ],
+      "centres": {
+        "2019": {
+          "Liberal Democrats": 1.1337,
+          "Green Party": 1.8318
+        },
+        "2024": {
+          "Liberal Democrats": 0.5758,
+          "Green Party": 1.4413
+        }
+      },
+      "seats_with_inputs": {
+        "2019": 295,
+        "2024": 473
+      },
+      "fit": {
+        "on_2019": {
+          "beta": -0.05,
+          "path": [
+            {
+              "beta": -0.5,
+              "major_party_mae_pp": 7.9957,
+              "correct": 588
+            },
+            {
+              "beta": -0.45,
+              "major_party_mae_pp": 7.9921,
+              "correct": 588
+            },
+            {
+              "beta": -0.4,
+              "major_party_mae_pp": 7.979,
+              "correct": 590
+            },
+            {
+              "beta": -0.35,
+              "major_party_mae_pp": 7.9727,
+              "correct": 590
+            },
+            {
+              "beta": -0.3,
+              "major_party_mae_pp": 7.9687,
+              "correct": 590
+            },
+            {
+              "beta": -0.25,
+              "major_party_mae_pp": 7.9647,
+              "correct": 590
+            },
+            {
+              "beta": -0.2,
+              "major_party_mae_pp": 7.9591,
+              "correct": 591
+            },
+            {
+              "beta": -0.15,
+              "major_party_mae_pp": 7.9574,
+              "correct": 592
+            },
+            {
+              "beta": -0.1,
+              "major_party_mae_pp": 7.9553,
+              "correct": 591
+            },
+            {
+              "beta": -0.05,
+              "major_party_mae_pp": 7.9471,
+              "correct": 593
+            },
+            {
+              "beta": 0,
+              "major_party_mae_pp": 7.9478,
+              "correct": 593
+            },
+            {
+              "beta": 0.05,
+              "major_party_mae_pp": 7.9482,
+              "correct": 593
+            },
+            {
+              "beta": 0.1,
+              "major_party_mae_pp": 7.9488,
+              "correct": 593
+            },
+            {
+              "beta": 0.15,
+              "major_party_mae_pp": 7.9482,
+              "correct": 592
+            },
+            {
+              "beta": 0.2,
+              "major_party_mae_pp": 7.9545,
+              "correct": 592
+            },
+            {
+              "beta": 0.25,
+              "major_party_mae_pp": 7.9594,
+              "correct": 592
+            },
+            {
+              "beta": 0.3,
+              "major_party_mae_pp": 7.9655,
+              "correct": 592
+            },
+            {
+              "beta": 0.35,
+              "major_party_mae_pp": 7.9734,
+              "correct": 593
+            },
+            {
+              "beta": 0.4,
+              "major_party_mae_pp": 7.982,
+              "correct": 594
+            },
+            {
+              "beta": 0.45,
+              "major_party_mae_pp": 7.994,
+              "correct": 593
+            },
+            {
+              "beta": 0.5,
+              "major_party_mae_pp": 8.0036,
+              "correct": 593
+            },
+            {
+              "beta": 0.55,
+              "major_party_mae_pp": 8.0179,
+              "correct": 596
+            },
+            {
+              "beta": 0.6,
+              "major_party_mae_pp": 8.0361,
+              "correct": 595
+            },
+            {
+              "beta": 0.65,
+              "major_party_mae_pp": 8.0503,
+              "correct": 595
+            },
+            {
+              "beta": 0.7,
+              "major_party_mae_pp": 8.0673,
+              "correct": 595
+            },
+            {
+              "beta": 0.75,
+              "major_party_mae_pp": 8.0829,
+              "correct": 593
+            },
+            {
+              "beta": 0.8,
+              "major_party_mae_pp": 8.0964,
+              "correct": 592
+            },
+            {
+              "beta": 0.85,
+              "major_party_mae_pp": 8.1137,
+              "correct": 589
+            },
+            {
+              "beta": 0.9,
+              "major_party_mae_pp": 8.1271,
+              "correct": 588
+            },
+            {
+              "beta": 0.95,
+              "major_party_mae_pp": 8.145,
+              "correct": 587
+            },
+            {
+              "beta": 1,
+              "major_party_mae_pp": 8.165,
+              "correct": 587
+            },
+            {
+              "beta": 1.05,
+              "major_party_mae_pp": 8.1865,
+              "correct": 585
+            },
+            {
+              "beta": 1.1,
+              "major_party_mae_pp": 8.2024,
+              "correct": 585
+            },
+            {
+              "beta": 1.15,
+              "major_party_mae_pp": 8.2301,
+              "correct": 583
+            },
+            {
+              "beta": 1.2,
+              "major_party_mae_pp": 8.2543,
+              "correct": 580
+            },
+            {
+              "beta": 1.25,
+              "major_party_mae_pp": 8.2763,
+              "correct": 579
+            },
+            {
+              "beta": 1.3,
+              "major_party_mae_pp": 8.3031,
+              "correct": 579
+            },
+            {
+              "beta": 1.35,
+              "major_party_mae_pp": 8.3296,
+              "correct": 575
+            },
+            {
+              "beta": 1.4,
+              "major_party_mae_pp": 8.3522,
+              "correct": 576
+            },
+            {
+              "beta": 1.45,
+              "major_party_mae_pp": 8.378,
+              "correct": 576
+            },
+            {
+              "beta": 1.5,
+              "major_party_mae_pp": 8.4006,
+              "correct": 574
+            }
+          ]
+        },
+        "on_2024": {
+          "beta": 0.35,
+          "path": [
+            {
+              "beta": -0.5,
+              "major_party_mae_pp": 5.2058,
+              "correct": 507
+            },
+            {
+              "beta": -0.45,
+              "major_party_mae_pp": 5.188,
+              "correct": 506
+            },
+            {
+              "beta": -0.4,
+              "major_party_mae_pp": 5.1753,
+              "correct": 507
+            },
+            {
+              "beta": -0.35,
+              "major_party_mae_pp": 5.1613,
+              "correct": 508
+            },
+            {
+              "beta": -0.3,
+              "major_party_mae_pp": 5.1448,
+              "correct": 508
+            },
+            {
+              "beta": -0.25,
+              "major_party_mae_pp": 5.1289,
+              "correct": 508
+            },
+            {
+              "beta": -0.2,
+              "major_party_mae_pp": 5.1178,
+              "correct": 507
+            },
+            {
+              "beta": -0.15,
+              "major_party_mae_pp": 5.1016,
+              "correct": 507
+            },
+            {
+              "beta": -0.1,
+              "major_party_mae_pp": 5.0952,
+              "correct": 506
+            },
+            {
+              "beta": -0.05,
+              "major_party_mae_pp": 5.0854,
+              "correct": 506
+            },
+            {
+              "beta": 0,
+              "major_party_mae_pp": 5.0763,
+              "correct": 505
+            },
+            {
+              "beta": 0.05,
+              "major_party_mae_pp": 5.0664,
+              "correct": 505
+            },
+            {
+              "beta": 0.1,
+              "major_party_mae_pp": 5.0643,
+              "correct": 505
+            },
+            {
+              "beta": 0.15,
+              "major_party_mae_pp": 5.0613,
+              "correct": 504
+            },
+            {
+              "beta": 0.2,
+              "major_party_mae_pp": 5.058,
+              "correct": 502
+            },
+            {
+              "beta": 0.25,
+              "major_party_mae_pp": 5.0586,
+              "correct": 503
+            },
+            {
+              "beta": 0.3,
+              "major_party_mae_pp": 5.0568,
+              "correct": 503
+            },
+            {
+              "beta": 0.35,
+              "major_party_mae_pp": 5.0553,
+              "correct": 502
+            },
+            {
+              "beta": 0.4,
+              "major_party_mae_pp": 5.0578,
+              "correct": 502
+            },
+            {
+              "beta": 0.45,
+              "major_party_mae_pp": 5.0631,
+              "correct": 501
+            },
+            {
+              "beta": 0.5,
+              "major_party_mae_pp": 5.0679,
+              "correct": 499
+            },
+            {
+              "beta": 0.55,
+              "major_party_mae_pp": 5.0747,
+              "correct": 498
+            },
+            {
+              "beta": 0.6,
+              "major_party_mae_pp": 5.0841,
+              "correct": 497
+            },
+            {
+              "beta": 0.65,
+              "major_party_mae_pp": 5.0938,
+              "correct": 498
+            },
+            {
+              "beta": 0.7,
+              "major_party_mae_pp": 5.1104,
+              "correct": 497
+            },
+            {
+              "beta": 0.75,
+              "major_party_mae_pp": 5.1223,
+              "correct": 497
+            },
+            {
+              "beta": 0.8,
+              "major_party_mae_pp": 5.1315,
+              "correct": 498
+            },
+            {
+              "beta": 0.85,
+              "major_party_mae_pp": 5.1433,
+              "correct": 499
+            },
+            {
+              "beta": 0.9,
+              "major_party_mae_pp": 5.1578,
+              "correct": 499
+            },
+            {
+              "beta": 0.95,
+              "major_party_mae_pp": 5.1715,
+              "correct": 499
+            },
+            {
+              "beta": 1,
+              "major_party_mae_pp": 5.1913,
+              "correct": 500
+            },
+            {
+              "beta": 1.05,
+              "major_party_mae_pp": 5.2105,
+              "correct": 500
+            },
+            {
+              "beta": 1.1,
+              "major_party_mae_pp": 5.2317,
+              "correct": 501
+            },
+            {
+              "beta": 1.15,
+              "major_party_mae_pp": 5.2586,
+              "correct": 498
+            },
+            {
+              "beta": 1.2,
+              "major_party_mae_pp": 5.2805,
+              "correct": 498
+            },
+            {
+              "beta": 1.25,
+              "major_party_mae_pp": 5.3035,
+              "correct": 495
+            },
+            {
+              "beta": 1.3,
+              "major_party_mae_pp": 5.3302,
+              "correct": 493
+            },
+            {
+              "beta": 1.35,
+              "major_party_mae_pp": 5.3507,
+              "correct": 497
+            },
+            {
+              "beta": 1.4,
+              "major_party_mae_pp": 5.3783,
+              "correct": 495
+            },
+            {
+              "beta": 1.45,
+              "major_party_mae_pp": 5.4094,
+              "correct": 494
+            },
+            {
+              "beta": 1.5,
+              "major_party_mae_pp": 5.4349,
+              "correct": 495
+            }
+          ]
+        }
+      },
+      "main_test_2024": {
+        "beta": -0.05,
+        "seats": 649,
+        "correct": 506,
+        "major_party_mae_pp": 5.0854,
+        "party_mae_pp": {
+          "Labour": 9.7538,
+          "Conservative": 3.3964,
+          "Liberal Democrats": 4.5578,
+          "Reform UK": 4.3669,
+          "Green Party": 3.3522,
+          "SNP": 4.8567,
+          "Plaid Cymru": 4.7372
+        },
+        "by_nation": {
+          "england": {
+            "seats": 543,
+            "correct": 436,
+            "major_party_mae_pp": 5.1547
+          },
+          "scotland": {
+            "seats": 57,
+            "correct": 29,
+            "major_party_mae_pp": 4.5601
+          },
+          "wales": {
+            "seats": 31,
+            "correct": 28,
+            "major_party_mae_pp": 4.7875
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 13,
+            "major_party_mae_pp": 5.3267
+          }
+        },
+        "seats_called": {
+          "Labour": 457,
+          "SNP": 37,
+          "Conservative": 107,
+          "Liberal Democrats": 27,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "seats_won": {
+          "Labour": 410,
+          "SNP": 9,
+          "Conservative": 121,
+          "Reform UK": 5,
+          "Liberal Democrats": 72,
+          "Democratic Unionist Party - D.U.P.": 5,
+          "Sinn Féin": 7,
+          "SDLP (Social Democratic & Labour Party)": 2,
+          "Independent": 6,
+          "Green Party": 4,
+          "Plaid Cymru": 4,
+          "Speaker seeking re-election": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1,
+          "Traditional Unionist Voice - TUV": 1,
+          "Ulster Unionist Party": 1
+        },
+        "correct_by_party": {
+          "Labour": 384,
+          "SNP": 9,
+          "Conservative": 70,
+          "Liberal Democrats": 26,
+          "Democratic Unionist Party - D.U.P.": 5,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1
+        },
+        "leaderboard_basis": {
+          "seats": 630,
+          "correct": 490,
+          "predicted_ties_counted_wrong": 2
+        },
+        "seats_changed": [
+          {
+            "slug": "dorking-and-horley",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Liberal Democrats",
+            "won": "Liberal Democrats"
+          }
+        ]
+      },
+      "check_2019": {
+        "beta": 0.35,
+        "seats": 650,
+        "correct": 593,
+        "major_party_mae_pp": 7.9734,
+        "party_mae_pp": {
+          "Labour": 8.9625,
+          "Conservative": 10.0484,
+          "Liberal Democrats": 8.6309,
+          "Reform UK": 10.3057,
+          "Green Party": 1.9198,
+          "SNP": 7.5959,
+          "Plaid Cymru": 2.1425
+        },
+        "by_nation": {
+          "england": {
+            "seats": 533,
+            "correct": 490,
+            "major_party_mae_pp": 8.4209
+          },
+          "scotland": {
+            "seats": 59,
+            "correct": 56,
+            "major_party_mae_pp": 4.4894
+          },
+          "wales": {
+            "seats": 40,
+            "correct": 33,
+            "major_party_mae_pp": 8.0944
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 14,
+            "major_party_mae_pp": 1.0946
+          }
+        },
+        "seats_called": {
+          "Labour": 216,
+          "Conservative": 336,
+          "SNP": 45,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 29,
+          "Democratic Unionist Party - D.U.P.": 10,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Independent": 1
+        },
+        "seats_won": {
+          "Labour": 202,
+          "Conservative": 365,
+          "SNP": 48,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 11,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "SDLP (Social Democratic & Labour Party)": 2,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "correct_by_party": {
+          "Labour": 191,
+          "Conservative": 328,
+          "SNP": 45,
+          "Plaid Cymru": 3,
+          "Liberal Democrats": 11,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 6,
+          "Green Party": 1
+        },
+        "seats_changed": [
+          {
+            "slug": "battersea",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Labour"
+          },
+          {
+            "slug": "cheadle",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "great-grimsby",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "lewes",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "winchester",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "wolverhampton-north-east",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          }
+        ]
+      }
+    },
+    "T2": {
+      "parties": [
+        "Labour",
+        "Conservative",
+        "Liberal Democrats",
+        "Green Party",
+        "Reform UK",
+        "Plaid Cymru"
+      ],
+      "centres": {
+        "2019": {
+          "Labour": -0.3919,
+          "Liberal Democrats": 1.1337,
+          "Green Party": 1.8318,
+          "Conservative": -0.5586
+        },
+        "2024": {
+          "Labour": 0.1917,
+          "Liberal Democrats": 0.5758,
+          "Green Party": 1.4413,
+          "Conservative": -0.5809,
+          "Reform UK": -0.0976,
+          "Plaid Cymru": 0.4828
+        }
+      },
+      "seats_with_inputs": {
+        "2019": 306,
+        "2024": 481
+      },
+      "fit": {
+        "on_2019": {
+          "beta": 0.1,
+          "path": [
+            {
+              "beta": -0.5,
+              "major_party_mae_pp": 8.0342,
+              "correct": 582
+            },
+            {
+              "beta": -0.45,
+              "major_party_mae_pp": 8.0246,
+              "correct": 582
+            },
+            {
+              "beta": -0.4,
+              "major_party_mae_pp": 8.0077,
+              "correct": 585
+            },
+            {
+              "beta": -0.35,
+              "major_party_mae_pp": 7.9944,
+              "correct": 585
+            },
+            {
+              "beta": -0.3,
+              "major_party_mae_pp": 7.9853,
+              "correct": 586
+            },
+            {
+              "beta": -0.25,
+              "major_party_mae_pp": 7.9794,
+              "correct": 586
+            },
+            {
+              "beta": -0.2,
+              "major_party_mae_pp": 7.9688,
+              "correct": 588
+            },
+            {
+              "beta": -0.15,
+              "major_party_mae_pp": 7.9649,
+              "correct": 589
+            },
+            {
+              "beta": -0.1,
+              "major_party_mae_pp": 7.9586,
+              "correct": 589
+            },
+            {
+              "beta": -0.05,
+              "major_party_mae_pp": 7.9474,
+              "correct": 591
+            },
+            {
+              "beta": 0,
+              "major_party_mae_pp": 7.9478,
+              "correct": 593
+            },
+            {
+              "beta": 0.05,
+              "major_party_mae_pp": 7.9477,
+              "correct": 592
+            },
+            {
+              "beta": 0.1,
+              "major_party_mae_pp": 7.9456,
+              "correct": 590
+            },
+            {
+              "beta": 0.15,
+              "major_party_mae_pp": 7.9489,
+              "correct": 590
+            },
+            {
+              "beta": 0.2,
+              "major_party_mae_pp": 7.9575,
+              "correct": 589
+            },
+            {
+              "beta": 0.25,
+              "major_party_mae_pp": 7.9624,
+              "correct": 589
+            },
+            {
+              "beta": 0.3,
+              "major_party_mae_pp": 7.9646,
+              "correct": 589
+            },
+            {
+              "beta": 0.35,
+              "major_party_mae_pp": 7.9789,
+              "correct": 590
+            },
+            {
+              "beta": 0.4,
+              "major_party_mae_pp": 7.9902,
+              "correct": 590
+            },
+            {
+              "beta": 0.45,
+              "major_party_mae_pp": 8.008,
+              "correct": 588
+            },
+            {
+              "beta": 0.5,
+              "major_party_mae_pp": 8.0244,
+              "correct": 586
+            },
+            {
+              "beta": 0.55,
+              "major_party_mae_pp": 8.0407,
+              "correct": 587
+            },
+            {
+              "beta": 0.6,
+              "major_party_mae_pp": 8.0643,
+              "correct": 585
+            },
+            {
+              "beta": 0.65,
+              "major_party_mae_pp": 8.0863,
+              "correct": 584
+            },
+            {
+              "beta": 0.7,
+              "major_party_mae_pp": 8.1102,
+              "correct": 585
+            },
+            {
+              "beta": 0.75,
+              "major_party_mae_pp": 8.1325,
+              "correct": 583
+            },
+            {
+              "beta": 0.8,
+              "major_party_mae_pp": 8.1606,
+              "correct": 582
+            },
+            {
+              "beta": 0.85,
+              "major_party_mae_pp": 8.1844,
+              "correct": 579
+            },
+            {
+              "beta": 0.9,
+              "major_party_mae_pp": 8.2076,
+              "correct": 579
+            },
+            {
+              "beta": 0.95,
+              "major_party_mae_pp": 8.2327,
+              "correct": 576
+            },
+            {
+              "beta": 1,
+              "major_party_mae_pp": 8.2618,
+              "correct": 576
+            },
+            {
+              "beta": 1.05,
+              "major_party_mae_pp": 8.29,
+              "correct": 572
+            },
+            {
+              "beta": 1.1,
+              "major_party_mae_pp": 8.3232,
+              "correct": 571
+            },
+            {
+              "beta": 1.15,
+              "major_party_mae_pp": 8.3556,
+              "correct": 569
+            },
+            {
+              "beta": 1.2,
+              "major_party_mae_pp": 8.3895,
+              "correct": 568
+            },
+            {
+              "beta": 1.25,
+              "major_party_mae_pp": 8.4311,
+              "correct": 565
+            },
+            {
+              "beta": 1.3,
+              "major_party_mae_pp": 8.4675,
+              "correct": 563
+            },
+            {
+              "beta": 1.35,
+              "major_party_mae_pp": 8.5012,
+              "correct": 557
+            },
+            {
+              "beta": 1.4,
+              "major_party_mae_pp": 8.5392,
+              "correct": 557
+            },
+            {
+              "beta": 1.45,
+              "major_party_mae_pp": 8.5767,
+              "correct": 556
+            },
+            {
+              "beta": 1.5,
+              "major_party_mae_pp": 8.6112,
+              "correct": 552
+            }
+          ]
+        },
+        "on_2024": {
+          "beta": 0.35,
+          "path": [
+            {
+              "beta": -0.5,
+              "major_party_mae_pp": 5.4062,
+              "correct": 482
+            },
+            {
+              "beta": -0.45,
+              "major_party_mae_pp": 5.3624,
+              "correct": 484
+            },
+            {
+              "beta": -0.4,
+              "major_party_mae_pp": 5.3186,
+              "correct": 488
+            },
+            {
+              "beta": -0.35,
+              "major_party_mae_pp": 5.2816,
+              "correct": 491
+            },
+            {
+              "beta": -0.3,
+              "major_party_mae_pp": 5.2463,
+              "correct": 496
+            },
+            {
+              "beta": -0.25,
+              "major_party_mae_pp": 5.2061,
+              "correct": 500
+            },
+            {
+              "beta": -0.2,
+              "major_party_mae_pp": 5.1755,
+              "correct": 501
+            },
+            {
+              "beta": -0.15,
+              "major_party_mae_pp": 5.1435,
+              "correct": 502
+            },
+            {
+              "beta": -0.1,
+              "major_party_mae_pp": 5.1135,
+              "correct": 499
+            },
+            {
+              "beta": -0.05,
+              "major_party_mae_pp": 5.0955,
+              "correct": 503
+            },
+            {
+              "beta": 0,
+              "major_party_mae_pp": 5.0763,
+              "correct": 505
+            },
+            {
+              "beta": 0.05,
+              "major_party_mae_pp": 5.051,
+              "correct": 504
+            },
+            {
+              "beta": 0.1,
+              "major_party_mae_pp": 5.0441,
+              "correct": 510
+            },
+            {
+              "beta": 0.15,
+              "major_party_mae_pp": 5.0287,
+              "correct": 507
+            },
+            {
+              "beta": 0.2,
+              "major_party_mae_pp": 5.025,
+              "correct": 506
+            },
+            {
+              "beta": 0.25,
+              "major_party_mae_pp": 5.0152,
+              "correct": 505
+            },
+            {
+              "beta": 0.3,
+              "major_party_mae_pp": 5.0102,
+              "correct": 511
+            },
+            {
+              "beta": 0.35,
+              "major_party_mae_pp": 5.0068,
+              "correct": 508
+            },
+            {
+              "beta": 0.4,
+              "major_party_mae_pp": 5.0101,
+              "correct": 508
+            },
+            {
+              "beta": 0.45,
+              "major_party_mae_pp": 5.0193,
+              "correct": 506
+            },
+            {
+              "beta": 0.5,
+              "major_party_mae_pp": 5.0215,
+              "correct": 507
+            },
+            {
+              "beta": 0.55,
+              "major_party_mae_pp": 5.0453,
+              "correct": 505
+            },
+            {
+              "beta": 0.6,
+              "major_party_mae_pp": 5.0623,
+              "correct": 506
+            },
+            {
+              "beta": 0.65,
+              "major_party_mae_pp": 5.0874,
+              "correct": 504
+            },
+            {
+              "beta": 0.7,
+              "major_party_mae_pp": 5.1075,
+              "correct": 506
+            },
+            {
+              "beta": 0.75,
+              "major_party_mae_pp": 5.1297,
+              "correct": 507
+            },
+            {
+              "beta": 0.8,
+              "major_party_mae_pp": 5.1602,
+              "correct": 508
+            },
+            {
+              "beta": 0.85,
+              "major_party_mae_pp": 5.1876,
+              "correct": 506
+            },
+            {
+              "beta": 0.9,
+              "major_party_mae_pp": 5.2157,
+              "correct": 507
+            },
+            {
+              "beta": 0.95,
+              "major_party_mae_pp": 5.252,
+              "correct": 507
+            },
+            {
+              "beta": 1,
+              "major_party_mae_pp": 5.284,
+              "correct": 507
+            },
+            {
+              "beta": 1.05,
+              "major_party_mae_pp": 5.328,
+              "correct": 504
+            },
+            {
+              "beta": 1.1,
+              "major_party_mae_pp": 5.3752,
+              "correct": 502
+            },
+            {
+              "beta": 1.15,
+              "major_party_mae_pp": 5.4233,
+              "correct": 502
+            },
+            {
+              "beta": 1.2,
+              "major_party_mae_pp": 5.4684,
+              "correct": 500
+            },
+            {
+              "beta": 1.25,
+              "major_party_mae_pp": 5.5114,
+              "correct": 498
+            },
+            {
+              "beta": 1.3,
+              "major_party_mae_pp": 5.5564,
+              "correct": 498
+            },
+            {
+              "beta": 1.35,
+              "major_party_mae_pp": 5.5998,
+              "correct": 496
+            },
+            {
+              "beta": 1.4,
+              "major_party_mae_pp": 5.6481,
+              "correct": 492
+            },
+            {
+              "beta": 1.45,
+              "major_party_mae_pp": 5.6994,
+              "correct": 490
+            },
+            {
+              "beta": 1.5,
+              "major_party_mae_pp": 5.7518,
+              "correct": 490
+            }
+          ]
+        }
+      },
+      "main_test_2024": {
+        "beta": 0.1,
+        "seats": 649,
+        "correct": 510,
+        "major_party_mae_pp": 5.0441,
+        "party_mae_pp": {
+          "Labour": 9.7739,
+          "Conservative": 3.2962,
+          "Liberal Democrats": 4.4432,
+          "Reform UK": 4.3761,
+          "Green Party": 3.3311,
+          "SNP": 4.8567,
+          "Plaid Cymru": 4.7372
+        },
+        "by_nation": {
+          "england": {
+            "seats": 543,
+            "correct": 440,
+            "major_party_mae_pp": 5.1055
+          },
+          "scotland": {
+            "seats": 57,
+            "correct": 29,
+            "major_party_mae_pp": 4.5601
+          },
+          "wales": {
+            "seats": 31,
+            "correct": 28,
+            "major_party_mae_pp": 4.7965
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 13,
+            "major_party_mae_pp": 5.3267
+          }
+        },
+        "seats_called": {
+          "Labour": 457,
+          "SNP": 37,
+          "Conservative": 109,
+          "Liberal Democrats": 25,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "seats_won": {
+          "Labour": 410,
+          "SNP": 9,
+          "Conservative": 121,
+          "Reform UK": 5,
+          "Liberal Democrats": 72,
+          "Democratic Unionist Party - D.U.P.": 5,
+          "Sinn Féin": 7,
+          "SDLP (Social Democratic & Labour Party)": 2,
+          "Independent": 6,
+          "Green Party": 4,
+          "Plaid Cymru": 4,
+          "Speaker seeking re-election": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1,
+          "Traditional Unionist Voice - TUV": 1,
+          "Ulster Unionist Party": 1
+        },
+        "correct_by_party": {
+          "Labour": 386,
+          "SNP": 9,
+          "Conservative": 73,
+          "Liberal Democrats": 25,
+          "Democratic Unionist Party - D.U.P.": 5,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Plaid Cymru": 2,
+          "Speaker seeking re-election": 1,
+          "SDLP (Social Democratic & Labour Party)": 1
+        },
+        "leaderboard_basis": {
+          "seats": 630,
+          "correct": 495,
+          "predicted_ties_counted_wrong": 1
+        },
+        "seats_changed": [
+          {
+            "slug": "bromsgrove",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "bury-st-edmunds-and-stowmarket",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Labour"
+          },
+          {
+            "slug": "central-suffolk-and-north-ipswich",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "godalming-and-ash",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "hornchurch-and-upminster",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "horsham",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Liberal Democrats"
+          },
+          {
+            "slug": "kenilworth-and-southam",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "lichfield",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Labour"
+          },
+          {
+            "slug": "north-bedfordshire",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "south-basildon-and-east-thurrock",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Reform UK"
+          },
+          {
+            "slug": "south-leicestershire",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          }
+        ]
+      },
+      "check_2019": {
+        "beta": 0.35,
+        "seats": 650,
+        "correct": 590,
+        "major_party_mae_pp": 7.9789,
+        "party_mae_pp": {
+          "Labour": 8.9601,
+          "Conservative": 10.0983,
+          "Liberal Democrats": 8.6202,
+          "Reform UK": 10.2926,
+          "Green Party": 1.9232,
+          "SNP": 7.5959,
+          "Plaid Cymru": 2.1425
+        },
+        "by_nation": {
+          "england": {
+            "seats": 533,
+            "correct": 487,
+            "major_party_mae_pp": 8.4278
+          },
+          "scotland": {
+            "seats": 59,
+            "correct": 56,
+            "major_party_mae_pp": 4.4894
+          },
+          "wales": {
+            "seats": 40,
+            "correct": 33,
+            "major_party_mae_pp": 8.0944
+          },
+          "northern_ireland": {
+            "seats": 18,
+            "correct": 14,
+            "major_party_mae_pp": 1.0946
+          }
+        },
+        "seats_called": {
+          "Labour": 215,
+          "Conservative": 337,
+          "SNP": 45,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 29,
+          "Democratic Unionist Party - D.U.P.": 10,
+          "Sinn Féin": 7,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Independent": 1
+        },
+        "seats_won": {
+          "Labour": 202,
+          "Conservative": 365,
+          "SNP": 48,
+          "Plaid Cymru": 4,
+          "Liberal Democrats": 11,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 7,
+          "SDLP (Social Democratic & Labour Party)": 2,
+          "Green Party": 1,
+          "Speaker seeking re-election": 1,
+          "Alliance - Alliance Party of Northern Ireland": 1
+        },
+        "correct_by_party": {
+          "Labour": 189,
+          "Conservative": 327,
+          "SNP": 45,
+          "Plaid Cymru": 3,
+          "Liberal Democrats": 11,
+          "Democratic Unionist Party - D.U.P.": 8,
+          "Sinn Féin": 6,
+          "Green Party": 1
+        },
+        "seats_changed": [
+          {
+            "slug": "battersea",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Labour"
+          },
+          {
+            "slug": "birmingham-edgbaston",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Labour"
+          },
+          {
+            "slug": "birmingham-northfield",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "bolton-north-east",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "bury-north",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "cheadle",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "colne-valley",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "croydon-central",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Labour"
+          },
+          {
+            "slug": "dagenham-and-rainham",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Labour"
+          },
+          {
+            "slug": "enfield-southgate",
+            "country": "england",
+            "before": "Labour",
+            "after": "Conservative",
+            "won": "Labour"
+          },
+          {
+            "slug": "great-grimsby",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "lewes",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "penistone-and-stocksbridge",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "wakefield",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "west-bromwich-west",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          },
+          {
+            "slug": "winchester",
+            "country": "england",
+            "before": "Liberal Democrats",
+            "after": "Conservative",
+            "won": "Conservative"
+          },
+          {
+            "slug": "wolverhampton-north-east",
+            "country": "england",
+            "before": "Conservative",
+            "after": "Labour",
+            "won": "Conservative"
+          }
+        ]
+      }
+    }
+  },
+  "verdicts": {
+    "T1": {
+      "rules": [
+        {
+          "rule": "Coefficient stable: same sign, neither zero, larger at most twice the smaller",
+          "fitted_on_2019": -0.05,
+          "fitted_on_2024": 0.35,
+          "pass": false
+        },
+        {
+          "rule": "Main test (fitted 2019, scored 2024): more seats called than the 2024 baseline",
+          "baseline": 505,
+          "arm": 506,
+          "pass": true
+        },
+        {
+          "rule": "Main test: Liberal Democrat seats called right up by more than Conservative and Labour seats called right go down",
+          "ld_gain": 1,
+          "con_loss": 0,
+          "lab_loss": 0,
+          "pass": true
+        },
+        {
+          "rule": "Main test: major-party share error no higher than the 2024 baseline",
+          "baseline": 5.0763,
+          "arm": 5.0854,
+          "pass": false
+        }
+      ],
+      "passed": false
+    },
+    "T2": {
+      "rules": [
+        {
+          "rule": "Coefficient stable: same sign, neither zero, larger at most twice the smaller",
+          "fitted_on_2019": 0.1,
+          "fitted_on_2024": 0.35,
+          "pass": false
+        },
+        {
+          "rule": "Main test (fitted 2019, scored 2024): more seats called than the 2024 baseline",
+          "baseline": 505,
+          "arm": 510,
+          "pass": true
+        },
+        {
+          "rule": "Main test: Liberal Democrat seats called right up by more than Conservative and Labour seats called right go down",
+          "ld_gain": 0,
+          "con_loss": 0,
+          "lab_loss": 0,
+          "pass": false
+        },
+        {
+          "rule": "Main test: major-party share error no higher than the 2024 baseline",
+          "baseline": 5.0763,
+          "arm": 5.0441,
+          "pass": true
+        }
+      ],
+      "passed": false
+    }
+  },
+  "chosen_for_combined": null
+}
