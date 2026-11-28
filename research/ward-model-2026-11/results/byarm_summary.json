@@ -1,0 +1,1078 @@
+{
+ "spec": "BYARM_SPEC.md",
+ "verdict": "fail",
+ "rules": {
+  "rule_1_all_1190_beats_R_on_leaders_and_share_error": {
+   "R": {
+    "leaders": 807,
+    "share_error": 7.19
+   },
+   "B1": {
+    "leaders": 838,
+    "share_error": 6.56
+   },
+   "holds": true
+  },
+  "rule_2_each_half_year_from_2025H2_no_worse_than_R_by_more_than_2": {
+   "per_half_year": {
+    "2025H2": {
+     "R": 96,
+     "B1": 100,
+     "rows": 140,
+     "holds": true
+    },
+    "2026H1": {
+     "R": 44,
+     "B1": 47,
+     "rows": 81,
+     "holds": true
+    },
+    "2026H2": {
+     "R": 59,
+     "B1": 55,
+     "rows": 87,
+     "holds": false
+    }
+   },
+   "holds": false
+  },
+  "rule_3_from_2025-07-01_leaders_at_least_R_and_share_error_no_higher": {
+   "rows": 308,
+   "R": {
+    "leaders": 199,
+    "share_error": 6.74
+   },
+   "B1": {
+    "leaders": 202,
+    "share_error": 6.05
+   },
+   "holds": true
+  }
+ },
+ "r_verification": {
+  "run_record_ok": true,
+  "run_record_differences": {},
+  "sets_checked": 9,
+  "rescore_equals_summary": true,
+  "rescore_differences": {}
+ },
+ "b1_run": {
+  "arm": "b1",
+  "members": 8,
+  "lane_jobs": 490,
+  "cuts": 91,
+  "s1_from": "2024-08-01",
+  "fit_seconds": 6143,
+  "council_bag_members_skipped": 8,
+  "councils_outside_a2_list_weight_1": [
+   "ashfield",
+   "bolsover",
+   "derby",
+   "folkestone-and-hythe",
+   "herefordshire",
+   "high-peak",
+   "hinckley-and-bosworth",
+   "malvern-hills",
+   "oadby-and-wigston",
+   "rushcliffe",
+   "south-hams",
+   "test-valley",
+   "west-lindsey",
+   "wyre-forest"
+  ],
+  "a2_spot_reproduction": {
+   "cuts": [
+    "2025-05-01",
+    "2026-11-01"
+   ],
+   "lane_jobs": 12,
+   "rows_compared": 7644,
+   "max_abs_diff": 0.0,
+   "exact": true,
+   "failing": []
+  },
+  "test_rows": 16139,
+  "forecast_rows": 15949,
+  "input_sha256": {
+   "byarm/data/bridge_level_dataset.pkl": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e",
+   "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+  },
+  "total_seconds": 6251
+ },
+ "scores": {
+  "may_2019": {
+   "rows": 1678,
+   "arms": {
+    "C2": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1375,
+     "leader_accuracy": 0.8194,
+     "share_mae_pp_all_lanes": 6.18,
+     "brier_common": 0.267
+    },
+    "R": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1374,
+     "leader_accuracy": 0.8188,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2676
+    },
+    "B1": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1374,
+     "leader_accuracy": 0.8188,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2676
+    }
+   }
+  },
+  "may_2021": {
+   "rows": 2255,
+   "arms": {
+    "C2": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1713,
+     "leader_accuracy": 0.7596,
+     "share_mae_pp_all_lanes": 6.04,
+     "brier_common": 0.2752
+    },
+    "R": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1694,
+     "leader_accuracy": 0.7512,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2811
+    },
+    "B1": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1694,
+     "leader_accuracy": 0.7512,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2811
+    }
+   }
+  },
+  "may_2022": {
+   "rows": 2533,
+   "arms": {
+    "C2": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2138,
+     "leader_accuracy": 0.8441,
+     "share_mae_pp_all_lanes": 5.7,
+     "brier_common": 0.2313
+    },
+    "R": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2135,
+     "leader_accuracy": 0.8429,
+     "share_mae_pp_all_lanes": 5.68,
+     "brier_common": 0.2349
+    },
+    "B1": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2135,
+     "leader_accuracy": 0.8429,
+     "share_mae_pp_all_lanes": 5.68,
+     "brier_common": 0.2349
+    }
+   }
+  },
+  "may_2023": {
+   "rows": 1734,
+   "arms": {
+    "C2": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1442,
+     "leader_accuracy": 0.8316,
+     "share_mae_pp_all_lanes": 5.43,
+     "brier_common": 0.2533
+    },
+    "R": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1437,
+     "leader_accuracy": 0.8287,
+     "share_mae_pp_all_lanes": 5.48,
+     "brier_common": 0.2548
+    },
+    "B1": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1434,
+     "leader_accuracy": 0.827,
+     "share_mae_pp_all_lanes": 5.85,
+     "brier_common": 0.2571
+    }
+   }
+  },
+  "may_2025": {
+   "rows": 1399,
+   "arms": {
+    "C2": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 703,
+     "leader_accuracy": 0.5025,
+     "share_mae_pp_all_lanes": 8.3,
+     "brier_common": 0.6518
+    },
+    "R": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 690,
+     "leader_accuracy": 0.4932,
+     "share_mae_pp_all_lanes": 8.55,
+     "brier_common": 0.6488
+    },
+    "B1": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 753,
+     "leader_accuracy": 0.5382,
+     "share_mae_pp_all_lanes": 7.87,
+     "brier_common": 0.6031
+    }
+   }
+  },
+  "may_2026": {
+   "rows": 2576,
+   "arms": {
+    "C2": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1764,
+     "leader_accuracy": 0.6848,
+     "share_mae_pp_all_lanes": 5.48,
+     "brier_common": 0.4367
+    },
+    "R": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1809,
+     "leader_accuracy": 0.7023,
+     "share_mae_pp_all_lanes": 5.3,
+     "brier_common": 0.4248
+    },
+    "B1": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1733,
+     "leader_accuracy": 0.6727,
+     "share_mae_pp_all_lanes": 5.39,
+     "brier_common": 0.4541
+    }
+   }
+  },
+  "may_pooled_six": {
+   "rows": 12175,
+   "arms": {
+    "C2": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9135,
+     "leader_accuracy": 0.7503,
+     "share_mae_pp_all_lanes": 6.08,
+     "brier_common": 0.3401
+    },
+    "R": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9139,
+     "leader_accuracy": 0.7506,
+     "share_mae_pp_all_lanes": 6.07,
+     "brier_common": 0.3393
+    },
+    "B1": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9123,
+     "leader_accuracy": 0.7493,
+     "share_mae_pp_all_lanes": 6.05,
+     "brier_common": 0.3405
+    }
+   }
+  },
+  "may_pooled_five_without_2026": {
+   "rows": 9599,
+   "arms": {
+    "C2": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7371,
+     "leader_accuracy": 0.7679,
+     "share_mae_pp_all_lanes": 6.29,
+     "brier_common": 0.3137
+    },
+    "R": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7330,
+     "leader_accuracy": 0.7636,
+     "share_mae_pp_all_lanes": 6.34,
+     "brier_common": 0.3159
+    },
+    "B1": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7390,
+     "leader_accuracy": 0.7699,
+     "share_mae_pp_all_lanes": 6.28,
+     "brier_common": 0.3096
+    }
+   }
+  },
+  "byelections_all": {
+   "rows": 1190,
+   "arms": {
+    "C2": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 786,
+     "leader_accuracy": 0.6605,
+     "share_mae_pp_all_lanes": 7.26,
+     "brier_common": 0.4303
+    },
+    "R": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 807,
+     "leader_accuracy": 0.6782,
+     "share_mae_pp_all_lanes": 7.19,
+     "brier_common": 0.4241
+    },
+    "B1": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 838,
+     "leader_accuracy": 0.7042,
+     "share_mae_pp_all_lanes": 6.56,
+     "brier_common": 0.384
+    }
+   }
+  },
+  "byelections_2018H1": {
+   "rows": 6,
+   "arms": {
+    "C2": {
+     "wards": 6,
+     "wards_forecast": 4,
+     "leader_correct": 2,
+     "leader_accuracy": 0.3333,
+     "share_mae_pp_all_lanes": 8.8,
+     "brier_common": 0.8833
+    },
+    "R": {
+     "wards": 6,
+     "wards_forecast": 4,
+     "leader_correct": 2,
+     "leader_accuracy": 0.3333,
+     "share_mae_pp_all_lanes": 7.89,
+     "brier_common": 0.851
+    },
+    "B1": {
+     "wards": 6,
+     "wards_forecast": 4,
+     "leader_correct": 2,
+     "leader_accuracy": 0.3333,
+     "share_mae_pp_all_lanes": 7.89,
+     "brier_common": 0.851
+    }
+   }
+  },
+  "byelections_2018H2": {
+   "rows": 40,
+   "arms": {
+    "C2": {
+     "wards": 40,
+     "wards_forecast": 40,
+     "leader_correct": 33,
+     "leader_accuracy": 0.825,
+     "share_mae_pp_all_lanes": 5.98,
+     "brier_common": 0.3022
+    },
+    "R": {
+     "wards": 40,
+     "wards_forecast": 40,
+     "leader_correct": 33,
+     "leader_accuracy": 0.825,
+     "share_mae_pp_all_lanes": 5.92,
+     "brier_common": 0.2948
+    },
+    "B1": {
+     "wards": 40,
+     "wards_forecast": 40,
+     "leader_correct": 33,
+     "leader_accuracy": 0.825,
+     "share_mae_pp_all_lanes": 5.92,
+     "brier_common": 0.2948
+    }
+   }
+  },
+  "byelections_2019H1": {
+   "rows": 25,
+   "arms": {
+    "C2": {
+     "wards": 25,
+     "wards_forecast": 22,
+     "leader_correct": 16,
+     "leader_accuracy": 0.64,
+     "share_mae_pp_all_lanes": 6.57,
+     "brier_common": 0.3001
+    },
+    "R": {
+     "wards": 25,
+     "wards_forecast": 22,
+     "leader_correct": 17,
+     "leader_accuracy": 0.68,
+     "share_mae_pp_all_lanes": 6.59,
+     "brier_common": 0.3174
+    },
+    "B1": {
+     "wards": 25,
+     "wards_forecast": 22,
+     "leader_correct": 17,
+     "leader_accuracy": 0.68,
+     "share_mae_pp_all_lanes": 6.59,
+     "brier_common": 0.3174
+    }
+   }
+  },
+  "byelections_2019H2": {
+   "rows": 40,
+   "arms": {
+    "C2": {
+     "wards": 40,
+     "wards_forecast": 38,
+     "leader_correct": 34,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 5.93,
+     "brier_common": 0.1795
+    },
+    "R": {
+     "wards": 40,
+     "wards_forecast": 38,
+     "leader_correct": 34,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 5.9,
+     "brier_common": 0.1848
+    },
+    "B1": {
+     "wards": 40,
+     "wards_forecast": 38,
+     "leader_correct": 34,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 5.9,
+     "brier_common": 0.1848
+    }
+   }
+  },
+  "byelections_2020H1": {
+   "rows": 12,
+   "arms": {
+    "C2": {
+     "wards": 12,
+     "wards_forecast": 8,
+     "leader_correct": 7,
+     "leader_accuracy": 0.5833,
+     "share_mae_pp_all_lanes": 7.24,
+     "brier_common": 0.2426
+    },
+    "R": {
+     "wards": 12,
+     "wards_forecast": 8,
+     "leader_correct": 7,
+     "leader_accuracy": 0.5833,
+     "share_mae_pp_all_lanes": 7.32,
+     "brier_common": 0.2373
+    },
+    "B1": {
+     "wards": 12,
+     "wards_forecast": 8,
+     "leader_correct": 7,
+     "leader_accuracy": 0.5833,
+     "share_mae_pp_all_lanes": 7.32,
+     "brier_common": 0.2373
+    }
+   }
+  },
+  "byelections_2021H1": {
+   "rows": 71,
+   "arms": {
+    "C2": {
+     "wards": 71,
+     "wards_forecast": 70,
+     "leader_correct": 63,
+     "leader_accuracy": 0.8873,
+     "share_mae_pp_all_lanes": 5.42,
+     "brier_common": 0.1615
+    },
+    "R": {
+     "wards": 71,
+     "wards_forecast": 70,
+     "leader_correct": 64,
+     "leader_accuracy": 0.9014,
+     "share_mae_pp_all_lanes": 5.06,
+     "brier_common": 0.1477
+    },
+    "B1": {
+     "wards": 71,
+     "wards_forecast": 70,
+     "leader_correct": 64,
+     "leader_accuracy": 0.9014,
+     "share_mae_pp_all_lanes": 5.06,
+     "brier_common": 0.1477
+    }
+   }
+  },
+  "byelections_2021H2": {
+   "rows": 45,
+   "arms": {
+    "C2": {
+     "wards": 45,
+     "wards_forecast": 45,
+     "leader_correct": 35,
+     "leader_accuracy": 0.7778,
+     "share_mae_pp_all_lanes": 7.39,
+     "brier_common": 0.331
+    },
+    "R": {
+     "wards": 45,
+     "wards_forecast": 45,
+     "leader_correct": 36,
+     "leader_accuracy": 0.8,
+     "share_mae_pp_all_lanes": 7.35,
+     "brier_common": 0.3278
+    },
+    "B1": {
+     "wards": 45,
+     "wards_forecast": 45,
+     "leader_correct": 36,
+     "leader_accuracy": 0.8,
+     "share_mae_pp_all_lanes": 7.35,
+     "brier_common": 0.3278
+    }
+   }
+  },
+  "byelections_2022H1": {
+   "rows": 20,
+   "arms": {
+    "C2": {
+     "wards": 20,
+     "wards_forecast": 20,
+     "leader_correct": 17,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 7.33,
+     "brier_common": 0.2864
+    },
+    "R": {
+     "wards": 20,
+     "wards_forecast": 20,
+     "leader_correct": 17,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 7.65,
+     "brier_common": 0.2975
+    },
+    "B1": {
+     "wards": 20,
+     "wards_forecast": 20,
+     "leader_correct": 17,
+     "leader_accuracy": 0.85,
+     "share_mae_pp_all_lanes": 7.65,
+     "brier_common": 0.2975
+    }
+   }
+  },
+  "byelections_2022H2": {
+   "rows": 46,
+   "arms": {
+    "C2": {
+     "wards": 46,
+     "wards_forecast": 46,
+     "leader_correct": 34,
+     "leader_accuracy": 0.7391,
+     "share_mae_pp_all_lanes": 7.55,
+     "brier_common": 0.3692
+    },
+    "R": {
+     "wards": 46,
+     "wards_forecast": 46,
+     "leader_correct": 35,
+     "leader_accuracy": 0.7609,
+     "share_mae_pp_all_lanes": 7.29,
+     "brier_common": 0.3394
+    },
+    "B1": {
+     "wards": 46,
+     "wards_forecast": 46,
+     "leader_correct": 35,
+     "leader_accuracy": 0.7609,
+     "share_mae_pp_all_lanes": 7.29,
+     "brier_common": 0.3394
+    }
+   }
+  },
+  "byelections_2023H1": {
+   "rows": 31,
+   "arms": {
+    "C2": {
+     "wards": 31,
+     "wards_forecast": 31,
+     "leader_correct": 27,
+     "leader_accuracy": 0.871,
+     "share_mae_pp_all_lanes": 5.71,
+     "brier_common": 0.1603
+    },
+    "R": {
+     "wards": 31,
+     "wards_forecast": 31,
+     "leader_correct": 28,
+     "leader_accuracy": 0.9032,
+     "share_mae_pp_all_lanes": 5.74,
+     "brier_common": 0.1623
+    },
+    "B1": {
+     "wards": 31,
+     "wards_forecast": 31,
+     "leader_correct": 28,
+     "leader_accuracy": 0.9032,
+     "share_mae_pp_all_lanes": 6.06,
+     "brier_common": 0.1644
+    }
+   }
+  },
+  "byelections_2023H2": {
+   "rows": 52,
+   "arms": {
+    "C2": {
+     "wards": 52,
+     "wards_forecast": 52,
+     "leader_correct": 43,
+     "leader_accuracy": 0.8269,
+     "share_mae_pp_all_lanes": 6.75,
+     "brier_common": 0.3301
+    },
+    "R": {
+     "wards": 52,
+     "wards_forecast": 52,
+     "leader_correct": 42,
+     "leader_accuracy": 0.8077,
+     "share_mae_pp_all_lanes": 6.87,
+     "brier_common": 0.3432
+    },
+    "B1": {
+     "wards": 52,
+     "wards_forecast": 52,
+     "leader_correct": 41,
+     "leader_accuracy": 0.7885,
+     "share_mae_pp_all_lanes": 7.15,
+     "brier_common": 0.3529
+    }
+   }
+  },
+  "byelections_2024H1": {
+   "rows": 113,
+   "arms": {
+    "C2": {
+     "wards": 113,
+     "wards_forecast": 113,
+     "leader_correct": 62,
+     "leader_accuracy": 0.5487,
+     "share_mae_pp_all_lanes": 9.43,
+     "brier_common": 0.5355
+    },
+    "R": {
+     "wards": 113,
+     "wards_forecast": 113,
+     "leader_correct": 66,
+     "leader_accuracy": 0.5841,
+     "share_mae_pp_all_lanes": 9.34,
+     "brier_common": 0.531
+    },
+    "B1": {
+     "wards": 113,
+     "wards_forecast": 113,
+     "leader_correct": 74,
+     "leader_accuracy": 0.6549,
+     "share_mae_pp_all_lanes": 8.15,
+     "brier_common": 0.4414
+    }
+   }
+  },
+  "byelections_2024H2": {
+   "rows": 197,
+   "arms": {
+    "C2": {
+     "wards": 197,
+     "wards_forecast": 168,
+     "leader_correct": 106,
+     "leader_accuracy": 0.5381,
+     "share_mae_pp_all_lanes": 8.3,
+     "brier_common": 0.514
+    },
+    "R": {
+     "wards": 197,
+     "wards_forecast": 168,
+     "leader_correct": 107,
+     "leader_accuracy": 0.5431,
+     "share_mae_pp_all_lanes": 8.14,
+     "brier_common": 0.5036
+    },
+    "B1": {
+     "wards": 197,
+     "wards_forecast": 168,
+     "leader_correct": 123,
+     "leader_accuracy": 0.6244,
+     "share_mae_pp_all_lanes": 6.67,
+     "brier_common": 0.4104
+    }
+   }
+  },
+  "byelections_2025H1": {
+   "rows": 184,
+   "arms": {
+    "C2": {
+     "wards": 184,
+     "wards_forecast": 184,
+     "leader_correct": 117,
+     "leader_accuracy": 0.6359,
+     "share_mae_pp_all_lanes": 7.49,
+     "brier_common": 0.4839
+    },
+    "R": {
+     "wards": 184,
+     "wards_forecast": 184,
+     "leader_correct": 120,
+     "leader_accuracy": 0.6522,
+     "share_mae_pp_all_lanes": 7.4,
+     "brier_common": 0.474
+    },
+    "B1": {
+     "wards": 184,
+     "wards_forecast": 184,
+     "leader_correct": 125,
+     "leader_accuracy": 0.6793,
+     "share_mae_pp_all_lanes": 6.71,
+     "brier_common": 0.4231
+    }
+   }
+  },
+  "byelections_2025H2": {
+   "rows": 140,
+   "arms": {
+    "C2": {
+     "wards": 140,
+     "wards_forecast": 140,
+     "leader_correct": 92,
+     "leader_accuracy": 0.6571,
+     "share_mae_pp_all_lanes": 6.91,
+     "brier_common": 0.4802
+    },
+    "R": {
+     "wards": 140,
+     "wards_forecast": 140,
+     "leader_correct": 96,
+     "leader_accuracy": 0.6857,
+     "share_mae_pp_all_lanes": 6.89,
+     "brier_common": 0.473
+    },
+    "B1": {
+     "wards": 140,
+     "wards_forecast": 140,
+     "leader_correct": 100,
+     "leader_accuracy": 0.7143,
+     "share_mae_pp_all_lanes": 6.22,
+     "brier_common": 0.4081
+    }
+   }
+  },
+  "byelections_2026H1": {
+   "rows": 81,
+   "arms": {
+    "C2": {
+     "wards": 81,
+     "wards_forecast": 81,
+     "leader_correct": 45,
+     "leader_accuracy": 0.5556,
+     "share_mae_pp_all_lanes": 6.7,
+     "brier_common": 0.5383
+    },
+    "R": {
+     "wards": 81,
+     "wards_forecast": 81,
+     "leader_correct": 44,
+     "leader_accuracy": 0.5432,
+     "share_mae_pp_all_lanes": 6.81,
+     "brier_common": 0.5571
+    },
+    "B1": {
+     "wards": 81,
+     "wards_forecast": 81,
+     "leader_correct": 47,
+     "leader_accuracy": 0.5802,
+     "share_mae_pp_all_lanes": 6.06,
+     "brier_common": 0.5658
+    }
+   }
+  },
+  "byelections_2026H2": {
+   "rows": 87,
+   "arms": {
+    "C2": {
+     "wards": 87,
+     "wards_forecast": 87,
+     "leader_correct": 53,
+     "leader_accuracy": 0.6092,
+     "share_mae_pp_all_lanes": 6.61,
+     "brier_common": 0.5249
+    },
+    "R": {
+     "wards": 87,
+     "wards_forecast": 87,
+     "leader_correct": 59,
+     "leader_accuracy": 0.6782,
+     "share_mae_pp_all_lanes": 6.45,
+     "brier_common": 0.4997
+    },
+    "B1": {
+     "wards": 87,
+     "wards_forecast": 87,
+     "leader_correct": 55,
+     "leader_accuracy": 0.6322,
+     "share_mae_pp_all_lanes": 5.78,
+     "brier_common": 0.4638
+    }
+   }
+  },
+  "byelections_from_2025-07-01": {
+   "rows": 308,
+   "arms": {
+    "C2": {
+     "wards": 308,
+     "wards_forecast": 308,
+     "leader_correct": 190,
+     "leader_accuracy": 0.6169,
+     "share_mae_pp_all_lanes": 6.77,
+     "brier_common": 0.5081
+    },
+    "R": {
+     "wards": 308,
+     "wards_forecast": 308,
+     "leader_correct": 199,
+     "leader_accuracy": 0.6461,
+     "share_mae_pp_all_lanes": 6.74,
+     "brier_common": 0.5026
+    },
+    "B1": {
+     "wards": 308,
+     "wards_forecast": 308,
+     "leader_correct": 202,
+     "leader_accuracy": 0.6558,
+     "share_mae_pp_all_lanes": 6.05,
+     "brier_common": 0.4653
+    }
+   }
+  },
+  "byelections_after_2026-05-07": {
+   "rows": 107,
+   "arms": {
+    "C2": {
+     "wards": 107,
+     "wards_forecast": 107,
+     "leader_correct": 68,
+     "leader_accuracy": 0.6355,
+     "share_mae_pp_all_lanes": 6.66,
+     "brier_common": 0.4937
+    },
+    "R": {
+     "wards": 107,
+     "wards_forecast": 107,
+     "leader_correct": 73,
+     "leader_accuracy": 0.6822,
+     "share_mae_pp_all_lanes": 6.55,
+     "brier_common": 0.479
+    },
+    "B1": {
+     "wards": 107,
+     "wards_forecast": 107,
+     "leader_correct": 69,
+     "leader_accuracy": 0.6449,
+     "share_mae_pp_all_lanes": 5.82,
+     "brier_common": 0.454
+    }
+   }
+  }
+ },
+ "added_rows_b1_only": {
+  "may_2023_added_rows": {
+   "rows": 2677,
+   "B1": {
+    "wards": 2677,
+    "wards_forecast": 2677,
+    "leader_correct": 1402,
+    "leader_accuracy": 0.5237,
+    "share_mae_pp_all_lanes": 13.19,
+    "brier_common": 0.6417
+   }
+  },
+  "may_2026_added_rows": {
+   "rows": 97,
+   "B1": {
+    "wards": 97,
+    "wards_forecast": 97,
+    "leader_correct": 61,
+    "leader_accuracy": 0.6289,
+    "share_mae_pp_all_lanes": 7.46,
+    "brier_common": 0.5533
+   }
+  }
+ },
+ "lanes_after_2026-05-07": {
+  "rows": 107,
+  "lanes": {
+   "Reform UK": {
+    "led": 22,
+    "called_first_C2": 30,
+    "called_first_R": 29,
+    "called_first_B1": 27,
+    "signed_share_error_C2": 1.63,
+    "signed_share_error_R": 1.66,
+    "signed_share_error_B1": 0.97
+   },
+   "Labour": {
+    "led": 23,
+    "called_first_C2": 13,
+    "called_first_R": 15,
+    "called_first_B1": 16,
+    "signed_share_error_C2": -3.3,
+    "signed_share_error_R": -3.06,
+    "signed_share_error_B1": -2.05
+   },
+   "Conservative": {
+    "led": 25,
+    "called_first_C2": 28,
+    "called_first_R": 26,
+    "called_first_B1": 25,
+    "signed_share_error_C2": 1.23,
+    "signed_share_error_R": 1.02,
+    "signed_share_error_B1": 0.96
+   },
+   "Liberal Democrats": {
+    "led": 19,
+    "called_first_C2": 17,
+    "called_first_R": 17,
+    "called_first_B1": 19,
+    "signed_share_error_C2": -1.75,
+    "signed_share_error_R": -1.95,
+    "signed_share_error_B1": -2.2
+   },
+   "Green Party": {
+    "led": 15,
+    "called_first_C2": 17,
+    "called_first_R": 18,
+    "called_first_B1": 15,
+    "signed_share_error_C2": 1.95,
+    "signed_share_error_R": 1.75,
+    "signed_share_error_B1": 1.91
+   },
+   "Others": {
+    "led": 3,
+    "called_first_C2": 2,
+    "called_first_R": 2,
+    "called_first_B1": 5,
+    "signed_share_error_C2": -0.14,
+    "signed_share_error_R": 0.46,
+    "signed_share_error_B1": 0.26
+   }
+  }
+ },
+ "lanes_from_2025-07-01": {
+  "rows": 308,
+  "lanes": {
+   "Reform UK": {
+    "led": 89,
+    "called_first_C2": 116,
+    "called_first_R": 113,
+    "called_first_B1": 92,
+    "signed_share_error_C2": 0.73,
+    "signed_share_error_R": 0.85,
+    "signed_share_error_B1": -0.21
+   },
+   "Labour": {
+    "led": 35,
+    "called_first_C2": 21,
+    "called_first_R": 24,
+    "called_first_B1": 25,
+    "signed_share_error_C2": -1.2,
+    "signed_share_error_R": -1.02,
+    "signed_share_error_B1": -0.78
+   },
+   "Conservative": {
+    "led": 56,
+    "called_first_C2": 51,
+    "called_first_R": 49,
+    "called_first_B1": 52,
+    "signed_share_error_C2": 0.98,
+    "signed_share_error_R": 0.92,
+    "signed_share_error_B1": 0.91
+   },
+   "Liberal Democrats": {
+    "led": 73,
+    "called_first_C2": 61,
+    "called_first_R": 66,
+    "called_first_B1": 73,
+    "signed_share_error_C2": -1.23,
+    "signed_share_error_R": -1.37,
+    "signed_share_error_B1": -1.22
+   },
+   "Green Party": {
+    "led": 33,
+    "called_first_C2": 36,
+    "called_first_R": 33,
+    "called_first_B1": 35,
+    "signed_share_error_C2": 0.89,
+    "signed_share_error_R": 0.64,
+    "signed_share_error_B1": 1.27
+   },
+   "Others": {
+    "led": 22,
+    "called_first_C2": 23,
+    "called_first_R": 23,
+    "called_first_B1": 31,
+    "signed_share_error_C2": -0.6,
+    "signed_share_error_R": -0.38,
+    "signed_share_error_B1": 0.01
+   }
+  }
+ },
+ "leaders_differing_R_vs_B1": {
+  "byelections_2018H1": 0,
+  "byelections_2018H2": 0,
+  "byelections_2019H1": 0,
+  "byelections_2019H2": 0,
+  "byelections_2020H1": 0,
+  "byelections_2021H1": 0,
+  "byelections_2021H2": 0,
+  "byelections_2022H1": 0,
+  "byelections_2022H2": 0,
+  "byelections_2023H1": 0,
+  "byelections_2023H2": 3,
+  "byelections_2024H1": 21,
+  "byelections_2024H2": 31,
+  "byelections_2025H1": 48,
+  "byelections_2025H2": 25,
+  "byelections_2026H1": 17,
+  "byelections_2026H2": 20,
+  "byelections_all": 165
+ }
+}

@@ -1,0 +1,555 @@
+{
+ "spec": "BYARM_SPEC.md",
+ "output_dir": "cache/byarm/data",
+ "built_with": "history_build.new_rows and run_stages, rule C undone",
+ "inputs": {
+  "research/ward-model-2026-11/cache/rebuild/corrected/dataset.pkl": "c2fa5e5272b0fcb68d8679eeb97188e576ea8b791998a2daf072905190f2408b",
+  "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+  "data/identity/wards-2027-baselines.json": "414b844f34ca30c592d974342f0a7b9ea58062a3bd0687ce24ce150742399534",
+  "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404",
+  "research/ward-model-2026-11/cache/v2027/bridge.pkl": "7e951349621b9e873a3dd5cd580e588f220361f3ce272802067827b02cbb80c4",
+  "data/results/may-2026/local-and-mayor.merged.json": "99ff664e6de1d2a71c5d178bb27ecbaec3b29b1548d9c10088c6a8ef4f622e74",
+  "data/identity/wards-2027.json": "d1fd913b0fc3dd7b7fd75c5dbf51d57fdeef9ec0594a9a245359af105f905e0b",
+  "research/ward-model-2026-11/cache/fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad",
+  "cache/history/bridge_level_dataset.pkl": "f906959ce7584d979587bf21dbd6289d6a6b3a96ce5fb42004e3ab5efbf27582"
+ },
+ "polling_files": {
+  "westminster-2017-06-08-to-2017-12-31.json": "5c186a8036c953e1cade962523fe46ef7d8c814d0312dcb82c7624001d2a4a0e",
+  "westminster-2018-01-01-to-2019-05-02.json": "7a1715c6bf357ba4210b3f2dd4ae6cf23d925f2e3ffcad45241387f190e1b384",
+  "westminster-2019-05-03-to-2019-12-12.json": "b222bc3915975b2c4332ac8875ff81a2f259a8dce2a6a2af6829b1cb298e0492",
+  "westminster-2019-12-13-to-2024-07-03.json": "d0b8ea74110526654010a89ec0c440ca26adce98a0afccbb711b09acbd67cd63",
+  "bridge_level_polls_2024-07-05_to_2025-04-14.json": "ff7dbd33f6697b7836d35c1a324efc6227e1c425b6fe562609439b3054f324a8",
+  "westminster-2025-04-15-to-2026-04-25.json": "1da7b7a373f1dee1de3fd55ce2b3e494f0a60db9ff40e56785cfa8fd014dc461"
+ },
+ "rows_added": {
+  "A": {
+   "added_2023-05-04": 2677,
+   "added_2023-06-22": 2,
+   "left_out_code_without_feature_row": 7,
+   "added_2023-06-15": 2
+  },
+  "A_joint_label_rows": [
+   "local.derby.abbey.2023-05-04",
+   "local.derby.allestree.2023-05-04",
+   "local.derby.alvaston-north.2023-05-04",
+   "local.derby.arboretum.2023-05-04",
+   "local.derby.blagreaves.2023-05-04",
+   "local.derby.chaddesden-east.2023-05-04",
+   "local.derby.chaddesden-north.2023-05-04",
+   "local.derby.chaddesden-west.2023-05-04",
+   "local.derby.darley.2023-05-04",
+   "local.derby.littleover.2023-05-04",
+   "local.derby.mackworth-new-zealand.2023-05-04",
+   "local.derby.mickleover.2023-05-04",
+   "local.derby.normanton.2023-05-04",
+   "local.derby.oakwood.2023-05-04",
+   "local.derby.spondon.2023-05-04"
+  ],
+  "B": {
+   "added": 97,
+   "already_in_dataset_under_old_code": 226,
+   "no_may2026_ballot": 6
+  },
+  "C": {
+   "pairs": 35,
+   "one_to_one_and_coded": true,
+   "rows": {
+    "local.castle-point.appleton.2024-05-02": {
+     "old": "E05004082",
+     "new": "E05015691",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.canvey-island-central.2024-05-02": {
+     "old": "E05004084",
+     "new": "E05015692",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.canvey-island-east.2024-05-02": {
+     "old": "E05004085",
+     "new": "E05015693",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.canvey-island-north.2024-05-02": {
+     "old": "E05004086",
+     "new": "E05015694",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.canvey-island-south.2024-05-02": {
+     "old": "E05004087",
+     "new": "E05015695",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.st-georges.2024-05-02": {
+     "old": "E05004091",
+     "new": "E05015698",
+     "date": "2024-05-02"
+    },
+    "local.castle-point.st-marys.2024-05-02": {
+     "old": "E05004093",
+     "new": "E05015699",
+     "date": "2024-05-02"
+    },
+    "local.chelmsford.goat-hall.2023-05-04": {
+     "old": "E05004102",
+     "new": "E05015470",
+     "date": "2023-05-04"
+    },
+    "local.chelmsford.great-baddow-east.2023-05-04": {
+     "old": "E05004103",
+     "new": "E05015471",
+     "date": "2023-05-04"
+    },
+    "local.chelmsford.great-baddow-west.2023-05-04": {
+     "old": "E05004104",
+     "new": "E05015472",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.brimington-north.2023-05-04": {
+     "old": "E05003324",
+     "new": "E05015172",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.brimington-south.2023-05-04": {
+     "old": "E05003325",
+     "new": "E05015173",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.brockwell.2023-05-04": {
+     "old": "E05003326",
+     "new": "E05015174",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.dunston.2023-05-04": {
+     "old": "E05003327",
+     "new": "E05015175",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.hasland.2023-05-04": {
+     "old": "E05003328",
+     "new": "E05015176",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.linacre.2023-05-04": {
+     "old": "E05003331",
+     "new": "E05015177",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.rother.2023-05-04": {
+     "old": "E05003337",
+     "new": "E05015178",
+     "date": "2023-05-04"
+    },
+    "local.chesterfield.walton.2023-05-04": {
+     "old": "E05003340",
+     "new": "E05015183",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.bishops-stortford-all-saints.2023-05-04": {
+     "old": "E05012981",
+     "new": "E05015355",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.bishops-stortford-central.2023-05-04": {
+     "old": "E05012982",
+     "new": "E05015356",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.bishops-stortford-south.2023-05-04": {
+     "old": "E05012985",
+     "new": "E05015359",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.buntingford.2023-05-04": {
+     "old": "E05012986",
+     "new": "E05015362",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.hertford-bengeo.2023-05-04": {
+     "old": "E05004725",
+     "new": "E05015364",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.hertford-castle.2023-05-04": {
+     "old": "E05004726",
+     "new": "E05015365",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.hertford-sele.2023-05-04": {
+     "old": "E05004731",
+     "new": "E05015369",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.hunsdon.2023-05-04": {
+     "old": "E05004732",
+     "new": "E05015370",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.much-hadham.2023-05-04": {
+     "old": "E05004735",
+     "new": "E05015372",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.sawbridgeworth.2023-05-04": {
+     "old": "E05004737",
+     "new": "E05015373",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.ware-st-marys.2023-05-04": {
+     "old": "E05004743",
+     "new": "E05015377",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.ware-trinity.2023-05-04": {
+     "old": "E05004744",
+     "new": "E05015378",
+     "date": "2023-05-04"
+    },
+    "local.east-hertfordshire.watton-at-stone.2023-05-04": {
+     "old": "E05004745",
+     "new": "E05015379",
+     "date": "2023-05-04"
+    },
+    "local.west-suffolk.iceni.2023-05-04": {
+     "old": "E05012781",
+     "new": "E05015577",
+     "date": "2023-05-04"
+    },
+    "local.west-suffolk.manor.2023-05-04": {
+     "old": "E05012785",
+     "new": "E05015578",
+     "date": "2023-05-04"
+    },
+    "local.west-suffolk.moreton-hall.2023-05-04": {
+     "old": "E05012790",
+     "new": "E05015579",
+     "date": "2023-05-04"
+    },
+    "local.west-suffolk.rougham.2023-05-04": {
+     "old": "E05012796",
+     "new": "E05015580",
+     "date": "2023-05-04"
+    }
+   },
+   "undone_for_byarm": true
+  }
+ },
+ "rule_c_rows_restored": [
+  "local.castle-point.appleton.2024-05-02",
+  "local.castle-point.canvey-island-central.2024-05-02",
+  "local.castle-point.canvey-island-east.2024-05-02",
+  "local.castle-point.canvey-island-north.2024-05-02",
+  "local.castle-point.canvey-island-south.2024-05-02",
+  "local.castle-point.st-georges.2024-05-02",
+  "local.castle-point.st-marys.2024-05-02",
+  "local.chelmsford.goat-hall.2023-05-04",
+  "local.chelmsford.great-baddow-east.2023-05-04",
+  "local.chelmsford.great-baddow-west.2023-05-04",
+  "local.chesterfield.brimington-north.2023-05-04",
+  "local.chesterfield.brimington-south.2023-05-04",
+  "local.chesterfield.brockwell.2023-05-04",
+  "local.chesterfield.dunston.2023-05-04",
+  "local.chesterfield.hasland.2023-05-04",
+  "local.chesterfield.linacre.2023-05-04",
+  "local.chesterfield.rother.2023-05-04",
+  "local.chesterfield.walton.2023-05-04",
+  "local.east-hertfordshire.bishops-stortford-all-saints.2023-05-04",
+  "local.east-hertfordshire.bishops-stortford-central.2023-05-04",
+  "local.east-hertfordshire.bishops-stortford-south.2023-05-04",
+  "local.east-hertfordshire.buntingford.2023-05-04",
+  "local.east-hertfordshire.hertford-bengeo.2023-05-04",
+  "local.east-hertfordshire.hertford-castle.2023-05-04",
+  "local.east-hertfordshire.hertford-sele.2023-05-04",
+  "local.east-hertfordshire.hunsdon.2023-05-04",
+  "local.east-hertfordshire.much-hadham.2023-05-04",
+  "local.east-hertfordshire.sawbridgeworth.2023-05-04",
+  "local.east-hertfordshire.ware-st-marys.2023-05-04",
+  "local.east-hertfordshire.ware-trinity.2023-05-04",
+  "local.east-hertfordshire.watton-at-stone.2023-05-04",
+  "local.west-suffolk.iceni.2023-05-04",
+  "local.west-suffolk.manor.2023-05-04",
+  "local.west-suffolk.moreton-hall.2023-05-04",
+  "local.west-suffolk.rougham.2023-05-04"
+ ],
+ "rule_c_codes": [
+  "E05003324",
+  "E05003325",
+  "E05003326",
+  "E05003327",
+  "E05003328",
+  "E05003331",
+  "E05003337",
+  "E05003340",
+  "E05004082",
+  "E05004084",
+  "E05004085",
+  "E05004086",
+  "E05004087",
+  "E05004091",
+  "E05004093",
+  "E05004102",
+  "E05004103",
+  "E05004104",
+  "E05004725",
+  "E05004726",
+  "E05004731",
+  "E05004732",
+  "E05004735",
+  "E05004737",
+  "E05004743",
+  "E05004744",
+  "E05004745",
+  "E05012781",
+  "E05012785",
+  "E05012790",
+  "E05012796",
+  "E05012981",
+  "E05012982",
+  "E05012985",
+  "E05012986",
+  "E05015172",
+  "E05015173",
+  "E05015174",
+  "E05015175",
+  "E05015176",
+  "E05015177",
+  "E05015178",
+  "E05015183",
+  "E05015355",
+  "E05015356",
+  "E05015359",
+  "E05015362",
+  "E05015364",
+  "E05015365",
+  "E05015369",
+  "E05015370",
+  "E05015372",
+  "E05015373",
+  "E05015377",
+  "E05015378",
+  "E05015379",
+  "E05015470",
+  "E05015471",
+  "E05015472",
+  "E05015577",
+  "E05015578",
+  "E05015579",
+  "E05015580",
+  "E05015691",
+  "E05015692",
+  "E05015693",
+  "E05015694",
+  "E05015695",
+  "E05015698",
+  "E05015699"
+ ],
+ "councils": {
+  "corrected": 321,
+  "byarm": 335,
+  "only_in_byarm": [
+   "ashfield",
+   "bolsover",
+   "derby",
+   "folkestone-and-hythe",
+   "herefordshire",
+   "high-peak",
+   "hinckley-and-bosworth",
+   "malvern-hills",
+   "oadby-and-wigston",
+   "rushcliffe",
+   "south-hams",
+   "test-valley",
+   "west-lindsey",
+   "wyre-forest"
+  ]
+ },
+ "has_prev_by_year": {
+  "corrected": {
+   "2016": 0,
+   "2017": 63,
+   "2018": 1507,
+   "2019": 1456,
+   "2020": 12,
+   "2021": 2256,
+   "2022": 2333,
+   "2023": 1693,
+   "2024": 1504,
+   "2025": 291,
+   "2026": 2539
+  },
+  "pr221": {
+   "2016": 0,
+   "2017": 63,
+   "2018": 1507,
+   "2019": 1456,
+   "2020": 12,
+   "2021": 2256,
+   "2022": 2333,
+   "2023": 1667,
+   "2024": 1599,
+   "2025": 406,
+   "2026": 2597
+  },
+  "byarm": {
+   "2016": 0,
+   "2017": 63,
+   "2018": 1507,
+   "2019": 1456,
+   "2020": 12,
+   "2021": 2256,
+   "2022": 2333,
+   "2023": 1693,
+   "2024": 1599,
+   "2025": 406,
+   "2026": 2597
+  }
+ },
+ "outputs": {
+  "backtest_b_anchor_report.json": "76b0099c90efd22deee98a4f2b7afb19bdf283c1071a9ad65e8b66bce6249a9f",
+  "backtest_b_dataset.pkl": "582b6280f50baa54dbeac2548070b1b092289f49bc6a34024af3abb1d4ed5687",
+  "bridge_level_anchor_report.json": "3c17b3c371ffc34bf04407e726b1c26a3d830fc34be295cd3cc51d1e68c9754f",
+  "bridge_level_dataset.pkl": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e",
+  "dataset.pkl": "97b9d9d603ee9b8b322833b92ee6858de0122cf21ad41175022173e725733df9",
+  "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+ },
+ "checks": {
+  "K1_inputs_present_and_match": {
+   "status": "pass",
+   "detail": {
+    "missing": [],
+    "hash_mismatches": {},
+    "polling_mismatches": {},
+    "pr221_dataset_matches_its_manifest": true
+   }
+  },
+  "K2_same_rows_as_pr221": {
+   "status": "pass",
+   "detail": {
+    "rows": 22501,
+    "pr221_rows": 22501,
+    "corrected_rows": 19723
+   }
+  },
+  "K3_rule_c_rows_restored": {
+   "status": "pass",
+   "detail": {
+    "differences": []
+   }
+  },
+  "K4_only_rule_c_effects_against_pr221": {
+   "status": "pass",
+   "detail": {
+    "differing_columns": {
+     "gss": 35,
+     "d_asian_pct": 20,
+     "d_avg_imd_decile": 20,
+     "d_black_pct": 21,
+     "d_christian_pct": 21,
+     "d_degree_pct": 21,
+     "d_eu14_born_pct": 20,
+     "d_eu8_born_pct": 20,
+     "d_ft_students_pct": 21,
+     "d_hindu_pct": 21,
+     "d_mixed_pct": 21,
+     "d_muslim_pct": 21,
+     "d_no_quals_pct": 21,
+     "d_no_religion_pct": 21,
+     "d_other_eth_pct": 21,
+     "d_owned_mortgage_pct": 21,
+     "d_owned_outright_pct": 21,
+     "d_private_rented_pct": 21,
+     "d_retired_pct": 21,
+     "d_sikh_pct": 20,
+     "d_social_rented_pct": 21,
+     "d_total_residents": 33,
+     "d_uk_born_pct": 21,
+     "d_white_british_pct": 21,
+     "d_white_other_pct": 21,
+     "nssec_higher_mgmt": 21,
+     "nssec_routine": 21,
+     "nssec_never_worked": 21,
+     "age_20_34": 21,
+     "age_50_64": 21,
+     "age_65_plus": 21,
+     "no_car": 21,
+     "two_plus_cars": 21,
+     "nb_d_degree_pct": 14,
+     "nb_nssec_routine": 15,
+     "nb_no_car": 14,
+     "nb_age_65_plus": 15,
+     "nb_ge24_reform": 10,
+     "nb_d_white_british_pct": 15,
+     "ge24_reform": 17,
+     "ge24_labour": 28,
+     "ge24_con": 23,
+     "mrp_reform": 8,
+     "mrp_labour": 10,
+     "ukip_council_1316": 24,
+     "prev_rel_lab": 24,
+     "prev_rel_con": 26,
+     "prev_rel_ld": 21,
+     "prev_rel_grn": 12,
+     "prev_rel_oth": 7,
+     "prev_gap_years": 26,
+     "has_prev": 26,
+     "prev_date": 26,
+     "prev_anchor_kind": 26,
+     "prev_s_ref": 26,
+     "prev_s_lab": 26,
+     "prev_s_con": 26,
+     "prev_s_ld": 26,
+     "prev_s_grn": 26,
+     "prev_s_oth": 26,
+     "prev_a_ref": 26,
+     "prev_a_lab": 26,
+     "prev_a_con": 26,
+     "prev_a_ld": 26,
+     "prev_a_grn": 26,
+     "prev_a_oth": 26
+    },
+    "outside_allowed_columns": {},
+    "outside_allowed_rows": {},
+    "anchor_columns_identical": true
+   }
+  },
+  "K5_only_lags_change_against_corrected": {
+   "status": "pass",
+   "detail": {
+    "differing_columns": {
+     "prev_rel_ref": 329,
+     "prev_rel_lab": 5177,
+     "prev_rel_con": 7346,
+     "prev_rel_ld": 1427,
+     "prev_rel_grn": 4986,
+     "prev_rel_oth": 708,
+     "prev_gap_years": 268,
+     "has_prev": 268,
+     "prev_date": 268,
+     "prev_anchor_kind": 268,
+     "prev_s_ref": 268,
+     "prev_s_lab": 268,
+     "prev_s_con": 268,
+     "prev_s_ld": 268,
+     "prev_s_grn": 268,
+     "prev_s_oth": 268,
+     "prev_a_ref": 268,
+     "prev_a_lab": 268,
+     "prev_a_con": 268,
+     "prev_a_ld": 268,
+     "prev_a_grn": 268,
+     "prev_a_oth": 268
+    },
+    "outside_allowed": {},
+    "anchor_columns_identical": true
+   }
+  },
+  "K6_shares_and_previous_dates": {
+   "status": "pass",
+   "detail": {
+    "max_abs_share_deviation": 2.0000000000575113e-06,
+    "rows_with_previous": 13922,
+    "previous_not_earlier": 0
+   }
+  }
+ },
+ "failed": []
+}

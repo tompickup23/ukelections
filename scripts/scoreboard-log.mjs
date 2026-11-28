@@ -17,6 +17,10 @@
  *                                                   add the live research model's forecasts, written
  *                                                   before polls opened by
  *                                                   research/ward-model-2026-11/live_forecast.py
+ *   node scripts/scoreboard-log.mjs --import-research-live=data/scoreboard/research-ward-model-b1-live.json
+ *                                                   the same for arm B1 (byarm_live_forecast.py); its
+ *                                                   records name model version B1 and go to its own
+ *                                                   forecaster
  *   node scripts/scoreboard-log.mjs --add --forecaster=<id> --contest=<slug> --party="<party>"
  *        --captured-at=<date or zoned timestamp> --source=<url or file>
  *        [--chance=0.62] [--shares='{"Labour":0.41,"Reform UK":0.33}']
@@ -55,6 +59,19 @@ const PUBLISHED_FILE = "data/cards/published-byelection-forecasts.json";
 export const SITE = "uk-elections";
 export const RESEARCH = "uk-elections-research-model";
 export const RESEARCH_LIVE = "uk-elections-research-model-live";
+export const RESEARCH_B1_LIVE = "uk-elections-research-model-b1-live";
+
+/**
+ * Which live research forecaster a record belongs to, by its model version.
+ * Arm B1 (research/ward-model-2026-11/BYARM_LIVE_SPEC.md) writes its own file
+ * with its own version; every other record is the C2 live runner's.
+ */
+const LIVE_RUNNERS = {
+  "ward-model-2026-11/B1": { forecaster: RESEARCH_B1_LIVE, script: "byarm_live_forecast.py" },
+};
+export function liveForecasterFor(record) {
+  return LIVE_RUNNERS[record?.model_version]?.forecaster ?? RESEARCH_LIVE;
+}
 
 const round4 = (x) => Math.round(x * 10000) / 10000;
 const positiveShares = (shares) =>
@@ -244,8 +261,9 @@ export function importResearch(ledger, exportDoc, contests, { capturedAt, source
 /** The ledger entry for one forecast record of the live research runner. */
 export function researchLiveEntry(d, record, source) {
   const polls = record.inputs?.polls || {};
+  const script = LIVE_RUNNERS[record.model_version]?.script ?? "live_forecast.py";
   return finish({
-    ...base(d, RESEARCH_LIVE),
+    ...base(d, liveForecasterFor(record)),
     called_party: record.called_leader,
     win_chance: typeof record.win_chance?.[record.called_leader] === "number" ? round4(record.win_chance[record.called_leader]) : null,
     shares: positiveShares(record.shares),
@@ -262,7 +280,7 @@ export function researchLiveEntry(d, record, source) {
       polls_latest_poll_date: polls.latest_poll_date ?? null,
     },
     note:
-      `Research model, not this site's published forecast. Written by research/ward-model-2026-11/live_forecast.py ` +
+      `Research model, not this site's published forecast. Written by research/ward-model-2026-11/${script} ` +
       `(${record.model_version ?? "model version not stated"}) before polls opened` +
       (polls.latest_poll_date ? `, with national polls to ${polls.latest_poll_date}.` : "."),
   });
@@ -285,7 +303,9 @@ const sameForecast = (a, b) =>
  *  4. once polls have opened an existing entry is never changed: a record that
  *     differs from it is refused, an identical one is a no-op;
  *  5. before polls open, a record replaces the entry only if it was captured later;
- *  6. no other forecaster's entry is read or written.
+ *  6. no other forecaster's entry is read or written; a record goes to the
+ *     forecaster its model version names (liveForecasterFor), so arm B1's file
+ *     fills its own forecaster and never the C2 live arm's.
  */
 export function importResearchLive(ledger, doc, contests, { source, now }) {
   const byBallot = new Map(contests.map((d) => [d.contest?.ballot_paper_id, d]));
@@ -315,7 +335,7 @@ export function importResearchLive(ledger, doc, contests, { source, now }) {
       continue;
     }
     const entry = researchLiveEntry(d, record, source);
-    const key = `${ballot}|${RESEARCH_LIVE}`;
+    const key = `${ballot}|${entry.forecaster}`;
     const at = index.get(key);
     if (at === undefined) {
       index.set(key, entries.push(entry) - 1);
@@ -348,7 +368,7 @@ export function addOutsideEntry(ledger, input, contests) {
   if (!ledger.forecasters?.[input.forecaster]) {
     throw new Error(`Add ${input.forecaster} to "forecasters" in ${LEDGER_FILE} first (name, kind "forecaster", url, permission).`);
   }
-  if ([SITE, RESEARCH, RESEARCH_LIVE].includes(input.forecaster)) throw new Error("Use the logger, not --add, for this site's own forecasts.");
+  if ([SITE, RESEARCH, RESEARCH_LIVE, RESEARCH_B1_LIVE].includes(input.forecaster)) throw new Error("Use the logger, not --add, for this site's own forecasts.");
   const method = input.method || "hand_recorded";
   if (!["hand_recorded", "supplied_by_forecaster"].includes(method) || !CAPTURE_METHODS.includes(method)) {
     throw new Error(`--method must be hand_recorded or supplied_by_forecaster`);
