@@ -36,7 +36,9 @@ export function partiesStoodByNation(seats) {
     if (!nation) continue;
     const set = (by[nation] ||= new Set());
     for (const [p, v] of Object.entries(s.baseline || {})) {
-      if (!(v > 0)) continue;
+      // "Other" is the polling residual, never a party: outside the rule
+      // even where a notional result carries an "Other" label.
+      if (!(v > 0) || p === "Other") continue;
       set.add(p);
       all.add(p);
     }

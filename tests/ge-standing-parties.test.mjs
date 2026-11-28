@@ -41,6 +41,12 @@ describe("partiesStoodByNation and excludedPartiesFor", () => {
     }
   });
 
+  it("ignores an Other label in a (notional) base result", () => {
+    const t = partiesStoodByNation([{ country: "england", baseline: { Labour: 0.9, Other: 0.1 } }, { country: "northern_ireland", baseline: { DUP: 1 } }]);
+    expect(t.all).not.toContain("Other");
+    expect(excludedPartiesFor(t, "northern_ireland")).toEqual(["Labour"]);
+  });
+
   it("returns nothing for an unknown nation", () => {
     expect(excludedPartiesFor(stood, "atlantis")).toEqual([]);
   });
