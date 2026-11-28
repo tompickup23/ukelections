@@ -19,6 +19,7 @@ import { applyIncumbencyAdjustment as applyIncumbencyAdjustmentExternal } from '
 import { applyReformDemographicCeiling, applyIndependentCeiling, applyEnglishIdentityFloor, applyAgeStructureAdjustment } from './pconDemographicCeilings.js';
 import { blendPredecessorShares } from './wardPredecessors.ts';
 import { applyLocalStrength } from './geLocalStrength.js';
+import { dropExcludedParties } from './geStandingParties.js';
 
 // ---------------------------------------------------------------------------
 // Default assumptions (user can override via UI sliders)
@@ -1289,6 +1290,23 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
     });
   }
 
+  // Step 2.1 (opt-in, Nov 2026; off unless the caller passes
+  // opts.excludeParties): no share for a party that stood somewhere at the
+  // last election but in none of this nation's seats. Built by
+  // src/lib/geStandingParties.js; docs/ge-model-round-two-spec-2026-11.md.
+  // Applied again before normalising, in case a later step re-adds one.
+  if (opts.excludeParties?.length) {
+    const before = Object.keys(shares).filter((p) => opts.excludeParties.includes(p));
+    shares = dropExcludedParties(shares, opts.excludeParties);
+    if (before.length) {
+      methodology.push({
+        step: 2.1, name: 'Parties not standing in this nation',
+        description: `No share for ${before.join(', ')}: stood elsewhere at the last election but not in this nation`,
+        data: { excluded: before },
+      });
+    }
+  }
+
   // Step 2.2: BES regional/demographic prior blend (if provided).
   if (opts.besPrior?.shares) {
     const W = opts.besPriorWeight ?? 0.15;
@@ -1422,6 +1440,7 @@ export function predictConstituencyGE(constituency, polling, modelCoefficients, 
   // Legacy "Step 2b" (incumbent-loss heuristic). retained for backward
   // compatibility with the existing test suite. Skipped if the caller has
   // supplied `opts.mp` (which uses the canonical incumbencyTracker layer).
+  if (opts.excludeParties?.length) shares = dropExcludedParties(shares, opts.excludeParties);
   if (opts.mp) {
     return finishConstituencyGE(constituency, ge2024Baseline, shares, methodology);
   }

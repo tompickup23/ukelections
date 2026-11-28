@@ -13,32 +13,14 @@
 import { predictConstituencyGE } from "../../src/lib/electionModel.js";
 import {
   readJson,
+  canonParty,
   candidateWinner,
   actualWinnerOf,
   runBacktest,
 } from "../run-ge-backtest.mjs";
 import { UK_WESTMINSTER_2019_GE_RESULT, UK_WESTMINSTER_2024_MAY_AVERAGE } from "../../src/lib/nationalPolling.js";
 
-export { readJson, candidateWinner, actualWinnerOf };
-
-// Copy of canonParty() in run-ge-backtest.mjs (not exported there).
-export function canonParty(p) {
-  if (!p) return "Unknown";
-  if (/^Labour Party$/i.test(p)) return "Labour";
-  if (/^Labour and Co-operative Party$/i.test(p)) return "Labour";
-  if (/^Conservative and Unionist Party$/i.test(p)) return "Conservative";
-  if (/^The Conservative Party/i.test(p)) return "Conservative";
-  if (/^Liberal Democrats?$/i.test(p)) return "Liberal Democrats";
-  if (/^Reform UK$/i.test(p)) return "Reform UK";
-  if (/^The Brexit Party$/i.test(p)) return "Reform UK";
-  if (/^UK Independence Party/i.test(p)) return "Reform UK";
-  if (/^Green Party$/i.test(p)) return "Green Party";
-  if (/^The Green Party/i.test(p)) return "Green Party";
-  if (/^Plaid Cymru/i.test(p)) return "Plaid Cymru";
-  if (/^Scottish National Party/i.test(p)) return "SNP";
-  if (/independent/i.test(p)) return "Independent";
-  return p;
-}
+export { readJson, canonParty, candidateWinner, actualWinnerOf };
 
 export function canonicalShares(candidates) {
   const total = candidates.reduce((s, c) => s + (c.votes || 0), 0);
