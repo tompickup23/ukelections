@@ -32,7 +32,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { runBacktest, readJson } from "./run-ge-backtest.mjs";
+import { runBacktest, readJson, actualWinnerOf } from "./run-ge-backtest.mjs";
 import { simulateSeatRanges, shareIntervals, INTERVAL_CONTENDER_SHARE } from "../src/lib/geWinProbability.js";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -79,9 +79,9 @@ function buildRows(useRealPolling) {
 
 function marginRow(row) {
   const p = Object.entries(row.predicted).sort((a, b) => b[1] - a[1]);
-  const a = Object.entries(row.actual).sort((a, b) => b[1] - a[1]);
-  if (p.length < 2 || !a.length) return null;
-  return { ...row, leader: p[0][0], second: p[1][0], margin: p[0][1] - p[1][1], correct: p[0][0] === a[0][0], actualWinner: a[0][0] };
+  const actualWinner = actualWinnerOf(row);
+  if (p.length < 2 || !actualWinner) return null;
+  return { ...row, leader: p[0][0], second: p[1][0], margin: p[0][1] - p[1][1], correct: p[0][0] === actualWinner, actualWinner };
 }
 
 function enforceMonotonic(bins) {

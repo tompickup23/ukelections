@@ -102,6 +102,24 @@ as research and never add them to the site's record.
   no-op), takes a later capture over an earlier one before polls open, reads
   no skipped record, and touches no other forecaster's entries. `--add`
   refuses both research forecasters.
+- `uk-elections-research-model-b1-live`: arm B1 of the same ward model (the
+  average of eight council bootstrap fits, on a history extended with May 2023
+  results and with each ward's 2024 general election shares as inputs), run by
+  `research/ward-model-2026-11/byarm_live_forecast.py` beside the C2 runner.
+  B1 failed one of the three rules of its back-test (`BYARM_SPEC.md`, rule 2),
+  and runs live by the owner's decision of 28 November 2026, recorded in
+  `BYARM_LIVE_SPEC.md` with the rule that would retire it; only its live record
+  counts. Its records come from `live/live_forecasts_b1.json`, copied here as
+  `research-ward-model-b1-live.json` and imported by the same command:
+
+  ```bash
+  node scripts/scoreboard-log.mjs --import-research-live=data/scoreboard/research-ward-model-b1-live.json
+  ```
+
+  The import sends each record to the forecaster its `model_version` names
+  (`ward-model-2026-11/B1` to this one, anything else to the C2 live arm), so
+  neither file can write the other's entries. Every rule above applies to it
+  unchanged, and `--add` refuses it.
 
 ### The weekly routine for the live research model
 
@@ -111,11 +129,14 @@ the research caches:
 1. In a checkout of the research branch, from `research/ward-model-2026-11/`:
    `git fetch origin`, get the publisher's current
    `data/polling/timeseries.json` (see `LIVE_README.md` there), then
-   `uv run python live_forecast.py --polls=<that file>`. Commit `live/` and
+   `uv run python live_forecast.py --polls=<that file>`, then the same with
+   `byarm_live_forecast.py` for arm B1 (`BYARM_LIVE_README.md`). Commit `live/` and
    push the same day: the push time is the independent proof of when the
    forecasts were written.
 2. In a site branch from `main`: copy that `live/live_forecasts.json` over
-   `data/scoreboard/research-ward-model-live.json`, run the import above and
+   `data/scoreboard/research-ward-model-live.json` and
+   `live/live_forecasts_b1.json` over `research-ward-model-b1-live.json`, run
+   the import above for each and
    `npm test`, and commit both files. A merge after polling day still counts
    as live, because the entry carries the runner's capture time and the
    research branch's push shows it; it cannot change a frozen entry.

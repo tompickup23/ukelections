@@ -1,0 +1,3093 @@
+{
+ "inputs": {
+  "bridge_level_dataset.pkl": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+  "dataset.pkl": "c2fa5e5272b0fcb68d8679eeb97188e576ea8b791998a2daf072905190f2408b",
+  "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad",
+  "averaging_predictions.pkl": "d7aa1737b54989198b4ff057eb4816db229f34a60aa088b808b0e479842bcc0b"
+ },
+ "reference_check": {
+  "scheduled_2019": [
+   1374,
+   6.1
+  ],
+  "scheduled_2021": [
+   1694,
+   6.1
+  ],
+  "scheduled_2022": [
+   2135,
+   5.68
+  ],
+  "scheduled_2023": [
+   1437,
+   5.48
+  ],
+  "scheduled_2025": [
+   690,
+   8.55
+  ],
+  "scheduled_2026": [
+   1809,
+   5.3
+  ],
+  "scheduled_pooled_six": [
+   9139,
+   6.07
+  ],
+  "scheduled_pooled_five_without_2026": [
+   7330,
+   6.34
+  ],
+  "byelections_all": [
+   807,
+   7.19
+  ]
+ },
+ "definition": "entry = Reform UK stood, the ward's latest earlier contest under the same GSS code exists and had no Reform UK candidate (prev_rel_ref blank, has_prev 1)",
+ "groups": {
+  "may_2025": {
+   "reform_prev": {
+    "rows": 13,
+    "a2": {
+     "rows_reform_stood_forecast": 13,
+     "wards_won": 4,
+     "wards_called_first": 1,
+     "called_first_and_won": 1,
+     "signed_error_pp": -3.33,
+     "mae_pp": 5.27,
+     "mean_forecast_pp": 21.29,
+     "mean_actual_pp": 24.63,
+     "calibration_slope": 1.385
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 13,
+     "wards_won": 4,
+     "wards_called_first": 2,
+     "called_first_and_won": 2,
+     "signed_error_pp": -2.13,
+     "mae_pp": 4.36,
+     "mean_forecast_pp": 22.5,
+     "mean_actual_pp": 24.63,
+     "calibration_slope": 1.088
+    }
+   },
+   "entry": {
+    "rows": 121,
+    "a2": {
+     "rows_reform_stood_forecast": 121,
+     "wards_won": 22,
+     "wards_called_first": 6,
+     "called_first_and_won": 5,
+     "signed_error_pp": -5.01,
+     "mae_pp": 5.96,
+     "mean_forecast_pp": 20.34,
+     "mean_actual_pp": 25.36,
+     "calibration_slope": 1.318
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 121,
+     "wards_won": 22,
+     "wards_called_first": 3,
+     "called_first_and_won": 3,
+     "signed_error_pp": -4.36,
+     "mae_pp": 5.52,
+     "mean_forecast_pp": 21.0,
+     "mean_actual_pp": 25.36,
+     "calibration_slope": 1.3
+    }
+   },
+   "no_prev": {
+    "rows": 1259,
+    "a2": {
+     "rows_reform_stood_forecast": 1259,
+     "wards_won": 525,
+     "wards_called_first": 447,
+     "called_first_and_won": 302,
+     "signed_error_pp": -5.08,
+     "mae_pp": 7.74,
+     "mean_forecast_pp": 26.51,
+     "mean_actual_pp": 31.59,
+     "calibration_slope": 1.221
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 1259,
+     "wards_won": 525,
+     "wards_called_first": 442,
+     "called_first_and_won": 294,
+     "signed_error_pp": -4.23,
+     "mae_pp": 7.37,
+     "mean_forecast_pp": 27.36,
+     "mean_actual_pp": 31.59,
+     "calibration_slope": 1.119
+    }
+   }
+  },
+  "may_2026": {
+   "reform_prev": {
+    "rows": 407,
+    "a2": {
+     "rows_reform_stood_forecast": 407,
+     "wards_won": 179,
+     "wards_called_first": 155,
+     "called_first_and_won": 136,
+     "signed_error_pp": -3.62,
+     "mae_pp": 5.43,
+     "mean_forecast_pp": 27.8,
+     "mean_actual_pp": 31.42,
+     "calibration_slope": 1.11
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 407,
+     "wards_won": 179,
+     "wards_called_first": 148,
+     "called_first_and_won": 133,
+     "signed_error_pp": -4.04,
+     "mae_pp": 5.81,
+     "mean_forecast_pp": 27.38,
+     "mean_actual_pp": 31.42,
+     "calibration_slope": 1.084
+    }
+   },
+   "entry": {
+    "rows": 2027,
+    "a2": {
+     "rows_reform_stood_forecast": 2027,
+     "wards_won": 613,
+     "wards_called_first": 472,
+     "called_first_and_won": 382,
+     "signed_error_pp": -2.23,
+     "mae_pp": 5.38,
+     "mean_forecast_pp": 22.91,
+     "mean_actual_pp": 25.14,
+     "calibration_slope": 1.234
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 2027,
+     "wards_won": 613,
+     "wards_called_first": 425,
+     "called_first_and_won": 343,
+     "signed_error_pp": -2.53,
+     "mae_pp": 5.79,
+     "mean_forecast_pp": 22.61,
+     "mean_actual_pp": 25.14,
+     "calibration_slope": 1.24
+    }
+   },
+   "no_prev": {
+    "rows": 135,
+    "a2": {
+     "rows_reform_stood_forecast": 135,
+     "wards_won": 66,
+     "wards_called_first": 69,
+     "called_first_and_won": 51,
+     "signed_error_pp": -2.53,
+     "mae_pp": 5.51,
+     "mean_forecast_pp": 30.8,
+     "mean_actual_pp": 33.33,
+     "calibration_slope": 0.988
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 135,
+     "wards_won": 66,
+     "wards_called_first": 68,
+     "called_first_and_won": 51,
+     "signed_error_pp": -2.98,
+     "mae_pp": 5.82,
+     "mean_forecast_pp": 30.35,
+     "mean_actual_pp": 33.33,
+     "calibration_slope": 0.969
+    }
+   }
+  },
+  "mays_2025_2026": {
+   "reform_prev": {
+    "rows": 420,
+    "a2": {
+     "rows_reform_stood_forecast": 420,
+     "wards_won": 183,
+     "wards_called_first": 156,
+     "called_first_and_won": 137,
+     "signed_error_pp": -3.61,
+     "mae_pp": 5.42,
+     "mean_forecast_pp": 27.6,
+     "mean_actual_pp": 31.21,
+     "calibration_slope": 1.112
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 420,
+     "wards_won": 183,
+     "wards_called_first": 150,
+     "called_first_and_won": 135,
+     "signed_error_pp": -3.98,
+     "mae_pp": 5.77,
+     "mean_forecast_pp": 27.22,
+     "mean_actual_pp": 31.21,
+     "calibration_slope": 1.086
+    }
+   },
+   "entry": {
+    "rows": 2148,
+    "a2": {
+     "rows_reform_stood_forecast": 2148,
+     "wards_won": 635,
+     "wards_called_first": 478,
+     "called_first_and_won": 387,
+     "signed_error_pp": -2.38,
+     "mae_pp": 5.41,
+     "mean_forecast_pp": 22.77,
+     "mean_actual_pp": 25.15,
+     "calibration_slope": 1.23
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 2148,
+     "wards_won": 635,
+     "wards_called_first": 428,
+     "called_first_and_won": 346,
+     "signed_error_pp": -2.63,
+     "mae_pp": 5.77,
+     "mean_forecast_pp": 22.52,
+     "mean_actual_pp": 25.15,
+     "calibration_slope": 1.238
+    }
+   },
+   "no_prev": {
+    "rows": 1394,
+    "a2": {
+     "rows_reform_stood_forecast": 1394,
+     "wards_won": 591,
+     "wards_called_first": 516,
+     "called_first_and_won": 353,
+     "signed_error_pp": -4.84,
+     "mae_pp": 7.52,
+     "mean_forecast_pp": 26.92,
+     "mean_actual_pp": 31.76,
+     "calibration_slope": 1.147
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 1394,
+     "wards_won": 591,
+     "wards_called_first": 510,
+     "called_first_and_won": 345,
+     "signed_error_pp": -4.11,
+     "mae_pp": 7.22,
+     "mean_forecast_pp": 27.65,
+     "mean_actual_pp": 31.76,
+     "calibration_slope": 1.083
+    }
+   }
+  },
+  "byelections_from_2025-05-01": {
+   "reform_prev": {
+    "rows": 90,
+    "a2": {
+     "rows_reform_stood_forecast": 90,
+     "wards_won": 26,
+     "wards_called_first": 29,
+     "called_first_and_won": 19,
+     "signed_error_pp": 0.44,
+     "mae_pp": 4.85,
+     "mean_forecast_pp": 26.95,
+     "mean_actual_pp": 26.51,
+     "calibration_slope": 0.924
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 90,
+     "wards_won": 26,
+     "wards_called_first": 33,
+     "called_first_and_won": 19,
+     "signed_error_pp": 0.69,
+     "mae_pp": 4.83,
+     "mean_forecast_pp": 27.19,
+     "mean_actual_pp": 26.51,
+     "calibration_slope": 0.901
+    }
+   },
+   "entry": {
+    "rows": 135,
+    "a2": {
+     "rows_reform_stood_forecast": 135,
+     "wards_won": 34,
+     "wards_called_first": 24,
+     "called_first_and_won": 21,
+     "signed_error_pp": -3.07,
+     "mae_pp": 6.08,
+     "mean_forecast_pp": 23.17,
+     "mean_actual_pp": 26.23,
+     "calibration_slope": 0.973
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 135,
+     "wards_won": 34,
+     "wards_called_first": 22,
+     "called_first_and_won": 19,
+     "signed_error_pp": -3.23,
+     "mae_pp": 6.27,
+     "mean_forecast_pp": 23.0,
+     "mean_actual_pp": 26.23,
+     "calibration_slope": 0.976
+    }
+   },
+   "no_prev": {
+    "rows": 189,
+    "a2": {
+     "rows_reform_stood_forecast": 189,
+     "wards_won": 70,
+     "wards_called_first": 98,
+     "called_first_and_won": 56,
+     "signed_error_pp": 0.15,
+     "mae_pp": 7.04,
+     "mean_forecast_pp": 30.93,
+     "mean_actual_pp": 30.78,
+     "calibration_slope": 0.947
+    },
+    "c2": {
+     "rows_reform_stood_forecast": 189,
+     "wards_won": 70,
+     "wards_called_first": 88,
+     "called_first_and_won": 50,
+     "signed_error_pp": -0.19,
+     "mae_pp": 7.1,
+     "mean_forecast_pp": 30.6,
+     "mean_actual_pp": 30.78,
+     "calibration_slope": 0.922
+    }
+   }
+  }
+ },
+ "entry_rows_forecast": {
+  "mays_2025_2026": 2148,
+  "may_2025": 121,
+  "may_2026": 2027,
+  "byelections_from_2025-05-01": 135
+ },
+ "missing_previous_shares": {
+  "mays_2025_2026": 0,
+  "may_2025": 0,
+  "may_2026": 0,
+  "byelections_from_2025-05-01": 0
+ },
+ "tables": {
+  "mays_2025_2026": {
+   "prev_con_pp": [
+    {
+     "bin": "-0.0 to 11.5",
+     "rows": 430,
+     "actual_pp": 18.49,
+     "a2_forecast_pp": 19.09,
+     "c2_forecast_pp": 19.0,
+     "a2_residual_pp": -0.6,
+     "reform_won": 76,
+     "a2_called_first": 47,
+     "c2_called_first": 40
+    },
+    {
+     "bin": "11.5 to 22.3",
+     "rows": 429,
+     "actual_pp": 24.83,
+     "a2_forecast_pp": 22.75,
+     "c2_forecast_pp": 22.44,
+     "a2_residual_pp": 2.08,
+     "reform_won": 124,
+     "a2_called_first": 106,
+     "c2_called_first": 94
+    },
+    {
+     "bin": "22.3 to 34.7",
+     "rows": 430,
+     "actual_pp": 25.99,
+     "a2_forecast_pp": 22.56,
+     "c2_forecast_pp": 22.21,
+     "a2_residual_pp": 3.43,
+     "reform_won": 120,
+     "a2_called_first": 97,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "34.7 to 47.5",
+     "rows": 429,
+     "actual_pp": 27.71,
+     "a2_forecast_pp": 24.01,
+     "c2_forecast_pp": 23.79,
+     "a2_residual_pp": 3.7,
+     "reform_won": 163,
+     "a2_called_first": 130,
+     "c2_called_first": 115
+    },
+    {
+     "bin": "47.5 to 80.0",
+     "rows": 430,
+     "actual_pp": 28.74,
+     "a2_forecast_pp": 25.42,
+     "c2_forecast_pp": 25.17,
+     "a2_residual_pp": 3.32,
+     "reform_won": 152,
+     "a2_called_first": 98,
+     "c2_called_first": 87
+    }
+   ],
+   "prev_lab_pp": [
+    {
+     "bin": "-0.0 to 13.8",
+     "rows": 430,
+     "actual_pp": 25.7,
+     "a2_forecast_pp": 21.42,
+     "c2_forecast_pp": 21.29,
+     "a2_residual_pp": 4.28,
+     "reform_won": 85,
+     "a2_called_first": 34,
+     "c2_called_first": 32
+    },
+    {
+     "bin": "13.8 to 28.9",
+     "rows": 429,
+     "actual_pp": 27.01,
+     "a2_forecast_pp": 23.3,
+     "c2_forecast_pp": 23.05,
+     "a2_residual_pp": 3.7,
+     "reform_won": 129,
+     "a2_called_first": 64,
+     "c2_called_first": 60
+    },
+    {
+     "bin": "28.9 to 43.5",
+     "rows": 430,
+     "actual_pp": 24.97,
+     "a2_forecast_pp": 22.76,
+     "c2_forecast_pp": 22.39,
+     "a2_residual_pp": 2.2,
+     "reform_won": 142,
+     "a2_called_first": 110,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "43.5 to 57.9",
+     "rows": 429,
+     "actual_pp": 24.49,
+     "a2_forecast_pp": 23.04,
+     "c2_forecast_pp": 22.82,
+     "a2_residual_pp": 1.44,
+     "reform_won": 154,
+     "a2_called_first": 151,
+     "c2_called_first": 138
+    },
+    {
+     "bin": "57.9 to 90.9",
+     "rows": 430,
+     "actual_pp": 23.59,
+     "a2_forecast_pp": 23.3,
+     "c2_forecast_pp": 23.05,
+     "a2_residual_pp": 0.29,
+     "reform_won": 125,
+     "a2_called_first": 119,
+     "c2_called_first": 106
+    }
+   ],
+   "prev_oth_pp": [
+    {
+     "bin": "-0.0 to 1.4",
+     "rows": 1289,
+     "actual_pp": 23.86,
+     "a2_forecast_pp": 21.78,
+     "c2_forecast_pp": 21.64,
+     "a2_residual_pp": 2.08,
+     "reform_won": 314,
+     "a2_called_first": 243,
+     "c2_called_first": 218
+    },
+    {
+     "bin": "1.4 to 10.8",
+     "rows": 429,
+     "actual_pp": 24.34,
+     "a2_forecast_pp": 22.69,
+     "c2_forecast_pp": 22.51,
+     "a2_residual_pp": 1.64,
+     "reform_won": 117,
+     "a2_called_first": 101,
+     "c2_called_first": 91
+    },
+    {
+     "bin": "10.8 to 90.5",
+     "rows": 430,
+     "actual_pp": 29.84,
+     "a2_forecast_pp": 25.78,
+     "c2_forecast_pp": 25.16,
+     "a2_residual_pp": 4.05,
+     "reform_won": 204,
+     "a2_called_first": 134,
+     "c2_called_first": 119
+    }
+   ],
+   "prev_ld_pp": [
+    {
+     "bin": "-0.0 to 0.3",
+     "rows": 430,
+     "actual_pp": 33.48,
+     "a2_forecast_pp": 28.67,
+     "c2_forecast_pp": 28.05,
+     "a2_residual_pp": 4.81,
+     "reform_won": 222,
+     "a2_called_first": 155,
+     "c2_called_first": 137
+    },
+    {
+     "bin": "0.3 to 6.0",
+     "rows": 429,
+     "actual_pp": 25.01,
+     "a2_forecast_pp": 22.79,
+     "c2_forecast_pp": 22.27,
+     "a2_residual_pp": 2.23,
+     "reform_won": 138,
+     "a2_called_first": 106,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "6.0 to 11.2",
+     "rows": 430,
+     "actual_pp": 21.99,
+     "a2_forecast_pp": 21.53,
+     "c2_forecast_pp": 21.46,
+     "a2_residual_pp": 0.46,
+     "reform_won": 115,
+     "a2_called_first": 113,
+     "c2_called_first": 99
+    },
+    {
+     "bin": "11.2 to 33.7",
+     "rows": 429,
+     "actual_pp": 22.72,
+     "a2_forecast_pp": 21.26,
+     "c2_forecast_pp": 21.24,
+     "a2_residual_pp": 1.45,
+     "reform_won": 109,
+     "a2_called_first": 93,
+     "c2_called_first": 87
+    },
+    {
+     "bin": "33.7 to 85.0",
+     "rows": 430,
+     "actual_pp": 22.55,
+     "a2_forecast_pp": 19.58,
+     "c2_forecast_pp": 19.57,
+     "a2_residual_pp": 2.97,
+     "reform_won": 51,
+     "a2_called_first": 11,
+     "c2_called_first": 13
+    }
+   ],
+   "prev_grn_pp": [
+    {
+     "bin": "-0.0 to 5.6",
+     "rows": 859,
+     "actual_pp": 27.44,
+     "a2_forecast_pp": 24.16,
+     "c2_forecast_pp": 23.84,
+     "a2_residual_pp": 3.28,
+     "reform_won": 289,
+     "a2_called_first": 209,
+     "c2_called_first": 189
+    },
+    {
+     "bin": "5.6 to 8.7",
+     "rows": 430,
+     "actual_pp": 25.41,
+     "a2_forecast_pp": 23.34,
+     "c2_forecast_pp": 23.04,
+     "a2_residual_pp": 2.07,
+     "reform_won": 123,
+     "a2_called_first": 105,
+     "c2_called_first": 93
+    },
+    {
+     "bin": "8.7 to 14.1",
+     "rows": 429,
+     "actual_pp": 24.98,
+     "a2_forecast_pp": 23.82,
+     "c2_forecast_pp": 23.57,
+     "a2_residual_pp": 1.16,
+     "reform_won": 131,
+     "a2_called_first": 120,
+     "c2_called_first": 107
+    },
+    {
+     "bin": "14.1 to 74.7",
+     "rows": 430,
+     "actual_pp": 20.49,
+     "a2_forecast_pp": 18.35,
+     "c2_forecast_pp": 18.32,
+     "a2_residual_pp": 2.14,
+     "reform_won": 92,
+     "a2_called_first": 44,
+     "c2_called_first": 39
+    }
+   ],
+   "prev_gap_years": [
+    {
+     "bin": "0.6 to 2.0",
+     "rows": 1032,
+     "actual_pp": 29.2,
+     "a2_forecast_pp": 25.75,
+     "c2_forecast_pp": 25.19,
+     "a2_residual_pp": 3.45,
+     "reform_won": 401,
+     "a2_called_first": 318,
+     "c2_called_first": 280
+    },
+    {
+     "bin": "2.0 to 4.0",
+     "rows": 803,
+     "actual_pp": 17.61,
+     "a2_forecast_pp": 16.86,
+     "c2_forecast_pp": 16.93,
+     "a2_residual_pp": 0.75,
+     "reform_won": 94,
+     "a2_called_first": 51,
+     "c2_called_first": 43
+    },
+    {
+     "bin": "4.0 to 8.0",
+     "rows": 313,
+     "actual_pp": 31.15,
+     "a2_forecast_pp": 28.06,
+     "c2_forecast_pp": 28.04,
+     "a2_residual_pp": 3.09,
+     "reform_won": 140,
+     "a2_called_first": 109,
+     "c2_called_first": 105
+    }
+   ],
+   "ge24_reform_pp": [
+    {
+     "bin": "-0.0 to 7.0",
+     "rows": 438,
+     "actual_pp": 11.24,
+     "a2_forecast_pp": 13.25,
+     "c2_forecast_pp": 13.48,
+     "a2_residual_pp": -2.02,
+     "reform_won": 25,
+     "a2_called_first": 14,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "7.0 to 12.5",
+     "rows": 427,
+     "actual_pp": 17.44,
+     "a2_forecast_pp": 16.67,
+     "c2_forecast_pp": 16.52,
+     "a2_residual_pp": 0.78,
+     "reform_won": 24,
+     "a2_called_first": 15,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "12.5 to 16.0",
+     "rows": 425,
+     "actual_pp": 26.17,
+     "a2_forecast_pp": 23.47,
+     "c2_forecast_pp": 23.17,
+     "a2_residual_pp": 2.7,
+     "reform_won": 91,
+     "a2_called_first": 79,
+     "c2_called_first": 73
+    },
+    {
+     "bin": "16.0 to 19.5",
+     "rows": 433,
+     "actual_pp": 32.31,
+     "a2_forecast_pp": 28.12,
+     "c2_forecast_pp": 27.52,
+     "a2_residual_pp": 4.19,
+     "reform_won": 204,
+     "a2_called_first": 153,
+     "c2_called_first": 123
+    },
+    {
+     "bin": "19.5 to 46.2",
+     "rows": 425,
+     "actual_pp": 38.93,
+     "a2_forecast_pp": 32.54,
+     "c2_forecast_pp": 32.13,
+     "a2_residual_pp": 6.39,
+     "reform_won": 291,
+     "a2_called_first": 217,
+     "c2_called_first": 206
+    }
+   ],
+   "region": [
+    {
+     "bin": "East Midlands",
+     "rows": 2,
+     "actual_pp": 23.45,
+     "a2_forecast_pp": 18.67,
+     "c2_forecast_pp": 17.76,
+     "a2_residual_pp": 4.78,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "East of England",
+     "rows": 410,
+     "actual_pp": 28.76,
+     "a2_forecast_pp": 25.21,
+     "c2_forecast_pp": 25.2,
+     "a2_residual_pp": 3.55,
+     "reform_won": 149,
+     "a2_called_first": 105,
+     "c2_called_first": 100
+    },
+    {
+     "bin": "London",
+     "rows": 576,
+     "actual_pp": 12.92,
+     "a2_forecast_pp": 13.84,
+     "c2_forecast_pp": 14.0,
+     "a2_residual_pp": -0.92,
+     "reform_won": 31,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "North East",
+     "rows": 55,
+     "actual_pp": 32.1,
+     "a2_forecast_pp": 27.44,
+     "c2_forecast_pp": 26.69,
+     "a2_residual_pp": 4.66,
+     "reform_won": 24,
+     "a2_called_first": 14,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "North West",
+     "rows": 302,
+     "actual_pp": 33.22,
+     "a2_forecast_pp": 28.98,
+     "c2_forecast_pp": 28.12,
+     "a2_residual_pp": 4.24,
+     "reform_won": 155,
+     "a2_called_first": 115,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "South East",
+     "rows": 439,
+     "actual_pp": 26.62,
+     "a2_forecast_pp": 24.06,
+     "c2_forecast_pp": 23.75,
+     "a2_residual_pp": 2.55,
+     "reform_won": 127,
+     "a2_called_first": 106,
+     "c2_called_first": 99
+    },
+    {
+     "bin": "South West",
+     "rows": 68,
+     "actual_pp": 25.37,
+     "a2_forecast_pp": 21.27,
+     "c2_forecast_pp": 21.23,
+     "a2_residual_pp": 4.1,
+     "reform_won": 13,
+     "a2_called_first": 12,
+     "c2_called_first": 9
+    },
+    {
+     "bin": "West Midlands",
+     "rows": 142,
+     "actual_pp": 32.44,
+     "a2_forecast_pp": 27.99,
+     "c2_forecast_pp": 27.13,
+     "a2_residual_pp": 4.44,
+     "reform_won": 64,
+     "a2_called_first": 53,
+     "c2_called_first": 44
+    },
+    {
+     "bin": "Yorkshire and The Humber",
+     "rows": 121,
+     "actual_pp": 32.41,
+     "a2_forecast_pp": 28.21,
+     "c2_forecast_pp": 27.88,
+     "a2_residual_pp": 4.2,
+     "reform_won": 59,
+     "a2_called_first": 50,
+     "c2_called_first": 48
+    },
+    {
+     "bin": "missing",
+     "rows": 33,
+     "actual_pp": 30.47,
+     "a2_forecast_pp": 27.18,
+     "c2_forecast_pp": 26.9,
+     "a2_residual_pp": 3.29,
+     "reform_won": 13,
+     "a2_called_first": 15,
+     "c2_called_first": 16
+    }
+   ],
+   "council_type": [
+    {
+     "bin": "London borough",
+     "rows": 576,
+     "actual_pp": 12.92,
+     "a2_forecast_pp": 13.84,
+     "c2_forecast_pp": 14.0,
+     "a2_residual_pp": -0.92,
+     "reform_won": 31,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "county division",
+     "rows": 413,
+     "actual_pp": 29.37,
+     "a2_forecast_pp": 25.69,
+     "c2_forecast_pp": 25.95,
+     "a2_residual_pp": 3.68,
+     "reform_won": 154,
+     "a2_called_first": 112,
+     "c2_called_first": 106
+    },
+    {
+     "bin": "district",
+     "rows": 484,
+     "actual_pp": 27.86,
+     "a2_forecast_pp": 24.5,
+     "c2_forecast_pp": 23.83,
+     "a2_residual_pp": 3.36,
+     "reform_won": 151,
+     "a2_called_first": 114,
+     "c2_called_first": 101
+    },
+    {
+     "bin": "metropolitan borough",
+     "rows": 474,
+     "actual_pp": 30.62,
+     "a2_forecast_pp": 26.64,
+     "c2_forecast_pp": 25.91,
+     "a2_residual_pp": 3.98,
+     "reform_won": 205,
+     "a2_called_first": 155,
+     "c2_called_first": 132
+    },
+    {
+     "bin": "unitary",
+     "rows": 201,
+     "actual_pp": 32.11,
+     "a2_forecast_pp": 29.05,
+     "c2_forecast_pp": 28.75,
+     "a2_residual_pp": 3.06,
+     "reform_won": 94,
+     "a2_called_first": 89,
+     "c2_called_first": 82
+    }
+   ],
+   "prev_year": [
+    {
+     "bin": "2018",
+     "rows": 2,
+     "actual_pp": 24.2,
+     "a2_forecast_pp": 27.45,
+     "c2_forecast_pp": 25.78,
+     "a2_residual_pp": -3.25,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "2021",
+     "rows": 422,
+     "actual_pp": 29.64,
+     "a2_forecast_pp": 26.07,
+     "c2_forecast_pp": 26.25,
+     "a2_residual_pp": 3.57,
+     "reform_won": 160,
+     "a2_called_first": 115,
+     "c2_called_first": 108
+    },
+    {
+     "bin": "2022",
+     "rows": 642,
+     "actual_pp": 15.72,
+     "a2_forecast_pp": 15.82,
+     "c2_forecast_pp": 15.8,
+     "a2_residual_pp": -0.1,
+     "reform_won": 60,
+     "a2_called_first": 34,
+     "c2_called_first": 30
+    },
+    {
+     "bin": "2023",
+     "rows": 49,
+     "actual_pp": 25.77,
+     "a2_forecast_pp": 22.75,
+     "c2_forecast_pp": 22.53,
+     "a2_residual_pp": 3.02,
+     "reform_won": 14,
+     "a2_called_first": 11,
+     "c2_called_first": 10
+    },
+    {
+     "bin": "2024",
+     "rows": 1023,
+     "actual_pp": 29.2,
+     "a2_forecast_pp": 25.78,
+     "c2_forecast_pp": 25.23,
+     "a2_residual_pp": 3.42,
+     "reform_won": 399,
+     "a2_called_first": 315,
+     "c2_called_first": 279
+    },
+    {
+     "bin": "2025",
+     "rows": 10,
+     "actual_pp": 23.82,
+     "a2_forecast_pp": 20.16,
+     "c2_forecast_pp": 18.96,
+     "a2_residual_pp": 3.66,
+     "reform_won": 2,
+     "a2_called_first": 3,
+     "c2_called_first": 1
+    }
+   ]
+  },
+  "may_2025": {
+   "prev_con_pp": [
+    {
+     "bin": "-0.0 to 30.7",
+     "rows": 25,
+     "actual_pp": 21.71,
+     "a2_forecast_pp": 17.83,
+     "c2_forecast_pp": 18.75,
+     "a2_residual_pp": 3.87,
+     "reform_won": 2,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "30.7 to 38.0",
+     "rows": 24,
+     "actual_pp": 24.6,
+     "a2_forecast_pp": 19.62,
+     "c2_forecast_pp": 20.07,
+     "a2_residual_pp": 4.98,
+     "reform_won": 3,
+     "a2_called_first": 2,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "38.0 to 46.4",
+     "rows": 24,
+     "actual_pp": 25.45,
+     "a2_forecast_pp": 20.69,
+     "c2_forecast_pp": 21.3,
+     "a2_residual_pp": 4.75,
+     "reform_won": 6,
+     "a2_called_first": 1,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "46.4 to 54.4",
+     "rows": 24,
+     "actual_pp": 27.69,
+     "a2_forecast_pp": 21.57,
+     "c2_forecast_pp": 21.99,
+     "a2_residual_pp": 6.13,
+     "reform_won": 6,
+     "a2_called_first": 3,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "54.4 to 75.3",
+     "rows": 24,
+     "actual_pp": 27.49,
+     "a2_forecast_pp": 22.11,
+     "c2_forecast_pp": 22.97,
+     "a2_residual_pp": 5.37,
+     "reform_won": 5,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "prev_lab_pp": [
+    {
+     "bin": "-0.0 to 8.6",
+     "rows": 25,
+     "actual_pp": 20.08,
+     "a2_forecast_pp": 16.72,
+     "c2_forecast_pp": 17.22,
+     "a2_residual_pp": 3.37,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "8.6 to 13.8",
+     "rows": 24,
+     "actual_pp": 23.98,
+     "a2_forecast_pp": 18.3,
+     "c2_forecast_pp": 18.96,
+     "a2_residual_pp": 5.67,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "13.8 to 20.3",
+     "rows": 24,
+     "actual_pp": 27.63,
+     "a2_forecast_pp": 21.45,
+     "c2_forecast_pp": 22.29,
+     "a2_residual_pp": 6.18,
+     "reform_won": 4,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "20.3 to 29.5",
+     "rows": 24,
+     "actual_pp": 29.59,
+     "a2_forecast_pp": 23.8,
+     "c2_forecast_pp": 24.68,
+     "a2_residual_pp": 5.79,
+     "reform_won": 10,
+     "a2_called_first": 3,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "29.5 to 65.8",
+     "rows": 24,
+     "actual_pp": 25.72,
+     "a2_forecast_pp": 21.6,
+     "c2_forecast_pp": 21.99,
+     "a2_residual_pp": 4.12,
+     "reform_won": 7,
+     "a2_called_first": 3,
+     "c2_called_first": 1
+    }
+   ],
+   "prev_oth_pp": [
+    {
+     "bin": "-0.0 to 2.7",
+     "rows": 97,
+     "actual_pp": 24.47,
+     "a2_forecast_pp": 19.51,
+     "c2_forecast_pp": 20.21,
+     "a2_residual_pp": 4.96,
+     "reform_won": 12,
+     "a2_called_first": 3,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "2.7 to 36.5",
+     "rows": 24,
+     "actual_pp": 28.94,
+     "a2_forecast_pp": 23.72,
+     "c2_forecast_pp": 24.17,
+     "a2_residual_pp": 5.22,
+     "reform_won": 10,
+     "a2_called_first": 3,
+     "c2_called_first": 2
+    }
+   ],
+   "prev_ld_pp": [
+    {
+     "bin": "-0.0 to 5.4",
+     "rows": 25,
+     "actual_pp": 27.46,
+     "a2_forecast_pp": 22.13,
+     "c2_forecast_pp": 22.63,
+     "a2_residual_pp": 5.33,
+     "reform_won": 10,
+     "a2_called_first": 2,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "5.4 to 12.3",
+     "rows": 24,
+     "actual_pp": 29.44,
+     "a2_forecast_pp": 23.62,
+     "c2_forecast_pp": 24.06,
+     "a2_residual_pp": 5.82,
+     "reform_won": 7,
+     "a2_called_first": 4,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "12.3 to 31.0",
+     "rows": 24,
+     "actual_pp": 25.09,
+     "a2_forecast_pp": 20.51,
+     "c2_forecast_pp": 21.19,
+     "a2_residual_pp": 4.58,
+     "reform_won": 4,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "31.0 to 48.3",
+     "rows": 24,
+     "actual_pp": 23.59,
+     "a2_forecast_pp": 18.12,
+     "c2_forecast_pp": 18.92,
+     "a2_residual_pp": 5.47,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "48.3 to 76.0",
+     "rows": 24,
+     "actual_pp": 21.11,
+     "a2_forecast_pp": 17.26,
+     "c2_forecast_pp": 18.12,
+     "a2_residual_pp": 3.85,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "prev_grn_pp": [
+    {
+     "bin": "-0.0 to 5.8",
+     "rows": 49,
+     "actual_pp": 26.5,
+     "a2_forecast_pp": 20.92,
+     "c2_forecast_pp": 21.74,
+     "a2_residual_pp": 5.58,
+     "reform_won": 7,
+     "a2_called_first": 3,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "5.8 to 8.2",
+     "rows": 24,
+     "actual_pp": 25.7,
+     "a2_forecast_pp": 20.4,
+     "c2_forecast_pp": 21.11,
+     "a2_residual_pp": 5.29,
+     "reform_won": 6,
+     "a2_called_first": 1,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "8.2 to 12.1",
+     "rows": 24,
+     "actual_pp": 24.74,
+     "a2_forecast_pp": 20.3,
+     "c2_forecast_pp": 20.83,
+     "a2_residual_pp": 4.43,
+     "reform_won": 5,
+     "a2_called_first": 1,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "12.1 to 61.3",
+     "rows": 24,
+     "actual_pp": 23.3,
+     "a2_forecast_pp": 19.15,
+     "c2_forecast_pp": 19.54,
+     "a2_residual_pp": 4.15,
+     "reform_won": 4,
+     "a2_called_first": 1,
+     "c2_called_first": 1
+    }
+   ],
+   "prev_gap_years": [
+    {
+     "bin": "0.6 to 4.0",
+     "rows": 121,
+     "actual_pp": 25.36,
+     "a2_forecast_pp": 20.34,
+     "c2_forecast_pp": 21.0,
+     "a2_residual_pp": 5.01,
+     "reform_won": 22,
+     "a2_called_first": 6,
+     "c2_called_first": 3
+    }
+   ],
+   "ge24_reform_pp": [
+    {
+     "bin": "-0.0 to 11.1",
+     "rows": 26,
+     "actual_pp": 18.58,
+     "a2_forecast_pp": 16.8,
+     "c2_forecast_pp": 17.5,
+     "a2_residual_pp": 1.78,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "11.1 to 12.9",
+     "rows": 23,
+     "actual_pp": 23.25,
+     "a2_forecast_pp": 19.37,
+     "c2_forecast_pp": 19.93,
+     "a2_residual_pp": 3.88,
+     "reform_won": 2,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "12.9 to 15.4",
+     "rows": 24,
+     "actual_pp": 24.89,
+     "a2_forecast_pp": 19.55,
+     "c2_forecast_pp": 20.29,
+     "a2_residual_pp": 5.34,
+     "reform_won": 4,
+     "a2_called_first": 1,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "15.4 to 17.0",
+     "rows": 27,
+     "actual_pp": 28.28,
+     "a2_forecast_pp": 23.03,
+     "c2_forecast_pp": 23.42,
+     "a2_residual_pp": 5.25,
+     "reform_won": 7,
+     "a2_called_first": 4,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "17.0 to 20.4",
+     "rows": 21,
+     "actual_pp": 32.83,
+     "a2_forecast_pp": 23.25,
+     "c2_forecast_pp": 24.19,
+     "a2_residual_pp": 9.57,
+     "reform_won": 9,
+     "a2_called_first": 1,
+     "c2_called_first": 0
+    }
+   ],
+   "region": [
+    {
+     "bin": "East Midlands",
+     "rows": 1,
+     "actual_pp": 28.78,
+     "a2_forecast_pp": 19.39,
+     "c2_forecast_pp": 18.09,
+     "a2_residual_pp": 9.38,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "East of England",
+     "rows": 71,
+     "actual_pp": 24.95,
+     "a2_forecast_pp": 19.86,
+     "c2_forecast_pp": 20.76,
+     "a2_residual_pp": 5.09,
+     "reform_won": 12,
+     "a2_called_first": 2,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "South West",
+     "rows": 48,
+     "actual_pp": 25.61,
+     "a2_forecast_pp": 20.91,
+     "c2_forecast_pp": 21.33,
+     "a2_residual_pp": 4.69,
+     "reform_won": 9,
+     "a2_called_first": 4,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "West Midlands",
+     "rows": 1,
+     "actual_pp": 39.0,
+     "a2_forecast_pp": 28.41,
+     "c2_forecast_pp": 25.18,
+     "a2_residual_pp": 10.59,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "council_type": [
+    {
+     "bin": "county division",
+     "rows": 118,
+     "actual_pp": 25.38,
+     "a2_forecast_pp": 20.38,
+     "c2_forecast_pp": 21.08,
+     "a2_residual_pp": 5.0,
+     "reform_won": 22,
+     "a2_called_first": 6,
+     "c2_called_first": 3
+    },
+    {
+     "bin": "unitary",
+     "rows": 3,
+     "actual_pp": 24.5,
+     "a2_forecast_pp": 18.82,
+     "c2_forecast_pp": 17.72,
+     "a2_residual_pp": 5.68,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "prev_year": [
+    {
+     "bin": "2021",
+     "rows": 111,
+     "actual_pp": 25.27,
+     "a2_forecast_pp": 20.46,
+     "c2_forecast_pp": 21.2,
+     "a2_residual_pp": 4.81,
+     "reform_won": 20,
+     "a2_called_first": 6,
+     "c2_called_first": 3
+    },
+    {
+     "bin": "2022",
+     "rows": 1,
+     "actual_pp": 12.71,
+     "a2_forecast_pp": 13.06,
+     "c2_forecast_pp": 13.4,
+     "a2_residual_pp": -0.36,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "2023",
+     "rows": 3,
+     "actual_pp": 23.1,
+     "a2_forecast_pp": 16.7,
+     "c2_forecast_pp": 17.67,
+     "a2_residual_pp": 6.4,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "2024",
+     "rows": 6,
+     "actual_pp": 30.28,
+     "a2_forecast_pp": 21.23,
+     "c2_forecast_pp": 20.16,
+     "a2_residual_pp": 9.05,
+     "reform_won": 2,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ]
+  },
+  "may_2026": {
+   "prev_con_pp": [
+    {
+     "bin": "-0.0 to 11.1",
+     "rows": 406,
+     "actual_pp": 18.41,
+     "a2_forecast_pp": 19.05,
+     "c2_forecast_pp": 18.93,
+     "a2_residual_pp": -0.64,
+     "reform_won": 72,
+     "a2_called_first": 44,
+     "c2_called_first": 36
+    },
+    {
+     "bin": "11.1 to 21.2",
+     "rows": 405,
+     "actual_pp": 24.77,
+     "a2_forecast_pp": 22.87,
+     "c2_forecast_pp": 22.61,
+     "a2_residual_pp": 1.9,
+     "reform_won": 119,
+     "a2_called_first": 101,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "21.2 to 33.6",
+     "rows": 405,
+     "actual_pp": 25.94,
+     "a2_forecast_pp": 22.67,
+     "c2_forecast_pp": 22.18,
+     "a2_residual_pp": 3.27,
+     "reform_won": 115,
+     "a2_called_first": 97,
+     "c2_called_first": 91
+    },
+    {
+     "bin": "33.6 to 46.6",
+     "rows": 405,
+     "actual_pp": 27.58,
+     "a2_forecast_pp": 24.1,
+     "c2_forecast_pp": 23.83,
+     "a2_residual_pp": 3.48,
+     "reform_won": 155,
+     "a2_called_first": 123,
+     "c2_called_first": 109
+    },
+    {
+     "bin": "46.6 to 80.0",
+     "rows": 406,
+     "actual_pp": 29.01,
+     "a2_forecast_pp": 25.87,
+     "c2_forecast_pp": 25.51,
+     "a2_residual_pp": 3.14,
+     "reform_won": 152,
+     "a2_called_first": 107,
+     "c2_called_first": 97
+    }
+   ],
+   "prev_lab_pp": [
+    {
+     "bin": "-0.0 to 14.5",
+     "rows": 406,
+     "actual_pp": 26.27,
+     "a2_forecast_pp": 22.03,
+     "c2_forecast_pp": 21.81,
+     "a2_residual_pp": 4.24,
+     "reform_won": 92,
+     "a2_called_first": 36,
+     "c2_called_first": 34
+    },
+    {
+     "bin": "14.5 to 31.1",
+     "rows": 405,
+     "actual_pp": 26.61,
+     "a2_forecast_pp": 23.37,
+     "c2_forecast_pp": 23.01,
+     "a2_residual_pp": 3.24,
+     "reform_won": 126,
+     "a2_called_first": 69,
+     "c2_called_first": 65
+    },
+    {
+     "bin": "31.1 to 44.9",
+     "rows": 405,
+     "actual_pp": 24.83,
+     "a2_forecast_pp": 22.83,
+     "c2_forecast_pp": 22.41,
+     "a2_residual_pp": 2.0,
+     "reform_won": 134,
+     "a2_called_first": 112,
+     "c2_called_first": 95
+    },
+    {
+     "bin": "44.9 to 58.5",
+     "rows": 405,
+     "actual_pp": 24.46,
+     "a2_forecast_pp": 23.03,
+     "c2_forecast_pp": 22.8,
+     "a2_residual_pp": 1.43,
+     "reform_won": 143,
+     "a2_called_first": 144,
+     "c2_called_first": 132
+    },
+    {
+     "bin": "58.5 to 90.9",
+     "rows": 406,
+     "actual_pp": 23.53,
+     "a2_forecast_pp": 23.3,
+     "c2_forecast_pp": 23.02,
+     "a2_residual_pp": 0.22,
+     "reform_won": 118,
+     "a2_called_first": 111,
+     "c2_called_first": 99
+    }
+   ],
+   "prev_oth_pp": [
+    {
+     "bin": "-0.0 to 1.6",
+     "rows": 1216,
+     "actual_pp": 23.77,
+     "a2_forecast_pp": 21.92,
+     "c2_forecast_pp": 21.72,
+     "a2_residual_pp": 1.86,
+     "reform_won": 307,
+     "a2_called_first": 243,
+     "c2_called_first": 219
+    },
+    {
+     "bin": "1.6 to 11.9",
+     "rows": 405,
+     "actual_pp": 24.56,
+     "a2_forecast_pp": 23.05,
+     "c2_forecast_pp": 22.81,
+     "a2_residual_pp": 1.51,
+     "reform_won": 116,
+     "a2_called_first": 101,
+     "c2_called_first": 94
+    },
+    {
+     "bin": "11.9 to 90.5",
+     "rows": 406,
+     "actual_pp": 29.81,
+     "a2_forecast_pp": 25.75,
+     "c2_forecast_pp": 25.08,
+     "a2_residual_pp": 4.06,
+     "reform_won": 190,
+     "a2_called_first": 128,
+     "c2_called_first": 112
+    }
+   ],
+   "prev_ld_pp": [
+    {
+     "bin": "-0.0 to 5.8",
+     "rows": 811,
+     "actual_pp": 29.53,
+     "a2_forecast_pp": 25.97,
+     "c2_forecast_pp": 25.37,
+     "a2_residual_pp": 3.56,
+     "reform_won": 344,
+     "a2_called_first": 256,
+     "c2_called_first": 226
+    },
+    {
+     "bin": "5.8 to 10.6",
+     "rows": 405,
+     "actual_pp": 21.6,
+     "a2_forecast_pp": 21.38,
+     "c2_forecast_pp": 21.27,
+     "a2_residual_pp": 0.22,
+     "reform_won": 108,
+     "a2_called_first": 102,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "10.6 to 32.0",
+     "rows": 405,
+     "actual_pp": 22.49,
+     "a2_forecast_pp": 21.43,
+     "c2_forecast_pp": 21.36,
+     "a2_residual_pp": 1.06,
+     "reform_won": 107,
+     "a2_called_first": 101,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "32.0 to 85.0",
+     "rows": 406,
+     "actual_pp": 22.54,
+     "a2_forecast_pp": 19.79,
+     "c2_forecast_pp": 19.68,
+     "a2_residual_pp": 2.75,
+     "reform_won": 54,
+     "a2_called_first": 13,
+     "c2_called_first": 15
+    }
+   ],
+   "prev_grn_pp": [
+    {
+     "bin": "-0.0 to 5.5",
+     "rows": 811,
+     "actual_pp": 27.48,
+     "a2_forecast_pp": 24.33,
+     "c2_forecast_pp": 23.95,
+     "a2_residual_pp": 3.15,
+     "reform_won": 281,
+     "a2_called_first": 205,
+     "c2_called_first": 186
+    },
+    {
+     "bin": "5.5 to 8.8",
+     "rows": 405,
+     "actual_pp": 25.43,
+     "a2_forecast_pp": 23.61,
+     "c2_forecast_pp": 23.21,
+     "a2_residual_pp": 1.82,
+     "reform_won": 119,
+     "a2_called_first": 106,
+     "c2_called_first": 94
+    },
+    {
+     "bin": "8.8 to 14.2",
+     "rows": 405,
+     "actual_pp": 24.96,
+     "a2_forecast_pp": 23.98,
+     "c2_forecast_pp": 23.69,
+     "a2_residual_pp": 0.98,
+     "reform_won": 124,
+     "a2_called_first": 118,
+     "c2_called_first": 107
+    },
+    {
+     "bin": "14.2 to 74.7",
+     "rows": 406,
+     "actual_pp": 20.34,
+     "a2_forecast_pp": 18.31,
+     "c2_forecast_pp": 18.26,
+     "a2_residual_pp": 2.03,
+     "reform_won": 89,
+     "a2_called_first": 43,
+     "c2_called_first": 38
+    }
+   ],
+   "prev_gap_years": [
+    {
+     "bin": "1.0 to 2.0",
+     "rows": 1024,
+     "actual_pp": 29.2,
+     "a2_forecast_pp": 25.8,
+     "c2_forecast_pp": 25.24,
+     "a2_residual_pp": 3.4,
+     "reform_won": 399,
+     "a2_called_first": 318,
+     "c2_called_first": 280
+    },
+    {
+     "bin": "2.0 to 4.0",
+     "rows": 690,
+     "actual_pp": 16.39,
+     "a2_forecast_pp": 16.29,
+     "c2_forecast_pp": 16.25,
+     "a2_residual_pp": 0.1,
+     "reform_won": 74,
+     "a2_called_first": 45,
+     "c2_called_first": 40
+    },
+    {
+     "bin": "4.0 to 8.0",
+     "rows": 313,
+     "actual_pp": 31.15,
+     "a2_forecast_pp": 28.06,
+     "c2_forecast_pp": 28.04,
+     "a2_residual_pp": 3.09,
+     "reform_won": 140,
+     "a2_called_first": 109,
+     "c2_called_first": 105
+    }
+   ],
+   "ge24_reform_pp": [
+    {
+     "bin": "-0.0 to 6.7",
+     "rows": 409,
+     "actual_pp": 11.11,
+     "a2_forecast_pp": 13.25,
+     "c2_forecast_pp": 13.46,
+     "a2_residual_pp": -2.14,
+     "reform_won": 25,
+     "a2_called_first": 14,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "6.7 to 12.5",
+     "rows": 404,
+     "actual_pp": 16.65,
+     "a2_forecast_pp": 16.19,
+     "c2_forecast_pp": 16.02,
+     "a2_residual_pp": 0.46,
+     "reform_won": 21,
+     "a2_called_first": 15,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "12.5 to 16.1",
+     "rows": 417,
+     "actual_pp": 26.3,
+     "a2_forecast_pp": 23.89,
+     "c2_forecast_pp": 23.47,
+     "a2_residual_pp": 2.41,
+     "reform_won": 96,
+     "a2_called_first": 86,
+     "c2_called_first": 80
+    },
+    {
+     "bin": "16.1 to 19.7",
+     "rows": 391,
+     "actual_pp": 32.76,
+     "a2_forecast_pp": 28.59,
+     "c2_forecast_pp": 27.88,
+     "a2_residual_pp": 4.17,
+     "reform_won": 189,
+     "a2_called_first": 142,
+     "c2_called_first": 115
+    },
+    {
+     "bin": "19.7 to 46.2",
+     "rows": 406,
+     "actual_pp": 39.19,
+     "a2_forecast_pp": 32.86,
+     "c2_forecast_pp": 32.42,
+     "a2_residual_pp": 6.33,
+     "reform_won": 282,
+     "a2_called_first": 215,
+     "c2_called_first": 204
+    }
+   ],
+   "region": [
+    {
+     "bin": "East Midlands",
+     "rows": 1,
+     "actual_pp": 18.12,
+     "a2_forecast_pp": 17.95,
+     "c2_forecast_pp": 17.43,
+     "a2_residual_pp": 0.17,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "East of England",
+     "rows": 339,
+     "actual_pp": 29.56,
+     "a2_forecast_pp": 26.33,
+     "c2_forecast_pp": 26.13,
+     "a2_residual_pp": 3.23,
+     "reform_won": 137,
+     "a2_called_first": 103,
+     "c2_called_first": 99
+    },
+    {
+     "bin": "London",
+     "rows": 576,
+     "actual_pp": 12.92,
+     "a2_forecast_pp": 13.84,
+     "c2_forecast_pp": 14.0,
+     "a2_residual_pp": -0.92,
+     "reform_won": 31,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "North East",
+     "rows": 55,
+     "actual_pp": 32.1,
+     "a2_forecast_pp": 27.44,
+     "c2_forecast_pp": 26.69,
+     "a2_residual_pp": 4.66,
+     "reform_won": 24,
+     "a2_called_first": 14,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "North West",
+     "rows": 302,
+     "actual_pp": 33.22,
+     "a2_forecast_pp": 28.98,
+     "c2_forecast_pp": 28.12,
+     "a2_residual_pp": 4.24,
+     "reform_won": 155,
+     "a2_called_first": 115,
+     "c2_called_first": 92
+    },
+    {
+     "bin": "South East",
+     "rows": 439,
+     "actual_pp": 26.62,
+     "a2_forecast_pp": 24.06,
+     "c2_forecast_pp": 23.75,
+     "a2_residual_pp": 2.55,
+     "reform_won": 127,
+     "a2_called_first": 106,
+     "c2_called_first": 99
+    },
+    {
+     "bin": "South West",
+     "rows": 20,
+     "actual_pp": 24.79,
+     "a2_forecast_pp": 22.13,
+     "c2_forecast_pp": 21.01,
+     "a2_residual_pp": 2.66,
+     "reform_won": 4,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "West Midlands",
+     "rows": 141,
+     "actual_pp": 32.39,
+     "a2_forecast_pp": 27.99,
+     "c2_forecast_pp": 27.14,
+     "a2_residual_pp": 4.4,
+     "reform_won": 63,
+     "a2_called_first": 53,
+     "c2_called_first": 44
+    },
+    {
+     "bin": "Yorkshire and The Humber",
+     "rows": 121,
+     "actual_pp": 32.41,
+     "a2_forecast_pp": 28.21,
+     "c2_forecast_pp": 27.88,
+     "a2_residual_pp": 4.2,
+     "reform_won": 59,
+     "a2_called_first": 50,
+     "c2_called_first": 48
+    },
+    {
+     "bin": "missing",
+     "rows": 33,
+     "actual_pp": 30.47,
+     "a2_forecast_pp": 27.18,
+     "c2_forecast_pp": 26.9,
+     "a2_residual_pp": 3.29,
+     "reform_won": 13,
+     "a2_called_first": 15,
+     "c2_called_first": 16
+    }
+   ],
+   "council_type": [
+    {
+     "bin": "London borough",
+     "rows": 576,
+     "actual_pp": 12.92,
+     "a2_forecast_pp": 13.84,
+     "c2_forecast_pp": 14.0,
+     "a2_residual_pp": -0.92,
+     "reform_won": 31,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "county division",
+     "rows": 295,
+     "actual_pp": 30.97,
+     "a2_forecast_pp": 27.82,
+     "c2_forecast_pp": 27.9,
+     "a2_residual_pp": 3.15,
+     "reform_won": 132,
+     "a2_called_first": 106,
+     "c2_called_first": 103
+    },
+    {
+     "bin": "district",
+     "rows": 484,
+     "actual_pp": 27.86,
+     "a2_forecast_pp": 24.5,
+     "c2_forecast_pp": 23.83,
+     "a2_residual_pp": 3.36,
+     "reform_won": 151,
+     "a2_called_first": 114,
+     "c2_called_first": 101
+    },
+    {
+     "bin": "metropolitan borough",
+     "rows": 474,
+     "actual_pp": 30.62,
+     "a2_forecast_pp": 26.64,
+     "c2_forecast_pp": 25.91,
+     "a2_residual_pp": 3.98,
+     "reform_won": 205,
+     "a2_called_first": 155,
+     "c2_called_first": 132
+    },
+    {
+     "bin": "unitary",
+     "rows": 198,
+     "actual_pp": 32.23,
+     "a2_forecast_pp": 29.21,
+     "c2_forecast_pp": 28.92,
+     "a2_residual_pp": 3.02,
+     "reform_won": 94,
+     "a2_called_first": 89,
+     "c2_called_first": 82
+    }
+   ],
+   "prev_year": [
+    {
+     "bin": "2018",
+     "rows": 2,
+     "actual_pp": 24.2,
+     "a2_forecast_pp": 27.45,
+     "c2_forecast_pp": 25.78,
+     "a2_residual_pp": -3.25,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "2021",
+     "rows": 311,
+     "actual_pp": 31.2,
+     "a2_forecast_pp": 28.07,
+     "c2_forecast_pp": 28.05,
+     "a2_residual_pp": 3.13,
+     "reform_won": 140,
+     "a2_called_first": 109,
+     "c2_called_first": 105
+    },
+    {
+     "bin": "2022",
+     "rows": 641,
+     "actual_pp": 15.73,
+     "a2_forecast_pp": 15.82,
+     "c2_forecast_pp": 15.8,
+     "a2_residual_pp": -0.1,
+     "reform_won": 60,
+     "a2_called_first": 34,
+     "c2_called_first": 30
+    },
+    {
+     "bin": "2023",
+     "rows": 46,
+     "actual_pp": 25.94,
+     "a2_forecast_pp": 23.15,
+     "c2_forecast_pp": 22.85,
+     "a2_residual_pp": 2.8,
+     "reform_won": 14,
+     "a2_called_first": 11,
+     "c2_called_first": 10
+    },
+    {
+     "bin": "2024",
+     "rows": 1017,
+     "actual_pp": 29.2,
+     "a2_forecast_pp": 25.81,
+     "c2_forecast_pp": 25.26,
+     "a2_residual_pp": 3.39,
+     "reform_won": 397,
+     "a2_called_first": 315,
+     "c2_called_first": 279
+    },
+    {
+     "bin": "2025",
+     "rows": 10,
+     "actual_pp": 23.82,
+     "a2_forecast_pp": 20.16,
+     "c2_forecast_pp": 18.96,
+     "a2_residual_pp": 3.66,
+     "reform_won": 2,
+     "a2_called_first": 3,
+     "c2_called_first": 1
+    }
+   ]
+  },
+  "byelections_from_2025-05-01": {
+   "prev_con_pp": [
+    {
+     "bin": "-0.0 to 15.0",
+     "rows": 27,
+     "actual_pp": 21.39,
+     "a2_forecast_pp": 19.46,
+     "c2_forecast_pp": 19.39,
+     "a2_residual_pp": 1.93,
+     "reform_won": 5,
+     "a2_called_first": 3,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "15.0 to 23.9",
+     "rows": 27,
+     "actual_pp": 27.21,
+     "a2_forecast_pp": 26.55,
+     "c2_forecast_pp": 26.32,
+     "a2_residual_pp": 0.66,
+     "reform_won": 6,
+     "a2_called_first": 6,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "23.9 to 34.2",
+     "rows": 27,
+     "actual_pp": 26.23,
+     "a2_forecast_pp": 23.16,
+     "c2_forecast_pp": 22.42,
+     "a2_residual_pp": 3.08,
+     "reform_won": 7,
+     "a2_called_first": 7,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "34.2 to 43.1",
+     "rows": 27,
+     "actual_pp": 25.42,
+     "a2_forecast_pp": 22.26,
+     "c2_forecast_pp": 22.23,
+     "a2_residual_pp": 3.16,
+     "reform_won": 4,
+     "a2_called_first": 2,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "43.1 to 63.9",
+     "rows": 27,
+     "actual_pp": 30.91,
+     "a2_forecast_pp": 24.41,
+     "c2_forecast_pp": 24.63,
+     "a2_residual_pp": 6.49,
+     "reform_won": 12,
+     "a2_called_first": 6,
+     "c2_called_first": 7
+    }
+   ],
+   "prev_lab_pp": [
+    {
+     "bin": "-0.0 to 8.9",
+     "rows": 27,
+     "actual_pp": 21.75,
+     "a2_forecast_pp": 18.51,
+     "c2_forecast_pp": 18.79,
+     "a2_residual_pp": 3.24,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "8.9 to 16.0",
+     "rows": 27,
+     "actual_pp": 29.9,
+     "a2_forecast_pp": 24.68,
+     "c2_forecast_pp": 24.59,
+     "a2_residual_pp": 5.22,
+     "reform_won": 8,
+     "a2_called_first": 5,
+     "c2_called_first": 5
+    },
+    {
+     "bin": "16.0 to 33.8",
+     "rows": 27,
+     "actual_pp": 25.57,
+     "a2_forecast_pp": 23.49,
+     "c2_forecast_pp": 23.3,
+     "a2_residual_pp": 2.09,
+     "reform_won": 8,
+     "a2_called_first": 3,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "33.8 to 48.2",
+     "rows": 27,
+     "actual_pp": 24.46,
+     "a2_forecast_pp": 23.88,
+     "c2_forecast_pp": 23.49,
+     "a2_residual_pp": 0.58,
+     "reform_won": 7,
+     "a2_called_first": 9,
+     "c2_called_first": 8
+    },
+    {
+     "bin": "48.2 to 75.7",
+     "rows": 27,
+     "actual_pp": 29.48,
+     "a2_forecast_pp": 25.28,
+     "c2_forecast_pp": 24.83,
+     "a2_residual_pp": 4.2,
+     "reform_won": 10,
+     "a2_called_first": 7,
+     "c2_called_first": 5
+    }
+   ],
+   "prev_oth_pp": [
+    {
+     "bin": "-0.0 to 3.1",
+     "rows": 81,
+     "actual_pp": 24.29,
+     "a2_forecast_pp": 21.41,
+     "c2_forecast_pp": 21.17,
+     "a2_residual_pp": 2.88,
+     "reform_won": 14,
+     "a2_called_first": 8,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "3.1 to 15.9",
+     "rows": 27,
+     "actual_pp": 27.52,
+     "a2_forecast_pp": 23.91,
+     "c2_forecast_pp": 23.79,
+     "a2_residual_pp": 3.61,
+     "reform_won": 9,
+     "a2_called_first": 5,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "15.9 to 69.2",
+     "rows": 27,
+     "actual_pp": 30.78,
+     "a2_forecast_pp": 27.7,
+     "c2_forecast_pp": 27.69,
+     "a2_residual_pp": 3.09,
+     "reform_won": 11,
+     "a2_called_first": 11,
+     "c2_called_first": 11
+    }
+   ],
+   "prev_ld_pp": [
+    {
+     "bin": "-0.0 to 7.1",
+     "rows": 54,
+     "actual_pp": 28.74,
+     "a2_forecast_pp": 25.26,
+     "c2_forecast_pp": 25.19,
+     "a2_residual_pp": 3.48,
+     "reform_won": 18,
+     "a2_called_first": 14,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "7.1 to 27.2",
+     "rows": 27,
+     "actual_pp": 27.99,
+     "a2_forecast_pp": 25.26,
+     "c2_forecast_pp": 24.56,
+     "a2_residual_pp": 2.73,
+     "reform_won": 12,
+     "a2_called_first": 9,
+     "c2_called_first": 8
+    },
+    {
+     "bin": "27.2 to 46.1",
+     "rows": 27,
+     "actual_pp": 22.6,
+     "a2_forecast_pp": 20.06,
+     "c2_forecast_pp": 19.95,
+     "a2_residual_pp": 2.54,
+     "reform_won": 2,
+     "a2_called_first": 1,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "46.1 to 82.0",
+     "rows": 27,
+     "actual_pp": 23.09,
+     "a2_forecast_pp": 19.99,
+     "c2_forecast_pp": 20.12,
+     "a2_residual_pp": 3.11,
+     "reform_won": 2,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "prev_grn_pp": [
+    {
+     "bin": "-0.0 to 4.5",
+     "rows": 54,
+     "actual_pp": 28.05,
+     "a2_forecast_pp": 24.34,
+     "c2_forecast_pp": 24.36,
+     "a2_residual_pp": 3.71,
+     "reform_won": 13,
+     "a2_called_first": 11,
+     "c2_called_first": 11
+    },
+    {
+     "bin": "4.5 to 7.8",
+     "rows": 27,
+     "actual_pp": 26.51,
+     "a2_forecast_pp": 23.31,
+     "c2_forecast_pp": 22.76,
+     "a2_residual_pp": 3.2,
+     "reform_won": 7,
+     "a2_called_first": 6,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "7.8 to 14.7",
+     "rows": 27,
+     "actual_pp": 28.23,
+     "a2_forecast_pp": 26.11,
+     "c2_forecast_pp": 25.88,
+     "a2_residual_pp": 2.13,
+     "reform_won": 10,
+     "a2_called_first": 7,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "14.7 to 64.4",
+     "rows": 27,
+     "actual_pp": 20.31,
+     "a2_forecast_pp": 17.74,
+     "c2_forecast_pp": 17.64,
+     "a2_residual_pp": 2.58,
+     "reform_won": 4,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "prev_gap_years": [
+    {
+     "bin": "0.8 to 1.2",
+     "rows": 27,
+     "actual_pp": 26.15,
+     "a2_forecast_pp": 22.2,
+     "c2_forecast_pp": 21.47,
+     "a2_residual_pp": 3.95,
+     "reform_won": 7,
+     "a2_called_first": 4,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "1.2 to 1.8",
+     "rows": 27,
+     "actual_pp": 28.7,
+     "a2_forecast_pp": 27.17,
+     "c2_forecast_pp": 26.57,
+     "a2_residual_pp": 1.53,
+     "reform_won": 8,
+     "a2_called_first": 7,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "1.8 to 3.0",
+     "rows": 27,
+     "actual_pp": 27.09,
+     "a2_forecast_pp": 24.68,
+     "c2_forecast_pp": 24.59,
+     "a2_residual_pp": 2.41,
+     "reform_won": 9,
+     "a2_called_first": 6,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "3.0 to 4.0",
+     "rows": 36,
+     "actual_pp": 24.91,
+     "a2_forecast_pp": 19.85,
+     "c2_forecast_pp": 20.17,
+     "a2_residual_pp": 5.06,
+     "reform_won": 6,
+     "a2_called_first": 5,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "4.0 to 5.2",
+     "rows": 18,
+     "actual_pp": 24.02,
+     "a2_forecast_pp": 22.97,
+     "c2_forecast_pp": 23.21,
+     "a2_residual_pp": 1.05,
+     "reform_won": 4,
+     "a2_called_first": 2,
+     "c2_called_first": 2
+    }
+   ],
+   "ge24_reform_pp": [
+    {
+     "bin": "-0.0 to 11.1",
+     "rows": 27,
+     "actual_pp": 17.44,
+     "a2_forecast_pp": 16.89,
+     "c2_forecast_pp": 16.65,
+     "a2_residual_pp": 0.55,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "11.1 to 13.4",
+     "rows": 27,
+     "actual_pp": 22.46,
+     "a2_forecast_pp": 20.74,
+     "c2_forecast_pp": 20.81,
+     "a2_residual_pp": 1.72,
+     "reform_won": 4,
+     "a2_called_first": 2,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "13.4 to 15.9",
+     "rows": 27,
+     "actual_pp": 24.51,
+     "a2_forecast_pp": 21.91,
+     "c2_forecast_pp": 21.94,
+     "a2_residual_pp": 2.6,
+     "reform_won": 2,
+     "a2_called_first": 3,
+     "c2_called_first": 3
+    },
+    {
+     "bin": "15.9 to 18.6",
+     "rows": 26,
+     "actual_pp": 28.7,
+     "a2_forecast_pp": 25.02,
+     "c2_forecast_pp": 24.76,
+     "a2_residual_pp": 3.68,
+     "reform_won": 11,
+     "a2_called_first": 4,
+     "c2_called_first": 5
+    },
+    {
+     "bin": "18.6 to 35.3",
+     "rows": 27,
+     "actual_pp": 37.82,
+     "a2_forecast_pp": 31.7,
+     "c2_forecast_pp": 31.11,
+     "a2_residual_pp": 6.12,
+     "reform_won": 16,
+     "a2_called_first": 15,
+     "c2_called_first": 13
+    },
+    {
+     "bin": "missing",
+     "rows": 1,
+     "actual_pp": 35.14,
+     "a2_forecast_pp": 13.82,
+     "c2_forecast_pp": 17.23,
+     "a2_residual_pp": 21.32,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ],
+   "region": [
+    {
+     "bin": "East Midlands",
+     "rows": 3,
+     "actual_pp": 31.29,
+     "a2_forecast_pp": 26.56,
+     "c2_forecast_pp": 25.48,
+     "a2_residual_pp": 4.73,
+     "reform_won": 1,
+     "a2_called_first": 1,
+     "c2_called_first": 1
+    },
+    {
+     "bin": "East of England",
+     "rows": 30,
+     "actual_pp": 27.02,
+     "a2_forecast_pp": 22.09,
+     "c2_forecast_pp": 21.97,
+     "a2_residual_pp": 4.93,
+     "reform_won": 9,
+     "a2_called_first": 6,
+     "c2_called_first": 5
+    },
+    {
+     "bin": "London",
+     "rows": 11,
+     "actual_pp": 18.34,
+     "a2_forecast_pp": 15.09,
+     "c2_forecast_pp": 14.61,
+     "a2_residual_pp": 3.25,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "North East",
+     "rows": 1,
+     "actual_pp": 10.91,
+     "a2_forecast_pp": 11.87,
+     "c2_forecast_pp": 12.5,
+     "a2_residual_pp": -0.97,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "North West",
+     "rows": 18,
+     "actual_pp": 31.32,
+     "a2_forecast_pp": 29.4,
+     "c2_forecast_pp": 29.18,
+     "a2_residual_pp": 1.92,
+     "reform_won": 7,
+     "a2_called_first": 5,
+     "c2_called_first": 7
+    },
+    {
+     "bin": "South East",
+     "rows": 41,
+     "actual_pp": 25.17,
+     "a2_forecast_pp": 22.91,
+     "c2_forecast_pp": 22.93,
+     "a2_residual_pp": 2.26,
+     "reform_won": 9,
+     "a2_called_first": 6,
+     "c2_called_first": 5
+    },
+    {
+     "bin": "South West",
+     "rows": 14,
+     "actual_pp": 21.98,
+     "a2_forecast_pp": 21.98,
+     "c2_forecast_pp": 21.64,
+     "a2_residual_pp": 0.0,
+     "reform_won": 1,
+     "a2_called_first": 1,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "Wales",
+     "rows": 4,
+     "actual_pp": 25.29,
+     "a2_forecast_pp": 15.43,
+     "c2_forecast_pp": 17.09,
+     "a2_residual_pp": 9.86,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "West Midlands",
+     "rows": 8,
+     "actual_pp": 29.91,
+     "a2_forecast_pp": 25.41,
+     "c2_forecast_pp": 24.2,
+     "a2_residual_pp": 4.5,
+     "reform_won": 3,
+     "a2_called_first": 3,
+     "c2_called_first": 2
+    },
+    {
+     "bin": "Yorkshire and The Humber",
+     "rows": 5,
+     "actual_pp": 36.06,
+     "a2_forecast_pp": 33.21,
+     "c2_forecast_pp": 33.17,
+     "a2_residual_pp": 2.85,
+     "reform_won": 3,
+     "a2_called_first": 2,
+     "c2_called_first": 2
+    }
+   ],
+   "council_type": [
+    {
+     "bin": "London borough",
+     "rows": 11,
+     "actual_pp": 18.34,
+     "a2_forecast_pp": 15.09,
+     "c2_forecast_pp": 14.61,
+     "a2_residual_pp": 3.25,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "county division",
+     "rows": 22,
+     "actual_pp": 27.06,
+     "a2_forecast_pp": 23.34,
+     "c2_forecast_pp": 24.15,
+     "a2_residual_pp": 3.72,
+     "reform_won": 7,
+     "a2_called_first": 5,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "district",
+     "rows": 63,
+     "actual_pp": 25.84,
+     "a2_forecast_pp": 23.35,
+     "c2_forecast_pp": 22.75,
+     "a2_residual_pp": 2.49,
+     "reform_won": 12,
+     "a2_called_first": 11,
+     "c2_called_first": 9
+    },
+    {
+     "bin": "metropolitan borough",
+     "rows": 13,
+     "actual_pp": 27.08,
+     "a2_forecast_pp": 25.98,
+     "c2_forecast_pp": 26.3,
+     "a2_residual_pp": 1.1,
+     "reform_won": 6,
+     "a2_called_first": 3,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "other or unknown",
+     "rows": 5,
+     "actual_pp": 25.7,
+     "a2_forecast_pp": 17.76,
+     "c2_forecast_pp": 19.09,
+     "a2_residual_pp": 7.94,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "unitary",
+     "rows": 21,
+     "actual_pp": 30.27,
+     "a2_forecast_pp": 26.22,
+     "c2_forecast_pp": 25.82,
+     "a2_residual_pp": 4.04,
+     "reform_won": 8,
+     "a2_called_first": 5,
+     "c2_called_first": 5
+    }
+   ],
+   "prev_year": [
+    {
+     "bin": "2021",
+     "rows": 25,
+     "actual_pp": 26.78,
+     "a2_forecast_pp": 23.32,
+     "c2_forecast_pp": 24.13,
+     "a2_residual_pp": 3.46,
+     "reform_won": 8,
+     "a2_called_first": 5,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "2022",
+     "rows": 19,
+     "actual_pp": 20.27,
+     "a2_forecast_pp": 16.11,
+     "c2_forecast_pp": 16.09,
+     "a2_residual_pp": 4.16,
+     "reform_won": 1,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    },
+    {
+     "bin": "2023",
+     "rows": 22,
+     "actual_pp": 27.55,
+     "a2_forecast_pp": 23.05,
+     "c2_forecast_pp": 22.71,
+     "a2_residual_pp": 4.5,
+     "reform_won": 5,
+     "a2_called_first": 5,
+     "c2_called_first": 4
+    },
+    {
+     "bin": "2024",
+     "rows": 68,
+     "actual_pp": 27.26,
+     "a2_forecast_pp": 25.14,
+     "c2_forecast_pp": 24.64,
+     "a2_residual_pp": 2.12,
+     "reform_won": 20,
+     "a2_called_first": 14,
+     "c2_called_first": 14
+    },
+    {
+     "bin": "2025",
+     "rows": 1,
+     "actual_pp": 26.98,
+     "a2_forecast_pp": 21.72,
+     "c2_forecast_pp": 20.65,
+     "a2_residual_pp": 5.26,
+     "reform_won": 0,
+     "a2_called_first": 0,
+     "c2_called_first": 0
+    }
+   ]
+  }
+ },
+ "within_council": {
+  "mays_2025_2026": {
+   "rows_in_councils_with_3_or_more_entry_wards": 2133,
+   "councils_and_days": 126,
+   "sd_actual_within_pp": 8.09,
+   "sd_a2_forecast_within_pp": 5.7,
+   "slope_actual_on_a2_within": 1.094,
+   "correlations": {
+    "prev_con_pp": {
+     "rows": 2133,
+     "with_actual": 0.253,
+     "with_a2_forecast": 0.245,
+     "with_a2_residual": 0.126,
+     "residual_change_per_10pp_or_year": 0.53
+    },
+    "prev_lab_pp": {
+     "rows": 2133,
+     "with_actual": 0.101,
+     "with_a2_forecast": 0.27,
+     "with_a2_residual": -0.14,
+     "residual_change_per_10pp_or_year": -0.55
+    },
+    "prev_oth_pp": {
+     "rows": 2133,
+     "with_actual": -0.095,
+     "with_a2_forecast": -0.089,
+     "with_a2_residual": -0.051,
+     "residual_change_per_10pp_or_year": -0.21
+    },
+    "prev_ld_pp": {
+     "rows": 2133,
+     "with_actual": -0.12,
+     "with_a2_forecast": -0.181,
+     "with_a2_residual": 0.012,
+     "residual_change_per_10pp_or_year": 0.05
+    },
+    "prev_grn_pp": {
+     "rows": 2133,
+     "with_actual": -0.169,
+     "with_a2_forecast": -0.314,
+     "with_a2_residual": 0.081,
+     "residual_change_per_10pp_or_year": 0.43
+    },
+    "prev_gap_years": {
+     "rows": 2133,
+     "with_actual": 0.01,
+     "with_a2_forecast": 0.041,
+     "with_a2_residual": -0.029,
+     "residual_change_per_10pp_or_year": -0.35
+    },
+    "ge24_reform_pp": {
+     "rows": 2133,
+     "with_actual": 0.342,
+     "with_a2_forecast": 0.353,
+     "with_a2_residual": 0.146,
+     "residual_change_per_10pp_or_year": 2.25
+    }
+   }
+  },
+  "may_2025": {
+   "rows_in_councils_with_3_or_more_entry_wards": 115,
+   "councils_and_days": 2,
+   "sd_actual_within_pp": 7.3,
+   "sd_a2_forecast_within_pp": 4.02,
+   "slope_actual_on_a2_within": 1.297,
+   "correlations": {
+    "prev_con_pp": {
+     "rows": 115,
+     "with_actual": 0.39,
+     "with_a2_forecast": 0.425,
+     "with_a2_residual": 0.216,
+     "residual_change_per_10pp_or_year": 0.89
+    },
+    "prev_lab_pp": {
+     "rows": 115,
+     "with_actual": 0.243,
+     "with_a2_forecast": 0.477,
+     "with_a2_residual": -0.027,
+     "residual_change_per_10pp_or_year": -0.1
+    },
+    "prev_oth_pp": {
+     "rows": 115,
+     "with_actual": 0.222,
+     "with_a2_forecast": 0.318,
+     "with_a2_residual": 0.065,
+     "residual_change_per_10pp_or_year": 0.61
+    },
+    "prev_ld_pp": {
+     "rows": 115,
+     "with_actual": -0.399,
+     "with_a2_forecast": -0.575,
+     "with_a2_residual": -0.114,
+     "residual_change_per_10pp_or_year": -0.3
+    },
+    "prev_grn_pp": {
+     "rows": 115,
+     "with_actual": -0.157,
+     "with_a2_forecast": -0.227,
+     "with_a2_residual": -0.045,
+     "residual_change_per_10pp_or_year": -0.22
+    },
+    "prev_gap_years": {
+     "rows": 115,
+     "with_actual": 0.072,
+     "with_a2_forecast": 0.179,
+     "with_a2_residual": -0.036,
+     "residual_change_per_10pp_or_year": -0.54
+    },
+    "ge24_reform_pp": {
+     "rows": 115,
+     "with_actual": 0.589,
+     "with_a2_forecast": 0.651,
+     "with_a2_residual": 0.32,
+     "residual_change_per_10pp_or_year": 3.81
+    }
+   }
+  },
+  "may_2026": {
+   "rows_in_councils_with_3_or_more_entry_wards": 2018,
+   "councils_and_days": 124,
+   "sd_actual_within_pp": 8.14,
+   "sd_a2_forecast_within_pp": 5.78,
+   "slope_actual_on_a2_within": 1.089,
+   "correlations": {
+    "prev_con_pp": {
+     "rows": 2018,
+     "with_actual": 0.246,
+     "with_a2_forecast": 0.238,
+     "with_a2_residual": 0.12,
+     "residual_change_per_10pp_or_year": 0.51
+    },
+    "prev_lab_pp": {
+     "rows": 2018,
+     "with_actual": 0.093,
+     "with_a2_forecast": 0.262,
+     "with_a2_residual": -0.146,
+     "residual_change_per_10pp_or_year": -0.58
+    },
+    "prev_oth_pp": {
+     "rows": 2018,
+     "with_actual": -0.103,
+     "with_a2_forecast": -0.096,
+     "with_a2_residual": -0.054,
+     "residual_change_per_10pp_or_year": -0.22
+    },
+    "prev_ld_pp": {
+     "rows": 2018,
+     "with_actual": -0.099,
+     "with_a2_forecast": -0.16,
+     "with_a2_residual": 0.023,
+     "residual_change_per_10pp_or_year": 0.1
+    },
+    "prev_grn_pp": {
+     "rows": 2018,
+     "with_actual": -0.17,
+     "with_a2_forecast": -0.319,
+     "with_a2_residual": 0.089,
+     "residual_change_per_10pp_or_year": 0.48
+    },
+    "prev_gap_years": {
+     "rows": 2018,
+     "with_actual": 0.008,
+     "with_a2_forecast": 0.036,
+     "with_a2_residual": -0.029,
+     "residual_change_per_10pp_or_year": -0.34
+    },
+    "ge24_reform_pp": {
+     "rows": 2018,
+     "with_actual": 0.327,
+     "with_a2_forecast": 0.341,
+     "with_a2_residual": 0.133,
+     "residual_change_per_10pp_or_year": 2.1
+    }
+   }
+  },
+  "byelections_from_2025-05-01": {
+   "rows_in_councils_with_3_or_more_entry_wards": 12,
+   "councils_and_days": 4,
+   "sd_actual_within_pp": 9.13,
+   "sd_a2_forecast_within_pp": 5.41,
+   "slope_actual_on_a2_within": 1.502,
+   "correlations": {}
+  }
+ },
+ "beyond_forecast": {
+  "mays_2025_2026": {
+   "within": {
+    "prev_con_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.071,
+     "coef_descriptor_per_unit": 0.45,
+     "partial_correlation": 0.104
+    },
+    "prev_lab_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.139,
+     "coef_descriptor_per_unit": -0.71,
+     "partial_correlation": -0.175
+    },
+    "prev_oth_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.091,
+     "coef_descriptor_per_unit": -0.17,
+     "partial_correlation": -0.042
+    },
+    "prev_ld_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.1,
+     "coef_descriptor_per_unit": 0.13,
+     "partial_correlation": 0.031
+    },
+    "prev_grn_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.13,
+     "coef_descriptor_per_unit": 0.67,
+     "partial_correlation": 0.12
+    },
+    "prev_gap_years": {
+     "rows": 2133,
+     "coef_forecast": 0.096,
+     "coef_descriptor_per_unit": -0.4,
+     "partial_correlation": -0.033
+    },
+    "ge24_reform_pp": {
+     "rows": 2133,
+     "coef_forecast": 0.054,
+     "coef_descriptor_per_unit": 1.93,
+     "partial_correlation": 0.118
+    }
+   },
+   "between": {
+    "prev_con_pp": {
+     "councils": 126,
+     "coef_forecast": 0.275,
+     "coef_descriptor_per_unit": 0.55
+    },
+    "prev_lab_pp": {
+     "councils": 126,
+     "coef_forecast": 0.3,
+     "coef_descriptor_per_unit": -0.75
+    },
+    "prev_oth_pp": {
+     "councils": 126,
+     "coef_forecast": 0.267,
+     "coef_descriptor_per_unit": 0.82
+    },
+    "prev_ld_pp": {
+     "councils": 126,
+     "coef_forecast": 0.303,
+     "coef_descriptor_per_unit": 0.3
+    },
+    "prev_grn_pp": {
+     "councils": 126,
+     "coef_forecast": 0.286,
+     "coef_descriptor_per_unit": -0.06
+    },
+    "prev_gap_years": {
+     "councils": 126,
+     "coef_forecast": 0.28,
+     "coef_descriptor_per_unit": -0.15
+    },
+    "ge24_reform_pp": {
+     "councils": 126,
+     "coef_forecast": 0.035,
+     "coef_descriptor_per_unit": 3.94
+    }
+   },
+   "between_slope_actual_on_a2_council_means": 1.287,
+   "councils": 126
+  },
+  "may_2025": {
+   "within": {
+    "prev_con_pp": {
+     "rows": 115,
+     "coef_forecast": 0.216,
+     "coef_descriptor_per_unit": 0.6,
+     "partial_correlation": 0.136
+    },
+    "prev_lab_pp": {
+     "rows": 115,
+     "coef_forecast": 0.406,
+     "coef_descriptor_per_unit": -0.66,
+     "partial_correlation": -0.159
+    },
+    "prev_oth_pp": {
+     "rows": 115,
+     "coef_forecast": 0.3,
+     "coef_descriptor_per_unit": -0.08,
+     "partial_correlation": -0.008
+    },
+    "prev_ld_pp": {
+     "rows": 115,
+     "coef_forecast": 0.315,
+     "coef_descriptor_per_unit": 0.07,
+     "partial_correlation": 0.021
+    },
+    "prev_grn_pp": {
+     "rows": 115,
+     "coef_forecast": 0.299,
+     "coef_descriptor_per_unit": 0.03,
+     "partial_correlation": 0.007
+    },
+    "prev_gap_years": {
+     "rows": 115,
+     "coef_forecast": 0.315,
+     "coef_descriptor_per_unit": -1.19,
+     "partial_correlation": -0.08
+    },
+    "ge24_reform_pp": {
+     "rows": 115,
+     "coef_forecast": 0.043,
+     "coef_descriptor_per_unit": 3.56,
+     "partial_correlation": 0.233
+    }
+   },
+   "between": {
+    "prev_con_pp": {
+     "councils": 2,
+     "coef_forecast": -0.141,
+     "coef_descriptor_per_unit": 1.12
+    },
+    "prev_lab_pp": {
+     "councils": 2,
+     "coef_forecast": -0.012,
+     "coef_descriptor_per_unit": 0.51
+    },
+    "prev_oth_pp": {
+     "councils": 2,
+     "coef_forecast": -0.06,
+     "coef_descriptor_per_unit": -1.01
+    },
+    "prev_ld_pp": {
+     "councils": 2,
+     "coef_forecast": -0.201,
+     "coef_descriptor_per_unit": 0.77
+    },
+    "prev_grn_pp": {
+     "councils": 2,
+     "coef_forecast": -0.015,
+     "coef_descriptor_per_unit": -0.57
+    },
+    "prev_gap_years": {
+     "councils": 2,
+     "coef_forecast": -0.231,
+     "coef_descriptor_per_unit": -0.01
+    },
+    "ge24_reform_pp": {
+     "councils": 2,
+     "coef_forecast": -0.04,
+     "coef_descriptor_per_unit": 0.87
+    }
+   },
+   "between_slope_actual_on_a2_council_means": 0.769,
+   "councils": 2
+  },
+  "may_2026": {
+   "within": {
+    "prev_con_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.067,
+     "coef_descriptor_per_unit": 0.44,
+     "partial_correlation": 0.1
+    },
+    "prev_lab_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.133,
+     "coef_descriptor_per_unit": -0.73,
+     "partial_correlation": -0.18
+    },
+    "prev_oth_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.085,
+     "coef_descriptor_per_unit": -0.18,
+     "partial_correlation": -0.045
+    },
+    "prev_ld_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.095,
+     "coef_descriptor_per_unit": 0.17,
+     "partial_correlation": 0.04
+    },
+    "prev_grn_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.127,
+     "coef_descriptor_per_unit": 0.72,
+     "partial_correlation": 0.128
+    },
+    "prev_gap_years": {
+     "rows": 2018,
+     "coef_forecast": 0.09,
+     "coef_descriptor_per_unit": -0.38,
+     "partial_correlation": -0.032
+    },
+    "ge24_reform_pp": {
+     "rows": 2018,
+     "coef_forecast": 0.055,
+     "coef_descriptor_per_unit": 1.77,
+     "partial_correlation": 0.106
+    }
+   },
+   "between": {
+    "prev_con_pp": {
+     "councils": 124,
+     "coef_forecast": 0.277,
+     "coef_descriptor_per_unit": 0.51
+    },
+    "prev_lab_pp": {
+     "councils": 124,
+     "coef_forecast": 0.301,
+     "coef_descriptor_per_unit": -0.74
+    },
+    "prev_oth_pp": {
+     "councils": 124,
+     "coef_forecast": 0.269,
+     "coef_descriptor_per_unit": 0.85
+    },
+    "prev_ld_pp": {
+     "councils": 124,
+     "coef_forecast": 0.303,
+     "coef_descriptor_per_unit": 0.27
+    },
+    "prev_grn_pp": {
+     "councils": 124,
+     "coef_forecast": 0.289,
+     "coef_descriptor_per_unit": -0.05
+    },
+    "prev_gap_years": {
+     "councils": 124,
+     "coef_forecast": 0.279,
+     "coef_descriptor_per_unit": -0.22
+    },
+    "ge24_reform_pp": {
+     "councils": 124,
+     "coef_forecast": 0.037,
+     "coef_descriptor_per_unit": 3.93
+    }
+   },
+   "between_slope_actual_on_a2_council_means": 1.289,
+   "councils": 124
+  }
+ },
+ "out_of_time_descriptive": {
+  "may_2025_to_may_2026": {
+   "inputs": [
+    "prev_con_pp",
+    "prev_lab_pp",
+    "prev_oth_pp",
+    "prev_gap_years",
+    "ge24_reform_pp"
+   ],
+   "train_rows": 115,
+   "test_rows": 2018,
+   "coefficients_pp_per_unit": {
+    "prev_con_pp": 0.046,
+    "prev_lab_pp": -0.038,
+    "prev_oth_pp": 0.002,
+    "prev_gap_years": -1.167,
+    "ge24_reform_pp": 0.372
+   },
+   "share_of_within_residual_variance_removed_train": 0.13,
+   "share_of_within_residual_variance_removed_test": 0.018
+  },
+  "may_2026_to_may_2025": {
+   "inputs": [
+    "prev_con_pp",
+    "prev_lab_pp",
+    "prev_oth_pp",
+    "prev_gap_years",
+    "ge24_reform_pp"
+   ],
+   "train_rows": 2018,
+   "test_rows": 115,
+   "coefficients_pp_per_unit": {
+    "prev_con_pp": 0.01,
+    "prev_lab_pp": -0.059,
+    "prev_oth_pp": -0.033,
+    "prev_gap_years": -0.256,
+    "ge24_reform_pp": 0.195
+   },
+   "share_of_within_residual_variance_removed_train": 0.046,
+   "share_of_within_residual_variance_removed_test": 0.079
+  },
+  "may_2025_to_may_2026_ge24_only": {
+   "inputs": [
+    "ge24_reform_pp"
+   ],
+   "train_rows": 115,
+   "test_rows": 2018,
+   "coefficients_pp_per_unit": {
+    "ge24_reform_pp": 0.381
+   },
+   "share_of_within_residual_variance_removed_train": 0.103,
+   "share_of_within_residual_variance_removed_test": 0.006
+  },
+  "may_2025_to_may_2026_previous_contest_only": {
+   "inputs": [
+    "prev_con_pp",
+    "prev_lab_pp",
+    "prev_oth_pp"
+   ],
+   "train_rows": 115,
+   "test_rows": 2018,
+   "coefficients_pp_per_unit": {
+    "prev_con_pp": 0.092,
+    "prev_lab_pp": -0.011,
+    "prev_oth_pp": 0.091
+   },
+   "share_of_within_residual_variance_removed_train": 0.056,
+   "share_of_within_residual_variance_removed_test": -0.037
+  }
+ },
+ "what_c2_already_uses": {
+  "inputs": 73,
+  "previous_contest_inputs": [
+   "prev_gap_years",
+   "has_prev",
+   "prev_rel_ref",
+   "prev_rel_lab",
+   "prev_rel_con",
+   "prev_rel_ld",
+   "prev_rel_grn",
+   "prev_rel_oth",
+   "prev_nat_stand_ref",
+   "prev_nat_stand_lab",
+   "prev_nat_stand_con",
+   "prev_nat_stand_ld",
+   "prev_nat_stand_grn",
+   "prev_nat_stand_oth"
+  ],
+  "ge24_inputs_in_c2": [],
+  "region_code_in_c2": true,
+  "council_type_input": "none (no input names the council's tier)"
+ }
+}
