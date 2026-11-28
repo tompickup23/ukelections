@@ -150,8 +150,28 @@ def main():
     arms = ["c2"] if args.reproduce else ["c2", "a1", "a2"]
     print(f"{args.polls}: test rows {int(test.sum())}, cuts {len(cuts)}, lane jobs {len(jobs)}, arms {arms}, members {MEMBERS}")
 
+    # Checkpointing (added after attempt 1 was lost to a reboot; it changes how results are saved, not
+    # what is fitted). Jobs run in fixed chunks; each finished chunk is written to disk, and a restart
+    # reuses chunks written under the same fingerprint. Every job is deterministic and independent of
+    # the others, so the predictions do not depend on the chunking.
     t1 = time.time()
-    results = Parallel(n_jobs=args.jobs, verbose=0)(jobs)
+    fingerprint = f"{man['outputs']['bridge_level_dataset.pkl']['sha256'][:16]}-{'r' if args.reproduce else 'f'}-m{MEMBERS}-j{len(jobs)}"
+    chunk_dir = out_dir / "chunks" / fingerprint
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+    size = 48
+    results = []
+    for start in range(0, len(jobs), size):
+        f = chunk_dir / f"chunk_{start:04d}.pkl"
+        if f.exists():
+            # Our own checkpoint, written below by this script.
+            part = pd.read_pickle(f)
+            print(f"  chunk {start}: reused from disk", flush=True)
+        else:
+            part = Parallel(n_jobs=args.jobs, verbose=0)(jobs[start:start + size])
+            pd.to_pickle(part, f.with_suffix(".tmp"))
+            f.with_suffix(".tmp").rename(f)
+            print(f"  chunk {start}: fitted, {time.time() - t1:.0f}s so far", flush=True)
+        results.extend(part)
     fit_seconds = time.time() - t1
     print(f"fitted {len(jobs)} lane jobs in {fit_seconds:.0f}s", flush=True)
 
