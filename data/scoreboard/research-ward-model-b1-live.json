@@ -1,0 +1,1305 @@
+{
+ "about": "Research only. Arm B1's forecasts for upcoming council by-elections, written before polls open and frozen once they do (07:00 UK time on polling day). B1 failed one of the three rules of its back-test (research/ward-model-2026-11/BYARM_SPEC.md, rule 2); the owner decided on 28 November 2026 to run it live regardless, so that only its live record counts. Specification: research/ward-model-2026-11/BYARM_LIVE_SPEC.md. Shares are full slate shares over six lanes; parties outside the five main lanes are pooled as Others. Win chances come from fixed lane spreads and are not calibrated.",
+ "forecaster": "uk-elections-research-model-b1",
+ "model_version": "ward-model-2026-11/B1",
+ "last_run": {
+  "captured_at": "2026-11-28T22:07:16Z",
+  "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+  "code_dirty": false,
+  "run_date": "2026-11-28",
+  "anchor": {
+   "Reform UK": 0.2175,
+   "Labour": 0.2858,
+   "Conservative": 0.2233,
+   "Liberal Democrats": 0.095,
+   "Green Party": 0.0875,
+   "Others": 0.0908
+  },
+  "training_rows_by_lane": {
+   "Reform UK": 5541,
+   "Labour": 18988,
+   "Conservative": 19860,
+   "Liberal Democrats": 15706,
+   "Green Party": 13903,
+   "Others": 8883
+  },
+  "training_contests": 20198,
+  "rebuilt_byelections_in_training": 111,
+  "inputs_used": 77,
+  "members": 8,
+  "council_bag_members_skipped_by_lane": {
+   "Reform UK": 0,
+   "Labour": 0,
+   "Conservative": 0,
+   "Liberal Democrats": 0,
+   "Green Party": 0,
+   "Others": 0
+  },
+  "councils_outside_a2_list_weight_1": [
+   "ashfield",
+   "bolsover",
+   "derby",
+   "folkestone-and-hythe",
+   "herefordshire",
+   "high-peak",
+   "hinckley-and-bosworth",
+   "malvern-hills",
+   "oadby-and-wigston",
+   "rushcliffe",
+   "south-hams",
+   "test-valley",
+   "west-lindsey",
+   "wyre-forest"
+  ],
+  "forecast": [
+   "local.bolton.westhoughton-south.by.2026-12-10",
+   "local.gosport.hardway.by.2026-12-03",
+   "local.leeds.cross-gates-whinmoor.by.2026-12-10",
+   "local.oldham.royton-north.by.2026-12-03"
+  ],
+  "skipped": {
+   "local.amber-valley.alport-south-west-parishes.by.2026-12-17": "no_published_candidate_list",
+   "local.dacorum.tring-central.by.2026-12-10": "no_published_candidate_list",
+   "local.dumfries-and-galloway.annandale-east-and-eskdale.by.2026-12-10": "outside_england",
+   "local.east-ayrshire.cumnock-and-new-cumnock.by.2026-12-10": "outside_england",
+   "local.east-surrey.dorking-rural.by.2026-12-10": "no_ward_code_in_feature_file",
+   "local.mid-sussex.haywards-heath-bentswood-heath.by.2026-12-10": "no_published_candidate_list",
+   "local.north-hertfordshire.royston-palace.by.2026-12-17": "no_published_candidate_list",
+   "local.pembrokeshire.pembroke-dock-central.by.2026-12-08": "outside_england",
+   "local.redcar-and-cleveland.hutton.by.2026-12-10": "no_published_candidate_list",
+   "local.rhondda-cynon-taf.pentre.by.2026-12-15": "outside_england",
+   "local.scottish-borders.leaderdale-and-melrose.by.2027-01-21": "outside_england",
+   "local.sefton.netherton-north.by.2026-12-10": "no_ward_code_in_feature_file",
+   "local.southend-on-sea.leigh.by.2026-12-10": "no_published_candidate_list",
+   "local.staffordshire.brewood.by.2026-12-17": "no_published_candidate_list"
+  },
+  "inputs": {
+   "contest_files": {
+    "git_ref": "origin/main",
+    "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+   },
+   "polls": {
+    "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+    "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+    "generated_at": "2026-11-27T04:30:03.967Z",
+    "latest_poll_date": "2026-11-23",
+    "polls": 284,
+    "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+    "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+   },
+   "ward_features": {
+    "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+    "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+   },
+   "base_dataset": {
+    "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+    "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+   },
+   "fit_meta": {
+    "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+    "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+   },
+   "council_list": {
+    "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+    "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+    "councils": 321
+   }
+  }
+ },
+ "records": {
+  "local.gosport.hardway.by.2026-12-03": {
+   "ballot_paper_id": "local.gosport.hardway.by.2026-12-03",
+   "contest": "gosport-hardway-2026-12-03",
+   "polling_day": "2026-12-03",
+   "polls_open_at": "2026-12-03T07:00:00Z",
+   "council": "Gosport",
+   "ward": "Hardway",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/gosport-hardway-2026-12-03.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.104Z",
+   "status": "forecast",
+   "shares": {
+    "Reform UK": 0.3004,
+    "Labour": 0.0867,
+    "Conservative": 0.2599,
+    "Liberal Democrats": 0.2484,
+    "Green Party": 0.053,
+    "Others": 0.0516
+   },
+   "called_leader": "Reform UK",
+   "win_chance": {
+    "Reform UK": 0.3927,
+    "Labour": 0.0032,
+    "Conservative": 0.2562,
+    "Liberal Democrats": 0.307,
+    "Green Party": 0.0019,
+    "Others": 0.0389
+   },
+   "standing_lanes": [
+    "Reform UK",
+    "Labour",
+    "Conservative",
+    "Liberal Democrats",
+    "Green Party",
+    "Others"
+   ],
+   "candidates": [
+    {
+     "party": "Liberal Democrats",
+     "lane": "Liberal Democrats"
+    },
+    {
+     "party": "Conservative",
+     "lane": "Conservative"
+    },
+    {
+     "party": "Reform UK",
+     "lane": "Reform UK"
+    },
+    {
+     "party": "Labour",
+     "lane": "Labour"
+    },
+    {
+     "party": "Green Party",
+     "lane": "Green Party"
+    },
+    {
+     "party": "Restore Britain",
+     "lane": "Others"
+    }
+   ],
+   "anchor": {
+    "Reform UK": 0.2175,
+    "Labour": 0.2858,
+    "Conservative": 0.2233,
+    "Liberal Democrats": 0.095,
+    "Green Party": 0.0875,
+    "Others": 0.0908
+   },
+   "ward_has_earlier_contest": true,
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   },
+   "reason": null
+  },
+  "local.oldham.royton-north.by.2026-12-03": {
+   "ballot_paper_id": "local.oldham.royton-north.by.2026-12-03",
+   "contest": "oldham-royton-north-2026-12-03",
+   "polling_day": "2026-12-03",
+   "polls_open_at": "2026-12-03T07:00:00Z",
+   "council": "Oldham",
+   "ward": "Royton North",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/oldham-royton-north-2026-12-03.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.100Z",
+   "status": "forecast",
+   "shares": {
+    "Reform UK": 0.4007,
+    "Labour": 0.28,
+    "Conservative": 0.1508,
+    "Liberal Democrats": 0.0468,
+    "Green Party": 0.0489,
+    "Others": 0.0727
+   },
+   "called_leader": "Reform UK",
+   "win_chance": {
+    "Reform UK": 0.6865,
+    "Labour": 0.2266,
+    "Conservative": 0.0244,
+    "Liberal Democrats": 0.0026,
+    "Green Party": 0.0012,
+    "Others": 0.0586
+   },
+   "standing_lanes": [
+    "Reform UK",
+    "Labour",
+    "Conservative",
+    "Liberal Democrats",
+    "Green Party",
+    "Others"
+   ],
+   "candidates": [
+    {
+     "party": "Conservative",
+     "lane": "Conservative"
+    },
+    {
+     "party": "Green Party",
+     "lane": "Green Party"
+    },
+    {
+     "party": "Labour",
+     "lane": "Labour"
+    },
+    {
+     "party": "Restore Britain",
+     "lane": "Others"
+    },
+    {
+     "party": "Reform UK",
+     "lane": "Reform UK"
+    },
+    {
+     "party": "Liberal Democrats",
+     "lane": "Liberal Democrats"
+    }
+   ],
+   "anchor": {
+    "Reform UK": 0.2175,
+    "Labour": 0.2858,
+    "Conservative": 0.2233,
+    "Liberal Democrats": 0.095,
+    "Green Party": 0.0875,
+    "Others": 0.0908
+   },
+   "ward_has_earlier_contest": true,
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   },
+   "reason": null
+  },
+  "local.pembrokeshire.pembroke-dock-central.by.2026-12-08": {
+   "ballot_paper_id": "local.pembrokeshire.pembroke-dock-central.by.2026-12-08",
+   "contest": "pembrokeshire-pembroke-dock-central-2026-12-08",
+   "polling_day": "2026-12-08",
+   "polls_open_at": "2026-12-08T07:00:00Z",
+   "council": "Pembrokeshire",
+   "ward": "Pembroke Dock: Central",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/pembrokeshire-pembroke-dock-central-2026-12-08.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.108Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "outside_england",
+   "reason_text": "The ward feature file covers English wards only.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.bolton.westhoughton-south.by.2026-12-10": {
+   "ballot_paper_id": "local.bolton.westhoughton-south.by.2026-12-10",
+   "contest": "bolton-westhoughton-south-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Bolton",
+   "ward": "Westhoughton South",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/bolton-westhoughton-south-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.118Z",
+   "status": "forecast",
+   "shares": {
+    "Reform UK": 0.3128,
+    "Labour": 0.1748,
+    "Conservative": 0.1004,
+    "Liberal Democrats": 0.3185,
+    "Green Party": 0.0354,
+    "Others": 0.0582
+   },
+   "called_leader": "Liberal Democrats",
+   "win_chance": {
+    "Reform UK": 0.4153,
+    "Labour": 0.0585,
+    "Conservative": 0.0069,
+    "Liberal Democrats": 0.4743,
+    "Green Party": 0.0005,
+    "Others": 0.0445
+   },
+   "standing_lanes": [
+    "Reform UK",
+    "Labour",
+    "Conservative",
+    "Liberal Democrats",
+    "Green Party",
+    "Others"
+   ],
+   "candidates": [
+    {
+     "party": "Green Party",
+     "lane": "Green Party"
+    },
+    {
+     "party": "Conservative",
+     "lane": "Conservative"
+    },
+    {
+     "party": "Independent",
+     "lane": "Others"
+    },
+    {
+     "party": "Reform UK",
+     "lane": "Reform UK"
+    },
+    {
+     "party": "Restore Britain",
+     "lane": "Others"
+    },
+    {
+     "party": "Labour",
+     "lane": "Labour"
+    },
+    {
+     "party": "Liberal Democrats",
+     "lane": "Liberal Democrats"
+    }
+   ],
+   "anchor": {
+    "Reform UK": 0.2175,
+    "Labour": 0.2858,
+    "Conservative": 0.2233,
+    "Liberal Democrats": 0.095,
+    "Green Party": 0.0875,
+    "Others": 0.0908
+   },
+   "ward_has_earlier_contest": true,
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   },
+   "reason": null
+  },
+  "local.dacorum.tring-central.by.2026-12-10": {
+   "ballot_paper_id": "local.dacorum.tring-central.by.2026-12-10",
+   "contest": "dacorum-tring-central-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Dacorum",
+   "ward": "Tring Central",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/dacorum-tring-central-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.145Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.dumfries-and-galloway.annandale-east-and-eskdale.by.2026-12-10": {
+   "ballot_paper_id": "local.dumfries-and-galloway.annandale-east-and-eskdale.by.2026-12-10",
+   "contest": "dumfries-and-galloway-annandale-east-and-eskdale-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Dumfries and Galloway",
+   "ward": "Annandale East and Eskdale",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/dumfries-and-galloway-annandale-east-and-eskdale-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.136Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "outside_england",
+   "reason_text": "The ward feature file covers English wards only.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.east-ayrshire.cumnock-and-new-cumnock.by.2026-12-10": {
+   "ballot_paper_id": "local.east-ayrshire.cumnock-and-new-cumnock.by.2026-12-10",
+   "contest": "east-ayrshire-cumnock-and-new-cumnock-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "East Ayrshire",
+   "ward": "Cumnock and New Cumnock",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/east-ayrshire-cumnock-and-new-cumnock-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.148Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "outside_england",
+   "reason_text": "The ward feature file covers English wards only.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.east-surrey.dorking-rural.by.2026-12-10": {
+   "ballot_paper_id": "local.east-surrey.dorking-rural.by.2026-12-10",
+   "contest": "east-surrey-dorking-rural-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "East Surrey",
+   "ward": "Dorking Rural",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/east-surrey-dorking-rural-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.115Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_ward_code_in_feature_file",
+   "reason_text": "The contest's ward code is missing or not in the ward feature file, so the model has no ward inputs.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.leeds.cross-gates-whinmoor.by.2026-12-10": {
+   "ballot_paper_id": "local.leeds.cross-gates-whinmoor.by.2026-12-10",
+   "contest": "leeds-cross-gates-whinmoor-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Leeds",
+   "ward": "Cross Gates & Whinmoor",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/leeds-cross-gates-whinmoor-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.125Z",
+   "status": "forecast",
+   "shares": {
+    "Reform UK": 0.2893,
+    "Labour": 0.3982,
+    "Conservative": 0.1417,
+    "Liberal Democrats": 0.0434,
+    "Green Party": 0.0641,
+    "Others": 0.0632
+   },
+   "called_leader": "Labour",
+   "win_chance": {
+    "Reform UK": 0.2324,
+    "Labour": 0.7023,
+    "Conservative": 0.0181,
+    "Liberal Democrats": 0.0013,
+    "Green Party": 0.0034,
+    "Others": 0.0425
+   },
+   "standing_lanes": [
+    "Reform UK",
+    "Labour",
+    "Conservative",
+    "Liberal Democrats",
+    "Green Party",
+    "Others"
+   ],
+   "candidates": [
+    {
+     "party": "Liberal Democrats",
+     "lane": "Liberal Democrats"
+    },
+    {
+     "party": "Restore Britain",
+     "lane": "Others"
+    },
+    {
+     "party": "Other",
+     "lane": "Others"
+    },
+    {
+     "party": "Conservative",
+     "lane": "Conservative"
+    },
+    {
+     "party": "Other",
+     "lane": "Others"
+    },
+    {
+     "party": "Reform UK",
+     "lane": "Reform UK"
+    },
+    {
+     "party": "Labour",
+     "lane": "Labour"
+    },
+    {
+     "party": "Independent",
+     "lane": "Others"
+    },
+    {
+     "party": "Green Party",
+     "lane": "Green Party"
+    }
+   ],
+   "anchor": {
+    "Reform UK": 0.2175,
+    "Labour": 0.2858,
+    "Conservative": 0.2233,
+    "Liberal Democrats": 0.095,
+    "Green Party": 0.0875,
+    "Others": 0.0908
+   },
+   "ward_has_earlier_contest": true,
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   },
+   "reason": null
+  },
+  "local.mid-sussex.haywards-heath-bentswood-heath.by.2026-12-10": {
+   "ballot_paper_id": "local.mid-sussex.haywards-heath-bentswood-heath.by.2026-12-10",
+   "contest": "mid-sussex-haywards-heath-bentswood-heath-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Mid Sussex",
+   "ward": "Haywards Heath Bentswood & Heath",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/mid-sussex-haywards-heath-bentswood-heath-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.112Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.redcar-and-cleveland.hutton.by.2026-12-10": {
+   "ballot_paper_id": "local.redcar-and-cleveland.hutton.by.2026-12-10",
+   "contest": "redcar-and-cleveland-hutton-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Redcar and Cleveland",
+   "ward": "Hutton",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/redcar-and-cleveland-hutton-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.141Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.sefton.netherton-north.by.2026-12-10": {
+   "ballot_paper_id": "local.sefton.netherton-north.by.2026-12-10",
+   "contest": "sefton-netherton-north-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Sefton",
+   "ward": "Netherton North",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/sefton-netherton-north-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.122Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_ward_code_in_feature_file",
+   "reason_text": "The contest's ward code is missing or not in the ward feature file, so the model has no ward inputs.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.southend-on-sea.leigh.by.2026-12-10": {
+   "ballot_paper_id": "local.southend-on-sea.leigh.by.2026-12-10",
+   "contest": "southend-on-sea-leigh-2026-12-10",
+   "polling_day": "2026-12-10",
+   "polls_open_at": "2026-12-10T07:00:00Z",
+   "council": "Southend-on-Sea",
+   "ward": "Leigh",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/southend-on-sea-leigh-2026-12-10.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.132Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.rhondda-cynon-taf.pentre.by.2026-12-15": {
+   "ballot_paper_id": "local.rhondda-cynon-taf.pentre.by.2026-12-15",
+   "contest": "rhondda-cynon-taf-pentre-2026-12-15",
+   "polling_day": "2026-12-15",
+   "polls_open_at": "2026-12-15T07:00:00Z",
+   "council": "Rhondda Cynon Taf",
+   "ward": "Pentre",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/rhondda-cynon-taf-pentre-2026-12-15.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.152Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "outside_england",
+   "reason_text": "The ward feature file covers English wards only.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.amber-valley.alport-south-west-parishes.by.2026-12-17": {
+   "ballot_paper_id": "local.amber-valley.alport-south-west-parishes.by.2026-12-17",
+   "contest": "amber-valley-alport-south-west-parishes-2026-12-17",
+   "polling_day": "2026-12-17",
+   "polls_open_at": "2026-12-17T07:00:00Z",
+   "council": "Amber Valley",
+   "ward": "Alport & South West Parishes",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/amber-valley-alport-south-west-parishes-2026-12-17.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.155Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.north-hertfordshire.royston-palace.by.2026-12-17": {
+   "ballot_paper_id": "local.north-hertfordshire.royston-palace.by.2026-12-17",
+   "contest": "north-hertfordshire-royston-palace-2026-12-17",
+   "polling_day": "2026-12-17",
+   "polls_open_at": "2026-12-17T07:00:00Z",
+   "council": "North Hertfordshire",
+   "ward": "Royston Palace",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/north-hertfordshire-royston-palace-2026-12-17.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.158Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.staffordshire.brewood.by.2026-12-17": {
+   "ballot_paper_id": "local.staffordshire.brewood.by.2026-12-17",
+   "contest": "staffordshire-brewood-2026-12-17",
+   "polling_day": "2026-12-17",
+   "polls_open_at": "2026-12-17T07:00:00Z",
+   "council": "Staffordshire",
+   "ward": "Brewood",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/staffordshire-brewood-2026-12-17.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.161Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "no_published_candidate_list",
+   "reason_text": "No statement of persons nominated on Democracy Club yet, so who is standing is not known.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  },
+  "local.scottish-borders.leaderdale-and-melrose.by.2027-01-21": {
+   "ballot_paper_id": "local.scottish-borders.leaderdale-and-melrose.by.2027-01-21",
+   "contest": "scottish-borders-leaderdale-and-melrose-2027-01-21",
+   "polling_day": "2027-01-21",
+   "polls_open_at": "2027-01-21T07:00:00Z",
+   "council": "Scottish Borders",
+   "ward": "Leaderdale and Melrose",
+   "captured_at": "2026-11-28T22:07:16Z",
+   "forecaster": "uk-elections-research-model-b1",
+   "model_version": "ward-model-2026-11/B1",
+   "code_commit": "3c7db5883a4c0dbd8945e863c5ec269f506b4cad",
+   "code_dirty": false,
+   "contest_file": "data/contests/local-byelections/scottish-borders-leaderdale-and-melrose-2027-01-21.json",
+   "contest_file_generated_at": "2026-11-27T04:36:03.164Z",
+   "status": "skipped",
+   "shares": null,
+   "called_leader": null,
+   "win_chance": null,
+   "reason": "outside_england",
+   "reason_text": "The ward feature file covers English wards only.",
+   "inputs": {
+    "contest_files": {
+     "git_ref": "origin/main",
+     "commit": "ed3271588327cc0673dd8bcc141186a3cbbbdaba"
+    },
+    "polls": {
+     "file": "research/ward-model-2026-11/live/inputs/timeseries-9588dc90eb62.json",
+     "sha256": "9588dc90eb625e01e860116d2c813526ab3374bfdfeb0725bb58bda40cf194ae",
+     "generated_at": "2026-11-27T04:30:03.967Z",
+     "latest_poll_date": "2026-11-23",
+     "polls": 284,
+     "wikipedia_wikitext_sha256": "7dedd219c37a60b70ec4cf20c7731a3882a02c1957a39e3d2e0aa7553f6b4788",
+     "also_read": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json"
+    },
+    "ward_features": {
+     "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+     "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+    },
+    "base_dataset": {
+     "file": "research/ward-model-2026-11/cache/byarm/data/bridge_level_dataset.pkl",
+     "sha256": "966919d35b7c567021b3b1fff40f0ea82d8b7e0439e1df3da17d3cd849b30f3e"
+    },
+    "fit_meta": {
+     "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+     "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+    },
+    "council_list": {
+     "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+     "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+     "councils": 321
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2508 @@
+{
+ "spec": "AVERAGING_SPEC.md",
+ "members": 8,
+ "runs": {
+  "pr199": {
+   "polls": "pr199",
+   "arms": [
+    "c2",
+    "a1",
+    "a2"
+   ],
+   "members": 8,
+   "lane_jobs": 491,
+   "cuts": 91,
+   "fit_seconds": 9347,
+   "council_bag_members_skipped": 8,
+   "c2_reproduced_exactly": true,
+   "c2_offset_check": {
+    "ref": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "lab": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "con": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "ld": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "grn": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "oth": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "input_sha256": {
+    "bridge_level_dataset.pkl": "a20c17375751b76444624507dc1d85825d61a2a9d15b193fff6ecef7791e6483",
+    "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+   }
+  },
+  "corrected": {
+   "polls": "corrected",
+   "arms": [
+    "c2",
+    "a1",
+    "a2"
+   ],
+   "members": 8,
+   "lane_jobs": 490,
+   "cuts": 91,
+   "fit_seconds": 5770,
+   "council_bag_members_skipped": 8,
+   "c2_reproduced_exactly": true,
+   "c2_offset_check": {
+    "ref": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "lab": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "con": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "ld": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "grn": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "oth": {
+     "same_missing": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "input_sha256": {
+    "bridge_level_dataset.pkl": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+    "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+   }
+  }
+ },
+ "scores": {
+  "pr199": {
+   "scheduled_2019": {
+    "rows": 1678,
+    "arms": {
+     "c2": {
+      "leader_correct": 1375,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.18
+     },
+     "a1": {
+      "leader_correct": 1375,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.18
+     },
+     "a2": {
+      "leader_correct": 1374,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.1
+     }
+    }
+   },
+   "scheduled_2021": {
+    "rows": 2255,
+    "arms": {
+     "c2": {
+      "leader_correct": 1713,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.04
+     },
+     "a1": {
+      "leader_correct": 1713,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.04
+     },
+     "a2": {
+      "leader_correct": 1694,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.1
+     }
+    }
+   },
+   "scheduled_2022": {
+    "rows": 2533,
+    "arms": {
+     "c2": {
+      "leader_correct": 2138,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.7
+     },
+     "a1": {
+      "leader_correct": 2138,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.7
+     },
+     "a2": {
+      "leader_correct": 2135,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.68
+     }
+    }
+   },
+   "scheduled_2023": {
+    "rows": 1734,
+    "arms": {
+     "c2": {
+      "leader_correct": 1442,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.43
+     },
+     "a1": {
+      "leader_correct": 1442,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.43
+     },
+     "a2": {
+      "leader_correct": 1437,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.48
+     }
+    }
+   },
+   "scheduled_2025": {
+    "rows": 1399,
+    "arms": {
+     "c2": {
+      "leader_correct": 647,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.48
+     },
+     "a1": {
+      "leader_correct": 662,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.44
+     },
+     "a2": {
+      "leader_correct": 687,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.54
+     }
+    }
+   },
+   "scheduled_2026": {
+    "rows": 2576,
+    "arms": {
+     "c2": {
+      "leader_correct": 1776,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.41
+     },
+     "a1": {
+      "leader_correct": 1781,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.38
+     },
+     "a2": {
+      "leader_correct": 1818,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.25
+     }
+    }
+   },
+   "scheduled_pooled_six": {
+    "rows": 12175,
+    "arms": {
+     "c2": {
+      "leader_correct": 9091,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.09
+     },
+     "a1": {
+      "leader_correct": 9111,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.08
+     },
+     "a2": {
+      "leader_correct": 9145,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.06
+     }
+    }
+   },
+   "scheduled_pooled_five_without_2026": {
+    "rows": 9599,
+    "arms": {
+     "c2": {
+      "leader_correct": 7315,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.33
+     },
+     "a1": {
+      "leader_correct": 7330,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.32
+     },
+     "a2": {
+      "leader_correct": 7327,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.34
+     }
+    }
+   },
+   "byelections_all": {
+    "rows": 1190,
+    "arms": {
+     "c2": {
+      "leader_correct": 805,
+      "wards": 1190,
+      "wards_forecast": 1167,
+      "share_mae_pp_all_lanes": 7.29
+     },
+     "a1": {
+      "leader_correct": 803,
+      "wards": 1190,
+      "wards_forecast": 1167,
+      "share_mae_pp_all_lanes": 7.27
+     },
+     "a2": {
+      "leader_correct": 815,
+      "wards": 1190,
+      "wards_forecast": 1167,
+      "share_mae_pp_all_lanes": 7.2
+     }
+    }
+   }
+  },
+  "corrected": {
+   "scheduled_2019": {
+    "rows": 1678,
+    "arms": {
+     "c2": {
+      "leader_correct": 1375,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.18
+     },
+     "a1": {
+      "leader_correct": 1375,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.18
+     },
+     "a2": {
+      "leader_correct": 1374,
+      "wards": 1678,
+      "wards_forecast": 1678,
+      "share_mae_pp_all_lanes": 6.1
+     }
+    }
+   },
+   "scheduled_2021": {
+    "rows": 2255,
+    "arms": {
+     "c2": {
+      "leader_correct": 1713,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.04
+     },
+     "a1": {
+      "leader_correct": 1713,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.04
+     },
+     "a2": {
+      "leader_correct": 1694,
+      "wards": 2255,
+      "wards_forecast": 2106,
+      "share_mae_pp_all_lanes": 6.1
+     }
+    }
+   },
+   "scheduled_2022": {
+    "rows": 2533,
+    "arms": {
+     "c2": {
+      "leader_correct": 2138,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.7
+     },
+     "a1": {
+      "leader_correct": 2138,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.7
+     },
+     "a2": {
+      "leader_correct": 2135,
+      "wards": 2533,
+      "wards_forecast": 2533,
+      "share_mae_pp_all_lanes": 5.68
+     }
+    }
+   },
+   "scheduled_2023": {
+    "rows": 1734,
+    "arms": {
+     "c2": {
+      "leader_correct": 1442,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.43
+     },
+     "a1": {
+      "leader_correct": 1442,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.43
+     },
+     "a2": {
+      "leader_correct": 1437,
+      "wards": 1734,
+      "wards_forecast": 1734,
+      "share_mae_pp_all_lanes": 5.48
+     }
+    }
+   },
+   "scheduled_2025": {
+    "rows": 1399,
+    "arms": {
+     "c2": {
+      "leader_correct": 703,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.3
+     },
+     "a1": {
+      "leader_correct": 673,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.37
+     },
+     "a2": {
+      "leader_correct": 690,
+      "wards": 1399,
+      "wards_forecast": 1399,
+      "share_mae_pp_all_lanes": 8.55
+     }
+    }
+   },
+   "scheduled_2026": {
+    "rows": 2576,
+    "arms": {
+     "c2": {
+      "leader_correct": 1764,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.48
+     },
+     "a1": {
+      "leader_correct": 1777,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.46
+     },
+     "a2": {
+      "leader_correct": 1809,
+      "wards": 2576,
+      "wards_forecast": 2576,
+      "share_mae_pp_all_lanes": 5.3
+     }
+    }
+   },
+   "scheduled_pooled_six": {
+    "rows": 12175,
+    "arms": {
+     "c2": {
+      "leader_correct": 9135,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.08
+     },
+     "a1": {
+      "leader_correct": 9118,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.09
+     },
+     "a2": {
+      "leader_correct": 9139,
+      "wards": 12175,
+      "wards_forecast": 12026,
+      "share_mae_pp_all_lanes": 6.07
+     }
+    }
+   },
+   "scheduled_pooled_five_without_2026": {
+    "rows": 9599,
+    "arms": {
+     "c2": {
+      "leader_correct": 7371,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.29
+     },
+     "a1": {
+      "leader_correct": 7341,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.31
+     },
+     "a2": {
+      "leader_correct": 7330,
+      "wards": 9599,
+      "wards_forecast": 9450,
+      "share_mae_pp_all_lanes": 6.34
+     }
+    }
+   },
+   "byelections_all": {
+    "rows": 1190,
+    "arms": {
+     "c2": {
+      "leader_correct": 786,
+      "wards": 1190,
+      "wards_forecast": 1149,
+      "share_mae_pp_all_lanes": 7.26
+     },
+     "a1": {
+      "leader_correct": 792,
+      "wards": 1190,
+      "wards_forecast": 1149,
+      "share_mae_pp_all_lanes": 7.25
+     },
+     "a2": {
+      "leader_correct": 807,
+      "wards": 1190,
+      "wards_forecast": 1149,
+      "share_mae_pp_all_lanes": 7.19
+     }
+    }
+   }
+  }
+ },
+ "scores_full_corrected": {
+  "scheduled_2019": {
+   "rows": 1678,
+   "arms": {
+    "c2": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1375,
+     "leader_accuracy": 0.8194,
+     "share_mae_pp_all_lanes": 6.18,
+     "brier_common": 0.267,
+     "brier_common_n": 1678,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 1613,
+       "mae_pp": 5.78,
+       "signed_bias_pp": 2.13,
+       "actual_leads": 671,
+       "called_leads": 713,
+       "expected_leads_common": 644.8
+      },
+      "Conservative": {
+       "n": 1668,
+       "mae_pp": 6.05,
+       "signed_bias_pp": 1.81,
+       "actual_leads": 523,
+       "called_leads": 593,
+       "expected_leads_common": 554.8
+      },
+      "Liberal Democrats": {
+       "n": 1220,
+       "mae_pp": 5.92,
+       "signed_bias_pp": 0.08,
+       "actual_leads": 274,
+       "called_leads": 251,
+       "expected_leads_common": 254.7
+      },
+      "Green Party": {
+       "n": 1007,
+       "mae_pp": 4.67,
+       "signed_bias_pp": -3.92,
+       "actual_leads": 42,
+       "called_leads": 28,
+       "expected_leads_common": 31.5
+      },
+      "Others": {
+       "n": 929,
+       "mae_pp": 9.1,
+       "signed_bias_pp": -2.79,
+       "actual_leads": 168,
+       "called_leads": 93,
+       "expected_leads_common": 192.1
+      }
+     }
+    },
+    "a1": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1375,
+     "leader_accuracy": 0.8194,
+     "share_mae_pp_all_lanes": 6.18,
+     "brier_common": 0.267,
+     "brier_common_n": 1678,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 1613,
+       "mae_pp": 5.78,
+       "signed_bias_pp": 2.13,
+       "actual_leads": 671,
+       "called_leads": 713,
+       "expected_leads_common": 644.8
+      },
+      "Conservative": {
+       "n": 1668,
+       "mae_pp": 6.05,
+       "signed_bias_pp": 1.81,
+       "actual_leads": 523,
+       "called_leads": 593,
+       "expected_leads_common": 554.8
+      },
+      "Liberal Democrats": {
+       "n": 1220,
+       "mae_pp": 5.92,
+       "signed_bias_pp": 0.08,
+       "actual_leads": 274,
+       "called_leads": 251,
+       "expected_leads_common": 254.7
+      },
+      "Green Party": {
+       "n": 1007,
+       "mae_pp": 4.67,
+       "signed_bias_pp": -3.92,
+       "actual_leads": 42,
+       "called_leads": 28,
+       "expected_leads_common": 31.5
+      },
+      "Others": {
+       "n": 929,
+       "mae_pp": 9.1,
+       "signed_bias_pp": -2.79,
+       "actual_leads": 168,
+       "called_leads": 93,
+       "expected_leads_common": 192.1
+      }
+     }
+    },
+    "a2": {
+     "wards": 1678,
+     "wards_forecast": 1678,
+     "leader_correct": 1374,
+     "leader_accuracy": 0.8188,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2676,
+     "brier_common_n": 1678,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 1613,
+       "mae_pp": 5.97,
+       "signed_bias_pp": 3.05,
+       "actual_leads": 671,
+       "called_leads": 742,
+       "expected_leads_common": 677.5
+      },
+      "Conservative": {
+       "n": 1668,
+       "mae_pp": 5.61,
+       "signed_bias_pp": 1.19,
+       "actual_leads": 523,
+       "called_leads": 595,
+       "expected_leads_common": 540.3
+      },
+      "Liberal Democrats": {
+       "n": 1220,
+       "mae_pp": 5.83,
+       "signed_bias_pp": -0.38,
+       "actual_leads": 274,
+       "called_leads": 233,
+       "expected_leads_common": 243.5
+      },
+      "Green Party": {
+       "n": 1007,
+       "mae_pp": 4.71,
+       "signed_bias_pp": -4.01,
+       "actual_leads": 42,
+       "called_leads": 15,
+       "expected_leads_common": 23.0
+      },
+      "Others": {
+       "n": 929,
+       "mae_pp": 9.04,
+       "signed_bias_pp": -2.59,
+       "actual_leads": 168,
+       "called_leads": 93,
+       "expected_leads_common": 193.7
+      }
+     }
+    }
+   }
+  },
+  "scheduled_2021": {
+   "rows": 2255,
+   "arms": {
+    "c2": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1713,
+     "leader_accuracy": 0.7596,
+     "share_mae_pp_all_lanes": 6.04,
+     "brier_common": 0.2752,
+     "brier_common_n": 2106,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2070,
+       "mae_pp": 6.67,
+       "signed_bias_pp": 3.96,
+       "actual_leads": 702,
+       "called_leads": 799,
+       "expected_leads_common": 774.9
+      },
+      "Conservative": {
+       "n": 2096,
+       "mae_pp": 6.98,
+       "signed_bias_pp": -3.29,
+       "actual_leads": 1055,
+       "called_leads": 901,
+       "expected_leads_common": 887.8
+      },
+      "Liberal Democrats": {
+       "n": 1703,
+       "mae_pp": 4.97,
+       "signed_bias_pp": -0.34,
+       "actual_leads": 303,
+       "called_leads": 269,
+       "expected_leads_common": 261.2
+      },
+      "Green Party": {
+       "n": 1426,
+       "mae_pp": 4.12,
+       "signed_bias_pp": 1.0,
+       "actual_leads": 70,
+       "called_leads": 65,
+       "expected_leads_common": 75.4
+      },
+      "Others": {
+       "n": 928,
+       "mae_pp": 7.48,
+       "signed_bias_pp": -2.29,
+       "actual_leads": 125,
+       "called_leads": 72,
+       "expected_leads_common": 106.7
+      }
+     }
+    },
+    "a1": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1713,
+     "leader_accuracy": 0.7596,
+     "share_mae_pp_all_lanes": 6.04,
+     "brier_common": 0.2752,
+     "brier_common_n": 2106,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2070,
+       "mae_pp": 6.67,
+       "signed_bias_pp": 3.96,
+       "actual_leads": 702,
+       "called_leads": 799,
+       "expected_leads_common": 774.9
+      },
+      "Conservative": {
+       "n": 2096,
+       "mae_pp": 6.98,
+       "signed_bias_pp": -3.29,
+       "actual_leads": 1055,
+       "called_leads": 901,
+       "expected_leads_common": 887.8
+      },
+      "Liberal Democrats": {
+       "n": 1703,
+       "mae_pp": 4.97,
+       "signed_bias_pp": -0.34,
+       "actual_leads": 303,
+       "called_leads": 269,
+       "expected_leads_common": 261.2
+      },
+      "Green Party": {
+       "n": 1426,
+       "mae_pp": 4.12,
+       "signed_bias_pp": 1.0,
+       "actual_leads": 70,
+       "called_leads": 65,
+       "expected_leads_common": 75.4
+      },
+      "Others": {
+       "n": 928,
+       "mae_pp": 7.48,
+       "signed_bias_pp": -2.29,
+       "actual_leads": 125,
+       "called_leads": 72,
+       "expected_leads_common": 106.7
+      }
+     }
+    },
+    "a2": {
+     "wards": 2255,
+     "wards_forecast": 2106,
+     "leader_correct": 1694,
+     "leader_accuracy": 0.7512,
+     "share_mae_pp_all_lanes": 6.1,
+     "brier_common": 0.2811,
+     "brier_common_n": 2106,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 0,
+       "mae_pp": null,
+       "signed_bias_pp": null,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2070,
+       "mae_pp": 6.82,
+       "signed_bias_pp": 4.15,
+       "actual_leads": 702,
+       "called_leads": 814,
+       "expected_leads_common": 786.7
+      },
+      "Conservative": {
+       "n": 2096,
+       "mae_pp": 6.99,
+       "signed_bias_pp": -3.3,
+       "actual_leads": 1055,
+       "called_leads": 883,
+       "expected_leads_common": 888.2
+      },
+      "Liberal Democrats": {
+       "n": 1703,
+       "mae_pp": 4.88,
+       "signed_bias_pp": -0.59,
+       "actual_leads": 303,
+       "called_leads": 268,
+       "expected_leads_common": 253.8
+      },
+      "Green Party": {
+       "n": 1426,
+       "mae_pp": 4.26,
+       "signed_bias_pp": 1.18,
+       "actual_leads": 70,
+       "called_leads": 70,
+       "expected_leads_common": 76.6
+      },
+      "Others": {
+       "n": 928,
+       "mae_pp": 7.57,
+       "signed_bias_pp": -2.55,
+       "actual_leads": 125,
+       "called_leads": 71,
+       "expected_leads_common": 100.7
+      }
+     }
+    }
+   }
+  },
+  "scheduled_2022": {
+   "rows": 2533,
+   "arms": {
+    "c2": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2138,
+     "leader_accuracy": 0.8441,
+     "share_mae_pp_all_lanes": 5.7,
+     "brier_common": 0.2313,
+     "brier_common_n": 2533,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 97,
+       "mae_pp": 1.73,
+       "signed_bias_pp": -0.38,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2414,
+       "mae_pp": 6.45,
+       "signed_bias_pp": -1.66,
+       "actual_leads": 1297,
+       "called_leads": 1309,
+       "expected_leads_common": 1222.4
+      },
+      "Conservative": {
+       "n": 2482,
+       "mae_pp": 5.25,
+       "signed_bias_pp": 0.55,
+       "actual_leads": 624,
+       "called_leads": 720,
+       "expected_leads_common": 751.9
+      },
+      "Liberal Democrats": {
+       "n": 1902,
+       "mae_pp": 5.64,
+       "signed_bias_pp": 0.1,
+       "actual_leads": 413,
+       "called_leads": 366,
+       "expected_leads_common": 355.4
+      },
+      "Green Party": {
+       "n": 1585,
+       "mae_pp": 4.99,
+       "signed_bias_pp": 3.19,
+       "actual_leads": 72,
+       "called_leads": 67,
+       "expected_leads_common": 94.7
+      },
+      "Others": {
+       "n": 900,
+       "mae_pp": 6.73,
+       "signed_bias_pp": -2.86,
+       "actual_leads": 127,
+       "called_leads": 71,
+       "expected_leads_common": 108.6
+      }
+     }
+    },
+    "a1": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2138,
+     "leader_accuracy": 0.8441,
+     "share_mae_pp_all_lanes": 5.7,
+     "brier_common": 0.2313,
+     "brier_common_n": 2533,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 97,
+       "mae_pp": 1.73,
+       "signed_bias_pp": -0.38,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2414,
+       "mae_pp": 6.45,
+       "signed_bias_pp": -1.66,
+       "actual_leads": 1297,
+       "called_leads": 1309,
+       "expected_leads_common": 1222.4
+      },
+      "Conservative": {
+       "n": 2482,
+       "mae_pp": 5.25,
+       "signed_bias_pp": 0.55,
+       "actual_leads": 624,
+       "called_leads": 720,
+       "expected_leads_common": 751.9
+      },
+      "Liberal Democrats": {
+       "n": 1902,
+       "mae_pp": 5.64,
+       "signed_bias_pp": 0.1,
+       "actual_leads": 413,
+       "called_leads": 366,
+       "expected_leads_common": 355.4
+      },
+      "Green Party": {
+       "n": 1585,
+       "mae_pp": 4.99,
+       "signed_bias_pp": 3.19,
+       "actual_leads": 72,
+       "called_leads": 67,
+       "expected_leads_common": 94.7
+      },
+      "Others": {
+       "n": 900,
+       "mae_pp": 6.73,
+       "signed_bias_pp": -2.86,
+       "actual_leads": 127,
+       "called_leads": 71,
+       "expected_leads_common": 108.6
+      }
+     }
+    },
+    "a2": {
+     "wards": 2533,
+     "wards_forecast": 2533,
+     "leader_correct": 2135,
+     "leader_accuracy": 0.8429,
+     "share_mae_pp_all_lanes": 5.68,
+     "brier_common": 0.2349,
+     "brier_common_n": 2533,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 97,
+       "mae_pp": 1.85,
+       "signed_bias_pp": -0.49,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 2414,
+       "mae_pp": 6.35,
+       "signed_bias_pp": -1.53,
+       "actual_leads": 1297,
+       "called_leads": 1306,
+       "expected_leads_common": 1228.2
+      },
+      "Conservative": {
+       "n": 2482,
+       "mae_pp": 5.17,
+       "signed_bias_pp": 0.5,
+       "actual_leads": 624,
+       "called_leads": 723,
+       "expected_leads_common": 753.9
+      },
+      "Liberal Democrats": {
+       "n": 1902,
+       "mae_pp": 5.64,
+       "signed_bias_pp": 0.23,
+       "actual_leads": 413,
+       "called_leads": 372,
+       "expected_leads_common": 359.1
+      },
+      "Green Party": {
+       "n": 1585,
+       "mae_pp": 5.02,
+       "signed_bias_pp": 3.23,
+       "actual_leads": 72,
+       "called_leads": 71,
+       "expected_leads_common": 90.6
+      },
+      "Others": {
+       "n": 900,
+       "mae_pp": 6.95,
+       "signed_bias_pp": -3.4,
+       "actual_leads": 127,
+       "called_leads": 61,
+       "expected_leads_common": 101.1
+      }
+     }
+    }
+   }
+  },
+  "scheduled_2023": {
+   "rows": 1734,
+   "arms": {
+    "c2": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1442,
+     "leader_accuracy": 0.8316,
+     "share_mae_pp_all_lanes": 5.43,
+     "brier_common": 0.2533,
+     "brier_common_n": 1734,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 190,
+       "mae_pp": 2.95,
+       "signed_bias_pp": 2.42,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.1
+      },
+      "Labour": {
+       "n": 1673,
+       "mae_pp": 5.44,
+       "signed_bias_pp": -0.32,
+       "actual_leads": 831,
+       "called_leads": 834,
+       "expected_leads_common": 792.8
+      },
+      "Conservative": {
+       "n": 1707,
+       "mae_pp": 6.04,
+       "signed_bias_pp": 2.9,
+       "actual_leads": 364,
+       "called_leads": 484,
+       "expected_leads_common": 502.5
+      },
+      "Liberal Democrats": {
+       "n": 1357,
+       "mae_pp": 5.64,
+       "signed_bias_pp": -0.07,
+       "actual_leads": 349,
+       "called_leads": 304,
+       "expected_leads_common": 299.2
+      },
+      "Green Party": {
+       "n": 1221,
+       "mae_pp": 3.47,
+       "signed_bias_pp": -1.32,
+       "actual_leads": 90,
+       "called_leads": 58,
+       "expected_leads_common": 61.8
+      },
+      "Others": {
+       "n": 710,
+       "mae_pp": 7.59,
+       "signed_bias_pp": -4.44,
+       "actual_leads": 100,
+       "called_leads": 54,
+       "expected_leads_common": 77.7
+      }
+     }
+    },
+    "a1": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1442,
+     "leader_accuracy": 0.8316,
+     "share_mae_pp_all_lanes": 5.43,
+     "brier_common": 0.2533,
+     "brier_common_n": 1734,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 190,
+       "mae_pp": 2.95,
+       "signed_bias_pp": 2.42,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.1
+      },
+      "Labour": {
+       "n": 1673,
+       "mae_pp": 5.44,
+       "signed_bias_pp": -0.32,
+       "actual_leads": 831,
+       "called_leads": 834,
+       "expected_leads_common": 792.8
+      },
+      "Conservative": {
+       "n": 1707,
+       "mae_pp": 6.04,
+       "signed_bias_pp": 2.9,
+       "actual_leads": 364,
+       "called_leads": 484,
+       "expected_leads_common": 502.5
+      },
+      "Liberal Democrats": {
+       "n": 1357,
+       "mae_pp": 5.64,
+       "signed_bias_pp": -0.07,
+       "actual_leads": 349,
+       "called_leads": 304,
+       "expected_leads_common": 299.2
+      },
+      "Green Party": {
+       "n": 1221,
+       "mae_pp": 3.47,
+       "signed_bias_pp": -1.32,
+       "actual_leads": 90,
+       "called_leads": 58,
+       "expected_leads_common": 61.8
+      },
+      "Others": {
+       "n": 710,
+       "mae_pp": 7.59,
+       "signed_bias_pp": -4.44,
+       "actual_leads": 100,
+       "called_leads": 54,
+       "expected_leads_common": 77.7
+      }
+     }
+    },
+    "a2": {
+     "wards": 1734,
+     "wards_forecast": 1734,
+     "leader_correct": 1437,
+     "leader_accuracy": 0.8287,
+     "share_mae_pp_all_lanes": 5.48,
+     "brier_common": 0.2548,
+     "brier_common_n": 1734,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 190,
+       "mae_pp": 2.67,
+       "signed_bias_pp": 1.88,
+       "actual_leads": 0,
+       "called_leads": 0,
+       "expected_leads_common": 0.0
+      },
+      "Labour": {
+       "n": 1673,
+       "mae_pp": 5.5,
+       "signed_bias_pp": -0.22,
+       "actual_leads": 831,
+       "called_leads": 836,
+       "expected_leads_common": 794.7
+      },
+      "Conservative": {
+       "n": 1707,
+       "mae_pp": 6.08,
+       "signed_bias_pp": 2.86,
+       "actual_leads": 364,
+       "called_leads": 483,
+       "expected_leads_common": 501.4
+      },
+      "Liberal Democrats": {
+       "n": 1357,
+       "mae_pp": 5.74,
+       "signed_bias_pp": 0.01,
+       "actual_leads": 349,
+       "called_leads": 307,
+       "expected_leads_common": 302.8
+      },
+      "Green Party": {
+       "n": 1221,
+       "mae_pp": 3.5,
+       "signed_bias_pp": -1.3,
+       "actual_leads": 90,
+       "called_leads": 57,
+       "expected_leads_common": 60.7
+      },
+      "Others": {
+       "n": 710,
+       "mae_pp": 7.68,
+       "signed_bias_pp": -4.64,
+       "actual_leads": 100,
+       "called_leads": 51,
+       "expected_leads_common": 74.3
+      }
+     }
+    }
+   }
+  },
+  "scheduled_2025": {
+   "rows": 1399,
+   "arms": {
+    "c2": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 703,
+     "leader_accuracy": 0.5025,
+     "share_mae_pp_all_lanes": 8.3,
+     "brier_common": 0.6518,
+     "brier_common_n": 1399,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1393,
+       "mae_pp": 7.19,
+       "signed_bias_pp": -4.22,
+       "actual_leads": 551,
+       "called_leads": 447,
+       "expected_leads_common": 383.6
+      },
+      "Labour": {
+       "n": 1318,
+       "mae_pp": 6.25,
+       "signed_bias_pp": -0.37,
+       "actual_leads": 77,
+       "called_leads": 98,
+       "expected_leads_common": 128.2
+      },
+      "Conservative": {
+       "n": 1395,
+       "mae_pp": 8.3,
+       "signed_bias_pp": 2.71,
+       "actual_leads": 278,
+       "called_leads": 485,
+       "expected_leads_common": 428.9
+      },
+      "Liberal Democrats": {
+       "n": 1273,
+       "mae_pp": 11.86,
+       "signed_bias_pp": 3.59,
+       "actual_leads": 340,
+       "called_leads": 337,
+       "expected_leads_common": 355.4
+      },
+      "Green Party": {
+       "n": 1102,
+       "mae_pp": 6.63,
+       "signed_bias_pp": 2.04,
+       "actual_leads": 71,
+       "called_leads": 31,
+       "expected_leads_common": 61.7
+      },
+      "Others": {
+       "n": 584,
+       "mae_pp": 10.98,
+       "signed_bias_pp": -7.23,
+       "actual_leads": 82,
+       "called_leads": 1,
+       "expected_leads_common": 41.1
+      }
+     }
+    },
+    "a1": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 673,
+     "leader_accuracy": 0.4811,
+     "share_mae_pp_all_lanes": 8.37,
+     "brier_common": 0.6662,
+     "brier_common_n": 1399,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1393,
+       "mae_pp": 7.28,
+       "signed_bias_pp": -4.45,
+       "actual_leads": 551,
+       "called_leads": 425,
+       "expected_leads_common": 371.1
+      },
+      "Labour": {
+       "n": 1318,
+       "mae_pp": 6.24,
+       "signed_bias_pp": -0.3,
+       "actual_leads": 77,
+       "called_leads": 102,
+       "expected_leads_common": 131.2
+      },
+      "Conservative": {
+       "n": 1395,
+       "mae_pp": 8.55,
+       "signed_bias_pp": 3.31,
+       "actual_leads": 278,
+       "called_leads": 518,
+       "expected_leads_common": 452.1
+      },
+      "Liberal Democrats": {
+       "n": 1273,
+       "mae_pp": 11.94,
+       "signed_bias_pp": 3.19,
+       "actual_leads": 340,
+       "called_leads": 321,
+       "expected_leads_common": 342.7
+      },
+      "Green Party": {
+       "n": 1102,
+       "mae_pp": 6.59,
+       "signed_bias_pp": 1.98,
+       "actual_leads": 71,
+       "called_leads": 32,
+       "expected_leads_common": 60.9
+      },
+      "Others": {
+       "n": 584,
+       "mae_pp": 10.99,
+       "signed_bias_pp": -7.29,
+       "actual_leads": 82,
+       "called_leads": 1,
+       "expected_leads_common": 41.0
+      }
+     }
+    },
+    "a2": {
+     "wards": 1399,
+     "wards_forecast": 1399,
+     "leader_correct": 690,
+     "leader_accuracy": 0.4932,
+     "share_mae_pp_all_lanes": 8.55,
+     "brier_common": 0.6488,
+     "brier_common_n": 1399,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1393,
+       "mae_pp": 7.56,
+       "signed_bias_pp": -5.06,
+       "actual_leads": 551,
+       "called_leads": 454,
+       "expected_leads_common": 361.8
+      },
+      "Labour": {
+       "n": 1318,
+       "mae_pp": 6.09,
+       "signed_bias_pp": -0.71,
+       "actual_leads": 77,
+       "called_leads": 74,
+       "expected_leads_common": 117.4
+      },
+      "Conservative": {
+       "n": 1395,
+       "mae_pp": 8.38,
+       "signed_bias_pp": 2.98,
+       "actual_leads": 278,
+       "called_leads": 570,
+       "expected_leads_common": 454.1
+      },
+      "Liberal Democrats": {
+       "n": 1273,
+       "mae_pp": 11.97,
+       "signed_bias_pp": 2.29,
+       "actual_leads": 340,
+       "called_leads": 267,
+       "expected_leads_common": 320.4
+      },
+      "Green Party": {
+       "n": 1102,
+       "mae_pp": 7.84,
+       "signed_bias_pp": 3.77,
+       "actual_leads": 71,
+       "called_leads": 33,
+       "expected_leads_common": 85.9
+      },
+      "Others": {
+       "n": 584,
+       "mae_pp": 10.8,
+       "signed_bias_pp": -5.55,
+       "actual_leads": 82,
+       "called_leads": 1,
+       "expected_leads_common": 59.2
+      }
+     }
+    }
+   }
+  },
+  "scheduled_2026": {
+   "rows": 2576,
+   "arms": {
+    "c2": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1764,
+     "leader_accuracy": 0.6848,
+     "share_mae_pp_all_lanes": 5.48,
+     "brier_common": 0.4367,
+     "brier_common_n": 2576,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 2569,
+       "mae_pp": 5.79,
+       "signed_bias_pp": -2.79,
+       "actual_leads": 858,
+       "called_leads": 641,
+       "expected_leads_common": 593.9
+      },
+      "Labour": {
+       "n": 2469,
+       "mae_pp": 5.12,
+       "signed_bias_pp": -2.68,
+       "actual_leads": 447,
+       "called_leads": 360,
+       "expected_leads_common": 361.0
+      },
+      "Conservative": {
+       "n": 2508,
+       "mae_pp": 4.75,
+       "signed_bias_pp": -0.03,
+       "actual_leads": 386,
+       "called_leads": 411,
+       "expected_leads_common": 429.2
+      },
+      "Liberal Democrats": {
+       "n": 2200,
+       "mae_pp": 4.59,
+       "signed_bias_pp": 1.58,
+       "actual_leads": 445,
+       "called_leads": 532,
+       "expected_leads_common": 459.2
+      },
+      "Green Party": {
+       "n": 2471,
+       "mae_pp": 5.83,
+       "signed_bias_pp": 2.21,
+       "actual_leads": 295,
+       "called_leads": 379,
+       "expected_leads_common": 481.5
+      },
+      "Others": {
+       "n": 1049,
+       "mae_pp": 8.35,
+       "signed_bias_pp": 4.69,
+       "actual_leads": 145,
+       "called_leads": 253,
+       "expected_leads_common": 251.2
+      }
+     }
+    },
+    "a1": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1777,
+     "leader_accuracy": 0.6898,
+     "share_mae_pp_all_lanes": 5.46,
+     "brier_common": 0.4344,
+     "brier_common_n": 2576,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 2569,
+       "mae_pp": 5.79,
+       "signed_bias_pp": -2.81,
+       "actual_leads": 858,
+       "called_leads": 653,
+       "expected_leads_common": 596.4
+      },
+      "Labour": {
+       "n": 2469,
+       "mae_pp": 5.05,
+       "signed_bias_pp": -2.6,
+       "actual_leads": 447,
+       "called_leads": 356,
+       "expected_leads_common": 364.4
+      },
+      "Conservative": {
+       "n": 2508,
+       "mae_pp": 4.74,
+       "signed_bias_pp": -0.09,
+       "actual_leads": 386,
+       "called_leads": 395,
+       "expected_leads_common": 421.5
+      },
+      "Liberal Democrats": {
+       "n": 2200,
+       "mae_pp": 4.55,
+       "signed_bias_pp": 1.59,
+       "actual_leads": 445,
+       "called_leads": 542,
+       "expected_leads_common": 461.5
+      },
+      "Green Party": {
+       "n": 2471,
+       "mae_pp": 5.81,
+       "signed_bias_pp": 2.18,
+       "actual_leads": 295,
+       "called_leads": 377,
+       "expected_leads_common": 480.2
+      },
+      "Others": {
+       "n": 1049,
+       "mae_pp": 8.38,
+       "signed_bias_pp": 4.74,
+       "actual_leads": 145,
+       "called_leads": 253,
+       "expected_leads_common": 252.0
+      }
+     }
+    },
+    "a2": {
+     "wards": 2576,
+     "wards_forecast": 2576,
+     "leader_correct": 1809,
+     "leader_accuracy": 0.7023,
+     "share_mae_pp_all_lanes": 5.3,
+     "brier_common": 0.4248,
+     "brier_common_n": 2576,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 2569,
+       "mae_pp": 5.39,
+       "signed_bias_pp": -2.46,
+       "actual_leads": 858,
+       "called_leads": 696,
+       "expected_leads_common": 623.3
+      },
+      "Labour": {
+       "n": 2469,
+       "mae_pp": 4.89,
+       "signed_bias_pp": -2.55,
+       "actual_leads": 447,
+       "called_leads": 348,
+       "expected_leads_common": 359.1
+      },
+      "Conservative": {
+       "n": 2508,
+       "mae_pp": 4.79,
+       "signed_bias_pp": -0.16,
+       "actual_leads": 386,
+       "called_leads": 381,
+       "expected_leads_common": 414.1
+      },
+      "Liberal Democrats": {
+       "n": 2200,
+       "mae_pp": 4.52,
+       "signed_bias_pp": 1.45,
+       "actual_leads": 445,
+       "called_leads": 543,
+       "expected_leads_common": 457.6
+      },
+      "Green Party": {
+       "n": 2471,
+       "mae_pp": 5.75,
+       "signed_bias_pp": 2.28,
+       "actual_leads": 295,
+       "called_leads": 379,
+       "expected_leads_common": 485.5
+      },
+      "Others": {
+       "n": 1049,
+       "mae_pp": 7.91,
+       "signed_bias_pp": 3.98,
+       "actual_leads": 145,
+       "called_leads": 229,
+       "expected_leads_common": 236.4
+      }
+     }
+    }
+   }
+  },
+  "scheduled_pooled_six": {
+   "rows": 12175,
+   "arms": {
+    "c2": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9135,
+     "leader_accuracy": 0.7503,
+     "share_mae_pp_all_lanes": 6.08,
+     "brier_common": 0.3401,
+     "brier_common_n": 12026,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 4249,
+       "mae_pp": 6.03,
+       "signed_bias_pp": -2.97,
+       "actual_leads": 1409,
+       "called_leads": 1088,
+       "expected_leads_common": 977.6
+      },
+      "Labour": {
+       "n": 11557,
+       "mae_pp": 5.94,
+       "signed_bias_pp": -0.0,
+       "actual_leads": 4025,
+       "called_leads": 4113,
+       "expected_leads_common": 3924.1
+      },
+      "Conservative": {
+       "n": 11856,
+       "mae_pp": 6.03,
+       "signed_bias_pp": 0.52,
+       "actual_leads": 3230,
+       "called_leads": 3594,
+       "expected_leads_common": 3555.1
+      },
+      "Liberal Democrats": {
+       "n": 9655,
+       "mae_pp": 6.14,
+       "signed_bias_pp": 0.79,
+       "actual_leads": 2124,
+       "called_leads": 2059,
+       "expected_leads_common": 1985.2
+      },
+      "Green Party": {
+       "n": 8812,
+       "mae_pp": 5.04,
+       "signed_bias_pp": 0.98,
+       "actual_leads": 640,
+       "called_leads": 628,
+       "expected_leads_common": 806.6
+      },
+      "Others": {
+       "n": 5100,
+       "mae_pp": 8.24,
+       "signed_bias_pp": -1.91,
+       "actual_leads": 747,
+       "called_leads": 544,
+       "expected_leads_common": 777.4
+      }
+     }
+    },
+    "a1": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9118,
+     "leader_accuracy": 0.7489,
+     "share_mae_pp_all_lanes": 6.09,
+     "brier_common": 0.3412,
+     "brier_common_n": 12026,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 4249,
+       "mae_pp": 6.06,
+       "signed_bias_pp": -3.06,
+       "actual_leads": 1409,
+       "called_leads": 1078,
+       "expected_leads_common": 967.5
+      },
+      "Labour": {
+       "n": 11557,
+       "mae_pp": 5.93,
+       "signed_bias_pp": 0.02,
+       "actual_leads": 4025,
+       "called_leads": 4113,
+       "expected_leads_common": 3930.5
+      },
+      "Conservative": {
+       "n": 11856,
+       "mae_pp": 6.06,
+       "signed_bias_pp": 0.58,
+       "actual_leads": 3230,
+       "called_leads": 3611,
+       "expected_leads_common": 3570.6
+      },
+      "Liberal Democrats": {
+       "n": 9655,
+       "mae_pp": 6.14,
+       "signed_bias_pp": 0.74,
+       "actual_leads": 2124,
+       "called_leads": 2053,
+       "expected_leads_common": 1974.8
+      },
+      "Green Party": {
+       "n": 8812,
+       "mae_pp": 5.03,
+       "signed_bias_pp": 0.96,
+       "actual_leads": 640,
+       "called_leads": 627,
+       "expected_leads_common": 804.5
+      },
+      "Others": {
+       "n": 5100,
+       "mae_pp": 8.24,
+       "signed_bias_pp": -1.91,
+       "actual_leads": 747,
+       "called_leads": 544,
+       "expected_leads_common": 778.1
+      }
+     }
+    },
+    "a2": {
+     "wards": 12175,
+     "wards_forecast": 12026,
+     "leader_correct": 9139,
+     "leader_accuracy": 0.7506,
+     "share_mae_pp_all_lanes": 6.07,
+     "brier_common": 0.3393,
+     "brier_common_n": 12026,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 4249,
+       "mae_pp": 5.9,
+       "signed_bias_pp": -3.08,
+       "actual_leads": 1409,
+       "called_leads": 1150,
+       "expected_leads_common": 985.1
+      },
+      "Labour": {
+       "n": 11557,
+       "mae_pp": 5.92,
+       "signed_bias_pp": 0.19,
+       "actual_leads": 4025,
+       "called_leads": 4120,
+       "expected_leads_common": 3963.6
+      },
+      "Conservative": {
+       "n": 11856,
+       "mae_pp": 5.98,
+       "signed_bias_pp": 0.42,
+       "actual_leads": 3230,
+       "called_leads": 3635,
+       "expected_leads_common": 3552.2
+      },
+      "Liberal Democrats": {
+       "n": 9655,
+       "mae_pp": 6.12,
+       "signed_bias_pp": 0.53,
+       "actual_leads": 2124,
+       "called_leads": 1990,
+       "expected_leads_common": 1937.1
+      },
+      "Green Party": {
+       "n": 8812,
+       "mae_pp": 5.21,
+       "signed_bias_pp": 1.25,
+       "actual_leads": 640,
+       "called_leads": 625,
+       "expected_leads_common": 822.4
+      },
+      "Others": {
+       "n": 5100,
+       "mae_pp": 8.18,
+       "signed_bias_pp": -2.0,
+       "actual_leads": 747,
+       "called_leads": 506,
+       "expected_leads_common": 765.5
+      }
+     }
+    }
+   }
+  },
+  "scheduled_pooled_five_without_2026": {
+   "rows": 9599,
+   "arms": {
+    "c2": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7371,
+     "leader_accuracy": 0.7679,
+     "share_mae_pp_all_lanes": 6.29,
+     "brier_common": 0.3137,
+     "brier_common_n": 9450,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1680,
+       "mae_pp": 6.39,
+       "signed_bias_pp": -3.25,
+       "actual_leads": 551,
+       "called_leads": 447,
+       "expected_leads_common": 383.7
+      },
+      "Labour": {
+       "n": 9088,
+       "mae_pp": 6.16,
+       "signed_bias_pp": 0.72,
+       "actual_leads": 3578,
+       "called_leads": 3753,
+       "expected_leads_common": 3563.1
+      },
+      "Conservative": {
+       "n": 9348,
+       "mae_pp": 6.38,
+       "signed_bias_pp": 0.66,
+       "actual_leads": 2844,
+       "called_leads": 3183,
+       "expected_leads_common": 3126.0
+      },
+      "Liberal Democrats": {
+       "n": 7455,
+       "mae_pp": 6.59,
+       "signed_bias_pp": 0.56,
+       "actual_leads": 1679,
+       "called_leads": 1527,
+       "expected_leads_common": 1526.0
+      },
+      "Green Party": {
+       "n": 6341,
+       "mae_pp": 4.74,
+       "signed_bias_pp": 0.5,
+       "actual_leads": 345,
+       "called_leads": 249,
+       "expected_leads_common": 325.1
+      },
+      "Others": {
+       "n": 4051,
+       "mae_pp": 8.21,
+       "signed_bias_pp": -3.62,
+       "actual_leads": 602,
+       "called_leads": 291,
+       "expected_leads_common": 526.2
+      }
+     }
+    },
+    "a1": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7341,
+     "leader_accuracy": 0.7648,
+     "share_mae_pp_all_lanes": 6.31,
+     "brier_common": 0.3158,
+     "brier_common_n": 9450,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1680,
+       "mae_pp": 6.47,
+       "signed_bias_pp": -3.44,
+       "actual_leads": 551,
+       "called_leads": 425,
+       "expected_leads_common": 371.2
+      },
+      "Labour": {
+       "n": 9088,
+       "mae_pp": 6.16,
+       "signed_bias_pp": 0.73,
+       "actual_leads": 3578,
+       "called_leads": 3757,
+       "expected_leads_common": 3566.1
+      },
+      "Conservative": {
+       "n": 9348,
+       "mae_pp": 6.42,
+       "signed_bias_pp": 0.75,
+       "actual_leads": 2844,
+       "called_leads": 3216,
+       "expected_leads_common": 3149.1
+      },
+      "Liberal Democrats": {
+       "n": 7455,
+       "mae_pp": 6.61,
+       "signed_bias_pp": 0.49,
+       "actual_leads": 1679,
+       "called_leads": 1511,
+       "expected_leads_common": 1513.3
+      },
+      "Green Party": {
+       "n": 6341,
+       "mae_pp": 4.73,
+       "signed_bias_pp": 0.49,
+       "actual_leads": 345,
+       "called_leads": 250,
+       "expected_leads_common": 324.3
+      },
+      "Others": {
+       "n": 4051,
+       "mae_pp": 8.21,
+       "signed_bias_pp": -3.63,
+       "actual_leads": 602,
+       "called_leads": 291,
+       "expected_leads_common": 526.1
+      }
+     }
+    },
+    "a2": {
+     "wards": 9599,
+     "wards_forecast": 9450,
+     "leader_correct": 7330,
+     "leader_accuracy": 0.7636,
+     "share_mae_pp_all_lanes": 6.34,
+     "brier_common": 0.3159,
+     "brier_common_n": 9450,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 1680,
+       "mae_pp": 6.68,
+       "signed_bias_pp": -4.01,
+       "actual_leads": 551,
+       "called_leads": 454,
+       "expected_leads_common": 361.9
+      },
+      "Labour": {
+       "n": 9088,
+       "mae_pp": 6.2,
+       "signed_bias_pp": 0.94,
+       "actual_leads": 3578,
+       "called_leads": 3772,
+       "expected_leads_common": 3604.5
+      },
+      "Conservative": {
+       "n": 9348,
+       "mae_pp": 6.3,
+       "signed_bias_pp": 0.57,
+       "actual_leads": 2844,
+       "called_leads": 3254,
+       "expected_leads_common": 3138.0
+      },
+      "Liberal Democrats": {
+       "n": 7455,
+       "mae_pp": 6.6,
+       "signed_bias_pp": 0.26,
+       "actual_leads": 1679,
+       "called_leads": 1447,
+       "expected_leads_common": 1479.5
+      },
+      "Green Party": {
+       "n": 6341,
+       "mae_pp": 5.0,
+       "signed_bias_pp": 0.84,
+       "actual_leads": 345,
+       "called_leads": 246,
+       "expected_leads_common": 336.9
+      },
+      "Others": {
+       "n": 4051,
+       "mae_pp": 8.25,
+       "signed_bias_pp": -3.55,
+       "actual_leads": 602,
+       "called_leads": 277,
+       "expected_leads_common": 529.1
+      }
+     }
+    }
+   }
+  },
+  "byelections_all": {
+   "rows": 1190,
+   "arms": {
+    "c2": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 786,
+     "leader_accuracy": 0.6605,
+     "share_mae_pp_all_lanes": 7.26,
+     "brier_common": 0.4303,
+     "brier_common_n": 1149,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 544,
+       "mae_pp": 6.17,
+       "signed_bias_pp": -1.0,
+       "actual_leads": 145,
+       "called_leads": 147,
+       "expected_leads_common": 132.5
+      },
+      "Labour": {
+       "n": 1063,
+       "mae_pp": 6.68,
+       "signed_bias_pp": 1.86,
+       "actual_leads": 334,
+       "called_leads": 360,
+       "expected_leads_common": 340.7
+      },
+      "Conservative": {
+       "n": 1120,
+       "mae_pp": 7.4,
+       "signed_bias_pp": -0.1,
+       "actual_leads": 282,
+       "called_leads": 286,
+       "expected_leads_common": 290.2
+      },
+      "Liberal Democrats": {
+       "n": 988,
+       "mae_pp": 8.98,
+       "signed_bias_pp": -0.49,
+       "actual_leads": 272,
+       "called_leads": 229,
+       "expected_leads_common": 228.9
+      },
+      "Green Party": {
+       "n": 861,
+       "mae_pp": 5.88,
+       "signed_bias_pp": 0.73,
+       "actual_leads": 71,
+       "called_leads": 59,
+       "expected_leads_common": 67.0
+      },
+      "Others": {
+       "n": 587,
+       "mae_pp": 8.22,
+       "signed_bias_pp": -2.51,
+       "actual_leads": 86,
+       "called_leads": 68,
+       "expected_leads_common": 89.6
+      }
+     }
+    },
+    "a1": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 792,
+     "leader_accuracy": 0.6655,
+     "share_mae_pp_all_lanes": 7.25,
+     "brier_common": 0.43,
+     "brier_common_n": 1149,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 544,
+       "mae_pp": 6.17,
+       "signed_bias_pp": -1.0,
+       "actual_leads": 145,
+       "called_leads": 151,
+       "expected_leads_common": 132.7
+      },
+      "Labour": {
+       "n": 1063,
+       "mae_pp": 6.68,
+       "signed_bias_pp": 1.87,
+       "actual_leads": 334,
+       "called_leads": 358,
+       "expected_leads_common": 341.0
+      },
+      "Conservative": {
+       "n": 1120,
+       "mae_pp": 7.37,
+       "signed_bias_pp": -0.03,
+       "actual_leads": 282,
+       "called_leads": 288,
+       "expected_leads_common": 291.3
+      },
+      "Liberal Democrats": {
+       "n": 988,
+       "mae_pp": 8.95,
+       "signed_bias_pp": -0.55,
+       "actual_leads": 272,
+       "called_leads": 228,
+       "expected_leads_common": 227.6
+      },
+      "Green Party": {
+       "n": 861,
+       "mae_pp": 5.87,
+       "signed_bias_pp": 0.72,
+       "actual_leads": 71,
+       "called_leads": 56,
+       "expected_leads_common": 66.8
+      },
+      "Others": {
+       "n": 587,
+       "mae_pp": 8.23,
+       "signed_bias_pp": -2.52,
+       "actual_leads": 86,
+       "called_leads": 68,
+       "expected_leads_common": 89.5
+      }
+     }
+    },
+    "a2": {
+     "wards": 1190,
+     "wards_forecast": 1149,
+     "leader_correct": 807,
+     "leader_accuracy": 0.6782,
+     "share_mae_pp_all_lanes": 7.19,
+     "brier_common": 0.4241,
+     "brier_common_n": 1149,
+     "brier_native": null,
+     "brier_native_n": 0,
+     "by_party": {
+      "Reform UK": {
+       "n": 544,
+       "mae_pp": 6.07,
+       "signed_bias_pp": -0.9,
+       "actual_leads": 145,
+       "called_leads": 152,
+       "expected_leads_common": 135.0
+      },
+      "Labour": {
+       "n": 1063,
+       "mae_pp": 6.58,
+       "signed_bias_pp": 1.9,
+       "actual_leads": 334,
+       "called_leads": 360,
+       "expected_leads_common": 342.5
+      },
+      "Conservative": {
+       "n": 1120,
+       "mae_pp": 7.32,
+       "signed_bias_pp": 0.01,
+       "actual_leads": 282,
+       "called_leads": 295,
+       "expected_leads_common": 291.5
+      },
+      "Liberal Democrats": {
+       "n": 988,
+       "mae_pp": 8.85,
+       "signed_bias_pp": -0.73,
+       "actual_leads": 272,
+       "called_leads": 225,
+       "expected_leads_common": 223.8
+      },
+      "Green Party": {
+       "n": 861,
+       "mae_pp": 5.81,
+       "signed_bias_pp": 0.8,
+       "actual_leads": 71,
+       "called_leads": 54,
+       "expected_leads_common": 66.8
+      },
+      "Others": {
+       "n": 587,
+       "mae_pp": 8.26,
+       "signed_bias_pp": -2.55,
+       "actual_leads": 86,
+       "called_leads": 63,
+       "expected_leads_common": 89.4
+      }
+     }
+    }
+   }
+  }
+ },
+ "stability": {
+  "c2": {
+   "scheduled_2019": {
+    "rows": 1678,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2021": {
+    "rows": 2255,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2022": {
+    "rows": 2533,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2023": {
+    "rows": 1734,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2025": {
+    "rows": 1399,
+    "leader_changed": 151,
+    "net_change_in_leaders_correct": 56
+   },
+   "scheduled_2026": {
+    "rows": 2576,
+    "leader_changed": 92,
+    "net_change_in_leaders_correct": -12
+   },
+   "byelections_all": {
+    "rows": 1190,
+    "leader_changed": 61,
+    "net_change_in_leaders_correct": -19
+   },
+   "pooled_six_mays_leader_changed": 243
+  },
+  "a1": {
+   "scheduled_2019": {
+    "rows": 1678,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2021": {
+    "rows": 2255,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2022": {
+    "rows": 2533,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2023": {
+    "rows": 1734,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2025": {
+    "rows": 1399,
+    "leader_changed": 84,
+    "net_change_in_leaders_correct": 11
+   },
+   "scheduled_2026": {
+    "rows": 2576,
+    "leader_changed": 55,
+    "net_change_in_leaders_correct": -4
+   },
+   "byelections_all": {
+    "rows": 1190,
+    "leader_changed": 40,
+    "net_change_in_leaders_correct": -11
+   },
+   "pooled_six_mays_leader_changed": 139
+  },
+  "a2": {
+   "scheduled_2019": {
+    "rows": 1678,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2021": {
+    "rows": 2255,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2022": {
+    "rows": 2533,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2023": {
+    "rows": 1734,
+    "leader_changed": 0,
+    "net_change_in_leaders_correct": 0
+   },
+   "scheduled_2025": {
+    "rows": 1399,
+    "leader_changed": 44,
+    "net_change_in_leaders_correct": 3
+   },
+   "scheduled_2026": {
+    "rows": 2576,
+    "leader_changed": 37,
+    "net_change_in_leaders_correct": -9
+   },
+   "byelections_all": {
+    "rows": 1190,
+    "leader_changed": 33,
+    "net_change_in_leaders_correct": -8
+   },
+   "pooled_six_mays_leader_changed": 81
+  }
+ },
+ "rules": {
+  "a1": {
+   "per_year": {
+    "2019": {
+     "wards": 1678,
+     "c2": 1375,
+     "a1": 1375,
+     "difference": 0,
+     "c2_mae": 6.18,
+     "a1_mae": 6.18
+    },
+    "2021": {
+     "wards": 2255,
+     "c2": 1713,
+     "a1": 1713,
+     "difference": 0,
+     "c2_mae": 6.04,
+     "a1_mae": 6.04
+    },
+    "2022": {
+     "wards": 2533,
+     "c2": 2138,
+     "a1": 2138,
+     "difference": 0,
+     "c2_mae": 5.7,
+     "a1_mae": 5.7
+    },
+    "2023": {
+     "wards": 1734,
+     "c2": 1442,
+     "a1": 1442,
+     "difference": 0,
+     "c2_mae": 5.43,
+     "a1_mae": 5.43
+    },
+    "2025": {
+     "wards": 1399,
+     "c2": 703,
+     "a1": 673,
+     "difference": -30,
+     "c2_mae": 8.3,
+     "a1_mae": 8.37
+    },
+    "2026": {
+     "wards": 2576,
+     "c2": 1764,
+     "a1": 1777,
+     "difference": 13,
+     "c2_mae": 5.48,
+     "a1_mae": 5.46
+    }
+   },
+   "rule_s1_pooled_changes_at_most_three_quarters_of_c2": true,
+   "rule_s2_no_may_with_more_changes_than_c2": true,
+   "rule_1_pooled_at_least_as_many_leaders": false,
+   "rule_1b_same_without_2026": false,
+   "rule_2_pooled_mae_no_higher": false,
+   "rule_3_four_of_six_years": true,
+   "rule_4_no_year_worse_than_1pct": false,
+   "rule_b1_byelection_leaders_not_more_than_1pct_fewer": true,
+   "rule_b2_byelection_mae_no_higher": true,
+   "years_at_least_as_many": [
+    "2019",
+    "2021",
+    "2022",
+    "2023",
+    "2026"
+   ],
+   "years_worse_by_more_than_1pct": [
+    "2025"
+   ],
+   "pooled_leaders": {
+    "c2": 9135,
+    "a1": 9118
+   },
+   "pooled_leaders_without_2026": {
+    "c2": 7371,
+    "a1": 7341
+   },
+   "pooled_share_mae_pp": {
+    "c2": 6.08,
+    "a1": 6.09
+   },
+   "byelection_leaders": {
+    "c2": 786,
+    "a1": 792
+   },
+   "byelection_share_mae_pp": {
+    "c2": 7.26,
+    "a1": 7.25
+   },
+   "stable": true,
+   "no_less_accurate": false,
+   "supported": false
+  },
+  "a2": {
+   "per_year": {
+    "2019": {
+     "wards": 1678,
+     "c2": 1375,
+     "a2": 1374,
+     "difference": -1,
+     "c2_mae": 6.18,
+     "a2_mae": 6.1
+    },
+    "2021": {
+     "wards": 2255,
+     "c2": 1713,
+     "a2": 1694,
+     "difference": -19,
+     "c2_mae": 6.04,
+     "a2_mae": 6.1
+    },
+    "2022": {
+     "wards": 2533,
+     "c2": 2138,
+     "a2": 2135,
+     "difference": -3,
+     "c2_mae": 5.7,
+     "a2_mae": 5.68
+    },
+    "2023": {
+     "wards": 1734,
+     "c2": 1442,
+     "a2": 1437,
+     "difference": -5,
+     "c2_mae": 5.43,
+     "a2_mae": 5.48
+    },
+    "2025": {
+     "wards": 1399,
+     "c2": 703,
+     "a2": 690,
+     "difference": -13,
+     "c2_mae": 8.3,
+     "a2_mae": 8.55
+    },
+    "2026": {
+     "wards": 2576,
+     "c2": 1764,
+     "a2": 1809,
+     "difference": 45,
+     "c2_mae": 5.48,
+     "a2_mae": 5.3
+    }
+   },
+   "rule_s1_pooled_changes_at_most_three_quarters_of_c2": true,
+   "rule_s2_no_may_with_more_changes_than_c2": true,
+   "rule_1_pooled_at_least_as_many_leaders": true,
+   "rule_1b_same_without_2026": false,
+   "rule_2_pooled_mae_no_higher": true,
+   "rule_3_four_of_six_years": false,
+   "rule_4_no_year_worse_than_1pct": true,
+   "rule_b1_byelection_leaders_not_more_than_1pct_fewer": true,
+   "rule_b2_byelection_mae_no_higher": true,
+   "years_at_least_as_many": [
+    "2026"
+   ],
+   "years_worse_by_more_than_1pct": [],
+   "pooled_leaders": {
+    "c2": 9135,
+    "a2": 9139
+   },
+   "pooled_leaders_without_2026": {
+    "c2": 7371,
+    "a2": 7330
+   },
+   "pooled_share_mae_pp": {
+    "c2": 6.08,
+    "a2": 6.07
+   },
+   "byelection_leaders": {
+    "c2": 786,
+    "a2": 807
+   },
+   "byelection_share_mae_pp": {
+    "c2": 7.26,
+    "a2": 7.19
+   },
+   "stable": true,
+   "no_less_accurate": false,
+   "supported": false
+  }
+ }
+}
