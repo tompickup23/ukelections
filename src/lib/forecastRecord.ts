@@ -117,7 +117,7 @@ export function rivalCharts(record: any, board: any = null): { m: any; rows: Rec
           display: r.display,
           blank: "no scored entries yet",
           kind: RIVAL_KIND[r.kind] ?? "rival",
-          note: `${r.coverage}${r.comparable_with_uke ? "; comparable with this site's figure" : ""}. Source: ${c.text}`,
+          note: `${r.coverage}${r.comparable_with_uke ? "; comparable with this site's figure" : ""}${r.carried ? `; carried from ${r.carried}, not checked since` : ""}. Source: ${c.text}`,
         };
       }),
     }));

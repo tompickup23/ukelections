@@ -73,15 +73,49 @@
       "publisher": "UK Elections",
       "title": "General election 2024 back-test from the 2019 result",
       "location": "data/backtests/ge-2024.json",
-      "detail": "summary.stm_real_polling and summary.uns_real_polling",
-      "date": "9 August 2026"
+      "detail": "summary.stm_real_polling and summary.uns_real_polling; polls from src/lib/nationalPolling.js, UK_WESTMINSTER_2024_MAY_AVERAGE",
+      "date": "28 November 2026",
+      "pr": 233
+    },
+    "ge_backtest_2019": {
+      "publisher": "UK Elections",
+      "title": "General election 2019 back-test from the 2017 result",
+      "location": "data/backtests/ge-2019.json",
+      "detail": "summary.stm, summary.uns and polling_now",
+      "date": "28 November 2026",
+      "pr": 230
     },
     "ge_calibration": {
       "publisher": "UK Elections",
       "title": "General election win probability calibration",
       "location": "data/calibration/ge-win-probability.json",
       "detail": "n and leader_won",
-      "date": "9 November 2026"
+      "date": "28 November 2026",
+      "pr": 233
+    },
+    "ge_leaderboard_basis": {
+      "publisher": "UK Elections",
+      "title": "Published 2024 seat estimates scored against the result: results",
+      "location": "research/ge-public-estimates-2026-11/RESULTS.md",
+      "detail": "results.json, results.site_alone.set_b (630 Great Britain seats less Chorley, a predicted tie counted wrong); the same count in data/backtests/ge-round-two-baseline-2026-11.json, results.2024.leaderboard_basis.baseline",
+      "date": "28 November 2026",
+      "pr": 229
+    },
+    "ge_round_two": {
+      "publisher": "UK Elections",
+      "title": "Westminster seat model, round two: results",
+      "location": "docs/ge-model-round-two-results-2026-11.md",
+      "detail": "sections 2 to 4 and 'What can be read from this'",
+      "date": "28 November 2026",
+      "pr": 232
+    },
+    "ge_diagnosis": {
+      "publisher": "UK Elections",
+      "title": "Westminster seat model: where the 2024 back-test misses, seat by seat",
+      "location": "docs/ge-model-diagnosis-2026-11.md",
+      "detail": "sections 4, 5 and 8; figures from data/backtests/ge-2024-diagnosis.json",
+      "date": "28 November 2026",
+      "pr": 230
     },
     "scoreboard": {
       "publisher": "UK Elections",
@@ -231,13 +265,23 @@
         "note": "The site has not yet forecast a general election live, so there is no live record to show."
       },
       "backtest": {
-        "label": "Seat model, 2024 from the 2019 result on May 2024 polls",
+        "label": "2024 election. Baseline: the 2019 result, notional on the new boundaries where a seat changed. Polls: an average with fieldwork 15 April 2024 to 1 May 2024, about nine weeks before polling day",
         "called": 506,
         "of": 649,
         "unit": "seats",
         "source": "ge_backtest",
-        "note": "Uniform swing on the same polls: 465 of 649."
-      }
+        "note": "Uniform swing on the same polls: 465 of 649. Montgomeryshire and Glyndwr has no row in the back-test."
+      },
+      "backtests_more": [
+        {
+          "label": "2019 election. Baseline: the 2017 result, on the same boundaries. Polls: the average of 10 polls with fieldwork ending between 23 September 2019 and 9 October 2019. That is the same distance before polling day as in 2024",
+          "called": 593,
+          "of": 650,
+          "unit": "seats",
+          "source": "ge_backtest_2019",
+          "note": "Seats called (won in brackets): Conservative 334 (365), Labour 215 (202), Liberal Democrats 32 (11), SNP 45 (48), Plaid Cymru 4 (4), Green 1 (1). Uniform swing on the same polls: 573 of 650."
+        }
+      ]
     }
   ],
   "measures": [
@@ -608,6 +652,71 @@
       "url": "https://github.com/tompickup23/ukelections/pull/223"
     },
     {
+      "id": "ge-nations",
+      "date": "2026-11-28",
+      "pr": 230,
+      "path": "docs/ge-model-nations-results-2026-11.md",
+      "model": "westminster",
+      "tried": "Westminster: separate swings for Scotland and Wales from their own polls",
+      "rule": "Eleven rules on the 2024 and 2019 back-tests, including no fewer seats called in England and in 2019",
+      "verdict": "fail",
+      "result": "2024 rose from 505 to 514 seats called, but England fell from 435 to 427 and 2019 from 593 to 582.",
+      "source_file": "docs/ge-model-nations-results-2026-11.md",
+      "url": "https://github.com/tompickup23/ukelections/pull/230"
+    },
+    {
+      "id": "ge-local-strength",
+      "date": "2026-11-28",
+      "pr": 231,
+      "path": "docs/ge-model-local-strength-results-2026-11.md",
+      "model": "westminster",
+      "tried": "Westminster: council results as a guide to where each party gains (L1 all parties, L2 Liberal Democrats and Greens)",
+      "rule": "Four rules on the 2024 back-test, the first more seats called than the current model",
+      "verdict": "fail",
+      "result": "L1 called 495 of 649 and L2 503, against 505.",
+      "source_file": "docs/ge-model-local-strength-results-2026-11.md",
+      "url": "https://github.com/tompickup23/ukelections/pull/231"
+    },
+    {
+      "id": "ge-nations-2",
+      "date": "2026-11-28",
+      "pr": 232,
+      "path": "docs/ge-model-round-two-results-2026-11.md",
+      "model": "westminster",
+      "tried": "Westminster: Scottish and Welsh own-poll swings with England left as it was (N2)",
+      "rule": "No fewer seats called overall or in any nation, in 2024 and in 2019",
+      "verdict": "fail",
+      "result": "2024 rose from 505 to 522, but 2019 fell from 593 to 588, with Scotland down from 56 to 51.",
+      "source_file": "docs/ge-model-round-two-results-2026-11.md",
+      "url": "https://github.com/tompickup23/ukelections/pull/232"
+    },
+    {
+      "id": "ge-targeting-t1",
+      "date": "2026-11-28",
+      "pr": 232,
+      "path": "docs/ge-model-round-two-results-2026-11.md",
+      "model": "westminster",
+      "tried": "Westminster: council results as a targeting signal for the Liberal Democrats and Greens (T1)",
+      "rule": "Four rules, the first a coefficient that holds steady between 2019 and 2024",
+      "verdict": "fail",
+      "result": "The coefficient fitted on 2019 was below zero (minus 0.05) and on 2024 was 0.35; share error 5.09 against 5.08.",
+      "source_file": "docs/ge-model-round-two-results-2026-11.md",
+      "url": "https://github.com/tompickup23/ukelections/pull/232"
+    },
+    {
+      "id": "ge-targeting-t2",
+      "date": "2026-11-28",
+      "pr": 232,
+      "path": "docs/ge-model-round-two-results-2026-11.md",
+      "model": "westminster",
+      "tried": "Westminster: the same targeting signal for all six parties (T2)",
+      "rule": "The same four rules as T1",
+      "verdict": "fail",
+      "result": "The coefficient was 0.10 on 2019 and 0.35 on 2024; 510 seats called against 505, with no Liberal Democrat gain.",
+      "source_file": "docs/ge-model-round-two-results-2026-11.md",
+      "url": "https://github.com/tompickup23/ukelections/pull/232"
+    },
+    {
       "id": "byelection-arm",
       "date": "2026-11-28",
       "pr": 224,
@@ -675,6 +784,31 @@
     "note": "May 2021 includes 149 wards where Reform UK stood but had too few earlier results for the model to fit, so they could not be forecast; they count as misses.",
     "why_weak": "May 2025 and May 2026 were the first elections with Reform UK standing in almost every ward. The model had little ward history for the party it most needed to place."
   },
+  "westminster_review": {
+    "heading": "Why the Westminster model did well in 2019 and not in 2024",
+    "paragraphs": [
+      {
+        "text": "In 2019 the seats moved together. Swinging the 2017 result by one national polling average called 593 of 650 seats. It did this even though the early October 2019 polls had the Brexit Party at 13% and the Liberal Democrats at 20%, against 2% and 12% on the day.",
+        "source": "ge_diagnosis",
+        "section": "section 8"
+      },
+      {
+        "text": "In 2024 they did not, and most misses were close. Of the 144 seats the 2024 back-test missed when it was diagnosed, 96 were seats it had called by under five points.",
+        "source": "ge_diagnosis",
+        "section": "section 4"
+      },
+      {
+        "text": "A national swing cannot see three things, and they lie behind most of the misses, close or not. The first is Labour's national level. The May 2024 polls had Labour at 44% against about 34% on the day, and 45 seats called for Labour were held by the Conservatives. The second is concentration. The Liberal Democrat vote fell nationally but rose by six points where the party was second, so 28 seats called Conservative and 17 called Labour went to the Liberal Democrats. The third is movement within one nation. The SNP fell from 45% to 30% in Scotland, far more than its Great Britain figure showed, and 21 seats called SNP were won by Labour.",
+        "source": "ge_diagnosis",
+        "section": "section 5"
+      },
+      {
+        "text": "Changes aimed at concentration and at movement within one nation all failed their pre-set rules (see the studies below). Scottish polls helped in 2024 but hurt in 2019. Council results did not show where Liberal Democrat gains would come in a way that held across both elections.",
+        "source": "ge_round_two",
+        "section": "'What can be read from this'"
+      }
+    ]
+  },
   "rivals": [
     {
       "id": "ward-leader",
@@ -685,6 +819,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 67.7,
           "display": "67.7% (1,998 of 2,951)",
           "coverage": "its own 2,951 wards",
@@ -717,6 +852,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 80.9,
           "display": "110 of 136",
           "coverage": "all 136 councils voting",
@@ -808,6 +944,7 @@
         {
           "forecaster": "More in Common",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 79,
           "display": "79",
           "coverage": "its own seat predictions",
@@ -816,6 +953,7 @@
         {
           "forecaster": "Britain Votes Now",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 108,
           "display": "108",
           "coverage": "its own seat predictions",
@@ -824,6 +962,7 @@
         {
           "forecaster": "Politics UK",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 108,
           "display": "108",
           "coverage": "its own seat predictions",
@@ -832,6 +971,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 140,
           "display": "140",
           "coverage": "its own seat predictions",
@@ -840,6 +980,7 @@
         {
           "forecaster": "The Elections Centre",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 201,
           "display": "201",
           "coverage": "its own seat predictions",
@@ -848,6 +989,7 @@
         {
           "forecaster": "Bombe",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 231,
           "display": "231",
           "coverage": "its own seat predictions",
@@ -856,6 +998,7 @@
         {
           "forecaster": "Britain Elects / New Statesman",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 314,
           "display": "314",
           "coverage": "its own seat predictions",
@@ -864,6 +1007,7 @@
         {
           "forecaster": "Kronaxis",
           "kind": "rival",
+          "carried": "27 November 2026",
           "value": 570,
           "display": "570",
           "coverage": "its own seat predictions",
@@ -919,7 +1063,7 @@
       "label": "General election 2024, seats where the winner was called",
       "unit": "%",
       "higher_is_better": true,
-      "note": "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only the 13 organisations whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk are shown. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test run in 2026 on polls taken from mid April to 1 May 2024, before the campaign, with an engine designed after the result, so it is not a forecast and is weaker evidence.",
+      "note": "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only 13 organisations are shown: those whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test on the leaderboard's own basis. It was run in 2026 on polls taken from mid April to 1 May 2024, before the campaign began, while most of the others forecast in its final days. Its engine was also designed after the result. It is not a forecast, and it is weaker evidence. It trails every organisation shown.",
       "rows": [
         {
           "forecaster": "YouGov",
@@ -1028,10 +1172,10 @@
         {
           "forecaster": "UK Elections seat model, back-test",
           "kind": "site_backtest",
-          "value": 77.9,
-          "display": "491 of 630 (77.9%)",
-          "coverage": "630 Great Britain seats (less the Speaker's and Montgomeryshire and Glyndwr), on pre-campaign polls",
-          "source": "competitors"
+          "value": 77.8,
+          "display": "490 of 630 (77.8%)",
+          "coverage": "the leaderboard's 631 seats less Montgomeryshire and Glyndwr, which the back-test does not hold; its 2 predicted ties counted wrong, as the leaderboard counts them; on pre-campaign polls",
+          "source": "ge_leaderboard_basis"
         }
       ]
     }
