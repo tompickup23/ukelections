@@ -1,9 +1,161 @@
 {
   "_about": "Public changelog for ukelections.co.uk, one entry per merged pull request on main since 2026-08-01. Written by scripts/build-changelog.mjs from GitHub's merge records and the reader copy in changelog-copy.json. date is the UK date of the merge. Dependency updates, CI and internal tooling are left out.",
   "since": "2026-08-01",
-  "updated_at": "2026-11-28T12:18:58Z",
-  "omitted_count": 21,
+  "updated_at": "2026-11-29T00:17:12Z",
+  "omitted_count": 22,
   "entries": [
+    {
+      "date": "2026-11-29",
+      "merged_at": "2026-11-29T00:17:12Z",
+      "pr": 235,
+      "url": "https://github.com/tompickup23/ukelections/pull/235",
+      "category": "corrections",
+      "summary": "Every accuracy figure now reads from the forecast record. The past results page and every council page had called the polling-day version of the May 2026 forecast the locked one; they now say which is which. The May 2026 ward figures now use the later like-for-like scorecard everywhere: 50.5% for the locked forecast and 56.0% on polling day, where some pages said 49.6% and 55.2% from the first scoring of 10 May. The data quality page loses a table of rough, unsourced figures for other forecasters, and the homepage gains a short, sourced section on how the forecasts have done beside other forecasters. Rules for making those comparisons fairly, with a way for any forecaster to ask for a correction, are on the forecast record."
+    },
+    {
+      "date": "2026-11-29",
+      "merged_at": "2026-11-29T00:02:32Z",
+      "pr": 234,
+      "url": "https://github.com/tompickup23/ukelections/pull/234",
+      "category": "pages",
+      "summary": "The forecast record now shows the general election model's 2024 and 2019 back-tests side by side, compares it with other forecasters on the same basis they were counted on (490 of 630 seats, behind every one of them), explains why 2019 went well and 2024 did not, and lists five Westminster model changes that were tested and failed."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:50:11Z",
+      "pr": 233,
+      "url": "https://github.com/tompickup23/ukelections/pull/233",
+      "category": "corrections",
+      "summary": "A correction to the general election forecast: a party no longer gets a share in a nation where it stood no candidates in 2024, which had put Reform UK on about 9% in Northern Ireland seats. No seat changes hands. The 2024 back-test now reads one Northern Ireland seat's 2019 result correctly and calls 506 of 649 seats, not 505."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:39:13Z",
+      "pr": 231,
+      "url": "https://github.com/tompickup23/ukelections/pull/231",
+      "category": "model",
+      "summary": "Research: tested whether council election results show the general election seat model where a party's vote has concentrated. On the 2024 back-test both versions called fewer seats than the current model (495 and 503 of 649, against 505), so the model and the published forecast are unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:39:13Z",
+      "pr": 230,
+      "url": "https://github.com/tompickup23/ukelections/pull/230",
+      "category": "model",
+      "summary": "Research: a seat-by-seat look at where the general election back-test went wrong in 2024, a second back-test on 2019, and a test of separate swings for Scotland and Wales that did not pass; the published forecast does not change."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:39:11Z",
+      "pr": 232,
+      "url": "https://github.com/tompickup23/ukelections/pull/232",
+      "category": "model",
+      "summary": "Research: fixed how the general election back-test counts Scottish Green votes, which changes no seat but moves its average share error from 5.06 to 5.04 points, and tested two more changes to the seat model, separate Scottish and Welsh swings and council results as a guide to where parties gain; neither passed on both the 2019 and 2024 elections, so the published forecast does not change."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:37:46Z",
+      "pr": 229,
+      "url": "https://github.com/tompickup23/ukelections/pull/229",
+      "category": "model",
+      "summary": "Research: a check of how well other forecasters' published 2024 seat estimates called the general election, and what using them would need; nothing on the site changes and no forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T23:03:23Z",
+      "pr": 226,
+      "url": "https://github.com/tompickup23/ukelections/pull/226",
+      "category": "pages",
+      "summary": "New forecast record page: live forecasts kept apart from back-tests, how the model has changed, the studies that failed, and other forecasters' published figures, including the 2024 general election, where the site's back-test trails every forecast shown."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:48:51Z",
+      "pr": 217,
+      "url": "https://github.com/tompickup23/ukelections/pull/217",
+      "category": "pages",
+      "summary": "Council by-election pages now show the research ward model's forecast beside this site's own, labelled as research, with both scored against the result once it is declared."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:47:12Z",
+      "pr": 227,
+      "url": "https://github.com/tompickup23/ukelections/pull/227",
+      "category": "corrections",
+      "summary": "The 2024 general election back-test now scores two seats correctly as Labour wins, where several independents together had outpolled the winner: 505 of 649 seats called, not 503."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:45:29Z",
+      "pr": 225,
+      "url": "https://github.com/tompickup23/ukelections/pull/225",
+      "category": "model",
+      "summary": "Research: a comparison of other forecasters' published accuracy, kept in the repository for reference; nothing published and no forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:43:46Z",
+      "pr": 223,
+      "url": "https://github.com/tompickup23/ukelections/pull/223",
+      "category": "model",
+      "summary": "Research: tested earlier council results and a Reform UK input for wards Reform UK did not contest last time; neither passed, nothing was published and no page or forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:41:40Z",
+      "pr": 224,
+      "url": "https://github.com/tompickup23/ukelections/pull/224",
+      "category": "model",
+      "summary": "Research: a by-election version of the ward model using 2024 general election inputs was more accurate overall but worse in the latest half year, so it was not adopted; no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:41:40Z",
+      "pr": 222,
+      "url": "https://github.com/tompickup23/ukelections/pull/222",
+      "category": "model",
+      "summary": "Research: averaging several fits made the ward model steadier but not more accurate, so it was not adopted; no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:41:40Z",
+      "pr": 220,
+      "url": "https://github.com/tompickup23/ukelections/pull/220",
+      "category": "model",
+      "summary": "Research: tested whether the ward model's spread of Reform UK forecasts improves where a ward has an earlier Reform UK result, and two added inputs; neither input supported; no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:41:40Z",
+      "pr": 219,
+      "url": "https://github.com/tompickup23/ukelections/pull/219",
+      "category": "model",
+      "summary": "Research: an unpublished dry run of the ward model's 2027 council forecast, kept for an internal decision; nothing was published and no page or forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:41:38Z",
+      "pr": 228,
+      "url": "https://github.com/tompickup23/ukelections/pull/228",
+      "category": "model",
+      "summary": "Research: the by-election version of the ward model that missed one of its test rules now also runs live before each contest, by the owner's decision, so its record can be judged; it appears on the scoreboard as research and no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:40:18Z",
+      "pr": 218,
+      "url": "https://github.com/tompickup23/ukelections/pull/218",
+      "category": "model",
+      "summary": "Research: a per-party level correction for the ward model was tested on six May elections and later by-elections and not supported; no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T22:38:40Z",
+      "pr": 216,
+      "url": "https://github.com/tompickup23/ukelections/pull/216",
+      "category": "model",
+      "summary": "Research: a fixed blend of the ward model with the swing from each ward's last result was tested on six Mays and passed narrowly; no published forecast changes."
+    },
     {
       "date": "2026-11-28",
       "merged_at": "2026-11-28T12:18:58Z",

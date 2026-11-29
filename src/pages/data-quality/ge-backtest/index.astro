@@ -33,10 +33,10 @@ const pct = (x: number | undefined) => (typeof x === "number" ? `${(x * 100).toF
 const pp = (x: number | undefined) => (typeof x === "number" ? `${(x * 100).toFixed(2)}pp` : "n/a");
 const runs = [
   { label: "Uniform National Swing", input: "Actual 2024 national shares", m: b.summary?.uns },
-  { label: "Strong Transition Model", input: "Actual 2024 national shares", m: b.summary?.stm, tile: true },
+  { label: "Strong Transition Model", input: "Actual 2024 national shares", m: b.summary?.stm },
   { label: "Strong Transition Model with anti-attenuation", input: "Actual 2024 national shares", m: b.summary?.stm_unwound },
   { label: "Uniform National Swing", input: "May 2024 polling average", m: b.summary?.uns_real_polling },
-  { label: "Strong Transition Model", input: "May 2024 polling average", m: b.summary?.stm_real_polling, live: true },
+  { label: "Strong Transition Model", input: "May 2024 polling average", m: b.summary?.stm_real_polling, live: true, tile: true },
 ];
 const breadcrumbs: Crumb[] = [
   { name: "Data quality", href: "/data-quality/" },
@@ -88,7 +88,7 @@ const structuredData = [
         <tbody>
           {runs.map((r) => (
             <tr class={r.tile || r.live ? "row-key" : undefined}>
-              <td>{r.label}{r.tile && <> (homepage tile)</>}{r.live && <> (win probabilities fitted on this)</>}</td>
+              <td>{r.label}{r.tile && <> (the headline figure)</>}{r.live && <> (win probabilities fitted on this)</>}</td>
               <td>{r.input}</td>
               <td class="num">{pct(r.m?.winner_accuracy)}</td>
               <td class="num">{pp(r.m?.major_party_mae_avg)}</td>
@@ -108,9 +108,10 @@ const structuredData = [
     <p class="caption">
       No run meets the targets. Major-party error is the mean absolute gap between predicted and actual share for
       Labour, Conservative, Liberal Democrats, Reform UK and Green, per seat. Share Brier treats the predicted share of
-      the eventual winner as a probability; it is not the Brier of the win probabilities below. The homepage's
-      general election tile quotes the Strong Transition Model fed the actual 2024 national shares
-      ({pct(b.summary?.stm?.winner_accuracy)}).
+      the eventual winner as a probability; it is not the Brier of the win probabilities below. The headline figure on the
+      homepage and the <a href="/forecast-record/">forecast record</a> is the Strong Transition Model on the May 2024
+      polling average ({pct(b.summary?.stm_real_polling)}), because that is what a forecaster would have had. Fed the
+      actual 2024 national shares instead, the same model called {pct(b.summary?.stm)}.
     </p>
   </section>
 

@@ -1,4 +1,5 @@
 import { ACCURACY_HEADLINE } from "./accuracy-headline";
+import changelog from "../../data/transparency/changelog.json";
 
 export const SITE_NAME = "UK Elections";
 export const SITE_URL = "https://ukelections.co.uk";
@@ -89,7 +90,9 @@ export const NAV_GROUPS: ReadonlyArray<NavGroup> = [
   },
 ] as const;
 
-export const RELEASES: ReleaseEntry[] = [
+// The scaffold entries from April 2026, before the changelog began. Kept so
+// their RSS guids and #anchors stay valid.
+const EARLY_RELEASES: ReleaseEntry[] = [
   {
     date: "2026-04-20",
     id: "review-action-audit",
@@ -125,6 +128,30 @@ export const RELEASES: ReleaseEntry[] = [
     summary: "Initial public scaffold, GitHub repository, Cloudflare Pages project, and placeholder deployment.",
     sourceUrl: SITE_URL
   }
+];
+
+export const RELEASE_CATEGORY_LABELS: Record<string, string> = {
+  model: "Forecast model",
+  corrections: "Correction",
+};
+
+// Model and scoring releases: the changelog entries for forecast model changes,
+// research tests and corrections, newest first. The changelog, written by
+// scripts/build-changelog.mjs from merged pull requests, is the one source;
+// this list never carries a line of its own.
+export const RELEASES: (ReleaseEntry & { category?: string; recordUrl?: string })[] = [
+  ...(changelog.entries as { date: string; pr: number; url: string; category: string; summary: string }[])
+    .filter((e) => e.category in RELEASE_CATEGORY_LABELS)
+    .map((e) => ({
+      id: `change-${e.pr}`,
+      date: e.date,
+      title: e.summary.split(/;\s|\.\s/)[0].replace(/\.$/, ""),
+      summary: e.summary,
+      sourceUrl: e.url,
+      recordUrl: e.url,
+      category: e.category,
+    })),
+  ...EARLY_RELEASES,
 ];
 
 const STATIC_PATHS = [

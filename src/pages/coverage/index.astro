@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { loadIdentity, loadSummary } from "../../lib/predictions";
+import { loadIdentity, loadWardDemographics } from "../../lib/predictions";
 
 const identity = loadIdentity();
-const summary = loadSummary();
+const demographics = loadWardDemographics();
 const totals = identity.wards.reduce(
   (acc: any, w: any) => {
     acc.byTier[w.tier] = (acc.byTier[w.tier] || 0) + 1;
@@ -12,81 +12,114 @@ const totals = identity.wards.reduce(
   },
   { byTier: {}, cancelled: 0 }
 );
+// Demographic coverage, counted from the files rather than typed: May 2026
+// local ballots whose ward code joins the ward Census table directly. Wards
+// matched by name (2026 placeholder codes) are not counted, so this is a floor.
+const localBallots = identity.wards.filter((w: any) => w.tier === "local" && !w.cancelled);
+const joinedByCode = localBallots.filter((w: any) => w.gss_code && demographics[w.gss_code]).length;
+const n = (x: number) => x.toLocaleString("en-GB");
 ---
 
 <BaseLayout
-  title="Coverage, what we are and aren't predicting"
-  description="Honest scope statement for 7 May 2026: 156 English councils, 6 mayoralties, Senedd Cymru, Scottish Parliament. What's in, what's out, and why."
+  title="Coverage: what UK Elections forecasts, and what it does not"
+  description="What UK Elections forecasts now: all 650 Westminster seats, parliamentary and council by-elections, and the May 2026 council, mayoral, Senedd and Holyrood elections it scored. What is out of scope, and why."
 >
   <section class="page-hero">
     <p class="eyebrow">Coverage</p>
-    <h1>What we are and aren't predicting</h1>
+    <h1>What we forecast, and what we do not</h1>
     <p class="lede">
-      Every contested seat on 2026-05-07 is in scope, but each tier has a different model and a different confidence story. Read this before drawing conclusions.
+      Each kind of election has its own model and its own record. Read this before drawing conclusions from any one
+      forecast.
     </p>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <p class="eyebrow">Scope</p>
-      <h2>Confirmed via Democracy Club API</h2>
+      <p class="eyebrow">Now</p>
+      <h2>Forecasts that update</h2>
     </div>
-    <table class="scope-table">
-      <thead><tr><th>Tier</th><th>Ballots</th><th>Coverage</th></tr></thead>
-      <tbody>
-        <tr><td>English locals</td><td>{totals.byTier.local || 0}</td><td>Full ward-level model with intervals, see /forecasts/may-2026/</td></tr>
-        <tr><td>Mayoral</td><td>{totals.byTier.mayor || 0}</td><td>Aggregated ward model, wide intervals, treat with caution</td></tr>
-        <tr><td>Senedd Cymru</td><td>{totals.byTier.senedd || 0}</td><td>First public estimate under new closed-list PR, see /forecasts/senedd-2026/</td></tr>
-        <tr><td>Scottish Parliament</td><td>{totals.byTier.holyrood || 0}</td><td>Constituency + regional list under new boundaries, see /forecasts/holyrood-2026/</td></tr>
-      </tbody>
-    </table>
-    <p style="font-size: 0.875rem; color: var(--muted); margin-top: 0.75rem">
-      6 ballots cancelled by the returning officer (likely candidate-death postponements).
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Current forecasts">
+      <table class="seat-table">
+        <thead><tr><th>Election</th><th>What is published</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Westminster, all 650 seats</td>
+            <td>A forecast for the next general election as if held this week, with win probabilities and seat ranges</td>
+            <td><a href="/forecasts/general-election/">General election forecast</a></td>
+          </tr>
+          <tr>
+            <td>Parliamentary by-elections</td>
+            <td>A forecast, or a signal from the freshest local result where there is no poll</td>
+            <td><a href="/by-elections/">By-elections</a></td>
+          </tr>
+          <tr>
+            <td>Council by-elections in Great Britain</td>
+            <td>Every scheduled contest, with a projection wherever the ward gives an honest baseline, graded after the count</td>
+            <td><a href="/by-elections/local/">Council by-elections</a></td>
+          </tr>
+          <tr>
+            <td>May 2027 council elections</td>
+            <td>Which councils vote, with sources. No forecast yet; how it will be judged is published in advance</td>
+            <td><a href="/elections/2027/">Local elections 2027</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">7 May 2026</p>
+      <h2>Forecast, then scored</h2>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="May 2026 coverage">
+      <table class="seat-table">
+        <thead><tr><th>Tier</th><th class="num">Ballots</th><th>What was published</th></tr></thead>
+        <tbody>
+          <tr><td>English councils</td><td class="num">{n(totals.byTier.local || 0)}</td><td>Ward forecasts with intervals, now scored on <a href="/past-results/">past results</a></td></tr>
+          <tr><td>Mayoral</td><td class="num">{n(totals.byTier.mayor || 0)}</td><td>Aggregated ward model with wide intervals, on <a href="/forecasts/mayoral/">mayoral forecasts</a></td></tr>
+          <tr><td>Senedd Cymru</td><td class="num">{n(totals.byTier.senedd || 0)}</td><td>An estimate under the new closed-list system, on <a href="/forecasts/senedd-2026/">Senedd 2026</a></td></tr>
+          <tr><td>Scottish Parliament</td><td class="num">{n(totals.byTier.holyrood || 0)}</td><td>Constituency and regional list estimate, on <a href="/forecasts/holyrood-2026/">Holyrood 2026</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Ballots as listed by Democracy Club. {totals.cancelled} were cancelled by the returning officer before polling day.
+      How the forecasts scored is on the <a href="/forecast-record/">forecast record</a>.
     </p>
   </section>
 
   <section class="section prose-block">
-    <h2>What we publish</h2>
-    <ul>
-      <li><strong>Per-ward party share predictions</strong> for every English local + mayoral contest, with confidence tier and methodology breakdown.</li>
-      <li><strong>Per-council seat projections</strong> (top-N parties win the N seats up).</li>
-      <li><strong>Wales-wide Senedd seat projection</strong> (16 super-constituencies × 6 list seats = 96 seats).</li>
-      <li><strong>Scotland-wide Holyrood seat projection</strong> (73 FPTP constituencies + 56 list seats across 8 regions = 129 seats).</li>
-      <li><strong>2024 backtest</strong> showing actual model accuracy on the previous cycle.</li>
-      <li><strong>All sources</strong>, every ward page links to the Democracy Club Statement of Persons Nominated PDF and to historic declaration PDFs where available.</li>
-    </ul>
-
-    <h2>Per-ward demographic data coverage</h2>
+    <h2>Demographic data for each ward</h2>
     <p>
-      <strong>~76% of May 2026 ballots (out of 3,074 total)</strong> have ward-level Census 2021 + IMD 2019 data attached, enabling per-ward demographic adjustment (Reform demographic ceiling for high-Muslim wards, Independent boost for high-Asian wards, LD suburb signature, etc.). Coverage is built by aggregating ONS LSOA Census bulks (TS021 ethnicity + TS030 religion + TS054 tenure + TS066 economic activity + TS067 qualifications + TS004 country of birth) via the WD22/23/24/25 lookups + name-based fallback for placeholder-GSS wards from 2026 LGBCE reviews.
-      <!-- TODO: compute coverage from data/identity/wards-may-2026.json totals.ballots at build time. -->
-    </p>
-    <p>
-      The remaining ~24% fall back to LA-level Hamilton-Perry v7.0 ethnic projections back-extrapolated to May 2026, a single demographic adjustment per local authority applied uniformly to its constituent wards. This is mainly: counties without 2025 cycles (Norfolk, Essex, Hampshire, Suffolk, Hertfordshire) where the GSS codes are county-division codes (E58...) not ward codes.
+      The ward forecast adjusts for each ward's make-up, using ONS Census 2021 tables aggregated from small areas
+      (ethnicity TS021, religion TS030, tenure TS054, economic activity TS066, qualifications TS067, country of birth
+      TS004). Of the {n(localBallots.length)} English council ballots in May 2026, <strong>{n(joinedByCode)}</strong> join
+      the ward Census table directly by ward code. Wards created by 2026 boundary reviews carry placeholder codes and
+      were matched by name where possible, so the true figure is higher. Wards with no match fall back to one
+      adjustment for the whole local authority, from UK Demographics' Hamilton-Perry v7.0 projections.
     </p>
 
-    <h2>What we don't publish (yet)</h2>
+    <h2>What we do not publish</h2>
     <ul>
-      <li>Westminster (GB650) constituency forecasts. Stage 3 (no GE in May 2026).</li>
-      <li>Per-candidate vote predictions (party share + ward winner only).</li>
-      <li>BES Wave 27 panel-MRP, registration-walled SPSS download, deferred. Mitigation: per-ward Census + per-county 2025 anchor + multi-cycle local-party-strength stack is what the <a href="/data-quality/2024-backtest/">May 2024 local back-test</a> scores.</li>
-      <li>Live election-night auto-call (manual updates only after the count).</li>
+      <li>Forecasts for individual candidates: party shares and the ward or seat winner only.</li>
+      <li>A British Election Study panel MRP. The panel download is registration-walled, so the general election model uses the published BES data as a prior instead.</li>
+      <li>Live calls on election night. Results are added after the count.</li>
     </ul>
 
     <h2>Editorial framing</h2>
     <p>
-      UK Elections is a public-utility election information site. We list parties by predicted share, never by ideology. We do not publish "watch lists", endorsements, or commentary. Every prediction is reproducible from cited sources.
+      UK Elections is a public-utility election information site. Parties are listed by predicted or actual share,
+      never by ideology. We publish no watch lists, endorsements or commentary, and every forecast is reproducible
+      from cited sources.
     </p>
 
     <h2>Provenance and reproducibility</h2>
     <p>
-      Every dataset that feeds the model is committed to the public repository at <a href="https://github.com/tompickup23/ukelections">tompickup23/ukelections</a>: ward identity (Democracy Club API), historic results (DC results API), LA features (HP v7.0 + IMD 2019), polling snapshots (named pollster averages with refresh dates). Predictions and backtest replays are persisted as JSON. Every page on this site can be regenerated by running the build pipeline against the same inputs.
+      Every dataset that feeds the models is committed to the public repository at
+      <a href="https://github.com/tompickup23/ukelections">tompickup23/ukelections</a>: ward identity and results
+      from Democracy Club, local-authority features, and polling snapshots with their fieldwork dates. The files
+      behind each forecast and its scoring, with their hashes, are on the <a href="/transparency/">transparency page</a>.
     </p>
   </section>
 </BaseLayout>
-
-<style>
-.scope-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-.scope-table th, .scope-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
-.scope-table th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
-</style>

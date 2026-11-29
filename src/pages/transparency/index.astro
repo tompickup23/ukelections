@@ -1,6 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadGePredictions, loadGeSummary, loadGeAssumptions, loadGeIdentity } from "../../lib/predictions";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const REPO_BLOB = "https://github.com/tompickup23/ukelections/blob/main/";
+// The files behind the forecast record and the scoring. Each hash is computed
+// from the committed file when the page is built, so it always matches what
+// the repository holds for this build.
+const RECORD_FILES = [
+  { file: "data/transparency/model-record.json", role: "Every accuracy figure on the site: the published record, the back-tests and the comparisons, with sources" },
+  { file: "data/transparency/preregistration-2026-04-26.json", role: "The hashes of the May 2026 forecast files, recorded on 26 April 2026, 11 days before polling day" },
+  { file: "data/transparency/may-2026-like-for-like.json", role: "The May 2026 ward forecasts scored against the results, locked and polling-day versions" },
+  { file: "data/transparency/may-2026-postaudit-2026-05-10.json", role: "The first post-election audit of May 2026, three days after the count" },
+  { file: "data/scoreboard/byelection-forecasts.json", role: "Council by-election forecasts as captured before polls opened, scored against each result" },
+  { file: "data/backtests/ge-2024.json", role: "The 2024 general election back-test, seat by seat" },
+  { file: "docs/preregistration-2027.md", role: "How the May 2027 council forecast will be judged, published in advance" },
+].filter((f) => existsSync(path.join(process.cwd(), f.file))).map((f) => ({
+  ...f,
+  sha256: createHash("sha256").update(readFileSync(path.join(process.cwd(), f.file))).digest("hex"),
+}));
 
 const ge = loadGePredictions();
 const summary = loadGeSummary();
@@ -17,8 +37,8 @@ const identity = loadGeIdentity();
     <h1>Pre-registration &amp; audit log</h1>
     <p class="lede">
       This page is for forecasters, journalists, and researchers who want to verify or replicate any of our
-      predictions. Every forecast file is sha256-committed before publication, every assumption is
-      machine-readable, and every input source is timestamped.
+      predictions. Forecasts to be judged are hashed before polling day, every assumption is machine-readable,
+      every input source is timestamped, and every accuracy figure is read from one committed record.
     </p>
   </section>
 
@@ -62,6 +82,31 @@ const identity = loadGeIdentity();
 
   <section class="section">
     <div class="section-head">
+      <p class="eyebrow">The forecast record</p>
+      <h2>Files behind the accuracy figures</h2>
+    </div>
+    <p>
+      Every accuracy figure on the site, including the homepage and the <a href="/forecast-record/">forecast
+      record</a>, is read from these committed files. The hash is that of the file in this build.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Forecast record files">
+      <table class="seat-table">
+        <thead><tr><th>File</th><th>What it holds</th><th>sha256</th></tr></thead>
+        <tbody>
+          {RECORD_FILES.map((f) => (
+            <tr>
+              <td><a href={`${REPO_BLOB}${f.file}`}><code>{f.file}</code></a></td>
+              <td>{f.role}</td>
+              <td><code class="hash" title={f.sha256}>{f.sha256.slice(0, 12)}…</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
       <p class="eyebrow">Input sources</p>
       <h2>What feeds the forecast</h2>
     </div>
@@ -80,7 +125,10 @@ const identity = loadGeIdentity();
       <p class="eyebrow">Assumptions</p>
       <h2>Every parameter, machine-readable</h2>
     </div>
-    <pre class="json-block">{JSON.stringify(assumptions.parameters, null, 2)}</pre>
+    <details class="assumptions">
+      <summary>Show all {Object.keys(assumptions.parameters || {}).length} parameter groups</summary>
+      <pre class="json-block">{JSON.stringify(assumptions.parameters, null, 2)}</pre>
+    </details>
     <p class="caption">
       Download the raw JSON: <a href="/data/predictions/ge-next/assumptions.json">assumptions.json</a>
     </p>
@@ -105,7 +153,7 @@ const identity = loadGeIdentity();
       <h2>What "audit-grade" means</h2>
     </div>
     <ol class="numbered-list">
-      <li><strong>Pre-registration.</strong> Every forecast file's sha256 is computed and recorded before publication; subsequent edits produce a new snapshot ID.</li>
+      <li><strong>Pre-registration.</strong> A forecast to be judged is hashed before polling day: the May 2026 ward forecast was locked on 26 April 2026, and how the May 2027 forecast will be judged is published in advance. Rolling forecasts carry a snapshot ID that changes with every rebuild.</li>
       <li><strong>Source manifest.</strong> Every input file lists path, retrieved-at timestamp, and licence.</li>
       <li><strong>Machine-readable assumptions.</strong> Every weight, dampening, ceiling, and threshold lives in <code>assumptions.json</code> so any third party can replicate or stress-test by tweaking one value at a time.</li>
       <li><strong>Open data.</strong> All prediction JSON files downloadable directly from the site under CC-BY.</li>
@@ -115,8 +163,17 @@ const identity = loadGeIdentity();
       Every change to the site since August 2026, including each correction, is listed with a link to its public
       record in the <a href="/changelog/">changelog</a>.
     </p>
-    <p class="caption">
-      Targets: Royal Statistical Society Code of Practice for forecasters · British Polling Council membership criteria.
-    </p>
   </section>
 </BaseLayout>
+
+<style>
+  .hash {
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+  .assumptions summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+</style>

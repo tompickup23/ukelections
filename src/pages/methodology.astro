@@ -1,5 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RecordBars from "../components/RecordBars.astro";
+import { homeRecord, loadModelRecord } from "../lib/forecastRecord";
+
+// Every figure in "The record so far" is read from the forecast record
+// (data/transparency/model-record.json), the same source as the homepage and
+// /forecast-record/, so this page can never quote a stale number.
+const modelRecord = loadModelRecord();
+const recordTests = homeRecord(modelRecord);
 ---
 
 <BaseLayout
@@ -43,11 +51,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>Independent ceiling.</strong> Independent candidates are capped at 8% in regular contests; the cap is lifted only for known high-profile independents (sitting MPs, recall winners, etc.).</li>
       <li><strong>By-election overlay.</strong> If there's been a recent by-election in the ward, its result is blended in with a 30% weight.</li>
       <li><strong>BES prior (general election only).</strong> The British Election Study's post-2024 panel data is used as a small prior on each constituency, helping the model in seats with thin local result history.</li>
-      <li><strong>Normalise.</strong> Make sure the predicted shares add to 100% and write the result.</li>
+      <li><strong>Normalise.</strong> Make sure the predicted shares add to 100% and write the result. In a general election forecast a party gets no share in a nation where it stood no candidates at the last general election.</li>
     </ol>
     <p class="caption">
       Each of those steps is shown on every individual ward and constituency page so you can see exactly what shaped any particular forecast.
     </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">After the model</p>
+      <h2>Corrections fitted to past results</h2>
+    </div>
+    <p>
+      Three adjustments sit between the raw model and the published ward forecast. Each is fitted to past
+      elections, checked on elections it was not fitted to, and refitted whenever the model changes. None is ever
+      applied to the election it was fitted on.
+    </p>
+    <ul class="plain-list">
+      <li><strong>Party bias.</strong> Each party's average over- or under-statement in past forecasts is subtracted.</li>
+      <li><strong>Winner probability.</strong> The chance the leading party wins is read from how often leads of that size held in past results, in place of a high, medium or low label.</li>
+      <li><strong>Recency.</strong> A ward's older contests count for less in its starting point the further back they are.</li>
+    </ul>
   </section>
 
   <section class="section">
@@ -58,7 +83,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <ul class="plain-list">
       <li><strong>Candidates and contest geography</strong> from <a href="https://democracyclub.org.uk/">Democracy Club</a>, the open candidate-data charity (CC-BY licence).</li>
       <li><strong>Past results</strong> from Democracy Club for 2016 onwards; from the House of Commons Library and the Andrew Teale archive for older years; from returning-officer declarations where the boundaries have changed.</li>
-      <li><strong>UK Westminster polling</strong> from the rolling 14-day average on Wikipedia's polling pages, refreshed daily.</li>
+      <li><strong>UK Westminster polling</strong> an unweighted mean of the named pollsters' published polls with fieldwork in the latest 14 days, read from Wikipedia's polling tables and refreshed daily.</li>
       <li><strong>Demographics</strong> from the Office for National Statistics 2021 Census tables (TS021 ethnicity, TS027 national identity, TS030 religion, TS054 tenure, TS066 economic activity, TS067 qualifications, TS007A age structure).</li>
       <li><strong>2026 demographic projections</strong> from UK Demographics' published Hamilton-Perry ethnic projections at local-authority level (HP v7.0).</li>
       <li><strong>British Election Study</strong> Wave 1-30 panel data for the per-constituency prior used in the general election forecast.</li>
@@ -72,20 +97,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section class="section">
     <div class="section-head">
       <p class="eyebrow">How we test ourselves</p>
-      <h2>Backtests are part of the product</h2>
+      <h2>The record so far</h2>
     </div>
     <p>
-      Before we published any 7 May 2026 prediction, we ran the same model against the real May 2024 results. Before we
-      published any general election prediction, we ran it against the real 2024 general election using only what
-      a forecaster running the model in May 2024 would have known.
+      Each forecast is graded against the declared result once it is in, and published either way. A solid bar is a
+      forecast published before the count; a hatched bar is a back-test, the model replayed on an election after the
+      fact, which always flatters a model and is never counted as its record.
     </p>
+    <div class="method-record">
+      {recordTests.map((t) => (
+        <article>
+          <h3>{t.label}</h3>
+          <RecordBars rows={t.record} max={100} label={`${t.label}: ${t.question}`} caption={t.question} />
+        </article>
+      ))}
+    </div>
     <p>
-      Both backtests are public, with a full per-party error breakdown and the worst-misses table.
-    </p>
-    <p>
-      <a href="/data-quality/2024-backtest/">May 2024 local backtest →</a>
-      <br/>
-      <a href="/data-quality/ge-backtest/">2024 general election backtest →</a>
+      The <a href="/forecast-record/">forecast record</a> has every test in full, how the model changed after each
+      one, and how the figures compare with other forecasters. The replays have their own pages:
+      <a href="/data-quality/2024-backtest/">May 2024 local back-test</a> and
+      <a href="/data-quality/ge-backtest/">general election back-test</a>. Every model change and research test is
+      listed in the <a href="/releases/">model releases</a>.
     </p>
   </section>
 
@@ -116,6 +148,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p><a href="/methodology/local-by-elections/">Read the council by-election model →</a></p>
       </article>
       <article>
+        <h3>Forecast record</h3>
+        <p>Every forecast graded against the result, the research back-tests kept apart from it, and fair comparisons with other forecasters.</p>
+        <p><a href="/forecast-record/">See the forecast record →</a></p>
+      </article>
+      <article>
         <h3>Transparency</h3>
         <p>The data files, sha256 hashes, machine-readable assumptions, and pre-registration manifest behind every forecast.</p>
         <p><a href="/transparency/">See the transparency page →</a></p>
@@ -129,8 +166,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <h2>Who runs this</h2>
     </div>
     <p>
-      UK Elections is an independent project. It is not affiliated with any political party, council, candidate,
-      polling firm, or election authority. It is funded by its author and produces no advertising or sponsored content.
+      UK Elections is an independent research project by Tom Pickup, a Lancashire county councillor and Reform UK
+      member. No party, council, candidate, polling firm or election authority has any say over what appears here,
+      and the same model rules apply to every party. It is funded by its author and carries no advertising or
+      sponsored content. More on the <a href="/about/#author">about page</a>.
     </p>
   </section>
 </BaseLayout>
+
+<style>
+  .method-record {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-md) 0;
+  }
+  .method-record h3 {
+    margin: 0 0 var(--space-xs);
+  }
+</style>
