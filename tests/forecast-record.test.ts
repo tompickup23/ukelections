@@ -53,7 +53,7 @@ describe("model-record.json", () => {
       key == null ||
       (key.startsWith("research:") ? Boolean(record.research_figures[key.slice(9)]) : Boolean(record.sources[key]));
     for (const t of record.tests) {
-      for (const side of [t.live, t.backtest]) {
+      for (const side of [t.live, t.backtest, ...(t.backtests_more || [])]) {
         if (side.called != null || side.from_ledger) expect(side.source, `${t.id} ${side.label}`).toBeTruthy();
         expect(known(side.source), `${t.id} ${side.source}`).toBe(true);
       }
@@ -104,6 +104,37 @@ describe("model-record.json", () => {
     expect(ge.live.called).toBeNull();
     // 506 since 28 Nov 2026: the notional 2019 file's SDLP row in Belfast South and Mid Down is now read as the SDLP, not Labour.
     expect([ge.backtest.called, ge.backtest.of]).toEqual([506, 649]);
+    const ge19 = JSON.parse(readFileSync("data/backtests/ge-2019.json", "utf8"));
+    expect(ge.backtests_more).toHaveLength(1);
+    expect([ge.backtests_more[0].called, ge.backtests_more[0].of]).toEqual([ge19.summary.stm.correct, ge19.summary.stm.seats]);
+    expect(ge.backtests_more[0].called).toBe(593);
+    for (const b of [ge.backtest, ge.backtests_more[0]]) expect(b.label).toMatch(/Baseline: .* Polls: /);
+  });
+
+  it("lists the five Westminster tests, each failed, each read from its results file", () => {
+    const ge = record.studies.filter((s: any) => s.model === "westminster");
+    expect(ge).toHaveLength(5);
+    for (const s of ge) {
+      expect(s.verdict).toBe("fail");
+      expect(missingNumbers(s.result, readFileSync(s.source_file, "utf8"))).toEqual([]);
+    }
+  });
+
+  it("ties every number in the Westminster review to its source document", () => {
+    const files: Record<string, string> = { ge_diagnosis: "docs/ge-model-diagnosis-2026-11.md", ge_round_two: "docs/ge-model-round-two-results-2026-11.md" };
+    expect(record.westminster_review.paragraphs.length).toBeGreaterThan(2);
+    for (const p of record.westminster_review.paragraphs) {
+      expect(files[p.source], p.source).toBeTruthy();
+      expect(missingNumbers(p.text, readFileSync(files[p.source], "utf8"))).toEqual([]);
+    }
+  });
+
+  it("marks every PollCheck and Week in Polls row as carried and not checked since", () => {
+    for (const m of record.rivals) {
+      for (const r of m.rows) {
+        if (["pollcheck_postmortem", "week_in_polls_2026"].includes(r.source)) expect(r.carried, `${m.id} ${r.forecaster}`).toBe("27 November 2026");
+      }
+    }
   });
 });
 
@@ -187,7 +218,9 @@ describe("rival rows from the competitor research", () => {
     const site = ge.rows.filter((r: any) => r.kind !== "rival");
     expect(site).toHaveLength(1);
     expect(site[0].kind).toBe("site_backtest");
-    expect(site[0].display).toBe("491 of 630 (77.9%)");
+    // The leaderboard's basis: a predicted tie counts as wrong (PR 229, PR 232).
+    expect(site[0].display).toBe("490 of 630 (77.8%)");
+    expect(site[0].source).toBe("ge_leaderboard_basis");
     expect(ge.note).toMatch(/back-test/);
     expect(ge.note).toMatch(/before the campaign/);
     const rivals = ge.rows.filter((r: any) => r.kind === "rival");

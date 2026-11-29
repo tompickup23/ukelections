@@ -26,6 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { UK_WESTMINSTER_2024_MAY_AVERAGE } from "../src/lib/nationalPolling.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT = "data/transparency/model-record.json";
@@ -114,15 +115,49 @@ const SOURCES = {
     publisher: "UK Elections",
     title: "General election 2024 back-test from the 2019 result",
     location: "data/backtests/ge-2024.json",
-    detail: "summary.stm_real_polling and summary.uns_real_polling",
-    date: "9 August 2026",
+    detail: "summary.stm_real_polling and summary.uns_real_polling; polls from src/lib/nationalPolling.js, UK_WESTMINSTER_2024_MAY_AVERAGE",
+    date: "28 November 2026",
+    pr: 233,
+  },
+  ge_backtest_2019: {
+    publisher: "UK Elections",
+    title: "General election 2019 back-test from the 2017 result",
+    location: "data/backtests/ge-2019.json",
+    detail: "summary.stm, summary.uns and polling_now",
+    date: "28 November 2026",
+    pr: 230,
   },
   ge_calibration: {
     publisher: "UK Elections",
     title: "General election win probability calibration",
     location: "data/calibration/ge-win-probability.json",
     detail: "n and leader_won",
-    date: "9 November 2026",
+    date: "28 November 2026",
+    pr: 233,
+  },
+  ge_leaderboard_basis: {
+    publisher: "UK Elections",
+    title: "Published 2024 seat estimates scored against the result: results",
+    location: "research/ge-public-estimates-2026-11/RESULTS.md",
+    detail: "results.json, results.site_alone.set_b (630 Great Britain seats less Chorley, a predicted tie counted wrong); the same count in data/backtests/ge-round-two-baseline-2026-11.json, results.2024.leaderboard_basis.baseline",
+    date: "28 November 2026",
+    pr: 229,
+  },
+  ge_round_two: {
+    publisher: "UK Elections",
+    title: "Westminster seat model, round two: results",
+    location: "docs/ge-model-round-two-results-2026-11.md",
+    detail: "sections 2 to 4 and 'What can be read from this'",
+    date: "28 November 2026",
+    pr: 232,
+  },
+  ge_diagnosis: {
+    publisher: "UK Elections",
+    title: "Westminster seat model: where the 2024 back-test misses, seat by seat",
+    location: "docs/ge-model-diagnosis-2026-11.md",
+    detail: "sections 4, 5 and 8; figures from data/backtests/ge-2024-diagnosis.json",
+    date: "28 November 2026",
+    pr: 230,
   },
   scoreboard: {
     publisher: "UK Elections",
@@ -239,11 +274,17 @@ const STUDIES = [
   { id: "history", date: "2026-11-28", pr: 221, file: "HISTORY_RESULTS.md", tried: "Extending the dataset with 2023 contests for the 2027 councils", rule: "Six rules against C2", verdict: "fail", result: "9,104 wards called against 9,135, with share error 6.15 against 6.08." },
   { id: "averaging", date: "2026-11-28", pr: 222, file: "AVERAGING_RESULTS.md", tried: "Averaging several fits of C2 (A1 and A2)", rule: "Far steadier, and no less accurate by five rules", verdict: "fail", result: "Much steadier (81 changed leaders against 243), but all of A2's gain was May 2026: 1,809 against 1,764." },
   { id: "entry", date: "2026-11-28", pr: 223, file: "ENTRY_RESULTS.md", tried: "2023 contests as previous results, and a Reform UK entry input (H and E)", rule: "Six general rules, and two for wards a party contests for the first time", verdict: "fail", result: "H called more by-elections (831 of 1,190 against 807) but lost 31 wards in May 2025." },
+  { id: "ge-nations", date: "2026-11-28", pr: 230, path: "docs/ge-model-nations-results-2026-11.md", model: "westminster", tried: "Westminster: separate swings for Scotland and Wales from their own polls", rule: "Eleven rules on the 2024 and 2019 back-tests, including no fewer seats called in England and in 2019", verdict: "fail", result: "2024 rose from 505 to 514 seats called, but England fell from 435 to 427 and 2019 from 593 to 582." },
+  { id: "ge-local-strength", date: "2026-11-28", pr: 231, path: "docs/ge-model-local-strength-results-2026-11.md", model: "westminster", tried: "Westminster: council results as a guide to where each party gains (L1 all parties, L2 Liberal Democrats and Greens)", rule: "Four rules on the 2024 back-test, the first more seats called than the current model", verdict: "fail", result: "L1 called 495 of 649 and L2 503, against 505." },
+  { id: "ge-nations-2", date: "2026-11-28", pr: 232, path: "docs/ge-model-round-two-results-2026-11.md", model: "westminster", tried: "Westminster: Scottish and Welsh own-poll swings with England left as it was (N2)", rule: "No fewer seats called overall or in any nation, in 2024 and in 2019", verdict: "fail", result: "2024 rose from 505 to 522, but 2019 fell from 593 to 588, with Scotland down from 56 to 51." },
+  { id: "ge-targeting-t1", date: "2026-11-28", pr: 232, path: "docs/ge-model-round-two-results-2026-11.md", model: "westminster", tried: "Westminster: council results as a targeting signal for the Liberal Democrats and Greens (T1)", rule: "Four rules, the first a coefficient that holds steady between 2019 and 2024", verdict: "fail", result: "The coefficient fitted on 2019 was below zero (minus 0.05) and on 2024 was 0.35; share error 5.09 against 5.08." },
+  { id: "ge-targeting-t2", date: "2026-11-28", pr: 232, path: "docs/ge-model-round-two-results-2026-11.md", model: "westminster", tried: "Westminster: the same targeting signal for all six parties (T2)", rule: "The same four rules as T1", verdict: "fail", result: "The coefficient was 0.10 on 2019 and 0.35 on 2024; 510 seats called against 505, with no Liberal Democrat gain." },
   { id: "byelection-arm", date: "2026-11-28", pr: 224, file: "BYARM_RESULTS.md", tried: "A combined arm for by-elections (B1)", rule: "Three rules against the averaged model, including each half year", verdict: "fail", result: "838 of 1,190 against 807, share error 6.56 against 7.19, but 55 of 87 against 59 in 2026 H2, past the limit of 2." },
 ];
 
+const studyPath = (s) => s.path ?? `${RW}/${s.file}`;
 function studyText(s) {
-  return readText(`${RW}/${s.file}`);
+  return readText(studyPath(s));
 }
 
 /** The numbers in `result` that are missing from `text`. */
@@ -258,8 +299,25 @@ function verifyStudies() {
   for (const s of STUDIES) {
     const text = studyText(s);
     for (const n of missingNumbers(s.result, text)) {
-      fail(`study ${s.id}: "${n}" is not in ${s.file}`);
+      fail(`study ${s.id}: "${n}" is not in ${studyPath(s)}`);
     }
+  }
+}
+
+/* ------------------------------------------- why 2019 went well, 2024 not */
+
+// Each paragraph names its source; every number in it must appear there.
+const DIAGNOSIS_FILE = "docs/ge-model-diagnosis-2026-11.md";
+const WESTMINSTER_REVIEW = [
+  { source: "ge_diagnosis", file: DIAGNOSIS_FILE, section: "section 8", text: "In 2019 the seats moved together. Swinging the 2017 result by one national polling average called 593 of 650 seats. It did this even though the early October 2019 polls had the Brexit Party at 13% and the Liberal Democrats at 20%, against 2% and 12% on the day." },
+  { source: "ge_diagnosis", file: DIAGNOSIS_FILE, section: "section 4", text: "In 2024 they did not, and most misses were close. Of the 144 seats the 2024 back-test missed when it was diagnosed, 96 were seats it had called by under five points." },
+  { source: "ge_diagnosis", file: DIAGNOSIS_FILE, section: "section 5", text: "A national swing cannot see three things, and they lie behind most of the misses, close or not. The first is Labour's national level. The May 2024 polls had Labour at 44% against about 34% on the day, and 45 seats called for Labour were held by the Conservatives. The second is concentration. The Liberal Democrat vote fell nationally but rose by six points where the party was second, so 28 seats called Conservative and 17 called Labour went to the Liberal Democrats. The third is movement within one nation. The SNP fell from 45% to 30% in Scotland, far more than its Great Britain figure showed, and 21 seats called SNP were won by Labour." },
+  { source: "ge_round_two", file: "docs/ge-model-round-two-results-2026-11.md", section: "'What can be read from this'", text: "Changes aimed at concentration and at movement within one nation all failed their pre-set rules (see the studies below). Scottish polls helped in 2024 but hurt in 2019. Council results did not show where Liberal Democrat gains would come in a way that held across both elections." },
+];
+
+function verifyWestminsterReview() {
+  for (const p of WESTMINSTER_REVIEW) {
+    for (const n of missingNumbers(p.text, readText(p.file))) fail(`Westminster review: "${n}" is not in ${p.file}`);
   }
 }
 
@@ -285,10 +343,24 @@ const GE_LEADERBOARD = [
   ["Savanta (mid campaign)", 497, 78.8],
   ["We Think", 497, 78.8],
 ];
-// The site's 2024 back-test on Great Britain alone, with the two seats PR 227
-// corrected, from the same file.
-const GE_GB = { called: 491, of: 630 };
+// The site's 2024 back-test on the leaderboard's own basis: Great Britain less
+// Chorley (630 seats), a predicted tie counted wrong, as apogee counts one.
+// PR 229 scored it (results.json, site_alone.set_b) and PR 232 reached the same
+// count (ge-round-two-baseline-2026-11.json). COMPETITORS.md gives 491: the
+// back-test's own sort happens to break the Torridge and Tavistock tie the
+// right way, which the leaderboard's rule does not allow. Re-checked against
+// the back-test after PR 233 (standing rule and SDLP label): still 490.
+const GE_GB = { called: 490, of: 630, ties: 2 };
+const GE_GB_FILE = "research/ge-public-estimates-2026-11/results.json";
+const GE_ROUND_TWO_FILE = "data/backtests/ge-round-two-baseline-2026-11.json";
 const COMPETITORS_FILE = "research/competitors-2026-11/COMPETITORS.md";
+// Parties listed in the 2019 back-test note, keys as data/backtests/ge-2019.json has them.
+// PollCheck and The Week in Polls bar automated readers, so their figures are
+// carried from the reading of 27 November 2026 and marked so on every row.
+const CARRIED = "27 November 2026";
+const GE19_PARTIES = [["Conservative", "Conservative"], ["Labour", "Labour"], ["Liberal Democrats", "Liberal Democrats"], ["SNP", "SNP"], ["Plaid Cymru", "Plaid Cymru"], ["Green Party", "Green"]];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const longDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 function verifyGeRivals() {
   const text = readText(COMPETITORS_FILE);
@@ -297,8 +369,13 @@ function verifyGeRivals() {
     if (!text.includes(row)) fail(`GE leaderboard row not in ${COMPETITORS_FILE}: ${row}`);
     if (!new RegExp(`\\| ${name.replace(/[()]/g, "\\$&")} \\| ${called} \\([0-9.]+%\\) \\| [^|]*\\| \\[15\\], \\[16\\] \\|`).test(text)) fail(`${name}: not cited to both the leaderboard and rosenbaum.org.uk in ${COMPETITORS_FILE}`);
   }
-  const gb = `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`;
-  if (!text.includes(`it is ${gb}`)) fail(`GE Great Britain back-test "${gb}" not in ${COMPETITORS_FILE}`);
+  const site = readJson(GE_GB_FILE).results.site_alone.set_b;
+  expectEqual(`${GE_GB_FILE} site_alone.set_b.called`, site.called, GE_GB.called);
+  expectEqual(`${GE_GB_FILE} site_alone.set_b.seats`, site.seats, GE_GB.of);
+  expectEqual(`${GE_GB_FILE} site_alone.set_b.predicted_ties`, site.predicted_ties, GE_GB.ties);
+  const r2 = readJson(GE_ROUND_TWO_FILE).results["2024"].leaderboard_basis.baseline;
+  expectEqual(`${GE_ROUND_TWO_FILE} leaderboard_basis.baseline.correct`, r2.correct, GE_GB.called);
+  expectEqual(`${GE_ROUND_TWO_FILE} leaderboard_basis.baseline.seats`, r2.seats, GE_GB.of);
   if (!text.includes("80 of 101")) fail(`PoliticsHome tally not in ${COMPETITORS_FILE}`);
 }
 
@@ -314,6 +391,7 @@ export function build() {
   const seatsCoverage = seatsSummary.coverage?.["2026"]?.scored_seats;
   const nat = readJson("data/transparency/may-2026-national-measures.json");
   const ge = readJson("data/backtests/ge-2024.json");
+  const ge19 = readJson("data/backtests/ge-2019.json");
   const geCal = readJson("data/calibration/ge-win-probability.json");
 
   // May 2026 wards, site set.
@@ -349,9 +427,19 @@ export function build() {
   expectEqual("GE calibration leader_won", geCal.leader_won, geCalled);
   expectEqual("GE calibration n", geCal.n, stm.evaluated);
 
+  // Westminster, 2019 from 2017 (PR 230; standing rule on since PR 233).
+  const s19 = ge19.summary.stm;
+  const win19 = ge19.polling_now.window;
+  const polls19 = ge19.polling_now.polls.length;
+  expectEqual("2019 back-test seats", s19.seats, 650);
+  const seatList = (pred, won) => GE19_PARTIES.map(([key, name]) => `${name} ${pred[key] ?? 0} (${won[key] ?? 0})`).join(", ");
+  const fw24 = UK_WESTMINSTER_2024_MAY_AVERAGE._meta.fieldwork.match(/^(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})$/);
+  if (!fw24) fail("UK_WESTMINSTER_2024_MAY_AVERAGE fieldwork not in the form YYYY-MM-DD to YYYY-MM-DD");
+
   const seatC2 = seatsSummary.arms.c2.scores.M0["2026"].rmse_five;
 
   verifyResearch();
+  verifyWestminsterReview();
   verifyStudies();
   verifyGeRivals();
 
@@ -386,7 +474,10 @@ export function build() {
       label: "Westminster seats",
       question: "Did the model name the winner in each constituency?",
       live: { label: "No general election forecast published yet", called: null, of: null, unit: "seats", source: null, note: "The site has not yet forecast a general election live, so there is no live record to show." },
-      backtest: { label: "Seat model, 2024 from the 2019 result on May 2024 polls", called: geCalled, of: stm.evaluated, unit: "seats", source: "ge_backtest", note: `Uniform swing on the same polls: ${unsCalled} of ${uns.evaluated}.` },
+      backtest: { label: `2024 election. Baseline: the 2019 result, notional on the new boundaries where a seat changed. Polls: an average with fieldwork ${longDay(fw24[1])} to ${longDay(fw24[2])}, about nine weeks before polling day`, called: geCalled, of: stm.evaluated, unit: "seats", source: "ge_backtest", note: `Uniform swing on the same polls: ${unsCalled} of ${uns.evaluated}. Montgomeryshire and Glyndwr has no row in the back-test.` },
+      backtests_more: [
+        { label: `2019 election. Baseline: the 2017 result, on the same boundaries. Polls: the average of ${polls19} polls with fieldwork ending between ${longDay(win19.from)} and ${longDay(win19.to)}. That is the same distance before polling day as in 2024`, called: s19.correct, of: s19.seats, unit: "seats", source: "ge_backtest_2019", note: `Seats called (won in brackets): ${seatList(s19.seats_predicted, s19.seats_actual)}. Uniform swing on the same polls: ${ge19.summary.uns.correct} of ${ge19.summary.uns.seats}.` },
+      ],
     },
   ];
 
@@ -476,7 +567,7 @@ export function build() {
       unit: "%",
       higher_is_better: true,
       rows: [
-        { forecaster: "PollCheck", kind: "rival", value: 67.7, display: "67.7% (1,998 of 2,951)", coverage: "its own 2,951 wards", source: "pollcheck_postmortem" },
+        { forecaster: "PollCheck", kind: "rival", carried: CARRIED, value: 67.7, display: "67.7% (1,998 of 2,951)", coverage: "its own 2,951 wards", source: "pollcheck_postmortem" },
         { forecaster: "UK Elections, published", kind: "site_live", value: pct(live.correct, live.wards), display: `${pct(live.correct, live.wards).toFixed(1)}% (${live.correct.toLocaleString("en-GB")} of ${live.wards.toLocaleString("en-GB")})`, coverage: "the site's 2,897 wards", source: "like_for_like" },
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: pct(may26.leader_correct, may26.wards), display: `${pct(may26.leader_correct, may26.wards).toFixed(1)}% (${may26.leader_correct.toLocaleString("en-GB")} of ${may26.wards.toLocaleString("en-GB")})`, coverage: "the research dataset's 2,576 wards", source: "rebuild" },
       ],
@@ -487,7 +578,7 @@ export function build() {
       unit: "%",
       higher_is_better: true,
       rows: [
-        { forecaster: "PollCheck", kind: "rival", value: pct(110, 136), display: "110 of 136", coverage: "all 136 councils voting", source: "pollcheck_postmortem" },
+        { forecaster: "PollCheck", kind: "rival", carried: CARRIED, value: pct(110, 136), display: "110 of 136", coverage: "all 136 councils voting", source: "pollcheck_postmortem" },
         ...(ownCoverage ? [{ forecaster: "UK Elections, published", kind: "site_live", value: pct(ownCoverage.control_right, ownCoverage.councils_scored), display: `${ownCoverage.control_right} of ${ownCoverage.councils_scored}`, coverage: `the ${ownCoverage.councils_scored} councils where control could be scored`, source: "control" }] : []),
         { forecaster: "UK Elections research blend", kind: "site_backtest", value: pct(blendCtrl.control_right, blendCtrl.councils_scored), display: `${blendCtrl.control_right} of ${blendCtrl.councils_scored}`, coverage: `the ${blendCtrl.councils_scored} councils every arm can score`, source: "control" },
       ],
@@ -524,7 +615,7 @@ export function build() {
           ["Bombe", 231],
           ["Britain Elects / New Statesman", 314],
           ["Kronaxis", 570],
-        ].map(([forecaster, value]) => ({ forecaster, kind: "rival", value, display: String(value), coverage: "its own seat predictions", source: "week_in_polls_2026" })),
+        ].map(([forecaster, value]) => ({ forecaster, kind: "rival", carried: CARRIED, value, display: String(value), coverage: "its own seat predictions", source: "week_in_polls_2026" })),
         { forecaster: "UK Elections, published", kind: "site_live", value: s.rmse_five, display: s.rmse_five.toFixed(1), coverage: `${s.seats_scored.toLocaleString("en-GB")} seats; every seat in a ward to the forecast leader`, source: "national_measures" },
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: seatC2, display: seatC2.toFixed(1), coverage: `${(seatsCoverage ?? 4266).toLocaleString("en-GB")} seats in the research dataset, before the input correction of 28 November`, source: "seats" },
       ],
@@ -545,10 +636,10 @@ export function build() {
       label: "General election 2024, seats where the winner was called",
       unit: "%",
       higher_is_better: true,
-      note: "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only the 13 organisations whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk are shown. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test run in 2026 on polls taken from mid April to 1 May 2024, before the campaign, with an engine designed after the result, so it is not a forecast and is weaker evidence.",
+      note: "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only 13 organisations are shown: those whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test on the leaderboard's own basis. It was run in 2026 on polls taken from mid April to 1 May 2024, before the campaign began, while most of the others forecast in its final days. Its engine was also designed after the result. It is not a forecast, and it is weaker evidence. It trails every organisation shown.",
       rows: [
         ...GE_LEADERBOARD.map(([forecaster, called, rate]) => ({ forecaster, kind: "rival", value: rate, display: `${called} seats (${rate.toFixed(1)}%)`, coverage: "Great Britain seats, forecast before polling day", source: "apogee_2024" })),
-        { forecaster: "UK Elections seat model, back-test", kind: "site_backtest", value: pct(GE_GB.called, GE_GB.of), display: `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`, coverage: "630 Great Britain seats (less the Speaker's and Montgomeryshire and Glyndwr), on pre-campaign polls", source: "competitors" },
+        { forecaster: "UK Elections seat model, back-test", kind: "site_backtest", value: pct(GE_GB.called, GE_GB.of), display: `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`, coverage: `the leaderboard's 631 seats less Montgomeryshire and Glyndwr, which the back-test does not hold; its ${GE_GB.ties} predicted ties counted wrong, as the leaderboard counts them; on pre-campaign polls`, source: "ge_leaderboard_basis" },
       ],
     },
   ];
@@ -586,10 +677,14 @@ export function build() {
     stages,
     studies: STUDIES.map((st) => ({
       ...st,
-      source_file: `${RW}/${st.file}`,
+      source_file: studyPath(st),
       url: `${GH}/pull/${st.pr}`,
     })),
     year_by_year: yearByYear,
+    westminster_review: {
+      heading: "Why the Westminster model did well in 2019 and not in 2024",
+      paragraphs: WESTMINSTER_REVIEW.map(({ source, section, text }) => ({ text, source, section })),
+    },
     rivals,
     research_figures,
     references,

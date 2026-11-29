@@ -40,6 +40,8 @@ const stageChartList = stageCharts(record);
 // 3. Studies.
 const studies = record.studies as any[];
 const passed = studies.filter((s) => s.verdict === "pass").length;
+const geStudies = studies.filter((s) => s.model === "westminster");
+const review = record.westminster_review;
 const failed = studies.length - passed;
 const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -131,12 +133,44 @@ const structuredData = [
               )}
               {t.backtest.note && <p class="test-note">{t.backtest.note}</p>}
               {bc.text && <p class="test-source">Source: {bc.href ? <a href={bc.href}>{bc.text}</a> : bc.text}</p>}
+              {(t.backtests_more || []).map((m: any) => {
+                const mc = cite(m.source);
+                return (
+                  <>
+                    <p class="backtest-value backtest-more">
+                      <span class="backtest-number">{pctText(m.called, m.of)}</span>
+                      <span>{m.called.toLocaleString("en-GB")} of {m.of.toLocaleString("en-GB")} {unitWord(m.of, m.unit)}. {m.label}</span>
+                    </p>
+                    {m.note && <p class="test-note">{m.note}</p>}
+                    {mc.text && <p class="test-source">Source: {mc.href ? <a href={mc.href}>{mc.text}</a> : mc.text}</p>}
+                  </>
+                );
+              })}
             </div>
           </article>
         );
       })}
     </div>
   </section>
+
+  {review && (
+    <section class="section" aria-labelledby="westminster-why">
+      <h2 id="westminster-why">{review.heading}</h2>
+      {review.paragraphs.map((p: any) => {
+        const pc = cite(p.source);
+        return (
+          <p>
+            {p.text} <span class="review-source">({pc.href ? <a href={pc.href}>{pc.text}</a> : pc.text}, {p.section})</span>
+          </p>
+        );
+      })}
+      <p class="caption">
+        The diagnosis was run on the back-test before the correction of 28 November 2026, when it called 505 of 649. The one
+        seat that correction moved, Belfast South and Mid Down, had been called by 27.9 points, so it was not one of the close
+        calls (data/backtests/ge-2024-diagnosis.json, miss_rows).
+      </p>
+    </section>
+  )}
 
   <section class="section" aria-labelledby="stages">
     <h2 id="stages">How the model has changed</h2>
@@ -174,8 +208,9 @@ const structuredData = [
   <section class="section" aria-labelledby="studies">
     <h2 id="studies">Tested before it is trusted</h2>
     <p>
-      Between 26 and 28 November 2026, {studies.length} changes to the research model were each tested against a rule committed
-      before scoring. {passed} passed and {failed} failed. A test that cannot fail tells you nothing.
+      Between 26 and 28 November 2026, {studies.length} changes to the research models were each tested against a rule committed
+      before scoring: {studies.length - geStudies.length} to the council ward model and {geStudies.length} to the Westminster seat model.
+      {passed} passed and {failed} failed; every Westminster change failed. A test that cannot fail tells you nothing.
     </p>
     <div class="study-tally" aria-hidden="true">
       {studies.map((s) => <span class={`tally-dot tally-dot--${s.verdict}`} title={s.tried}></span>)}
@@ -228,8 +263,9 @@ const structuredData = [
       </div>
     ))}
     <p class="caption">
-      Other forecasters appear here only with a dated public source. PollCheck's figures and The Week in Polls ranking are as
-      recorded on 27 November 2026 and were not re-read. Where the site trails, the chart shows it.
+      Other forecasters appear here only with a dated public source. PollCheck's figures and The Week in Polls ranking are
+      carried from a reading on 27 November 2026 and have not been checked since: both sites bar automated readers, so each of
+      those rows says so. Where the site trails, the chart shows it.
     </p>
   </section>
 
@@ -431,6 +467,15 @@ const structuredData = [
     border: 1px solid var(--status-warn-border);
     color: var(--status-warn-text);
     border-radius: var(--space-xs);
+  }
+  .backtest-more {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px dashed var(--ink-soft);
+  }
+  .review-source {
+    font-size: var(--text-small);
+    color: var(--muted);
   }
   .rival-chart {
     margin-top: var(--space-lg);
