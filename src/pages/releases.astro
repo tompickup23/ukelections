@@ -1,35 +1,150 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
-  DEFAULT_DESCRIPTION,
   DEFAULT_SOCIAL_IMAGE_PATH,
   RELEASES,
+  RELEASE_CATEGORY_LABELS,
   buildAbsoluteUrl,
   buildReleaseCollectionStructuredData
 } from "../lib/site";
 
-const description = "Release diary for UK Elections build, data, and model updates.";
+// Every entry after April 2026 is a changelog line (model or correction), so
+// this page and /changelog/ can never disagree. Edit the copy in
+// data/transparency/changelog-copy.json, never here.
+const description =
+  "Every change to the UK Elections forecast models, every research test and every correction, newest first, each linked to its public record.";
 const structuredData = buildReleaseCollectionStructuredData(RELEASES, {
   canonicalUrl: buildAbsoluteUrl("/releases/"),
   description,
   socialImageUrl: buildAbsoluteUrl(DEFAULT_SOCIAL_IMAGE_PATH)
 });
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthLabel = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
+const dayLabel = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1].slice(0, 3)}`;
+
+const isResearch = (r: any) => r.category === "model" && r.summary.startsWith("Research");
+const tag = (r: any) => (isResearch(r) ? "Research" : r.category ? RELEASE_CATEGORY_LABELS[r.category] : "Build");
+const months = [...new Set(RELEASES.map((r) => r.date.slice(0, 7)))].sort().reverse();
+const byMonth = months.map((m) => ({ month: m, items: RELEASES.filter((r) => r.date.startsWith(m)) }));
+const researchCount = RELEASES.filter(isResearch).length;
+const modelCount = RELEASES.filter((r) => r.category === "model").length - researchCount;
+const correctionCount = RELEASES.filter((r) => r.category === "corrections").length;
 ---
 
-<BaseLayout title="Releases" description={description} structuredData={structuredData}>
+<BaseLayout title="Model releases and corrections" description={description} structuredData={structuredData}>
   <section class="page-hero">
     <p class="eyebrow">Releases</p>
-    <h1>Build log and model changes.</h1>
-    <p class="lede">{DEFAULT_DESCRIPTION}</p>
+    <h1>Model releases and corrections</h1>
+    <p class="lede">
+      Every change to how the forecasts are made, every research test run on the models, and every correction,
+      newest first. A research test changes no published forecast unless its line says so. How the forecasts have
+      scored is on the <a href="/forecast-record/">forecast record</a>; every other change to the site is in the
+      <a href="/changelog/">changelog</a>.
+    </p>
   </section>
 
-  <section class="release-list" aria-label="Release diary">
-    {RELEASES.map((release) => (
-      <article id={release.id}>
-        <time datetime={release.date}>{release.date}</time>
-        <h2>{release.title}</h2>
-        <p>{release.summary}</p>
-      </article>
-    ))}
+  <section class="section" aria-label="Release totals">
+    <dl class="release-totals">
+      <div><dt>Forecast model changes</dt><dd>{modelCount}</dd></div>
+      <div><dt>Research tests</dt><dd>{researchCount}</dd></div>
+      <div><dt>Corrections</dt><dd>{correctionCount}</dd></div>
+    </dl>
   </section>
+
+  {byMonth.map(({ month, items }) => (
+    <section class="section release-month" aria-labelledby={`m-${month}`}>
+      <h2 id={`m-${month}`}>{monthLabel(month)} <span class="release-count">{items.length}</span></h2>
+      <ol class="release-list">
+        {items.map((r) => (
+          <li id={r.id}>
+            <time datetime={r.date}>{dayLabel(r.date)}</time>
+            <span class={`release-tag release-tag-${tag(r).toLowerCase().replace(/\s+/g, "-")}`}>{tag(r)}</span>
+            <p>
+              {isResearch(r) ? r.summary.replace(/^Research:\s*/, "").replace(/^./, (c: string) => c.toUpperCase()) : r.summary}
+              {r.recordUrl && <> <a href={r.recordUrl} class="release-record">Public record</a></>}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 </BaseLayout>
+
+<style>
+  .release-totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-sm);
+    margin: 0;
+  }
+  .release-totals div {
+    border: 1px solid var(--border);
+    border-radius: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+  }
+  .release-totals dt {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+  .release-totals dd {
+    margin: 0;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .release-month h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+  .release-count {
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-weight: 400;
+  }
+  .release-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .release-list li {
+    display: grid;
+    grid-template-columns: 4rem 8rem 1fr;
+    gap: var(--space-sm);
+    align-items: baseline;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .release-list time {
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .release-list p {
+    margin: 0;
+  }
+  .release-tag {
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .release-tag-forecast-model {
+    color: var(--accent);
+  }
+  .release-tag-correction {
+    color: var(--status-bad-text);
+  }
+  .release-record {
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    .release-list li {
+      grid-template-columns: auto 1fr;
+    }
+    .release-list p {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

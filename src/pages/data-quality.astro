@@ -10,6 +10,8 @@ const may = loadMayHeadline();
 const ge = loadGeHeadline();
 const modelRecord = loadModelRecord();
 const westminster = modelRecord.tests.find((t: any) => t.id === "westminster");
+const wardsTest = modelRecord.tests.find((t: any) => t.id === "council-wards");
+const controlTest = modelRecord.tests.find((t: any) => t.id === "council-control");
 const geRival = rivalCharts(modelRecord).find(({ m }) => m.id === "general-elections")!;
 // The forward record. A backtest is a replay of a model against an election it
 // was built after; this is what happened when the model was published in
@@ -30,6 +32,7 @@ try {
 } catch { skill = null; }
 const n = (x: number) => x.toLocaleString("en-GB");
 const share = (a: number, b: number) => ((100 * a) / b).toFixed(1);
+const pctOf = (a: number, b: number) => `${share(a, b)}%`;
 const skillRows = skill ? [
   { label: "Same party as last time", called: skill.same_party_rule_called },
   { label: "Locked forecast, 26 April", called: skill.locked_forecast_called },
@@ -51,7 +54,7 @@ const skillRows = skill ? [
     </p>
   </section>
 
-  {prereg && live && (
+  {prereg && live && wardsTest && (
     <section class="section">
       <div class="section-head">
         <p class="eyebrow">The forward record</p>
@@ -64,26 +67,29 @@ const skillRows = skill ? [
       </p>
       <div class="accuracy-grid">
         <article>
-          <span class="big-number">{(prereg.winner_accuracy * 100).toFixed(1)}%</span>
-          <p class="big-number-label">winners called correctly across {prereg.ballots_evaluated.toLocaleString()} wards, from the forecast locked 11 days before polling day</p>
+          <span class="big-number">{pctOf(wardsTest.live.locked.called, wardsTest.live.locked.of)}</span>
+          <p class="big-number-label">ward leaders named by the forecast locked 11 days before polling day: {n(wardsTest.live.locked.called)} of {n(wardsTest.live.locked.of)} wards</p>
         </article>
+        <article>
+          <span class="big-number">{pctOf(wardsTest.live.called, wardsTest.live.of)}</span>
+          <p class="big-number-label">ward leaders named by the forecast as it stood on polling day, after a late Reform UK adjustment: {n(wardsTest.live.called)} of {n(wardsTest.live.of)}</p>
+        </article>
+        {controlTest?.live?.called != null && (
+          <article>
+            <span class="big-number">{n(controlTest.live.called)} of {n(controlTest.live.of)}</span>
+            <p class="big-number-label">councils where the polling-day forecast called who would control the council. Control could be scored in 87 of the 136 councils that voted</p>
+          </article>
+        )}
         <article>
           <span class="big-number">{(prereg.major_party_mae_avg * 100).toFixed(2)}pp</span>
-          <p class="big-number-label">average gap between predicted and actual party share, same locked forecast</p>
-        </article>
-        <article>
-          <span class="big-number">{(live.winner_accuracy * 100).toFixed(1)}%</span>
-          <p class="big-number-label">winners called correctly by the forecast as users actually saw it on polling day, after a late Reform realignment adjustment</p>
-        </article>
-        <article>
-          <span class="big-number">{(live.major_party_mae_avg * 100).toFixed(2)}pp</span>
-          <p class="big-number-label">average share gap for the forecast as served</p>
+          <p class="big-number-label">average gap between predicted and actual share for the five largest parties, locked forecast ({(live.major_party_mae_avg * 100).toFixed(2)}pp on polling day), across the post-audit's {n(prereg.ballots_evaluated)} ballots, which include six mayoralties</p>
         </article>
       </div>
       <p class="caption">
-        Half the wards called wrong is not a good number and we are not going to dress it up. The full
-        breakdown, what we changed because of it, and what our confidence label turned out to be worth are
-        on <a href="/past-results/">past results</a>.
+        Half the wards called wrong is not a good number and we are not going to dress it up. Ward counts are the
+        like-for-like yardstick used everywhere on the site (local wards only, mayoralties removed). The full
+        breakdown and what changed because of it are on <a href="/past-results/">past results</a>; every test, with
+        the research model's back-test beside it, is on the <a href="/forecast-record/">forecast record</a>.
       </p>
     </section>
   )}
@@ -163,8 +169,8 @@ const skillRows = skill ? [
         <p class="big-number-label">average gap between predicted and actual party share, May 2024 local backtest</p>
       </article>
       <article>
-        <span class="big-number">{(ge.backtest_winner_accuracy * 100).toFixed(1)}%</span>
-        <p class="big-number-label">winners called correctly across 649 constituencies in the 2024 general election, when the replay was given the actual 2024 national vote shares. On the May 2024 polls a forecaster would have had: {countWithShare(westminster.backtest.called, westminster.backtest.of)} (<a href="/forecast-record/">forecast record</a>)</p>
+        <span class="big-number">{share(westminster.backtest.called, westminster.backtest.of)}%</span>
+        <p class="big-number-label">winners called in the 2024 general election replay, on the May 2024 polls a forecaster would have had: {n(westminster.backtest.called)} of {n(westminster.backtest.of)} constituencies. Given the actual 2024 national shares instead, the replay called {(ge.backtest_winner_accuracy * 100).toFixed(1)}%. The 2019 replay called {n(westminster.backtests_more[0].called)} of {n(westminster.backtests_more[0].of)}.</p>
         <p class="muted-row"><a href="/data-quality/ge-backtest/">See the full GE backtest →</a></p>
       </article>
       <article>
