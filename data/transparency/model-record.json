@@ -1,12 +1,18 @@
 {
   "about": "The record behind /forecast-record/: live forecasts, back-tests and other forecasters' own figures, kept apart. Written by scripts/build-model-record.mjs; do not edit by hand.",
   "generated_by": "scripts/build-model-record.mjs",
-  "figures_as_of": "28 November 2026",
+  "figures_as_of": "29 November 2026",
   "kinds": {
     "live": "Published before the count and scored afterwards.",
     "backtest": "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",
     "rival": "Another forecaster's figure, as it published it or as a named independent source counted it, on its own wards, councils or seats. Not like for like unless the row is marked comparable."
   },
+  "bases": {
+    "own": "own figure: the forecaster's published figure about its own forecast",
+    "independent": "independent count: a named third party's published count",
+    "competitor_assessment": "assessed by another forecaster: one competitor's published figure about another"
+  },
+  "rules": "docs/comparison-publication-rules.md",
   "sources": {
     "like_for_like": {
       "publisher": "UK Elections",
@@ -132,7 +138,8 @@
       "detail": "figures as recorded on 27 November 2026 in data/transparency/may-2026-like-for-like.json (reference field) and the research plan; not re-read",
       "date": "2026",
       "url": "https://www.pollcheck.co.uk/locals-2026-post-mortem",
-      "accessed": "27 November 2026"
+      "accessed": "27 November 2026",
+      "robots_bars_ai": true
     },
     "yougov_2026": {
       "publisher": "YouGov",
@@ -150,7 +157,8 @@
       "detail": "edition 212, ranking by root mean square error of seat predictions; organisations only shown here; figures as recorded on 27 November 2026, not re-read",
       "date": "10 May 2026",
       "url": "https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions",
-      "accessed": "27 November 2026"
+      "accessed": "27 November 2026",
+      "robots_bars_ai": true
     },
     "competitors": {
       "publisher": "UK Elections",
@@ -199,6 +207,11 @@
         "of": 2897,
         "unit": "wards",
         "source": "like_for_like",
+        "locked": {
+          "label": "Locked forecast, 26 April 2026",
+          "called": 1463,
+          "of": 2897
+        },
         "note": "The version locked 11 days earlier named 1,463 of 2,897."
       },
       "backtest": {
@@ -819,6 +832,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "basis": "own",
           "carried": "27 November 2026",
           "value": 67.7,
           "display": "67.7% (1,998 of 2,951)",
@@ -852,6 +866,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "basis": "own",
           "carried": "27 November 2026",
           "value": 80.9,
           "display": "110 of 136",
@@ -886,6 +901,8 @@
         {
           "forecaster": "YouGov",
           "kind": "rival",
+          "basis": "own",
+          "home": "council-wards",
           "value": 3,
           "display": "3.0",
           "coverage": "45 councils: 32 London boroughs and 13 in the West Midlands",
@@ -894,6 +911,7 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
+          "home": "council-wards",
           "value": 5.64,
           "display": "5.64",
           "coverage": "the same 45 councils",
@@ -902,6 +920,8 @@
         {
           "forecaster": "More in Common",
           "kind": "rival",
+          "basis": "competitor_assessment",
+          "assessed_by": "YouGov",
           "value": 3.5,
           "display": "3.5",
           "coverage": "“all London boroughs, plus Birmingham”, in YouGov's words; YouGov gives no count",
@@ -918,6 +938,8 @@
         {
           "forecaster": "JL Partners",
           "kind": "rival",
+          "basis": "competitor_assessment",
+          "assessed_by": "YouGov",
           "value": 4.5,
           "display": "4.5",
           "coverage": "“every council being contested”, in YouGov's words; YouGov gives no count",
@@ -944,6 +966,7 @@
         {
           "forecaster": "More in Common",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 79,
           "display": "79",
@@ -953,6 +976,7 @@
         {
           "forecaster": "Britain Votes Now",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 108,
           "display": "108",
@@ -962,6 +986,7 @@
         {
           "forecaster": "Politics UK",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 108,
           "display": "108",
@@ -971,6 +996,7 @@
         {
           "forecaster": "PollCheck",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 140,
           "display": "140",
@@ -980,6 +1006,7 @@
         {
           "forecaster": "The Elections Centre",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 201,
           "display": "201",
@@ -989,6 +1016,7 @@
         {
           "forecaster": "Bombe",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 231,
           "display": "231",
@@ -998,6 +1026,7 @@
         {
           "forecaster": "Britain Elects / New Statesman",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 314,
           "display": "314",
@@ -1007,6 +1036,7 @@
         {
           "forecaster": "Kronaxis",
           "kind": "rival",
+          "basis": "independent",
           "carried": "27 November 2026",
           "value": 570,
           "display": "570",
@@ -1041,6 +1071,8 @@
         {
           "forecaster": "PoliticsHome By-election Breakdown",
           "kind": "rival",
+          "basis": "own",
+          "home": "council-byelections",
           "value": 79.2,
           "display": "80 of 101 (79.2%)",
           "coverage": "its own calls, late 2017 to 19 April 2018",
@@ -1049,6 +1081,7 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
+          "home": "council-byelections",
           "from_ledger": "live",
           "ledger_forecaster": "uk-elections",
           "value": null,
@@ -1068,6 +1101,8 @@
         {
           "forecaster": "YouGov",
           "kind": "rival",
+          "basis": "independent",
+          "home": "westminster",
           "value": 90.8,
           "display": "573 seats (90.8%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1076,6 +1111,7 @@
         {
           "forecaster": "electionmaps",
           "kind": "rival",
+          "basis": "independent",
           "value": 90.2,
           "display": "569 seats (90.2%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1084,6 +1120,7 @@
         {
           "forecaster": "The Economist",
           "kind": "rival",
+          "basis": "independent",
           "value": 88,
           "display": "555 seats (88.0%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1092,6 +1129,7 @@
         {
           "forecaster": "Britain Predicts (New Statesman)",
           "kind": "rival",
+          "basis": "independent",
           "value": 87.3,
           "display": "551 seats (87.3%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1100,6 +1138,7 @@
         {
           "forecaster": "Focaldata",
           "kind": "rival",
+          "basis": "independent",
           "value": 87.3,
           "display": "551 seats (87.3%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1108,6 +1147,7 @@
         {
           "forecaster": "More in Common",
           "kind": "rival",
+          "basis": "independent",
           "value": 86.8,
           "display": "548 seats (86.8%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1116,6 +1156,7 @@
         {
           "forecaster": "JL Partners",
           "kind": "rival",
+          "basis": "independent",
           "value": 85.6,
           "display": "540 seats (85.6%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1124,6 +1165,7 @@
         {
           "forecaster": "Financial Times",
           "kind": "rival",
+          "basis": "independent",
           "value": 85.3,
           "display": "538 seats (85.3%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1132,6 +1174,7 @@
         {
           "forecaster": "Ipsos (18 June MRP, mid campaign)",
           "kind": "rival",
+          "basis": "independent",
           "value": 85.3,
           "display": "538 seats (85.3%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1140,6 +1183,7 @@
         {
           "forecaster": "Survation",
           "kind": "rival",
+          "basis": "independent",
           "value": 84.2,
           "display": "531 seats (84.2%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1148,6 +1192,7 @@
         {
           "forecaster": "Electoral Calculus MRP",
           "kind": "rival",
+          "basis": "independent",
           "value": 80.5,
           "display": "508 seats (80.5%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1156,6 +1201,7 @@
         {
           "forecaster": "Savanta (mid campaign)",
           "kind": "rival",
+          "basis": "independent",
           "value": 78.8,
           "display": "497 seats (78.8%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1164,6 +1210,7 @@
         {
           "forecaster": "We Think",
           "kind": "rival",
+          "basis": "independent",
           "value": 78.8,
           "display": "497 seats (78.8%)",
           "coverage": "Great Britain seats, forecast before polling day",
@@ -1172,6 +1219,7 @@
         {
           "forecaster": "UK Elections seat model, back-test",
           "kind": "site_backtest",
+          "home": "westminster",
           "value": 77.8,
           "display": "490 of 630 (77.8%)",
           "coverage": "the leaderboard's 631 seats less Montgomeryshire and Glyndwr, which the back-test does not hold; its 2 predicted ties counted wrong, as the leaderboard counts them; on pre-campaign polls",

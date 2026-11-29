@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-accuracy-headline.mjs — generate src/lib/accuracy-headline.ts, the
+ * build-accuracy-headline.mjs: generate src/lib/accuracy-headline.ts, the
  * single place the site states how accurate the model is.
  *
  * WHY THIS IS GENERATED
@@ -18,8 +18,13 @@
  *   out_of_sample May 2026, forecast published and sha256-witnessed BEFORE
  *                 polls opened, then scored against the count. This is the
  *                 headline, because it is the only one nobody can tune.
- *   running       Council by-elections since May 2025, regraded nightly as
- *                 results land, so it moves. Never hard-code it anywhere.
+ *                 Read from the forecast record (data/transparency/
+ *                 model-record.json, the like-for-like scorecard), so the
+ *                 nav can never disagree with /forecast-record/.
+ *   running       Council by-elections since May 2025: a retrospective
+ *                 back-test of the by-election model, regraded nightly as
+ *                 results land. Not a live record; the live one is the
+ *                 scoreboard. Never hard-code it anywhere.
  *
  * Run from scripts/refresh-pipeline.mjs, or by hand after a results ingest.
  */
@@ -51,15 +56,24 @@ function main() {
   const btMae = bt?.overall_mae?.major_parties_avg ?? null;
   const btWinner = bt?.winner_accuracy ?? null;
 
+  const record = readJson("data/transparency/model-record.json");
+  const wards = record.tests.find((t) => t.id === "council-wards")?.live;
+  if (!wards?.locked) throw new Error("model-record.json has no council-wards live.locked block");
   const outOfSample = {
-    label: "May 2026 locked forecast",
-    ballots: s.ballots_evaluated,
-    winnerAccuracyPct: pct(s.winner_accuracy),
-    maePp: pp(s.major_party_mae_avg),
+    label: "May 2026 locked forecast, leading party named in each ward",
+    wards: wards.locked.of,
+    called: wards.locked.called,
+    winnerAccuracyPct: pct(wards.locked.called / wards.locked.of),
+  };
+  const pollingDay = {
+    label: "May 2026 polling-day version, leading party named in each ward",
+    wards: wards.of,
+    called: wards.called,
+    winnerAccuracyPct: pct(wards.called / wards.of),
   };
   const running = recent
     ? {
-        label: "Council by-elections since May 2025",
+        label: "Council by-elections since May 2025, retrospective back-test",
         contests: recent.n,
         winnerAccuracyPct: pct(recent.winner_called_pct),
         maePp: Math.round(recent.mae_pp * 10) / 10,
@@ -74,7 +88,10 @@ function main() {
 // Read the distinction before using these:
 //   outOfSample  published and hash-witnessed BEFORE the count, then scored.
 //                This is the honest headline and the one to lead with.
-//   running      regraded nightly as by-election results land, so it moves.
+//                From the forecast record's like-for-like scorecard.
+//   pollingDay   the version on the site on polling day, same scorecard.
+//   running      a retrospective back-test, regraded nightly as by-election
+//                results land, so it moves. Not a live record.
 //   backtest     scored against an election the model was built against.
 //                Context only. It must never be the headline figure.
 
@@ -86,6 +103,8 @@ export interface AccuracyRecord {
 
 export const ACCURACY_OUT_OF_SAMPLE = ${JSON.stringify(outOfSample, null, 2)} as const;
 
+export const ACCURACY_POLLING_DAY = ${JSON.stringify(pollingDay, null, 2)} as const;
+
 export const ACCURACY_RUNNING = ${JSON.stringify(running, null, 2)} as const;
 
 export const ACCURACY_BACKTEST_2024 = ${btMae != null ? JSON.stringify({
@@ -96,12 +115,12 @@ export const ACCURACY_BACKTEST_2024 = ${btMae != null ? JSON.stringify({
 
 /** One line for the nav and meta descriptions. Leads with the hardest number. */
 export const ACCURACY_HEADLINE =
-  "May 2026 out-of-sample: ${outOfSample.winnerAccuracyPct}% of winners, ${outOfSample.maePp}pp MAE";
+  "May 2026 wards: leading party named in ${outOfSample.winnerAccuracyPct.toFixed(1)}% by the locked forecast, ${pollingDay.winnerAccuracyPct.toFixed(1)}% on polling day";
 `;
 
   writeFileSync(OUT, body);
   console.log(`Wrote ${OUT}`);
-  console.log(`  out-of-sample : ${outOfSample.winnerAccuracyPct}% winners, ${outOfSample.maePp}pp MAE over ${outOfSample.ballots} ballots`);
+  console.log(`  out-of-sample : ${outOfSample.called} of ${outOfSample.wards} wards (${outOfSample.winnerAccuracyPct}%); polling day ${pollingDay.called} (${pollingDay.winnerAccuracyPct}%)`);
   if (running) {
     console.log(`  running       : ${running.winnerAccuracyPct}% winners, ${running.maePp}pp MAE over ${running.contests} by-elections`);
   }

@@ -1,11 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { loadMayHeadline, loadGeHeadline } from "../lib/siteData";
+import RecordBars from "../components/RecordBars.astro";
+import { countWithShare, loadModelRecord, rivalCharts } from "../lib/forecastRecord";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const may = loadMayHeadline();
 const ge = loadGeHeadline();
+const modelRecord = loadModelRecord();
+const westminster = modelRecord.tests.find((t: any) => t.id === "westminster");
+const geRival = rivalCharts(modelRecord).find(({ m }) => m.id === "general-elections")!;
 // The forward record. A backtest is a replay of a model against an election it
 // was built after; this is what happened when the model was published in
 // advance and then graded. The second is the more honest headline, so it leads.
@@ -159,12 +164,12 @@ const skillRows = skill ? [
       </article>
       <article>
         <span class="big-number">{(ge.backtest_winner_accuracy * 100).toFixed(1)}%</span>
-        <p class="big-number-label">winners called correctly across 649 constituencies in the 2024 general election</p>
+        <p class="big-number-label">winners called correctly across 649 constituencies in the 2024 general election, when the replay was given the actual 2024 national vote shares. On the May 2024 polls a forecaster would have had: {countWithShare(westminster.backtest.called, westminster.backtest.of)} (<a href="/forecast-record/">forecast record</a>)</p>
         <p class="muted-row"><a href="/data-quality/ge-backtest/">See the full GE backtest →</a></p>
       </article>
       <article>
         <span class="big-number">{(ge.backtest_major_party_mae * 100).toFixed(2)}pp</span>
-        <p class="big-number-label">average gap between predicted and actual party share, 2024 general election backtest</p>
+        <p class="big-number-label">average gap between predicted and actual party share, 2024 general election backtest, given the actual national vote shares</p>
       </article>
     </div>
   </section>
@@ -187,21 +192,13 @@ const skillRows = skill ? [
       <p class="eyebrow">For comparison</p>
       <h2>How we sit against published forecasters</h2>
     </div>
-    <table class="seat-table">
-      <thead><tr><th>Forecaster</th><th>Method</th><th>Winner accuracy on GE2024</th></tr></thead>
-      <tbody>
-        <tr><td>YouGov 2024 (fared paper)</td><td>150k in-campaign panel; full Bayesian MRP</td><td>~92%</td></tr>
-        <tr><td>Stonehaven 2024</td><td>Bayesian MRP</td><td>~94%</td></tr>
-        <tr><td>Focaldata 2024</td><td>MRP with regradient</td><td>~87%</td></tr>
-        <tr><td>Survation 2024</td><td>MRP, no unwinding</td><td>~84%</td></tr>
-        <tr><td><strong>UK Elections (this site)</strong></td><td>STM swing + per-constituency BES priors + tactical voting + demographic floors and ceilings, no panel fit</td><td><strong>{(ge.backtest_winner_accuracy * 100).toFixed(1)}%</strong></td></tr>
-        <tr><td>Uniform National Swing baseline</td><td>The simplest non-trivial model</td><td>~71.8%</td></tr>
-      </tbody>
-    </table>
+    <p>
+      {geRival.m.note}
+    </p>
+    <RecordBars rows={geRival.rows} max={100} label={geRival.m.label} caption="Not on the same basis: the site's figure is a back-test, the others forecasts published before polling day. Each row names its source." />
     <p class="caption">
-      The gap to Survation/Focaldata is essentially the in-campaign panel-fitted MRP step that fresh fieldwork
-      enables. We don't run a fieldwork panel, so we won't catch up to that fully, but we're <strong>5 percentage points</strong>
-      ahead of Uniform National Swing, the standard baseline for forecasters without a panel.
+      More comparisons, for council wards, council control, vote share, seat totals and by-elections, are on the
+      <a href="/forecast-record/#rivals">forecast record</a>, with <a href="/forecast-record/#how-we-compare">how we compare and how to correct us</a>.
     </p>
   </section>
 </BaseLayout>

@@ -6,7 +6,10 @@
 // Read the distinction before using these:
 //   outOfSample  published and hash-witnessed BEFORE the count, then scored.
 //                This is the honest headline and the one to lead with.
-//   running      regraded nightly as by-election results land, so it moves.
+//                From the forecast record's like-for-like scorecard.
+//   pollingDay   the version on the site on polling day, same scorecard.
+//   running      a retrospective back-test, regraded nightly as by-election
+//                results land, so it moves. Not a live record.
 //   backtest     scored against an election the model was built against.
 //                Context only. It must never be the headline figure.
 
@@ -17,17 +20,24 @@ export interface AccuracyRecord {
 }
 
 export const ACCURACY_OUT_OF_SAMPLE = {
-  "label": "May 2026 locked forecast",
-  "ballots": 2903,
-  "winnerAccuracyPct": 49.6,
-  "maePp": 10.7
+  "label": "May 2026 locked forecast, leading party named in each ward",
+  "wards": 2897,
+  "called": 1463,
+  "winnerAccuracyPct": 50.5
+} as const;
+
+export const ACCURACY_POLLING_DAY = {
+  "label": "May 2026 polling-day version, leading party named in each ward",
+  "wards": 2897,
+  "called": 1623,
+  "winnerAccuracyPct": 56
 } as const;
 
 export const ACCURACY_RUNNING = {
-  "label": "Council by-elections since May 2025",
-  "contests": 239,
-  "winnerAccuracyPct": 61.9,
-  "maePp": 7.3
+  "label": "Council by-elections since May 2025, retrospective back-test",
+  "contests": 331,
+  "winnerAccuracyPct": 59.5,
+  "maePp": 7.5
 } as const;
 
 export const ACCURACY_BACKTEST_2024 = {
@@ -38,4 +48,4 @@ export const ACCURACY_BACKTEST_2024 = {
 
 /** One line for the nav and meta descriptions. Leads with the hardest number. */
 export const ACCURACY_HEADLINE =
-  "May 2026 out-of-sample: 49.6% of winners, 10.7pp MAE";
+  "May 2026 wards: leading party named in 50.5% by the locked forecast, 56.0% on polling day";

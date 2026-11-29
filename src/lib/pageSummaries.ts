@@ -207,8 +207,8 @@ export function wardSummary(input: WardSummaryInput): string[] {
   if (bt?.predicted_winner && bt.actual_winner) {
     s.push(
       bt.winner_match
-        ? `The forecast published before polling day had ${partyProse(bt.predicted_winner, true)} ahead here, which was right, with a mean error of ${((bt.major_party_mae || 0) * 100).toFixed(2)} points across the major parties.`
-        : `The forecast published before polling day had ${partyProse(bt.predicted_winner, true)} ahead here, but ${partyProse(bt.actual_winner, true)} won; its mean error across the major parties was ${((bt.major_party_mae || 0) * 100).toFixed(2)} points.`,
+        ? `The forecast as it stood on polling day had ${partyProse(bt.predicted_winner, true)} ahead here, which was right, with a mean error of ${((bt.major_party_mae || 0) * 100).toFixed(2)} points across the major parties.`
+        : `The forecast as it stood on polling day had ${partyProse(bt.predicted_winner, true)} ahead here, but ${partyProse(bt.actual_winner, true)} won; its mean error across the major parties was ${((bt.major_party_mae || 0) * 100).toFixed(2)} points.`,
     );
   }
   return s;

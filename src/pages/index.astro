@@ -4,10 +4,11 @@ import CommonsHorseshoe from "../components/CommonsHorseshoe.astro";
 import HeroClock from "../components/HeroClock.astro";
 import PartyBars from "../components/PartyBars.astro";
 import RaceBar from "../components/RaceBar.astro";
+import RecordBars from "../components/RecordBars.astro";
+import { homeRecord, loadModelRecord } from "../lib/forecastRecord";
 import { loadGeSummary } from "../lib/predictions";
 import {
   loadGeHeadline,
-  loadMay7Headline,
   loadHomepageContest,
   loadDeclarationCheckedCount,
   shortPartyLabel,
@@ -19,7 +20,9 @@ import { partyColour } from "../lib/predictions";
 const nextContest = loadHomepageContest();
 const ge = loadGeHeadline();
 const geSummary = loadGeSummary();
-const may7 = loadMay7Headline();
+const modelRecord = loadModelRecord();
+const homeTests = homeRecord(modelRecord).filter((t) => t.id !== "council-control");
+const seatTotals = (modelRecord.rivals || []).find((m: any) => m.id === "seat-totals")?.rows?.find((r: any) => r.kind === "site_live") ?? null;
 
 // The same week the /by-elections/this-week/ page reports: polled in the seven
 // days to the build, and polling in the seven after.
@@ -232,31 +235,49 @@ const description = localPollingDay
     </nav>
   </section>
 
-  <section class="section">
+  <section class="section home-record" aria-labelledby="home-record-title">
     <div class="section-head">
       <p class="eyebrow">Our record</p>
-      <h2>Every forecast is locked before polling day and scored afterwards, misses included</h2>
+      <h2 id="home-record-title">How the forecasts have done</h2>
     </div>
-    <p class="lede">
-      On 7 May 2026 we scored <strong>{may7.ballots_evaluated.toLocaleString("en-GB")}</strong> ward forecasts against the count.
-      The forecast locked 11 days before polling named the leading party in
-      <strong>{(may7.prereg_winner_accuracy * 100).toFixed(1)}%</strong> of them; the version on the site on polling day,
-      <strong>{(may7.live_winner_accuracy * 100).toFixed(1)}%</strong>.
-      {declarationChecked > 0 && <> Since then, <strong>{declarationChecked}</strong> council by-election results have been read from the returning officer's own declaration.</>}
-    </p>
     <p class="muted-row">
-      Each constituency and council page carries its own forecast-vs-actual record so you can see exactly how the model behaved <em>for that place</em>, not just on average.
+      The published forecast's record comes first. A research back-test is a model run after the event, so it shows how a
+      model would have done, not how it did. Other forecasters' figures are on their own wards, councils or seats.
     </p>
+    <div class="home-record-grid">
+      {homeTests.map((t) => (
+        <article class="home-record-test">
+          <h3>{t.label}</h3>
+          <RecordBars rows={t.record} max={100} label={`${t.label}: ${t.question}`} caption={t.question} />
+          {t.comparison && (
+            <>
+              <h4>{t.comparison.label}</h4>
+              <RecordBars
+                rows={t.comparison.rows}
+                max={t.comparison.lowerIsBetter ? null : 100}
+                lowerIsBetter={t.comparison.lowerIsBetter}
+                label={t.comparison.label}
+                caption={`${t.comparison.sameBasis ? "" : "These figures are not on the same basis. "}Source: ${t.comparison.sources.map((c) => c.text).join("; ")}.`}
+              />
+            </>
+          )}
+        </article>
+      ))}
+    </div>
+    {seatTotals && (
+      <p class="muted-row">
+        National seat totals, May 2026: the published forecast's seat counts were off by a root mean square error of
+        <strong>{seatTotals.display}</strong> seats over five parties. The ranking beside other forecasters is on the forecast record.
+      </p>
+    )}
     <p class="muted-row">
       <a href="/forecast-record/">The forecast record: every test, and other forecasters →</a>
-      · <a href="/data-quality/">The full record, with definitions →</a>
-      · <a href="/by-elections/post-mortem/">By-election forecasts scored →</a>
-      · <a href="/data-quality/ge-backtest/">2024 general election backtest →</a>
-      · <a href="/data-quality/2024-backtest/">2024 local backtest →</a>
+      · <a href="/forecast-record/#how-we-compare">How we compare, and how to correct us →</a>
+      · <a href="/by-elections/scoreboard/">By-election scoreboard →</a>
     </p>
     <p class="caption">
-      Sources: May 2026 scorecard (<a href="/data/transparency/may-2026-postaudit-2026-05-10.json">data file</a>, generated 10 May 2026);
-      by-election results ledger, rows marked as read from a council declaration.
+      Source: <a href="/forecast-record/">forecast record</a>, figures as of {modelRecord.figures_as_of}; by-election figures read from the scoreboard ledger when this page was built.
+      {declarationChecked > 0 && <> {declarationChecked} council by-election results have been read from the returning officer's own declaration.</>}
     </p>
   </section>
 
@@ -303,6 +324,14 @@ const description = localPollingDay
 </script>
 
 <style>
+  .home-record-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-lg);
+    margin-block: var(--space-md);
+  }
+  .home-record-test h3 { margin-block-end: var(--space-sm); }
+  .home-record-test h4 { margin-block: var(--space-md) var(--space-sm); font-size: var(--text-body); }
   .home-lookup { margin-top: var(--space-lg); max-width: 56ch; }
   .home-lookup label { display: block; font-weight: 700; color: var(--ink); }
   .home-lookup-row { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); }

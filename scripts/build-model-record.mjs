@@ -175,6 +175,7 @@ const SOURCES = {
     date: "2026",
     url: "https://www.pollcheck.co.uk/locals-2026-post-mortem",
     accessed: "27 November 2026",
+    robots_bars_ai: true,
   },
   yougov_2026: {
     publisher: "YouGov",
@@ -193,6 +194,7 @@ const SOURCES = {
     date: "10 May 2026",
     url: "https://theweekinpolls.substack.com/p/how-did-the-local-election-predictions",
     accessed: "27 November 2026",
+    robots_bars_ai: true,
   },
   competitors: {
     publisher: "UK Elections",
@@ -450,7 +452,7 @@ export function build() {
       id: "council-wards",
       label: "Council wards",
       question: "Did the forecast name the party that topped the poll in each ward?",
-      live: { label: "Polling-day forecast, 7 May 2026", called: live.correct, of: live.wards, unit: "wards", source: "like_for_like", note: `The version locked 11 days earlier named ${locked.correct.toLocaleString("en-GB")} of ${locked.wards.toLocaleString("en-GB")}.` },
+      live: { label: "Polling-day forecast, 7 May 2026", called: live.correct, of: live.wards, unit: "wards", source: "like_for_like", locked: { label: "Locked forecast, 26 April 2026", called: locked.correct, of: locked.wards }, note: `The version locked 11 days earlier named ${locked.correct.toLocaleString("en-GB")} of ${locked.wards.toLocaleString("en-GB")}.` },
       backtest: { label: "Research ward model (C2), back-test of May 2026", called: may26.leader_correct, of: may26.wards, unit: "wards", source: "rebuild", note: "On the 2,576 wards in the research dataset, scored after the count." },
     },
     {
@@ -567,7 +569,7 @@ export function build() {
       unit: "%",
       higher_is_better: true,
       rows: [
-        { forecaster: "PollCheck", kind: "rival", carried: CARRIED, value: 67.7, display: "67.7% (1,998 of 2,951)", coverage: "its own 2,951 wards", source: "pollcheck_postmortem" },
+        { forecaster: "PollCheck", kind: "rival", basis: "own", carried: CARRIED, value: 67.7, display: "67.7% (1,998 of 2,951)", coverage: "its own 2,951 wards", source: "pollcheck_postmortem" },
         { forecaster: "UK Elections, published", kind: "site_live", value: pct(live.correct, live.wards), display: `${pct(live.correct, live.wards).toFixed(1)}% (${live.correct.toLocaleString("en-GB")} of ${live.wards.toLocaleString("en-GB")})`, coverage: "the site's 2,897 wards", source: "like_for_like" },
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: pct(may26.leader_correct, may26.wards), display: `${pct(may26.leader_correct, may26.wards).toFixed(1)}% (${may26.leader_correct.toLocaleString("en-GB")} of ${may26.wards.toLocaleString("en-GB")})`, coverage: "the research dataset's 2,576 wards", source: "rebuild" },
       ],
@@ -578,7 +580,7 @@ export function build() {
       unit: "%",
       higher_is_better: true,
       rows: [
-        { forecaster: "PollCheck", kind: "rival", carried: CARRIED, value: pct(110, 136), display: "110 of 136", coverage: "all 136 councils voting", source: "pollcheck_postmortem" },
+        { forecaster: "PollCheck", kind: "rival", basis: "own", carried: CARRIED, value: pct(110, 136), display: "110 of 136", coverage: "all 136 councils voting", source: "pollcheck_postmortem" },
         ...(ownCoverage ? [{ forecaster: "UK Elections, published", kind: "site_live", value: pct(ownCoverage.control_right, ownCoverage.councils_scored), display: `${ownCoverage.control_right} of ${ownCoverage.councils_scored}`, coverage: `the ${ownCoverage.councils_scored} councils where control could be scored`, source: "control" }] : []),
         { forecaster: "UK Elections research blend", kind: "site_backtest", value: pct(blendCtrl.control_right, blendCtrl.councils_scored), display: `${blendCtrl.control_right} of ${blendCtrl.councils_scored}`, coverage: `the ${blendCtrl.councils_scored} councils every arm can score`, source: "control" },
       ],
@@ -590,11 +592,11 @@ export function build() {
       higher_is_better: false,
       note: "YouGov does not say whether its figure is a mean absolute error. This site's figure is: five parties, ward shares weighted by votes. Each pollster's error is over its own councils, as YouGov describes them; the site's figure beside it is on the councils that description names.",
       rows: [
-        { forecaster: "YouGov", kind: "rival", value: 3.0, display: "3.0", coverage: "45 councils: 32 London boroughs and 13 in the West Midlands", source: "yougov_2026" },
-        { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_west_midlands.mae_pts, display: cv.london_and_west_midlands.mae_pts.toFixed(2), coverage: `the same ${cv.london_and_west_midlands.councils} councils`, source: "national_measures" },
-        { forecaster: "More in Common", kind: "rival", value: 3.5, display: "3.5", coverage: "\u201call London boroughs, plus Birmingham\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
+        { forecaster: "YouGov", kind: "rival", basis: "own", home: "council-wards", value: 3.0, display: "3.0", coverage: "45 councils: 32 London boroughs and 13 in the West Midlands", source: "yougov_2026" },
+        { forecaster: "UK Elections, published", kind: "site_live", home: "council-wards", value: cv.london_and_west_midlands.mae_pts, display: cv.london_and_west_midlands.mae_pts.toFixed(2), coverage: `the same ${cv.london_and_west_midlands.councils} councils`, source: "national_measures" },
+        { forecaster: "More in Common", kind: "rival", basis: "competitor_assessment", assessed_by: "YouGov", value: 3.5, display: "3.5", coverage: "\u201call London boroughs, plus Birmingham\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.london_and_birmingham.mae_pts, display: cv.london_and_birmingham.mae_pts.toFixed(2), coverage: `the 32 London boroughs and Birmingham, ${cv.london_and_birmingham.councils} councils`, source: "national_measures" },
-        { forecaster: "JL Partners", kind: "rival", value: 4.5, display: "4.5", coverage: "\u201cevery council being contested\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
+        { forecaster: "JL Partners", kind: "rival", basis: "competitor_assessment", assessed_by: "YouGov", value: 4.5, display: "4.5", coverage: "\u201cevery council being contested\u201d, in YouGov's words; YouGov gives no count", source: "yougov_2026" },
         { forecaster: "UK Elections, published", kind: "site_live", value: cv.all_councils.mae_pts, display: cv.all_councils.mae_pts.toFixed(2), coverage: `all ${cv.all_councils.councils} councils with results`, source: "national_measures" },
       ],
       blank: "The research model's council share errors are left out. They were computed once, on 27 November 2026, by a script that is not in the repository.",
@@ -615,7 +617,7 @@ export function build() {
           ["Bombe", 231],
           ["Britain Elects / New Statesman", 314],
           ["Kronaxis", 570],
-        ].map(([forecaster, value]) => ({ forecaster, kind: "rival", carried: CARRIED, value, display: String(value), coverage: "its own seat predictions", source: "week_in_polls_2026" })),
+        ].map(([forecaster, value]) => ({ forecaster, kind: "rival", basis: "independent", carried: CARRIED, value, display: String(value), coverage: "its own seat predictions", source: "week_in_polls_2026" })),
         { forecaster: "UK Elections, published", kind: "site_live", value: s.rmse_five, display: s.rmse_five.toFixed(1), coverage: `${s.seats_scored.toLocaleString("en-GB")} seats; every seat in a ward to the forecast leader`, source: "national_measures" },
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: seatC2, display: seatC2.toFixed(1), coverage: `${(seatsCoverage ?? 4266).toLocaleString("en-GB")} seats in the research dataset, before the input correction of 28 November`, source: "seats" },
       ],
@@ -627,8 +629,8 @@ export function build() {
       higher_is_better: true,
       note: "No forecaster was found publishing a council by-election hit rate for 2025 or 2026. The only published tally found is eight years old, on different contests, and is the column's own count. The site's figure is its live record from the scoreboard.",
       rows: [
-        { forecaster: "PoliticsHome By-election Breakdown", kind: "rival", value: pct(80, 101), display: "80 of 101 (79.2%)", coverage: "its own calls, late 2017 to 19 April 2018", source: "politicshome_2018" },
-        { forecaster: "UK Elections, published", kind: "site_live", from_ledger: "live", ledger_forecaster: "uk-elections", value: null, display: null, coverage: "live entries captured before polls opened, read from the scoreboard when the page is built", source: "scoreboard" },
+        { forecaster: "PoliticsHome By-election Breakdown", kind: "rival", basis: "own", home: "council-byelections", value: pct(80, 101), display: "80 of 101 (79.2%)", coverage: "its own calls, late 2017 to 19 April 2018", source: "politicshome_2018" },
+        { forecaster: "UK Elections, published", kind: "site_live", home: "council-byelections", from_ledger: "live", ledger_forecaster: "uk-elections", value: null, display: null, coverage: "live entries captured before polls opened, read from the scoreboard when the page is built", source: "scoreboard" },
       ],
     },
     {
@@ -638,8 +640,8 @@ export function build() {
       higher_is_better: true,
       note: "Seats called correctly, Great Britain, as counted by the apogee leaderboard; a predicted tie counts as wrong. Only 13 organisations are shown: those whose counts also reconcile with the wrong winner tally on rosenbaum.org.uk. Each is a forecast published before polling day, on final polls except where marked mid campaign. The site's figure is a back-test on the leaderboard's own basis. It was run in 2026 on polls taken from mid April to 1 May 2024, before the campaign began, while most of the others forecast in its final days. Its engine was also designed after the result. It is not a forecast, and it is weaker evidence. It trails every organisation shown.",
       rows: [
-        ...GE_LEADERBOARD.map(([forecaster, called, rate]) => ({ forecaster, kind: "rival", value: rate, display: `${called} seats (${rate.toFixed(1)}%)`, coverage: "Great Britain seats, forecast before polling day", source: "apogee_2024" })),
-        { forecaster: "UK Elections seat model, back-test", kind: "site_backtest", value: pct(GE_GB.called, GE_GB.of), display: `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`, coverage: `the leaderboard's 631 seats less Montgomeryshire and Glyndwr, which the back-test does not hold; its ${GE_GB.ties} predicted ties counted wrong, as the leaderboard counts them; on pre-campaign polls`, source: "ge_leaderboard_basis" },
+        ...GE_LEADERBOARD.map(([forecaster, called, rate], i) => ({ forecaster, kind: "rival", basis: "independent", ...(i === 0 ? { home: "westminster" } : {}), value: rate, display: `${called} seats (${rate.toFixed(1)}%)`, coverage: "Great Britain seats, forecast before polling day", source: "apogee_2024" })),
+        { forecaster: "UK Elections seat model, back-test", kind: "site_backtest", home: "westminster", value: pct(GE_GB.called, GE_GB.of), display: `${GE_GB.called} of ${GE_GB.of} (${pct(GE_GB.called, GE_GB.of).toFixed(1)}%)`, coverage: `the leaderboard's 631 seats less Montgomeryshire and Glyndwr, which the back-test does not hold; its ${GE_GB.ties} predicted ties counted wrong, as the leaderboard counts them; on pre-campaign polls`, source: "ge_leaderboard_basis" },
       ],
     },
   ];
@@ -665,12 +667,18 @@ export function build() {
     about:
       "The record behind /forecast-record/: live forecasts, back-tests and other forecasters' own figures, kept apart. Written by scripts/build-model-record.mjs; do not edit by hand.",
     generated_by: "scripts/build-model-record.mjs",
-    figures_as_of: "28 November 2026",
+    figures_as_of: "29 November 2026",
     kinds: {
       live: "Published before the count and scored afterwards.",
       backtest: "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",
       rival: "Another forecaster's figure, as it published it or as a named independent source counted it, on its own wards, councils or seats. Not like for like unless the row is marked comparable.",
     },
+    bases: {
+      own: "own figure: the forecaster's published figure about its own forecast",
+      independent: "independent count: a named third party's published count",
+      competitor_assessment: "assessed by another forecaster: one competitor's published figure about another",
+    },
+    rules: "docs/comparison-publication-rules.md",
     sources: SOURCES,
     tests,
     measures,

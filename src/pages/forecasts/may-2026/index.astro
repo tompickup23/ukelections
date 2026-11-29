@@ -2,9 +2,11 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { loadSummary, partyColour } from "../../../lib/predictions";
 import { loadMayHeadline, countdownToMay, shortPartyLabel } from "../../../lib/siteData";
+import { countWithShare, loadModelRecord } from "../../../lib/forecastRecord";
 
 const summary = loadSummary();
 const headline = loadMayHeadline();
+const wardsLive = loadModelRecord().tests.find((t: any) => t.id === "council-wards").live;
 const cd = countdownToMay();
 
 const localCouncils = summary.councils
@@ -70,9 +72,10 @@ const topParty = headline.seat_tallies[0];
     <p>
       Take that figure for what it is. A replay of a model against an election it was built after is not the
       same test as publishing a forecast in advance and then being graded on it. We did the harder one on
-      7 May 2026, and the model called <strong>49.6%</strong> of wards correctly from the forecast locked
-      eleven days out, with an average share gap of <strong>10.67pp</strong>. That is the number to judge
-      this page by.
+      7 May 2026: the forecast locked eleven days out named the leading party in
+      <strong>{countWithShare(wardsLive.locked.called, wardsLive.locked.of)}</strong> wards, and the version on the site on
+      polling day in <strong>{countWithShare(wardsLive.called, wardsLive.of)}</strong>. Those are the numbers to judge
+      this page by (<a href="/forecast-record/">forecast record</a>).
     </p>
     <p>
       <a href="/data-quality/2024-backtest/">Full accuracy record →</a>
