@@ -101,7 +101,7 @@ describe("ward and region summaries", () => {
       backtest: { predicted_winner: "Labour", actual_winner: "Reform UK", winner_match: false, major_party_mae: 0.0912 },
     }).join(" ");
     expect(text).toBe(
-      "Bank Hall in Burnley elected one councillor on 7 May 2026: Reform UK. Turnout was 28.1%. The winner was decided by 212 votes over Labour. The forecast published before polling day had Labour ahead here, but Reform UK won; its mean error across the major parties was 9.12 points.",
+      "Bank Hall in Burnley elected one councillor on 7 May 2026: Reform UK. Turnout was 28.1%. The winner was decided by 212 votes over Labour. The forecast as it stood on polling day had Labour ahead here, but Reform UK won; its mean error across the major parties was 9.12 points.",
     );
   });
 

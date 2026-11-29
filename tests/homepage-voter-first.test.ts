@@ -1,3 +1,4 @@
+import { homeRecord } from "../src/lib/forecastRecord";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -31,14 +32,15 @@ describe("homepage record section", () => {
 
   // Until Nov 2026 the homepage showed the polling day figure (55.2%) under the
   // words "Our locked, sha256-witnessed forecast". The locked forecast scored 49.6%.
+  // Since 29 Nov 2026 the block reads the forecast record, which names both.
   it("names the locked figure and the polling day figure separately", () => {
     expect(home).not.toMatch(/sha256-witnessed/);
-    const locked = home.indexOf("may7.prereg_winner_accuracy");
-    const live = home.indexOf("may7.live_winner_accuracy");
-    expect(locked).toBeGreaterThan(-1);
-    expect(live).toBeGreaterThan(locked);
-    expect(home.slice(home.lastIndexOf("locked", locked), locked)).toMatch(/locked 11 days before polling/);
-    expect(home.slice(locked, live)).toMatch(/on polling day/);
+    expect(home).toContain("homeRecord(");
+    const wards = homeRecord().find((t) => t.id === "council-wards")!;
+    const live = wards.record[0];
+    expect(live.kind).toBe("live");
+    expect(live.note).toMatch(/^Polling-day forecast, 7 May 2026\. Locked forecast, 26 April 2026: 1,463 of 2,897/);
+    expect(live.display).toBe("1,623 of 2,897 (56.0%)");
   });
 
   it("takes its counts from the scorecard and the results ledger", () => {

@@ -5,6 +5,7 @@ import path from "node:path";
 import PartyBars from "../../components/PartyBars.astro";
 import StatCard from "../../components/StatCard.astro";
 import ForecastRecordStrip from "../../components/ForecastRecordStrip.astro";
+import { countWithShare, loadModelRecord } from "../../lib/forecastRecord";
 import {
   loadMay7Control,
   loadMay7Postaudit,
@@ -18,6 +19,7 @@ import {
 
 const ctl = loadMay7Control();
 const pa = loadMay7Postaudit();
+const wardsLive = loadModelRecord().tests.find((t: any) => t.id === "council-wards").live;
 const head = loadMay7Headline();
 
 const seatsWon = ctl.summary?.aggregate_seats?.won || {};
@@ -90,10 +92,10 @@ const reformMajorities = (ctl.councils as any[])
     <p class="eyebrow">Past results · 7 May 2026</p>
     <h1>Results, and how we did</h1>
     <p class="lede">
-      Our locked pre-election forecast, scored against the actual count.
       Reform UK won {head.reform_majorities} council majorities and {head.reform_seats_won.toLocaleString()} seats.
-      We called the winner correctly in <strong>{(head.live_winner_accuracy * 100).toFixed(1)}%</strong>{" "}
-      of the {pa.live?.summary?.ballots_evaluated?.toLocaleString() || "evaluated"} wards we have results for.
+      The forecast as it stood on polling day named the leading party in <strong>{countWithShare(wardsLive.called, wardsLive.of)}</strong> wards;
+      the version locked eleven days earlier, <strong>{countWithShare(wardsLive.locked.called, wardsLive.locked.of)}</strong>
+      (<a href="/forecast-record/">forecast record</a>, like-for-like scorecard).
     </p>
   </section>
 
@@ -155,6 +157,9 @@ const reformMajorities = (ctl.councils as any[])
       Two forecasts were live for 7 May 2026. The pre-registration (sha256-witnessed 11 days before polling day) and
       the as-served forecast, which added one extra step (a Reform realignment uplift) calibrated on the morning
       of polling day after we spotted a structural undershoot in northern unitaries.
+      The table is the first scoring, of 10 May 2026: {liveSummary.ballots_evaluated?.toLocaleString()} ballots, six of them
+      mayoralties. The figures at the top of this page and on the <a href="/forecast-record/">forecast record</a> come from the
+      later like-for-like scorecard, which scores only council wards and names the leading party by pooled vote share, so they differ slightly.
     </p>
     {preregRef && (
       <p class="caption">

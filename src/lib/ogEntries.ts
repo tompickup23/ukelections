@@ -229,8 +229,11 @@ function buildEntries(): OgEntry[] {
 
   out.push({
     slug: "past-results",
-    eyebrow: "7 May 2026 · accuracy audit",
-    headline: `${(may7.live_winner_accuracy * 100).toFixed(1)}% winners correct`,
+    eyebrow: "7 May 2026 · polling-day forecast scored",
+    headline: (() => {
+      const w = (loadModelRecord().tests || []).find((t: any) => t.id === "council-wards")?.live;
+      return w?.called != null ? `Ward leader named in ${((100 * w.called) / w.of).toFixed(1)}% of wards` : "Results, and how we did";
+    })(),
     shares: councilShares,
     sharesCaption: "Council control after 7 May 2026",
     accentColour: partyColour("Reform UK"),
