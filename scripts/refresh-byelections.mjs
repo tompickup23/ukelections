@@ -35,6 +35,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const p = (rel) => path.join(ROOT, rel);
@@ -62,7 +63,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // version of this script silently turned into "pending" (110 of 117 on the
 // 20 Aug 2026 backfill). Back off and retry instead.
 async function getJson(url, attempt = 0) {
-  const res = await fetch(url, { headers: { "User-Agent": "ukelections.co.uk data refresh (tompickup23)" } });
+  const res = await fetch(url, { headers: { "User-Agent": "ukelections.co.uk data refresh (tompickup23)", ...dcAuthHeaders(url) } });
   if (res.status === 429 || res.status >= 500) {
     if (attempt >= 5) throw new Error(`${res.status} after ${attempt + 1} attempts ${url}`);
     const retryAfter = parseInt(res.headers.get("retry-after") || "", 10);

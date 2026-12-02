@@ -26,6 +26,7 @@ import { spawnSync } from "node:child_process";
 import { inflateRawSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const p = (rel) => path.join(ROOT, rel);
@@ -600,7 +601,7 @@ async function readLive(contest, sources, state) {
   const council = sources.councils?.[contest.contest.council_slug];
   let dc = null;
   try {
-    const res = await fetch(`${DC_BALLOTS}${id}/`, { headers: { "user-agent": USER_AGENT }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    const res = await fetch(`${DC_BALLOTS}${id}/`, { headers: { "user-agent": USER_AGENT, ...dcAuthHeaders(DC_BALLOTS) }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (res.ok) {
       const ballot = await res.json();
       dc = { candidacies: (ballot.candidacies || []).map((c) => ({ name: c.person?.name, num_ballots: c.result?.num_ballots ?? null })) };
