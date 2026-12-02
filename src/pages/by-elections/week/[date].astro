@@ -137,7 +137,8 @@ const statusLine = day.phase === "declared"
                     ? `Winner ${pct1(result.winner_votes / result.total_votes)}. `
                     : ""}
                   {result && result.majority_votes != null ? `Majority ${result.majority_votes.toLocaleString("en-GB")}. ` : ""}
-                  {result ? `${result.total_votes.toLocaleString("en-GB")} valid votes.` : ""}
+                  {result && (result.seats_contested ?? 1) > 1 && result.last_seat_margin_votes != null ? `${result.seats_contested} seats filled; last seat won by ${result.last_seat_margin_votes.toLocaleString("en-GB")}. ` : ""}
+                  {result ? ((result.seats_contested ?? 1) > 1 ? `${result.total_votes.toLocaleString("en-GB")} votes cast, several per voter.` : `${result.total_votes.toLocaleString("en-GB")} valid votes.`) : ""}
                   {dec ? `Declared under STV; first-round counts are not published as shares here.${dec.turnout_pct != null ? ` Turnout ${dec.turnout_pct}%.` : ""}` : ""}
                 </p>
               </div>

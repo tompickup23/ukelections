@@ -163,6 +163,73 @@ export function priorSharesFromCandidates(candidates) {
   return normalise(best);
 }
 
+/**
+ * Party shares for a declared by-election result that filled `seats` seats.
+ *
+ * A one-seat result is scored as sharesFromCandidates. A result that filled
+ * several seats at once is scored as the notional single-seat contest, each
+ * party's best-placed candidate (and each independent label's), exactly as a
+ * multi-member prior is: every voter had several votes, so summing a slate's
+ * candidates counts its voters once per candidate. Castle Bromwich (Solihull,
+ * 26 November 2026) filled three seats with five independents on the ballot;
+ * summed, the independents read 651 votes, though none polled more than 369.
+ */
+export function resultSharesFromCandidates(candidates, seats = 1) {
+  return seats > 1 ? priorSharesFromCandidates(candidates) : sharesFromCandidates(candidates);
+}
+
+/**
+ * Who a declared by-election elected and by how much, for one seat or several.
+ *
+ * For one seat: the top candidate, the runner-up and the majority between them.
+ * For several: every elected candidate, and the margin between the last of
+ * them and the best candidate who was not elected. That margin is not a
+ * majority in the one-seat sense, so `majority_votes` stays null and the
+ * margin is `last_seat_margin_votes`; the many places that print "a majority
+ * of N" then say nothing rather than something untrue. `winner_votes` is null
+ * for the same reason: a winner's votes over all votes cast is not their share
+ * of the vote when every voter had several.
+ *
+ * Throws when the elected flags do not match the seats filled, so a
+ * mis-keyed row cannot be published as a result.
+ */
+export function declaredWinners(candidates, seats = 1) {
+  const ordered = [...candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+  const flagged = ordered.filter((c) => c.elected === true);
+  const total_votes = ordered.reduce((n, c) => n + (c.votes || 0), 0);
+  const shares = resultSharesFromCandidates(candidates, seats);
+  if (seats <= 1) {
+    return {
+      seats_contested: 1,
+      ordered,
+      shares,
+      winners: ordered[0] ? [ordered[0]] : [],
+      winner_candidate: ordered[0]?.name ?? null,
+      winner_votes: ordered[0]?.votes ?? null,
+      runner_up: ordered[1] ?? null,
+      majority_votes: ordered.length > 1 ? (ordered[0].votes || 0) - (ordered[1].votes || 0) : null,
+      last_seat_margin_votes: null,
+      total_votes,
+    };
+  }
+  if (flagged.length !== seats) throw new Error(`${flagged.length} candidates flagged elected for ${seats} seats`);
+  if (ordered.slice(0, seats).some((c) => c.elected !== true)) throw new Error("an elected candidate polled below an unelected one");
+  const runnerUp = ordered[seats] ?? null;
+  const names = flagged.map((c) => c.name);
+  return {
+    seats_contested: seats,
+    ordered,
+    shares,
+    winners: flagged,
+    winner_candidate: `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`,
+    winner_votes: null,
+    runner_up: runnerUp,
+    majority_votes: null,
+    last_seat_margin_votes: runnerUp ? (flagged.at(-1).votes || 0) - (runnerUp.votes || 0) : null,
+    total_votes,
+  };
+}
+
 /** The set of canonical parties on a ballot, whether or not votes are known. */
 export function fieldFromCandidates(candidates) {
   const out = new Set();
@@ -209,7 +276,10 @@ export function buildSwingCorpus(byelections, findPrior) {
     const prior = findPrior(row);
     if (!prior?.candidates?.length) continue;
     const from = priorSharesFromCandidates(prior.candidates);
-    const to = sharesFromCandidates(row.candidates);
+    // A by-election that filled several seats is scored as its notional
+    // single-seat contest, as a multi-member prior is.
+    const elected = row.candidates.filter((c) => c.elected === true).length;
+    const to = resultSharesFromCandidates(row.candidates, elected);
     if (!PARTIES.some((p) => to[p] > 0)) continue;
     corpus.push({
       ballot_paper_id: row.ballot_paper_id,

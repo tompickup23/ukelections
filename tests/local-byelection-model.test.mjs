@@ -471,3 +471,50 @@ describe("prior baseline shares", () => {
     expect(priorSharesFromCandidates(cands)).toEqual(sharesFromCandidates(cands));
   });
 });
+
+describe("multi-seat by-election results (Castle Bromwich, Solihull, 26 November 2026)", async () => {
+  const { declaredWinners, resultSharesFromCandidates } = await import("../scripts/lib/local-byelection-model.mjs");
+  const { readFileSync } = await import("node:fs");
+  const doc = JSON.parse(readFileSync("data/contests/local-byelections/solihull-castle-bromwich-2026-11-26.json", "utf8"));
+  const candidates = doc.field.candidates;
+
+  it("names all three winners and gives the last-seat margin, not a majority", () => {
+    const won = declaredWinners(candidates, 3);
+    expect(won.winners.map((c) => c.name)).toEqual(["Mark Evans", "Jacqueline Sheila Howse", "Garry Taylor"]);
+    expect(won.majority_votes).toBeNull();
+    expect(won.winner_votes).toBeNull();
+    expect(won.last_seat_margin_votes).toBe(1310 - 1166);
+    expect(won.runner_up.name).toBe("Martin McCarthy");
+    expect(won.total_votes).toBe(10036);
+  });
+
+  it("scores the notional single-seat contest, never summing a slate", () => {
+    const shares = resultSharesFromCandidates(candidates, 3);
+    const best = { "Reform UK": 1432, Conservative: 1166, Independent: 369, "Restore Britain": 360, "Green Party": 304, Labour: 242, "Liberal Democrats": 41 };
+    const total = Object.values(best).reduce((a, b) => a + b, 0);
+    for (const [party, votes] of Object.entries(best)) expect(shares[party]).toBeCloseTo(votes / total, 10);
+  });
+
+  it("refuses elected flags that do not match the seats filled", () => {
+    const two = candidates.map((c) => (c.name === "Garry Taylor" ? { ...c, elected: false } : c));
+    expect(() => declaredWinners(two, 3)).toThrow();
+  });
+
+  it("is unchanged for a one-seat contest", () => {
+    const won = declaredWinners(
+      [{ name: "A", party_name: "Reform UK", votes: 326, elected: true }, { name: "B", party_name: "Conservative and Unionist Party", votes: 325, elected: false }],
+      1,
+    );
+    expect(won.majority_votes).toBe(1);
+    expect(won.winner_votes).toBe(326);
+    expect(won.winner_candidate).toBe("A");
+  });
+
+  it("publishes the result file without a hold, gain or majority", () => {
+    expect(doc.status).toBe("concluded");
+    expect(doc.result.seats_contested).toBe(3);
+    expect(doc.result.majority_votes).toBeNull();
+    expect(doc.result.outcome).toBeNull();
+    expect(doc.result.winners).toHaveLength(3);
+  });
+});

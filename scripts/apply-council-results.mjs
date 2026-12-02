@@ -53,7 +53,7 @@ export function applyCouncilResults(day, { directory = "data/contests/local-byel
       if (!candidates) throw new Error(`Incomplete council counts for ${id}`);
       const field = fieldFromCandidates(candidates);
       const assembled = assemble({
-        ballot: { election_id: id, organisation: { common_name: doc.contest.council_name } },
+        ballot: { election_id: id, seats_contested: doc.contest.seats_contested ?? 1, organisation: { common_name: doc.contest.council_name } },
         ids: { date: day, slug: doc.slug, council_slug: doc.contest.council_slug, ward_slug: doc.contest.ward_slug },
         division: { name: doc.contest.ward_name }, gss: doc.contest.ward_gss,
         setStart: doc.contest.boundary_set_start, votingSystem: doc.contest.voting_system,

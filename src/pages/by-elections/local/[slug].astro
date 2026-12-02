@@ -123,6 +123,27 @@ const prettyDate = (iso: string) =>
 const area = councilAreaNoun(c.council_name);
 const { title, description, status: statusLabel } = localMetadata(d);
 const declared = isDeclared(d);
+// A by-election can fill several seats at once (Castle Bromwich, Solihull, three
+// on 26 November 2026). Each voter then had several votes, so the result names
+// every winner, gives the margin for the last seat rather than a "majority",
+// and puts each candidate's votes over ballot papers, not over all votes cast.
+const seatsFilled = d.result?.seats_contested ?? c.seats_contested ?? 1;
+const multiSeat = Boolean(d.result?.declared) && seatsFilled > 1 && Array.isArray(d.result?.winners);
+const seatWords = ["", "one", "two", "three", "four", "five"];
+const seatCount = (n: number) => seatWords[n] ?? String(n);
+const ordinalWords = ["", "first", "second", "third", "fourth", "fifth"];
+const multiSeatHeadline = multiSeat
+  ? (() => {
+      const r = d.result;
+      const parties = [...new Set(r.winners.map((w: any) => w.party_name))];
+      const names = r.winners.map((w: any) => (parties.length > 1 ? `${w.name} (${shortPartyLabel(w.party)})` : w.name));
+      const list = `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+      const margin = r.last_seat_margin_votes != null && r.runner_up_party
+        ? ` The ${ordinalWords[seatsFilled] ?? "last"} seat was won by ${r.last_seat_margin_votes.toLocaleString("en-GB")} ${r.last_seat_margin_votes === 1 ? "vote" : "votes"} over the best-placed candidate not elected (${shortPartyLabel(r.runner_up_party)}).`
+        : "";
+      return `${list} elected${parties.length > 1 ? "" : ` for ${resultWinnerLabel(r)}`}.${margin}`;
+    })()
+  : null;
 
 const rows = (shares: Record<string, number>) =>
   Object.entries(shares || {})
@@ -261,7 +282,7 @@ const breadcrumbs: Crumb[] = [
     <p class="lede">
       Polling day {prettyDate(c.polling_day)}.
       {!declared && (c.vacancy_reason ? ` The seat is vacant because ${c.vacancy_reason}.` : " The vacancy reason was not published.")}
-      {!declared && c.seats_total && c.seats_total > 1 ? ` ${c.ward_name} elects ${c.seats_total} councillors; one seat is being filled.` : ""}
+      {!declared && c.seats_total && c.seats_total > 1 ? ` ${c.ward_name} elects ${c.seats_total} councillors; ${(c.seats_contested ?? 1) > 1 ? `${seatCount(c.seats_contested)} seats are` : "one seat is"} being filled.` : ""}
     </p>
     <p class="status-pill">{statusLabel}</p>
     {resultSummary.length > 0 && <p class="result-summary">{resultSummary[0]}</p>}
@@ -301,10 +322,14 @@ const breadcrumbs: Crumb[] = [
       <h2>The result</h2>
       {result.outcome && <p class="outcome-line">{result.outcome}</p>}
       <p class="result-headline">
-        <strong>{result.winner_candidate || resultWinnerLabel(result)}</strong>{` elected for ${resultWinnerLabel(result)}${result.majority_votes != null ? `, a majority of ${result.majority_votes.toLocaleString("en-GB")} over ${shortPartyLabel(result.runner_up_party)}` : ""}.`}
+        {multiSeat
+          ? multiSeatHeadline
+          : <><strong>{result.winner_candidate || resultWinnerLabel(result)}</strong>{` elected for ${resultWinnerLabel(result)}${result.majority_votes != null ? `, a majority of ${result.majority_votes.toLocaleString("en-GB")} over ${shortPartyLabel(result.runner_up_party)}` : ""}.`}</>}
       </p>
       <PartyBars rows={rows(result.shares)} large={true} />
-      <p class="note">{result.total_votes.toLocaleString("en-GB")} valid votes across {f.candidate_count} candidates.</p>
+      {multiSeat
+        ? <p class="note">{seatCount(seatsFilled).replace(/^./, (m) => m.toUpperCase())} seats were filled, so each voter could vote for up to {seatCount(seatsFilled)} candidates. The bars show the notional single-seat contest: each party's best-placed candidate, normalised.</p>
+        : <p class="note">{result.total_votes.toLocaleString("en-GB")} valid votes across {f.candidate_count} candidates.</p>}
       {resultSummary.length > 1 && <p class="note">{resultSummary.slice(1).join(" ")}</p>}
       {result.grading && (
         <p class="grading">
@@ -364,7 +389,7 @@ const breadcrumbs: Crumb[] = [
     {f.candidate_count > 0 && (
     <div class="by-election-scroll" role="region" aria-label="Candidate votes and parties" tabindex="0"><table>
       <caption>{declared ? "Declared candidate results" : "Candidates on the ballot"}</caption>
-      <thead><tr><th scope="col">Candidate</th><th scope="col">Party</th>{result?.declared && <><th scope="col">Votes</th><th scope="col">Share of valid votes</th></>}</tr></thead>
+      <thead><tr><th scope="col">Candidate</th><th scope="col">Party</th>{result?.declared && <><th scope="col">Votes</th><th scope="col">{multiSeat ? "Share of all votes cast" : "Share of valid votes"}</th></>}</tr></thead>
       <tbody>
         {f.candidates
           .slice()
@@ -386,7 +411,7 @@ const breadcrumbs: Crumb[] = [
 
   <section class="card holder">
     <h2>{declared ? "Who held the seat before the by-election" : "Who is defending it"}</h2>
-    {declared && <p>{c.vacancy_reason ? `The vacancy arose because ${c.vacancy_reason}.` : "The vacancy reason was not published."}{c.seats_total > 1 ? ` ${c.ward_name} elects ${c.seats_total} councillors; one seat was filled.` : ""}</p>}
+    {declared && <p>{c.vacancy_reason ? `The vacancy arose because ${c.vacancy_reason}.` : "The vacancy reason was not published."}{c.seats_total > 1 ? ` ${c.ward_name} elects ${c.seats_total} councillors; ${seatsFilled > 1 ? `${seatCount(seatsFilled)} seats were` : "one seat was"} filled.` : ""}</p>}
     {holder?.established ? (
       <>
         <p set:html={holderSentence} />
