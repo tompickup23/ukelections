@@ -111,3 +111,13 @@ describe("ward and region summaries", () => {
     expect(text).toContain("At the 2024 general election the seats went Labour 26 and the Conservatives 1.");
   });
 });
+
+describe("multi-seat by-election summary", () => {
+  it("says how many seats each party won and prints no share or majority", () => {
+    const d = JSON.parse(readFileSync("data/contests/local-byelections/solihull-castle-bromwich-2026-11-26.json", "utf8"));
+    const text = byElectionResultSummary(d).join(" ");
+    expect(text).toContain("Reform UK won all three seats in the Castle Bromwich by-election in Solihull");
+    expect(text).not.toMatch(/% of the vote|majority|ahead of/);
+    expect(text).toContain("10,036 votes were cast");
+  });
+});

@@ -61,6 +61,8 @@ export function candidatesFromHistoryResult(row) {
     party_name: candidate.party_name,
     votes: Number(candidate.votes),
     elected: Boolean(candidate.elected),
+    // The feed's spelling, kept only for matching (build-local-byelections).
+    ...(candidate.ballot_name ? { ballot_name: candidate.ballot_name } : {}),
   }));
 }
 

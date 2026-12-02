@@ -242,6 +242,27 @@ export function byElectionResultSummary(d: any, areaNoun: string = "ward"): stri
   const where = `the ${c.ward_name} by-election in ${c.council_name} on ${prettyDate(c.polling_day)}`;
   if (result?.declared && result.winner_party) {
     const s: string[] = [];
+    // A by-election that filled several seats: say how many each party took,
+    // and no share or majority, which mean something else when every voter
+    // had several votes (Castle Bromwich, Solihull, 26 November 2026).
+    const seats = Number(result.seats_contested) || 1;
+    if (seats > 1 && Array.isArray(result.winners)) {
+      const byParty = new Map<string, number>();
+      for (const w of result.winners) byParty.set(w.party, (byParty.get(w.party) || 0) + 1);
+      const words = ["", "one", "two", "three", "four", "five"];
+      const n = (k: number) => words[k] ?? String(k);
+      // "Reform UK won all three seats", or "Reform UK won two of the three
+      // seats and Labour one".
+      const [lead, ...rest] = [...byParty.entries()].sort((a, b) => b[1] - a[1]);
+      const leadText = `${cap(partyProse(lead[0], true))} won ${lead[1] === seats ? `all ${n(seats)} seats` : `${n(lead[1])} of the ${n(seats)} seats`}`;
+      const restText = rest.map(([party, k]) => `${partyProse(party, true)} ${n(k)}`);
+      const joined = restText.length ? `${leadText}${restText.length > 1 ? `, ${restText.slice(0, -1).join(", ")}` : ""} and ${restText.at(-1)}` : leadText;
+      s.push(`${joined} in ${where}.`);
+      s.push(
+        `Each voter could vote for up to ${n(seats)} candidates, and ${result.total_votes.toLocaleString("en-GB")} votes were cast in all. The result is taken from ${sourceLabel(result)}${result.checked_at ? `, checked on ${prettyDate(result.checked_at)}` : ""}.`,
+      );
+      return s;
+    }
     // A winner pooled under "Other" is named by its own label, on its own votes.
     const named = result.winner_party === "Other" && result.winner_party_name;
     // The winner's own votes, not the party total: two independents pool under

@@ -46,6 +46,7 @@ import {
   assessBaseline,
   SIGMA_INFLATION,
   gradeAgainst,
+  declaredWinners,
 } from "./lib/local-byelection-model.mjs";
 import {
   assertFractionalTurnout,
@@ -525,7 +526,7 @@ async function gather(ballot, priors, resultRows) {
     candidates.splice(
       0,
       candidates.length,
-      ...historicalCandidates.map((candidate) => ({
+      ...historicalCandidates.map(({ ballot_name, ...candidate }) => ({
         ...candidate,
         party: canonParty(candidate.party_name),
       })),
@@ -583,7 +584,16 @@ async function gather(ballot, priors, resultRows) {
 export function restoreHistoryCandidates(candidates, row) {
   const rowCandidates = candidatesFromHistoryResult(row);
   if (!rowCandidates.length) return null;
-  const byName = new Map(rowCandidates.map((candidate) => [normaliseName(candidate.name), candidate]));
+  // `ballot_name` is the feed's spelling where it differs from the declaration
+  // the row was checked against, so a feed typo neither blocks the match nor
+  // reaches the page. Party alone cannot pair them in a multi-seat contest,
+  // where a party runs several candidates: Castle Bromwich's Jacqueline Sheila
+  // Howse is "Shiela" in the feed and one of three Reform UK candidates.
+  const byName = new Map(
+    rowCandidates.flatMap((candidate) =>
+      [candidate.name, candidate.ballot_name].filter(Boolean).map((name) => [normaliseName(name), candidate]),
+    ),
+  );
   const filled = candidates.map((candidate) => {
     const named = byName.get(normaliseName(candidate.name));
     if (named) return named;
@@ -608,7 +618,7 @@ export function restoreHistoryCandidates(candidates, row) {
       .map((entry) => `${entry.name} ${entry.ours} (feed ${entry.feed})`);
     console.warn(`  ! ${row.ballot_paper_id} (kept ${row.review_status}; feed disagrees on ${diffs.join(", ")})`);
   }
-  return filled.map((candidate) => ({
+  return filled.map(({ ballot_name, ...candidate }) => ({
     ...candidate,
     party: canonParty(candidate.party_name),
     source: row.source,
@@ -699,29 +709,50 @@ export function assemble(ctx, corpus, demo, holders, published = {}, turnoutFact
   }
 
   let result = null;
+  // A contest filling several seats has a winner per seat. Until 2 December
+  // 2026 this block assumed one, so Castle Bromwich (Solihull, three seats,
+  // 26 November) would have printed a "majority" between two Reform UK
+  // winners. declaredWinners refuses elected flags that do not match the seats
+  // filled; such a contest stays unconcluded rather than publish a guess.
+  let won = null;
   if (haveResult) {
-    const shares = sharesFromCandidates(candidates);
-    const ordered = [...candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
-    const totalVotes = candidates.reduce((a, c) => a + (c.votes || 0), 0);
+    try {
+      won = declaredWinners(candidates, ballot.seats_contested ?? 1);
+    } catch (error) {
+      console.warn(`  ! ${ballot.election_id}: counts present but not published as a result (${error.message})`);
+    }
+  }
+  if (won) {
+    const { ordered, shares } = won;
+    const multi = won.seats_contested > 1;
     const winnerParty = ordered[0] ? canonParty(ordered[0].party_name) : null;
+    const holder = holders[ballot.election_id];
     result = {
       declared: true,
+      seats_contested: won.seats_contested,
       shares,
       winner_party: winnerParty,
-      winner_candidate: ordered[0]?.name ?? null,
+      winner_candidate: won.winner_candidate,
       // "Other" pools every minor label, so Flintshire People's Voice's 566
       // votes at Higher Kinnerton read as an "Other" win on 92.9%, which was
       // the Heritage Party's 10 added in. Keep the winner's own label and votes.
       winner_party_name: ordered[0]?.party_name ?? null,
-      winner_votes: ordered[0]?.votes ?? null,
-      runner_up_party: ordered[1] ? canonParty(ordered[1].party_name) : null,
-      majority_votes: ordered.length > 1 ? (ordered[0].votes || 0) - (ordered[1].votes || 0) : null,
-      total_votes: totalVotes,
+      winner_votes: won.winner_votes,
+      ...(multi
+        ? {
+            winners: won.winners.map((c) => ({ name: c.name, party: canonParty(c.party_name), party_name: c.party_name, votes: c.votes })),
+            last_seat_margin_votes: won.last_seat_margin_votes,
+          }
+        : {}),
+      runner_up_party: won.runner_up ? canonParty(won.runner_up.party_name) : null,
+      majority_votes: won.majority_votes,
+      total_votes: won.total_votes,
       source: resultSource || `https://candidates.democracyclub.org.uk/elections/${ballot.election_id}/`,
-      outcome: holders[ballot.election_id]
-        ? winnerParty === holders[ballot.election_id].party
+      // A hold or gain is a one-seat statement; a holder record covers one seat.
+      outcome: holder && !multi
+        ? winnerParty === holder.party
           ? `${winnerParty} hold`
-          : `${winnerParty === "Other" ? ordered[0].party_name : winnerParty} gain from ${holders[ballot.election_id].party}`
+          : `${winnerParty === "Other" ? ordered[0].party_name : winnerParty} gain from ${holder.party}`
         : null,
       grading: gradeAgainst(published[ids.slug], forecast, shares, field, winnerParty),
       ...(ctx.resultReview || {}),
