@@ -39,7 +39,8 @@ describe("search-demand destinations", () => {
     const seat = page("seats/parliament/[constituency]/index.astro");
     expect(result).toContain("electionresults.wigan.gov.uk/ParliamentaryElections/Home/Index/3");
     expect(result).toContain("Statement-of-persons-nominated-and-notice-of-Poll-Makerfield-2026.pdf");
-    expect(result).toContain("https://ukdemographics.co.uk/constituencies/makerfield/");
+    // The UK Demographics profile now comes from the generated sister-link file.
+    expect(result).toContain('constituencySisterLinks("makerfield", "Makerfield")');
     expect(seat).toContain('href: "/by-elections/makerfield/"');
   });
 });

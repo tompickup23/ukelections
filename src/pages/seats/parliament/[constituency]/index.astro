@@ -4,6 +4,8 @@ import { externalHref, type Crumb } from "../../../../lib/seo";
 import MiniMap from "../../../../components/MiniMap.astro";
 import PartyBars from "../../../../components/PartyBars.astro";
 import ExploreNext from "../../../../components/ExploreNext.astro";
+import SisterSiteLinks from "../../../../components/SisterSiteLinks.astro";
+import { constituencySisterLinks } from "../../../../lib/sisterLinks";
 import { loadGePredictions, loadGeBacktestForSeat, partyColour } from "../../../../lib/predictions";
 import { shortPartyLabel, forecastStamp } from "../../../../lib/siteData";
 import { constituencySummary, seatSwings } from "../../../../lib/pageSummaries";
@@ -118,14 +120,10 @@ if (slug === "makerfield") {
       description: "Read the 18 June 2026 result, historic results and forecast scorecard.",
       trackingId: "makerfield-seat-to-byelection",
     },
-    {
-      href: "https://ukdemographics.co.uk/constituencies/makerfield/",
-      label: "Makerfield population and demographics",
-      description: "See the ONS-sourced population and demographic profile on UK Demographics.",
-      trackingId: "makerfield-seat-to-demographics",
-    },
   );
 }
+// Same seat on the sister sites, from the generated, sitemap-checked file.
+const sisterSiteLinks = constituencySisterLinks(slug, record.name);
 const region = regionForSeat(record);
 const regionSeatCount = region ? seatsByRegion(allSeatRecords).get(region.slug)?.length ?? 0 : 0;
 const summary = constituencySummary(
@@ -226,8 +224,7 @@ const ge2024Majority = record.ge2024?.majority;
     </p>
     {slug === "makerfield" && (
       <p class="meta-row">
-        Related: <a href="/by-elections/makerfield/">18 June 2026 Makerfield by-election result and historic record</a>
-        {" "}· <a href="https://ukdemographics.co.uk/constituencies/makerfield/">ONS-sourced Makerfield population and demographics</a>.
+        Related: <a href="/by-elections/makerfield/">18 June 2026 Makerfield by-election result and historic record</a>.
       </p>
     )}
   </section>
@@ -339,6 +336,8 @@ const ge2024Majority = record.ge2024?.majority;
       </p>
     </section>
   )}
+
+  <SisterSiteLinks links={sisterSiteLinks} placeName={record.name} />
 
   <ExploreNext links={exploreLinks} title={`Explore beyond ${record.name}`} />
 

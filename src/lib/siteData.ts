@@ -602,39 +602,6 @@ export interface AidogeLink {
   hasSpendingData: boolean;
 }
 
-type UkPlacesRegistryRecord = { slug: string; name: string };
-let _ukPlacesByCode: Record<string, UkPlacesRegistryRecord> | null = null;
-
-function loadUkPlacesRegistry() {
-  if (!_ukPlacesByCode) {
-    _ukPlacesByCode = JSON.parse(
-      readFileSync(resolve(process.cwd(), "data/identity/ukplaces-places.json"), "utf8")
-    );
-  }
-  return _ukPlacesByCode!;
-}
-
-export interface UkPlacesLink {
-  url: string;
-  name: string;
-}
-
-/**
- * Resolves a council page to the UK Places record through its confirmed GSS
- * code. The public path comes from the registry, never from a name-derived
- * slug, so unusual authority names retain their verified destination.
- */
-export function getUkPlacesLink(councilSlug: string): UkPlacesLink | null {
-  const { slugToLad } = loadAidogeJoinTables();
-  const lad24cd = slugToLad[councilSlug]?.lad24cd;
-  const place = lad24cd ? loadUkPlacesRegistry()[lad24cd] : null;
-  if (!place) return null;
-  return {
-    name: place.name,
-    url: `https://ukplaces.co.uk/places/${place.slug}/`,
-  };
-}
-
 /**
  * Resolves a UKE council_slug to its AI DOGE council-spending page, if the
  * two registries agree on an ONS code. Returns null rather than guessing:
