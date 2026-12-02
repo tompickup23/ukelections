@@ -328,7 +328,7 @@ const breadcrumbs: Crumb[] = [
       </p>
       <PartyBars rows={rows(result.shares)} large={true} />
       {multiSeat
-        ? <p class="note">{seatCount(seatsFilled).replace(/^./, (m) => m.toUpperCase())} seats were filled, so each voter could vote for up to {seatCount(seatsFilled)} candidates. The bars show the notional single-seat contest: each party's best-placed candidate, normalised. In all, {result.total_votes.toLocaleString("en-GB")} votes were cast for {f.candidate_count} candidates.</p>
+        ? <p class="note">{seatCount(seatsFilled).replace(/^./, (m) => m.toUpperCase())} seats were filled, so each voter could vote for up to {seatCount(seatsFilled)} candidates. The bars show the notional single-seat contest: each party's best-placed candidate, normalised.</p>
         : <p class="note">{result.total_votes.toLocaleString("en-GB")} valid votes across {f.candidate_count} candidates.</p>}
       {resultSummary.length > 1 && <p class="note">{resultSummary.slice(1).join(" ")}</p>}
       {result.grading && (
