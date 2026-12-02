@@ -53,6 +53,7 @@ import {
   candidatesFromHistoryResult,
   mergeHistoryRows,
 } from "./lib/election-history.mjs";
+import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const p = (rel) => path.join(ROOT, rel);
@@ -127,7 +128,7 @@ async function getJson(url, cacheKey, { permanent = false, cacheMisses = false }
   if (OFFLINE) throw new Error(`offline and not cached: ${url}`);
   for (let attempt = 0; attempt < 5; attempt++) {
     await throttle();
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
+    const res = await fetch(url, { headers: { "User-Agent": UA, ...dcAuthHeaders(url) } });
     if (res.ok) {
       const json = await res.json();
       if (cacheFile) {

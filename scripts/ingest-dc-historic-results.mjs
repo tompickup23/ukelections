@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const API = "https://candidates.democracyclub.org.uk/api/next/results/";
 const PAGE_SIZE = 200;
@@ -65,7 +66,7 @@ function classifyBallotId(ballotId) {
 }
 
 async function fetchPage(url, attempt = 1) {
-  const res = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "application/json" } });
+  const res = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "application/json", ...dcAuthHeaders(url) } });
   if (res.status === 429 || res.status >= 500) {
     if (attempt > MAX_RETRIES) throw new Error(`DC results API ${res.status} after ${attempt} attempts on ${url}`);
     const wait = Math.min(60000, 5000 * 2 ** (attempt - 1));

@@ -334,6 +334,8 @@ function sandboxRun(run) {
   try {
     for (const child of ["scripts", "data/contests/local-byelections", "data/results", "data/history"]) mkdirSync(path.join(dir, child), { recursive: true });
     writeFileSync(path.join(dir, "scripts/results-morning.mjs"), readFileSync("scripts/results-morning.mjs"));
+    mkdirSync(path.join(dir, "scripts/lib"), { recursive: true });
+    writeFileSync(path.join(dir, "scripts/lib/dc-auth.mjs"), readFileSync("scripts/lib/dc-auth.mjs"));
     const c = contest("wychavon-hartlebury-2026-10-22");
     writeFileSync(path.join(dir, `data/contests/local-byelections/${c.slug}.json`), JSON.stringify(c));
     writeFileSync(path.join(dir, "data/results/declaration-sources.json"), JSON.stringify({ contests: { [c.contest.ballot_paper_id]: { url: "https://example.gov.uk/result" } } }));

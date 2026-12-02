@@ -319,6 +319,15 @@ tiers now win, and the conflict is printed as `! <ballot> (kept ...; feed
 disagrees on ...)`. A fix committed to a contest file alone does not survive
 the nightly; it has to be in `byelection-appends.json` with a hand-verified tier.
 
+**Democracy Club's candidates API needs a token (Dec 2026).** It has answered
+401 to unauthenticated requests since about 28 November 2026, so the nightly
+kept the last good contest files and no results arrived on their own. Every
+script that calls `candidates.democracyclub.org.uk` now sends the token through
+`scripts/lib/dc-auth.mjs`, which reads `DC_API_TOKEN` or, failing that, the
+first line of `~/.config/ukelections/dc-api-token`. The file is there so the
+vps-main cron needs no edit. The token is only ever sent to that one host. With
+no token configured the scripts behave exactly as before and get the 401.
+
 **The local-contest ingest's live cache is keyed by day.** It previously had no
 expiry at all, replayed a 26 April snapshot nightly for four months, and froze
 the models' history at 23 April 2026 while looking perfectly healthy. Fully

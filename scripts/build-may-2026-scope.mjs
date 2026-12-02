@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const ELECTION_DATE = "2026-05-07";
 const API = "https://candidates.democracyclub.org.uk/api/next/ballots/";
@@ -21,7 +22,7 @@ const MAX_RETRIES = 6;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchPage(url, attempt = 1) {
-  const res = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "application/json" } });
+  const res = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "application/json", ...dcAuthHeaders(url) } });
   if (res.status === 429 || res.status >= 500) {
     if (attempt > MAX_RETRIES) throw new Error(`DC API ${res.status} after ${attempt} attempts on ${url}`);
     const wait = Math.min(60000, 5000 * 2 ** (attempt - 1));
