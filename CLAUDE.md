@@ -228,6 +228,26 @@ Every detail page renders data as visual, not text. `/polling/` has a trend char
 - **lastmod and RSS pubDate come from the discovery ledger**, stamped by the publisher before deploy. See `docs/discovery-release.md`. Never date a route by the build clock.
 - **Search Console baseline and re-measure date:** `docs/seo/README.md`.
 
+## Sister-site links (Dec 2026)
+
+Constituency and council pages link the same place on UK Demographics, UK
+Places, UK Councils and UK Council Tax. **Every address is generated, never
+typed.** `npm run sister:refresh` takes one GET of each sister sitemap and
+index file into `data/sister-sites/snapshot.json` (URL, access time, sha256),
+then `scripts/build-sister-links.mjs` joins by PCON24 or GSS code and writes
+`data/sister-sites/links.json`, keeping a link only if it is in the snapshot
+sitemap. `src/lib/sisterLinks.ts` reads that file; `SisterSiteLinks.astro`
+renders it.
+
+- The snapshot ages out at 60 days: `npm test` fails, and the build renders no
+  sister links rather than unchecked ones. It does not stop the nightly.
+- `npm run check:sister-links` after a build checks every rendered sister link
+  against the snapshot and fails on any Asylum Stats, UK Public Contracts or
+  unreviewed AI DOGE link.
+- Asylum Stats and AI DOGE are standalone tier and UK Public Contracts is
+  anonymous: none is ever a target. `data/identity/contextual-link-reviews.json`
+  is now only for hand exceptions (today, the Burnley AI DOGE link).
+
 ## Model calibration (21 Aug 2026)
 
 Three fitted corrections sit between the raw model and the published forecast. Each lives in `data/calibration/`, each carries its own hold-out validation, and each is fitted by a script you re-run after every real election.

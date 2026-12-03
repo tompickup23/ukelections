@@ -27,8 +27,9 @@ import {
   partySlugToName,
   councilTypeLabel,
   getAidogeLink,
-  getUkPlacesLink,
 } from "../lib/siteData";
+import SisterSiteLinks from "./SisterSiteLinks.astro";
+import { councilSisterLinks } from "../lib/sisterLinks";
 
 interface Props { council: string }
 const { council } = Astro.props;
@@ -46,11 +47,12 @@ const councilName = wards[0]?.council_name || council;
 // County councils elect by division; the map uses the same rule for its label.
 const area = councilAreaNoun(councilName);
 const route = `/seats/${council}/`;
+// Hand-reviewed exceptions only (today one AI DOGE link). The sister data
+// sites come from the generated, sitemap-checked file instead.
 const approvedUrls = new Set((reviewedLinks[route as keyof typeof reviewedLinks] || []).map(link => link.url));
 const spendingCandidate = getAidogeLink(council!);
-const placeCandidate = getUkPlacesLink(council!);
 const aidogeLink = spendingCandidate?.hasSpendingData && approvedUrls.has(spendingCandidate.url) ? spendingCandidate : null;
-const ukPlacesLink = placeCandidate && approvedUrls.has(placeCandidate.url) ? placeCandidate : null;
+const sisterSiteLinks = councilSisterLinks(council!, councilName);
 const relatedConstituency = (loadGePredictions().predictions || {})[council!] || null;
 
 const summaryEntry = summary.councils.find((c: any) => c.council_slug === council);
@@ -404,15 +406,7 @@ const breadcrumbs: Crumb[] = [
     </div>
   )}
 
-  {ukPlacesLink && (
-    <div class="dg-cross-link">
-      <div class="dg-cross-inner">
-        <span class="dg-cross-label">Council geography</span>
-        <span class="dg-cross-desc">The shared local-authority geography record and its source coverage.</span>
-        <a href={ukPlacesLink.url} class="dg-cross-btn" rel="noopener">Place record on UK Places</a>
-      </div>
-    </div>
-  )}
+  <SisterSiteLinks links={sisterSiteLinks} placeName={councilName} />
 
   <section class="section">
     <p><a href="/councils/">← All councils</a></p>

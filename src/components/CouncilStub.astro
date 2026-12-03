@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MiniMap from "./MiniMap.astro";
+import SisterSiteLinks from "./SisterSiteLinks.astro";
+import { councilSisterLinks } from "../lib/sisterLinks";
 import { councilNextElection, councilNextRecord } from "../lib/nextElections";
 
 /**
@@ -14,6 +16,7 @@ const record = councilNextRecord(council)!;
 const next = councilNextElection(council);
 const nationLabel = { E: "England", W: "Wales", S: "Scotland" }[record.nation];
 const route = `/seats/${council}/`;
+const sisterSiteLinks = councilSisterLinks(council, record.name);
 const isAbolished = next.status === "abolished";
 const description = isAbolished
   ? `${record.name}: no further elections, the council is being abolished. No forecast published.`
@@ -70,6 +73,10 @@ const description = isAbolished
       <li><a href="/your-area/">Look up your postcode</a> for your Westminster constituency and its projection.</li>
       <li><a href="https://www.gov.uk/find-local-council">Find {record.name}'s website on GOV.UK</a> for its notice of election, candidates and polling stations.</li>
     </ul>
+  </section>
+
+  <section class="section">
+    <SisterSiteLinks links={sisterSiteLinks} placeName={record.name} />
   </section>
 </BaseLayout>
 

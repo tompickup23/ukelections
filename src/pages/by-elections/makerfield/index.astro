@@ -6,6 +6,7 @@ import PartyBars from "../../../components/PartyBars.astro";
 import RaceBar from "../../../components/RaceBar.astro";
 import { partyColour } from "../../../lib/predictions";
 import { shortPartyLabel } from "../../../lib/siteData";
+import { constituencySisterLinks } from "../../../lib/sisterLinks";
 import type { Crumb } from "../../../lib/seo";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -173,6 +174,9 @@ function classificationLabel(c: string): string {
       return c;
   }
 }
+// The UK Demographics profile, only while the generated, sitemap-checked
+// sister-link file holds it (data/sister-sites/links.json).
+const demographicsLink = constituencySisterLinks("makerfield", "Makerfield").find((l) => l.site === "ukdemographics") ?? null;
 ---
 
 <BaseLayout
@@ -257,12 +261,14 @@ function classificationLabel(c: string): string {
     <p class="action-row">
       <a class="button primary" href="/seats/parliament/makerfield/">Makerfield constituency map and current projection</a>
       <a class="button" href="#historic-record">Historic election results</a>
-      <a class="button" href="https://ukdemographics.co.uk/constituencies/makerfield/">Population and demographics</a>
+      {demographicsLink && <a class="button" href={demographicsLink.url}>Population and demographics</a>}
     </p>
-    <p class="caption">
-      Population and demographic figures are kept on the related UK Demographics profile, where their ONS sources
-      and methodology are documented; this page does not duplicate them.
-    </p>
+    {demographicsLink && (
+      <p class="caption">
+        Population and demographic figures are kept on the related UK Demographics profile, where their ONS sources
+        and methodology are documented; this page does not duplicate them.
+      </p>
+    )}
   </nav>
 
   {isConcluded && resultRanked.length > 0 && (
