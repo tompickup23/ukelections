@@ -1,15 +1,18 @@
 import calendarData from "../../data/identity/next-elections.json";
 import councilData from "../../data/identity/council-next-elections.json";
+import councilProvenance from "../../data/identity/council-next-elections-provenance.json";
 
 /**
  * Next-election dates, each tied to the primary source it was read from.
  *
- * Two files feed this module:
+ * Three files feed this module:
  * - next-elections.json: one row per body (general election, mayors,
  *   devolved parliaments, councils as a group), for the calendar page.
  * - council-next-elections.json: one record per principal council in Great
  *   Britain, covered or not, with the year of its next ordinary election and
  *   the electoral change order or council page that establishes it.
+ * - council-next-elections-provenance.json: recorded source read dates,
+ *   preserving the earlier dates for evidence not re-read in a later review.
  *
  * A council record only yields a date when its status is "verified". The
  * stored cycle arithmetic in council-cycles.json is never used for a date:
@@ -67,7 +70,15 @@ export const NOT_COVERED: Array<{ body: string; note: string }> = calendarData.n
 
 const COUNCILS = councilData.councils as Record<string, CouncilNextRecord>;
 const COUNCILS_CHECKED_AT: string = councilData.checked_at;
-const checkedLabel = (): string => longDate(COUNCILS_CHECKED_AT);
+const COUNCIL_READ_DATES = councilProvenance.records as Record<string, {
+  source_read_at: string | null;
+  reviewed_at: string;
+}>;
+// A calendar review must not make unchanged evidence look freshly read.
+const checkedLabel = (slug: string | null | undefined): string => {
+  const provenance = slug ? COUNCIL_READ_DATES[slug] : undefined;
+  return longDate(provenance?.source_read_at ?? provenance?.reviewed_at ?? COUNCILS_CHECKED_AT);
+};
 
 /** Ordinary local elections in England, Wales and Scotland fall on the first Thursday in May. */
 export function firstThursdayInMay(year: number): string {
@@ -111,7 +122,7 @@ export function councilNextElection(slug: string | null | undefined): NextElecti
       date_iso: null,
       is_tbc: true,
       status: "abolished",
-      checked_at: checkedLabel(),
+      checked_at: checkedLabel(slug),
       sources: source,
       reason: record.notes || "This council is being abolished under a structural changes order.",
     };
@@ -123,7 +134,7 @@ export function councilNextElection(slug: string | null | undefined): NextElecti
       date_iso: null,
       is_tbc: false,
       status: "scheduled",
-      checked_at: checkedLabel(),
+      checked_at: checkedLabel(slug),
       sources: source,
       reason: [record.notes, `Source: ${record.source_label}.`].filter(Boolean).join(" "),
     };
@@ -136,7 +147,7 @@ export function councilNextElection(slug: string | null | undefined): NextElecti
       date_iso: iso,
       is_tbc: false,
       status: "scheduled",
-      checked_at: checkedLabel(),
+      checked_at: checkedLabel(slug),
       sources: [...source, ORDINARY_DAY_SOURCE[record.nation]],
       reason: [
         PATTERN_TEXT[record.pattern],
@@ -151,7 +162,7 @@ export function councilNextElection(slug: string | null | undefined): NextElecti
     date_iso: null,
     is_tbc: true,
     status: "unknown",
-    checked_at: record ? checkedLabel() : null,
+    checked_at: record ? checkedLabel(slug) : null,
     sources: [],
     reason: "We have not confirmed this council's next election from an electoral change order or the council's own notices, so we give no date. Check the council's election pages.",
   };
