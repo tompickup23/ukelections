@@ -1,6 +1,6 @@
 {
-  "note": "Where scripts/results-morning.mjs looks for each council's own declaration of result. `contests` pins a known declaration URL for one ballot; `councils` gives the page the declaration is expected to join, scanned for a link naming the ward with 'declaration' or 'result'. `exclude` drops a link that matches (an older declaration for the same ward). Locations for the 12 November 2026 contests were read on 3 November 2026 with an honest user agent; none of these pages is disallowed by robots.txt and none showed a bot check. They are where each council posted its previous by-election notices or results, not a promise that the declaration will appear there. `hand_read_only` gives the reason a council is never fetched by the script (robots.txt unreadable or disallowing the page, a bot check, or pages the script cannot read); `hand_url` is where a person should look instead. `known_gap` is printed beside a pending line to say what a council's declarations are known to lack. tests/declaration-sources.test.mjs fails when a contest polls within seven days and its council has none of a source, a pinned URL or a hand-read-only reason. Locations for the 26 November and 3 December 2026 contests were checked on 20 November 2026 in the same way, robots.txt first.",
-  "checked_at": "2026-11-20",
+  "note": "Where scripts/results-morning.mjs looks for each council's own declaration of result. `contests` pins a known declaration URL for one ballot; `councils` gives the page the declaration is expected to join, scanned for a link naming the ward with 'declaration' or 'result'. `exclude` drops a link that matches (an older declaration for the same ward). Locations for the 12 November 2026 contests were read on 3 November 2026 with an honest user agent; none of these pages is disallowed by robots.txt and none showed a bot check. They are where each council posted its previous by-election notices or results, not a promise that the declaration will appear there. `hand_read_only` gives the reason a council is never fetched by the script (robots.txt unreadable or disallowing the page, a bot check, or pages the script cannot read); `hand_url` is where a person should look instead. `known_gap` is printed beside a pending line to say what a council's declarations are known to lack. tests/declaration-sources.test.mjs fails when a contest polls within seven days and its council has none of a source, a pinned URL or a hand-read-only reason. Locations for the 26 November and 3 December 2026 contests were checked on 20 November 2026 in the same way, robots.txt first. Locations for the 10 December 2026 contests were checked on 4 December 2026 in the same way, robots.txt first.",
+  "checked_at": "2026-12-04",
   "councils": {
     "hyndburn": {
       "index_url": "https://www.hyndburnbc.gov.uk/download/election-results/",
@@ -122,6 +122,56 @@
       "index_url": "https://www.pembrokeshire.gov.uk/elections-and-voting",
       "known_gap": "its declarations are linked as \"Declaration of Result of Poll\" under a heading naming the ward, so the link text alone never names it; open the Pembroke Dock: Central section by hand.",
       "notes": "Pembroke Dock: Central, Tuesday 8 December 2026. The elections page carries a section headed with the ward, holding the notice of election, statement of persons nominated, notice of agents and notice of poll. The Milford Haven Town Council Central Ward poll of 26 November sits below it and its declaration is linked there with the bare text \"Declaration of Result of Poll\" (objview.asp?object_id=12517), which is how the county declaration is expected to appear. robots.txt allows the page (it disallows /moderngov/, /fmn/, /preview/ and /content.asp only). Read on 2 December 2026 with an honest user agent; no bot check."
+    },
+    "bolton": {
+      "index_url": "https://www.bolton.gov.uk/voting/notices-results-1",
+      "notes": "Westhoughton South, 10 December 2026. The notices and results page carried the notice of election for this by-election on 4 December 2026. robots.txt allows /voting/."
+    },
+    "dacorum": {
+      "index_url": "https://www.dacorum.gov.uk/home/council-democracy/elections-and-voting",
+      "notes": "Tring Central, 10 December 2026. The council elections and voting page; no by-election notice was seen on it on 4 December 2026, so the declaration may land on a child page. robots.txt disallows nothing."
+    },
+    "dumfries-and-galloway": {
+      "index_url": "https://www.dumfriesandgalloway.gov.uk/council-elections/elections-voting/election-results/local-council-election-results",
+      "notes": "Annandale East and Eskdale, 10 December 2026. dumgal.gov.uk now redirects to dumfriesandgalloway.gov.uk; this is its local council election results page. STV by-election, so the declaration is a stages report. robots.txt does not disallow the page."
+    },
+    "east-ayrshire": {
+      "index_url": "https://www.east-ayrshire.gov.uk/CouncilAndGovernment/ElectionsAndVoting/ElectionsandVoting.aspx",
+      "also_check": [
+        "https://newsroom.east-ayrshire.gov.uk/"
+      ],
+      "notes": "Cumnock and New Cumnock (Ward 8), 10 December 2026. The elections page links the Ward 8 notice of poll; earlier Ward 8 results were PDFs under /Resources/PDF/E/. STV by-election. robots.txt disallows only search and contacts for all agents."
+    },
+    "east-surrey": {
+      "index_url": "https://www.molevalley.gov.uk/elections-voting/",
+      "notes": "Dorking Rural, 10 December 2026. Mole Valley District Council administers East Surrey Council elections in the Dorking area and published the May 2026 Dorking Rural result. robots.txt disallows nothing."
+    },
+    "leeds": {
+      "index_url": "https://www.leeds.gov.uk/elections/leeds-city-council-elections",
+      "notes": "Cross Gates and Whinmoor, 10 December 2026. The page carried the notice of election on 4 December 2026; the council sometimes spells the ward Crossgates. robots.txt does not disallow /elections/."
+    },
+    "mid-sussex": {
+      "index_url": "https://www.midsussex.gov.uk/election-and-voting/standing-election/councillor-vacancies",
+      "also_check": [
+        "https://www.midsussex.gov.uk/elections-voting/election-results/"
+      ],
+      "notes": "Haywards Heath Bentswood and Heath, 10 December 2026. The vacancies page names the by-election; previous results are on the election results page. A town council casual vacancy in Bentswood and Heath East is a separate contest. robots.txt does not disallow either page."
+    },
+    "redcar-and-cleveland": {
+      "index_url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/upcoming-elections-and-current-vacancies",
+      "notes": "Hutton, 10 December 2026. The page links the notice of election and statement of persons nominated for the Hutton by-election. robots.txt does not disallow the page."
+    },
+    "sefton": {
+      "hand_read_only": "modgov.sefton.gov.uk, where Sefton publishes results, answers 403 to automated requests including robots.txt (checked 4 December 2026), so nothing there is fetched.",
+      "hand_url": "https://modgov.sefton.gov.uk/mgManageElectionResults.aspx?bcr=1",
+      "notes": "Netherton North, 10 December 2026. The council elections page (www.sefton.gov.uk/your-council/councillors-meetings-decisions/elections-in-sefton/) links to the ModernGov results list. Needs a person to open it."
+    },
+    "southend-on-sea": {
+      "index_url": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
+      "also_check": [
+        "https://www.southend.gov.uk/downloads/download/938/election-notices-and-forms"
+      ],
+      "notes": "Leigh, 10 December 2026. Earlier by-election results (St Clements and Elms, 2025) are child pages of the results page; the notice of poll is under election notices and forms. robots.txt does not disallow either page."
     }
   },
   "contests": {
