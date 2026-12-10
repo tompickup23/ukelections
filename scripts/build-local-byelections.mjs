@@ -418,7 +418,7 @@ export function corpusPriorFinder(priors, pagePriors = new Map()) {
 // first, stopping at the first full result better than what we already hold.
 const ORDINARY_DATES = ["2026-05-07", "2025-05-01", "2024-05-02", "2023-05-04", "2022-05-05", "2021-05-06"];
 
-async function fetchPriorFromDc(council_slug, ward_slug, before, haveDate) {
+async function fetchPriorFromDc(council_slug, ward_slug, before, haveDate, onFailure = () => {}) {
   for (const date of ORDINARY_DATES) {
     if (date >= before) continue;
     if (haveDate && date <= haveDate) break; // the archive already has this or better
@@ -432,6 +432,7 @@ async function fetchPriorFromDc(council_slug, ward_slug, before, haveDate) {
       // as "this ward has no history".
       if (!/^cached miss|^404 /.test(e.message)) {
         transientFailures.push({ id, what: "prior", message: e.message });
+        onFailure();
       }
       continue;
     }
@@ -566,7 +567,13 @@ async function gather(ballot, priors, resultRows) {
   // The two local archives miss whole councils (Dover has no rows at all) and
   // lag the most recent ordinary round, so ask Democracy Club directly for
   // anything better than what they hold.
-  const fromDc = await fetchPriorFromDc(ids.council_slug, ids.ward_slug, ids.date, prior?.election_date ?? null);
+  // A prior that did not answer is not a prior that does not exist: the archive
+  // row it falls back to is thinner (no seat count on multi-member wards) and
+  // can be older, so the contest keeps its last good baseline (see main()).
+  let priorUnavailable = false;
+  const fromDc = await fetchPriorFromDc(ids.council_slug, ids.ward_slug, ids.date, prior?.election_date ?? null, () => {
+    priorUnavailable = true;
+  });
   if (fromDc) prior = fromDc;
 
   // A boundary review invalidates the baseline. The divisionset start date is
@@ -578,7 +585,7 @@ async function gather(ballot, priors, resultRows) {
   const resultReview = row?.reviewed_at && row.source === resultSource
     ? { checked_at: row.reviewed_at, accessed_at: row.accessed_at || row.reviewed_at, review_status: row.review_status, note: row.verification_note }
     : null;
-  return { ballot, ids, division, gss, setStart, votingSystem, dc, candidates, field, prior, boundaryChanged, fieldUnavailable, resultSource, resultReview };
+  return { ballot, ids, division, gss, setStart, votingSystem, dc, candidates, field, prior, boundaryChanged, fieldUnavailable, priorUnavailable, resultSource, resultReview };
 }
 
 /** Restore complete council counts while keeping ambiguous candidate matches unresolved. */
@@ -1096,12 +1103,34 @@ async function main() {
     // passed). Mixing tonight's degraded boundary read with last night's
     // forecast is how a rate-limited run publishes a projection across a
     // boundary change.
-    const existing = !PRESERVE_FORECASTS && ctx.fieldUnavailable ? existingContests.get(contest.slug) : null;
-    if (existing && !contest.result && !contest.declaration) {
-      contest.field = existing.field;
-      contest.result = existing.result;
-      contest.declaration = existing.declaration;
-      if (existing.result) contest.status = existing.status;
+    //
+    // The same holds when only the prior failed to load (Democracy Club began
+    // refusing unauthenticated requests on about 28 November 2026): tonight's
+    // fallback baseline came from the thinner archive, so on 10 December a run
+    // stripped the seat count from multi-member priors and would have rebuilt
+    // forecasts on them. And a candidate list that did not load is kept even
+    // when a declaration did, which on the same run emptied the field of two
+    // declared STV contests.
+    const existing =
+      !PRESERVE_FORECASTS && (ctx.fieldUnavailable || ctx.priorUnavailable) ? existingContests.get(contest.slug) : null;
+    if (existing && ctx.fieldUnavailable) {
+      if (existing.field?.candidate_count > 0) {
+        contest.field = existing.field;
+        if (!existing.forecast) contest.no_forecast_reason = existing.no_forecast_reason;
+      }
+      if (!contest.result && !contest.declaration) {
+        contest.result = existing.result;
+        contest.declaration = existing.declaration;
+        if (existing.result) contest.status = existing.status;
+      }
+    }
+    if (existing && !existing.forecast && existing.prior_result) {
+      // Keep the assessment whole, as below: tonight's projection rests on the
+      // fallback baseline this replaces, so it goes with it.
+      contest.forecast = null;
+      contest.no_forecast_reason = existing.no_forecast_reason;
+      contest.prior_result = existing.prior_result;
+      contest.contest.boundary_changed_since_prior = existing.contest.boundary_changed_since_prior;
     }
     if (existing) {
       if (existing.forecast) {
@@ -1120,7 +1149,9 @@ async function main() {
               contest.result.winner_party,
             );
         }
-        console.log(`  kept the last good build of ${contest.slug}: its candidate list did not load`);
+        console.log(
+          `  kept the last good build of ${contest.slug}: its ${ctx.fieldUnavailable ? "candidate list" : "prior result"} did not load`,
+        );
       }
     }
 
