@@ -12,22 +12,22 @@
       "retrieved_at": "2026-04-25T16:09:17.456Z",
       "licence": "Democracy Club election data is published under CC0 1.0 for raw fields; party metadata sourced from Electoral Commission (OGL)."
     },
-    "contests_with_elected_flags": 20823
+    "contests_with_elected_flags": 20830
   },
   "counts": {
     "by_elections": {
-      "records": 183,
-      "determined": 156,
+      "records": 186,
+      "determined": 161,
       "determined_by_tier": {
         "hand_verified_two_sources": 52,
-        "published_roundup": 84,
-        "derived": 14,
+        "published_roundup": 91,
+        "derived": 12,
         "hand_recorded": 6
       },
       "unresolved_by_reason": {
-        "no_election_in_window": 23,
-        "seat_count_mismatch": 2,
-        "two_or_more_parties_in_ward": 1,
+        "no_election_in_window": 21,
+        "seat_count_mismatch": 1,
+        "two_or_more_parties_in_ward": 2,
         "source_inconsistent": 1
       }
     },
@@ -313,15 +313,67 @@
       "holders": [
         "Reform UK"
       ],
-      "basis": "single_member_ward_last_election",
-      "review_status": "derived",
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
       "source": [
         {
-          "label": "Result local.birmingham.shard-end.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
-          "url": "Birmingham Mail"
+          "label": "Birmingham Now, Shard End by-election result, 27 November 2026",
+          "url": "https://www.birmingham-now.co.uk/news/26768175.reform-uk-retains-birmingham-seat-narrow-labour-battle/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Bromsgrove District Council, Marlbrook notice of result",
+          "url": "https://www.bromsgrove.gov.uk/media/fpkghvhj/marlbrook-notice-of-result.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Flintshire County Council, Mold: Broncoed declaration of result",
+          "url": "https://www.flintshire.gov.uk/en/PDFFiles/Council-Democracy/Elections-26/Declaration-of-Results-Mold-Broncoed-Electoral-Ward.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Democracy Club, Harpurhey by-election ballot record (source: Manchester City Council results page)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.manchester.harpurhey.by.2026-11-26/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Reading Borough Council, Caversham Heights by-election result",
+          "url": "https://www.reading.gov.uk/the-council-and-democracy/elections-and-voting/election-results/caversham-heights-by-election-november-2026/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Solihull Metropolitan Borough Council, Castle Bromwich declaration of result of poll",
+          "url": "https://www.solihull.gov.uk/sites/default/files/2026-11/Castle-Bromwich-by-election-2026-Declaration-Result-Poll.pdf",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "label": "ALDC by-election report, 26 November 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldcs-byelection-report-26th-november-80852.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Shard End 2026, Marlbrook 2023, Mold Broncoed 2022, Harpurhey 2023, Caversham Heights 2024, Castle Bromwich 2026",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Andrew Teale, Local Elections Archive Project, Caversham Heights",
+          "url": "https://andrewteale.me.uk/leap/ward/21858",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Nation Cymru, Labour defeats Reform to win Flintshire by-election, 27 November 2026",
+          "url": "https://nation.cymru/news/labour-defeats-reform-to-win-flintshire-by-election/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 26 November 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-26/",
+          "accessed_at": "2026-12-10"
         }
       ],
-      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
+      "note": "The roundup and held election data agree.",
+      "held_data_check": "agrees"
     },
     "local.blackpool.claremont.by.2026-10-01": {
       "kind": "by_election",
@@ -495,6 +547,25 @@
       "note": "Liberal Democrat councillor who resigned citing personal circumstances; no change of party before the vacancy. Penn Hill is a two-member ward. Reviewed 14 November 2026.",
       "held_data_check": "not_determined"
     },
+    "local.bradford.clayton-fairweather-green.by.2027-01-14": {
+      "kind": "by_election",
+      "council": "Bradford",
+      "ward": "Clayton & Fairweather Green",
+      "polling_day": "2027-01-14",
+      "seats_contested": 1,
+      "ward_seats": 3,
+      "confidence": "unresolved",
+      "holders": null,
+      "reason": "two_or_more_parties_in_ward",
+      "detail": "councillors elected in this ward in the four years before 2027-01-14 sat for Labour, Reform UK, and held data does not say whose seat fell vacant",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.bradford.clayton-fairweather-green.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
+          "url": "https://bradford.moderngov.co.uk/mgElectionElectionAreaResults.aspx?Page=all&EID=84"
+        }
+      ]
+    },
     "local.breckland.dereham-toftwood.by.2026-07-16": {
       "kind": "by_election",
       "council": "Breckland",
@@ -616,12 +687,71 @@
       "polling_day": "2026-11-26",
       "seats_contested": 1,
       "ward_seats": 1,
-      "confidence": "unresolved",
-      "holders": null,
-      "reason": "no_election_in_window",
-      "detail": "no ordinary election for this ward on its current boundaries (from 2015-05-22) in the four years before 2026-11-26 in held data: a redrawn ward, a postponed election or a gap in the data",
-      "review_status": "derived",
-      "source": []
+      "confidence": "determined",
+      "holders": [
+        "Conservative"
+      ],
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
+      "source": [
+        {
+          "label": "Birmingham Now, Shard End by-election result, 27 November 2026",
+          "url": "https://www.birmingham-now.co.uk/news/26768175.reform-uk-retains-birmingham-seat-narrow-labour-battle/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Bromsgrove District Council, Marlbrook notice of result",
+          "url": "https://www.bromsgrove.gov.uk/media/fpkghvhj/marlbrook-notice-of-result.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Flintshire County Council, Mold: Broncoed declaration of result",
+          "url": "https://www.flintshire.gov.uk/en/PDFFiles/Council-Democracy/Elections-26/Declaration-of-Results-Mold-Broncoed-Electoral-Ward.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Democracy Club, Harpurhey by-election ballot record (source: Manchester City Council results page)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.manchester.harpurhey.by.2026-11-26/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Reading Borough Council, Caversham Heights by-election result",
+          "url": "https://www.reading.gov.uk/the-council-and-democracy/elections-and-voting/election-results/caversham-heights-by-election-november-2026/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Solihull Metropolitan Borough Council, Castle Bromwich declaration of result of poll",
+          "url": "https://www.solihull.gov.uk/sites/default/files/2026-11/Castle-Bromwich-by-election-2026-Declaration-Result-Poll.pdf",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "label": "ALDC by-election report, 26 November 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldcs-byelection-report-26th-november-80852.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Shard End 2026, Marlbrook 2023, Mold Broncoed 2022, Harpurhey 2023, Caversham Heights 2024, Castle Bromwich 2026",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Andrew Teale, Local Elections Archive Project, Caversham Heights",
+          "url": "https://andrewteale.me.uk/leap/ward/21858",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Nation Cymru, Labour defeats Reform to win Flintshire by-election, 27 November 2026",
+          "url": "https://nation.cymru/news/labour-defeats-reform-to-win-flintshire-by-election/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 26 November 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-26/",
+          "accessed_at": "2026-12-10"
+        }
+      ],
+      "note": "The roundup is the only source held. Held election data leaves it open: no ordinary election for this ward on its current boundaries (from 2015-05-22) in the four years before 2026-11-26 in held data: a redrawn ward, a postponed election or a gap in the data.",
+      "held_data_check": "not_determined"
     },
     "local.caerphilly.hengoed.by.2026-08-06": {
       "kind": "by_election",
@@ -1753,12 +1883,71 @@
       "polling_day": "2026-11-26",
       "seats_contested": 1,
       "ward_seats": 1,
-      "confidence": "unresolved",
-      "holders": null,
-      "reason": "no_election_in_window",
-      "detail": "no ordinary election for this ward on its current boundaries (from 2022-05-05) in the four years before 2026-11-26 in held data: a redrawn ward, a postponed election or a gap in the data",
-      "review_status": "derived",
-      "source": []
+      "confidence": "determined",
+      "holders": [
+        "Labour"
+      ],
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
+      "source": [
+        {
+          "label": "Birmingham Now, Shard End by-election result, 27 November 2026",
+          "url": "https://www.birmingham-now.co.uk/news/26768175.reform-uk-retains-birmingham-seat-narrow-labour-battle/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Bromsgrove District Council, Marlbrook notice of result",
+          "url": "https://www.bromsgrove.gov.uk/media/fpkghvhj/marlbrook-notice-of-result.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Flintshire County Council, Mold: Broncoed declaration of result",
+          "url": "https://www.flintshire.gov.uk/en/PDFFiles/Council-Democracy/Elections-26/Declaration-of-Results-Mold-Broncoed-Electoral-Ward.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Democracy Club, Harpurhey by-election ballot record (source: Manchester City Council results page)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.manchester.harpurhey.by.2026-11-26/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Reading Borough Council, Caversham Heights by-election result",
+          "url": "https://www.reading.gov.uk/the-council-and-democracy/elections-and-voting/election-results/caversham-heights-by-election-november-2026/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Solihull Metropolitan Borough Council, Castle Bromwich declaration of result of poll",
+          "url": "https://www.solihull.gov.uk/sites/default/files/2026-11/Castle-Bromwich-by-election-2026-Declaration-Result-Poll.pdf",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "label": "ALDC by-election report, 26 November 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldcs-byelection-report-26th-november-80852.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Shard End 2026, Marlbrook 2023, Mold Broncoed 2022, Harpurhey 2023, Caversham Heights 2024, Castle Bromwich 2026",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Andrew Teale, Local Elections Archive Project, Caversham Heights",
+          "url": "https://andrewteale.me.uk/leap/ward/21858",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Nation Cymru, Labour defeats Reform to win Flintshire by-election, 27 November 2026",
+          "url": "https://nation.cymru/news/labour-defeats-reform-to-win-flintshire-by-election/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 26 November 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-26/",
+          "accessed_at": "2026-12-10"
+        }
+      ],
+      "note": "The roundup is the only source held. Held election data leaves it open: no ordinary election for this ward on its current boundaries (from 2022-05-05) in the four years before 2026-11-26 in held data: a redrawn ward, a postponed election or a gap in the data.",
+      "held_data_check": "not_determined"
     },
     "local.gateshead.high-fell.by.2026-07-09": {
       "kind": "by_election",
@@ -1819,21 +2008,41 @@
       "polling_day": "2026-12-03",
       "seats_contested": 1,
       "ward_seats": 2,
-      "confidence": "unresolved",
-      "holders": null,
-      "reason": "two_or_more_parties_in_ward",
-      "detail": "councillors elected in this ward in the four years before 2026-12-03 sat for Liberal Democrats, Reform UK, and held data does not say whose seat fell vacant",
-      "review_status": "derived",
+      "confidence": "determined",
+      "holders": [
+        "Liberal Democrats"
+      ],
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
       "source": [
         {
-          "label": "Result local.gosport.hardway.2024-05-02 (dc-historic-results.json)",
-          "url": "https://democracy.gosport.gov.uk/mgElectionAreaResults.aspx?XXR=0&ID=133&RPID=10279602"
+          "label": "Oldham Council, Royton North by-election results, 3 December 2026",
+          "url": "https://www.oldham.gov.uk/info/200038/elections/3434/royton_north_by-election_results_3_december_2026",
+          "accessed_at": "2026-12-04"
         },
         {
-          "label": "Result local.gosport.hardway.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
-          "url": "https://democracy.gosport.gov.uk/mgElectionElectionAreaResults.aspx?Page=all&EID=33"
+          "label": "Gosport Borough Council, Hardway by-election result",
+          "url": "https://www.gosport.gov.uk/article/3347/Hardway-by-election-result",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "ALDC by-election report, 3 December 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldc-byelection-report-3rd-december-80887.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Royton North 2024, Hardway 2024",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 3 December 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-12-03/",
+          "accessed_at": "2026-12-10"
         }
-      ]
+      ],
+      "note": "The roundup is the only source held. Held election data leaves it open: councillors elected in this ward in the four years before 2026-12-03 sat for Liberal Democrats, Reform UK, and held data does not say whose seat fell vacant.",
+      "held_data_check": "not_determined"
     },
     "local.gwynedd.llanrug.by.2026-07-09": {
       "kind": "by_election",
@@ -2596,23 +2805,67 @@
       "holders": [
         "Labour"
       ],
-      "basis": "every_sitting_councillor_one_party",
-      "review_status": "derived",
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
       "source": [
         {
-          "label": "Result local.manchester.harpurhey.2023-05-04 (dc-historic-results.json)",
-          "url": "https://www.manchester.gov.uk/electionresults"
+          "label": "Birmingham Now, Shard End by-election result, 27 November 2026",
+          "url": "https://www.birmingham-now.co.uk/news/26768175.reform-uk-retains-birmingham-seat-narrow-labour-battle/",
+          "accessed_at": "2026-11-28"
         },
         {
-          "label": "Result local.manchester.harpurhey.2024-05-02 (dc-historic-results.json)",
-          "url": "https://www.manchester.gov.uk/electionresults"
+          "label": "Bromsgrove District Council, Marlbrook notice of result",
+          "url": "https://www.bromsgrove.gov.uk/media/fpkghvhj/marlbrook-notice-of-result.pdf",
+          "accessed_at": "2026-11-28"
         },
         {
-          "label": "Result local.manchester.harpurhey.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
-          "url": "https://www.manchester.gov.uk/online-directories/the-council-and-democracy-directories/elections-and-voting-directories/elections-directories/election-results/local-elections/local-elections-2026"
+          "label": "Flintshire County Council, Mold: Broncoed declaration of result",
+          "url": "https://www.flintshire.gov.uk/en/PDFFiles/Council-Democracy/Elections-26/Declaration-of-Results-Mold-Broncoed-Electoral-Ward.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Democracy Club, Harpurhey by-election ballot record (source: Manchester City Council results page)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.manchester.harpurhey.by.2026-11-26/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Reading Borough Council, Caversham Heights by-election result",
+          "url": "https://www.reading.gov.uk/the-council-and-democracy/elections-and-voting/election-results/caversham-heights-by-election-november-2026/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Solihull Metropolitan Borough Council, Castle Bromwich declaration of result of poll",
+          "url": "https://www.solihull.gov.uk/sites/default/files/2026-11/Castle-Bromwich-by-election-2026-Declaration-Result-Poll.pdf",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "label": "ALDC by-election report, 26 November 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldcs-byelection-report-26th-november-80852.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Shard End 2026, Marlbrook 2023, Mold Broncoed 2022, Harpurhey 2023, Caversham Heights 2024, Castle Bromwich 2026",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Andrew Teale, Local Elections Archive Project, Caversham Heights",
+          "url": "https://andrewteale.me.uk/leap/ward/21858",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Nation Cymru, Labour defeats Reform to win Flintshire by-election, 27 November 2026",
+          "url": "https://nation.cymru/news/labour-defeats-reform-to-win-flintshire-by-election/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 26 November 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-26/",
+          "accessed_at": "2026-12-10"
         }
       ],
-      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
+      "note": "The roundup and held election data agree.",
+      "held_data_check": "agrees"
     },
     "local.medway.cuxton-halling-riverside.by.2026-07-23": {
       "kind": "by_election",
@@ -3001,6 +3254,33 @@
       "note": "Elected for Labour in May 2024 and resigned; no change of party before the vacancy. Reviewed 14 November 2026.",
       "held_data_check": "not_determined"
     },
+    "local.north-east-lincolnshire.sidney-sussex.by.2027-01-12": {
+      "kind": "by_election",
+      "council": "North East Lincolnshire",
+      "ward": "Sidney Sussex",
+      "polling_day": "2027-01-12",
+      "seats_contested": 1,
+      "ward_seats": 3,
+      "confidence": "unresolved",
+      "holders": null,
+      "reason": "two_or_more_parties_in_ward",
+      "detail": "councillors elected in this ward in the four years before 2027-01-12 sat for Labour, Reform UK, and held data does not say whose seat fell vacant",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.north-east-lincolnshire.sidney-sussex.2023-05-04 (dc-historic-results.json)",
+          "url": "https://www.nelincs.gov.uk/your-council/elections-and-voting/election-dates-and-results/local-elections/"
+        },
+        {
+          "label": "Result local.north-east-lincolnshire.sidney-sussex.2024-05-02 (dc-historic-results.json)",
+          "url": "https://www.manchestereveningnews.co.uk/news/uk-news/north-east-lincolnshire-local-election-29038525"
+        },
+        {
+          "label": "Result local.north-east-lincolnshire.sidney-sussex.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
+          "url": "https://www.nelincs.gov.uk/your-council/elections-and-voting/election-dates-and-results/local-elections/"
+        }
+      ]
+    },
     "local.north-hertfordshire.letchworth-norton.by.2026-11-19": {
       "kind": "by_election",
       "council": "North Hertfordshire",
@@ -3386,25 +3666,41 @@
       "polling_day": "2026-12-03",
       "seats_contested": 1,
       "ward_seats": 3,
-      "confidence": "unresolved",
-      "holders": null,
-      "reason": "seat_count_mismatch",
-      "detail": "ordinary elections in the four years before 2026-12-03 fill 5 seats; the ward has 3. A missing year in the data, a casual vacancy filled at an ordinary election, or a postponed election",
-      "review_status": "derived",
+      "confidence": "determined",
+      "holders": [
+        "Conservative"
+      ],
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
       "source": [
         {
-          "label": "Result local.oldham.royton-north.2023-05-04 (dc-historic-results.json)",
-          "url": "https://www.oldham.gov.uk/info/201244/local_election_results_4_may_2023"
+          "label": "Oldham Council, Royton North by-election results, 3 December 2026",
+          "url": "https://www.oldham.gov.uk/info/200038/elections/3434/royton_north_by-election_results_3_december_2026",
+          "accessed_at": "2026-12-04"
         },
         {
-          "label": "Result local.oldham.royton-north.2024-05-02 (dc-historic-results.json)",
-          "url": "https://www.oldham.gov.uk/localelectionresults24"
+          "label": "Gosport Borough Council, Hardway by-election result",
+          "url": "https://www.gosport.gov.uk/article/3347/Hardway-by-election-result",
+          "accessed_at": "2026-12-10"
         },
         {
-          "label": "Result local.oldham.royton-north.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
-          "url": "https://www.oldham.gov.uk/election_results_may7_2026"
+          "label": "ALDC by-election report, 3 December 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldc-byelection-report-3rd-december-80887.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Royton North 2024, Hardway 2024",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 3 December 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-12-03/",
+          "accessed_at": "2026-12-10"
         }
-      ]
+      ],
+      "note": "The roundup is the only source held. Held election data leaves it open: ordinary elections in the four years before 2026-12-03 fill 5 seats; the ward has 3. A missing year in the data, a casual vacancy filled at an ordinary election, or a postponed election.",
+      "held_data_check": "not_determined"
     },
     "local.oxfordshire.chesterton-launton.by.2026-09-03": {
       "kind": "by_election",
@@ -3947,15 +4243,67 @@
         "Reform UK",
         "Reform UK"
       ],
-      "basis": "every_sitting_councillor_one_party",
-      "review_status": "derived",
+      "basis": "previous_party_named_by_published_roundup",
+      "review_status": "published_roundup",
       "source": [
         {
-          "label": "Result local.solihull.castle-bromwich.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
-          "url": "https://www.solihull.gov.uk/councillors-and-democracy/elections-and-voting/solihull-local-council-elections-may-2026/election-results"
+          "label": "Birmingham Now, Shard End by-election result, 27 November 2026",
+          "url": "https://www.birmingham-now.co.uk/news/26768175.reform-uk-retains-birmingham-seat-narrow-labour-battle/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Bromsgrove District Council, Marlbrook notice of result",
+          "url": "https://www.bromsgrove.gov.uk/media/fpkghvhj/marlbrook-notice-of-result.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Flintshire County Council, Mold: Broncoed declaration of result",
+          "url": "https://www.flintshire.gov.uk/en/PDFFiles/Council-Democracy/Elections-26/Declaration-of-Results-Mold-Broncoed-Electoral-Ward.pdf",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Democracy Club, Harpurhey by-election ballot record (source: Manchester City Council results page)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.manchester.harpurhey.by.2026-11-26/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Reading Borough Council, Caversham Heights by-election result",
+          "url": "https://www.reading.gov.uk/the-council-and-democracy/elections-and-voting/election-results/caversham-heights-by-election-november-2026/",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "label": "Solihull Metropolitan Borough Council, Castle Bromwich declaration of result of poll",
+          "url": "https://www.solihull.gov.uk/sites/default/files/2026-11/Castle-Bromwich-by-election-2026-Declaration-Result-Poll.pdf",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "label": "ALDC by-election report, 26 November 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldcs-byelection-report-26th-november-80852.html",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Who Can I Vote For (Democracy Club), previous results: Shard End 2026, Marlbrook 2023, Mold Broncoed 2022, Harpurhey 2023, Caversham Heights 2024, Castle Bromwich 2026",
+          "url": "https://whocanivotefor.co.uk/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Andrew Teale, Local Elections Archive Project, Caversham Heights",
+          "url": "https://andrewteale.me.uk/leap/ward/21858",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "Nation Cymru, Labour defeats Reform to win Flintshire by-election, 27 November 2026",
+          "url": "https://nation.cymru/news/labour-defeats-reform-to-win-flintshire-by-election/",
+          "accessed_at": "2026-12-10"
+        },
+        {
+          "label": "PollCheck, council by-elections of 26 November 2026",
+          "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-26/",
+          "accessed_at": "2026-12-10"
         }
       ],
-      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
+      "note": "The roundup and held election data agree.",
+      "held_data_check": "agrees"
     },
     "local.somerset.frome-west.by.2026-09-03": {
       "kind": "by_election",
@@ -4329,6 +4677,27 @@
         {
           "label": "Result local.southend-on-sea.leigh.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
           "url": "https://www.southend.gov.uk/elections-registering-vote/election-results-1"
+        }
+      ],
+      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
+    },
+    "local.southwark.camberwell-green.by.2027-01-21": {
+      "kind": "by_election",
+      "council": "Southwark",
+      "ward": "Camberwell Green",
+      "polling_day": "2027-01-21",
+      "seats_contested": 1,
+      "ward_seats": 3,
+      "confidence": "determined",
+      "holders": [
+        "Labour"
+      ],
+      "basis": "every_sitting_councillor_one_party",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.southwark.camberwell-green.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
+          "url": "https://moderngov.southwark.gov.uk/documents/s133023/Declaration%20of%20result%20of%20poll%20Camberwell%20Green%20ward.pdf"
         }
       ],
       "note": "Party as last elected. A change of party since then is not checked unless a source is named."

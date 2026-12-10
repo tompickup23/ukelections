@@ -20,12 +20,16 @@ describe("nationalPolling snapshots", () => {
     expect(sumShares(UK_WESTMINSTER_2026_APRIL_AVERAGE.shares)).toBeCloseTo(1.0, 1);
   });
 
-  it("Apr 2026 snapshot is flagged either draft_placeholder or auto_refreshed", () => {
-    // Either state is a valid pre-launch posture: draft_placeholder means
-    // refresh-polling.mjs hasn't run yet (and refresh_required_by is set);
-    // auto_refreshed means the cron has populated data/polling/override.json.
+  it("Apr 2026 snapshot is flagged draft_placeholder, auto_refreshed or auto_reconciled", () => {
+    // draft_placeholder means refresh-polling.mjs hasn't run yet (and
+    // refresh_required_by is set); auto_refreshed means the cron has populated
+    // data/polling/override.json; auto_reconciled is the same, with the parsed
+    // polls also checked against an archived copy of the source page
+    // (refresh-polling.mjs sets it when reconciled polls and an archive URL
+    // both exist). Leaving auto_reconciled out failed the nightly publish on
+    // 5 to 8 Dec 2026, on whichever nights the archive reconciled.
     const status = UK_WESTMINSTER_2026_APRIL_AVERAGE._meta.review_status;
-    expect(["draft_placeholder", "auto_refreshed"]).toContain(status);
+    expect(["draft_placeholder", "auto_refreshed", "auto_reconciled"]).toContain(status);
     if (status === "draft_placeholder") {
       expect(UK_WESTMINSTER_2026_APRIL_AVERAGE._meta.refresh_required_by).toBe("2026-05-01");
     } else {
