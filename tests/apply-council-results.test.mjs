@@ -62,7 +62,7 @@ describe.skipIf(!present)("apply-council-results on a part-declared round", () =
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 90_000); // the backtest inside takes about 26 seconds alone, near the 30 second default
+  }, 180_000); // the backtest inside takes about 26 seconds on an idle machine and over 90 under load
 
   it("writes nothing when no council has declared yet", () => {
     const dir = copyRound((doc) => PENDING.includes(doc.contest.ballot_paper_id));
