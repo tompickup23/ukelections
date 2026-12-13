@@ -1,6 +1,6 @@
 {
-  "note": "Where scripts/results-morning.mjs looks for each council's own declaration of result. `contests` pins a known declaration URL for one ballot; `councils` gives the page the declaration is expected to join, scanned for a link naming the ward with 'declaration' or 'result'. `exclude` drops a link that matches (an older declaration for the same ward). Locations for the 12 November 2026 contests were read on 3 November 2026 with an honest user agent; none of these pages is disallowed by robots.txt and none showed a bot check. They are where each council posted its previous by-election notices or results, not a promise that the declaration will appear there. `hand_read_only` gives the reason a council is never fetched by the script (robots.txt unreadable or disallowing the page, a bot check, or pages the script cannot read); `hand_url` is where a person should look instead. `known_gap` is printed beside a pending line to say what a council's declarations are known to lack. tests/declaration-sources.test.mjs fails when a contest polls within seven days and its council has none of a source, a pinned URL or a hand-read-only reason. Locations for the 26 November and 3 December 2026 contests were checked on 20 November 2026 in the same way, robots.txt first. Locations for the 10 December 2026 contests were checked on 4 December 2026 in the same way, robots.txt first. Locations for the 15 and 17 December 2026 contests were checked on 10 December 2026 in the same way, robots.txt first.",
-  "checked_at": "2026-12-10",
+  "note": "Where scripts/results-morning.mjs looks for each council's own declaration of result. `contests` pins a known declaration URL for one ballot; `councils` gives the page the declaration is expected to join, scanned for a link naming the ward with 'declaration' or 'result'. `exclude` drops a link that matches (an older declaration for the same ward). Locations for the 12 November 2026 contests were read on 3 November 2026 with an honest user agent; none of these pages is disallowed by robots.txt and none showed a bot check. They are where each council posted its previous by-election notices or results, not a promise that the declaration will appear there. `hand_read_only` gives the reason a council is never fetched by the script (robots.txt unreadable or disallowing the page, a bot check, or pages the script cannot read); `hand_url` is where a person should look instead. `known_gap` is printed beside a pending line to say what a council's declarations are known to lack. tests/declaration-sources.test.mjs fails when a contest polls within seven days and its council has none of a source, a pinned URL or a hand-read-only reason. Locations for the 26 November and 3 December 2026 contests were checked on 20 November 2026 in the same way, robots.txt first. Locations for the 10 December 2026 contests were checked on 4 December 2026 in the same way, robots.txt first. Locations for the 15 and 17 December 2026 contests were checked on 10 December 2026 in the same way, robots.txt first. Locations for the 12, 14 and 21 January 2027 contests in Bradford, North East Lincolnshire, Scottish Borders and Southwark were checked on 13 December 2026 in the same way, robots.txt first.",
+  "checked_at": "2026-12-13",
   "councils": {
     "hyndburn": {
       "index_url": "https://www.hyndburnbc.gov.uk/download/election-results/",
@@ -10,11 +10,11 @@
       "notes": "WordPress Download Manager. The title sits beside a bare 'Download' link and the href carries the filename, so the text before the link is part of the match. Baxenden 2025 was published here as a PDF. By-election notices also land under electoral-vacancies-and-notices."
     },
     "north-east-lincolnshire": {
-      "index_url": "https://www.nelincs.gov.uk/your-council/elections-and-voting/election-dates-and-results/croft-baker-ward-by-election/",
+      "index_url": "https://www.nelincs.gov.uk/your-council/elections-and-voting/election-dates-and-results/sidney-sussex-ward-by-election/",
       "also_check": [
         "https://www.nelincs.gov.uk/your-council/elections-and-voting/election-dates-and-results/local-elections/"
       ],
-      "notes": "robots.txt asks for a 30 second crawl delay; the script waits that long between requests to this host. The ward page says results go on the local elections page, where May 2026 sits as page text."
+      "notes": "robots.txt asks for a 30 second crawl delay; the script waits that long between requests to this host. The ward page says results go on the local elections page, where May 2026 sits as page text. Sidney Sussex (12 January 2027) has its own by-election page, linked from election-dates-and-results on 13 December 2026; it replaces the Croft Baker page as the index."
     },
     "oldham": {
       "index_url": "https://www.oldham.gov.uk/info/200732/election_notices",
@@ -187,6 +187,24 @@
         "https://www.staffordshire.gov.uk/council-and-democracy/elections-and-voting/upcoming-elections-and-results"
       ],
       "notes": "Brewood, 17 December 2026. South Staffordshire Council runs this county division by-election; Staffordshire County Council's upcoming elections page sends readers to its Brewood page, which carries the notice of election, statement of persons nominated, notice of agents and notice of poll. robots.txt on both sites disallows only Drupal core paths. Read on 10 December 2026 with an honest user agent; no bot check."
+    },
+    "bradford": {
+      "index_url": "https://www.bradford.gov.uk/your-council/elections-and-voting/election-results/",
+      "also_check": [
+        "https://www.bradford.gov.uk/your-council/elections-and-voting/scheduled-elections/"
+      ],
+      "notes": "Clayton & Fairweather Green, 14 January 2027. The scheduled elections page links the notice of election and the notice of vacancy for the ward; the election results page links later results, mostly on bradford.moderngov.co.uk, whose robots.txt was not checked. Both www pages read on 13 December 2026; www.bradford.gov.uk robots.txt disallows only CMS and upload paths."
+    },
+    "scottish-borders": {
+      "index_url": "https://www.scotborders.gov.uk/elections-voting/leaderdale-melrose-election",
+      "notes": "Leaderdale and Melrose, 21 January 2027. The by-election's own page links the notice of election (downloads/download/1793); the 2021 by-election's results were a download page of their own (downloads/download/1359), so the declaration may join a new download page linked from here. STV by-election. robots.txt disallows /search and CMS paths only. Read on 13 December 2026."
+    },
+    "southwark": {
+      "index_url": "https://www.southwark.gov.uk/about-council/voting-and-elections/camberwell-green-election-january-2027",
+      "also_check": [
+        "https://www.southwark.gov.uk/about-council/voting-and-elections/past-election-results"
+      ],
+      "notes": "Camberwell Green, 21 January 2027. The by-election's own page links its notice of election; earlier by-election results (Faraday, Rye Lane) are on the past election results page. robots.txt disallows CMS paths only. Read on 13 December 2026."
     }
   },
   "contests": {
@@ -207,6 +225,9 @@
     },
     "local.south-staffordshire.huntington-hatherton.by.2026-11-19": {
       "url": "https://www.sstaffs.gov.uk/sites/default/files/2026-11/Doc1.docx"
+    },
+    "local.pembrokeshire.pembroke-dock-central.by.2026-12-08": {
+      "url": "https://www.pembrokeshire.gov.uk/objview.asp?object_id=12556&language="
     }
   }
 }

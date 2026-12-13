@@ -66,6 +66,11 @@ export function applyCouncilResults(day, { directory = "data/contests/local-byel
       doc.result.grading = doc.forecast ? gradeAgainst(published[doc.slug], doc.forecast, doc.result.shares, field, doc.result.winner_party) : null;
       doc.status = "concluded";
     }
+    // The holder decides the result's "gain" or "hold", so the page has to
+    // show the same holder. Until 13 December 2026 only the outcome read it,
+    // and Royton North said "Reform UK gain" while its holder card still read
+    // "not established".
+    if (holders[id]) doc.previous_holder = { ...holders[id], established: true };
     const source = doc.result || doc.declaration;
     doc.sources = doc.sources.filter((entry) => entry.label !== "Returning officer declaration (verified)");
     doc.sources.unshift({ label: "Returning officer declaration (verified)", url: source.source, accessed_at: source.accessed_at });
