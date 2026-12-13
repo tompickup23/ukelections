@@ -42,6 +42,8 @@ describe.skipIf(!present)("apply-council-results on a part-declared round", () =
       const lines = [];
       const { applied, pending } = applyCouncilResults(DAY, { directory: dir, log: (line) => lines.push(line) });
       expect(applied).toHaveLength(6);
+      const holders = JSON.parse(readFileSync("data/contests/local-byelection-holders.json", "utf8")).holders;
+      expect(applied.some((id) => holders[id])).toBe(true);
       expect(pending.map((item) => item.id).sort()).toEqual(PENDING);
       for (const id of PENDING) expect(lines.some((line) => line.includes(`pending ${id}`))).toBe(true);
       for (const file of readdirSync(dir).filter((f) => f.endsWith(`${DAY}.json`))) {
@@ -49,11 +51,18 @@ describe.skipIf(!present)("apply-council-results on a part-declared round", () =
         const original = JSON.parse(readFileSync(path.join(DIR, file), "utf8"));
         if (PENDING.includes(doc.contest.ballot_paper_id)) expect(doc).toEqual(original);
         else expect(doc.status).toBe("concluded");
+        // The holder that decides the result's gain or hold is the one the page
+        // shows. Royton North (3 December 2026) read "Reform UK gain" while its
+        // holder card said not established: only the outcome read the holders file.
+        const holder = holders[doc.contest.ballot_paper_id];
+        if (holder && applied.includes(doc.contest.ballot_paper_id)) {
+          expect(doc.previous_holder).toMatchObject({ party: holder.party, established: true });
+        }
       }
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, 90_000); // the backtest inside takes about 26 seconds alone, near the 30 second default
 
   it("writes nothing when no council has declared yet", () => {
     const dir = copyRound((doc) => PENDING.includes(doc.contest.ballot_paper_id));
