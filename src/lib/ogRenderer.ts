@@ -141,6 +141,9 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
         justifyContent: "space-between",
         width: OG_WIDTH,
         height: OG_HEIGHT,
+        // Satori sizes boxes content-box by default, so without this the padding is
+        // added to the canvas size and the footer is laid out below the visible edge.
+        boxSizing: "border-box",
         padding: "60px 70px",
         background: COLORS.bg,
         fontFamily: "Source Sans 3",
