@@ -171,3 +171,135 @@ describe("wards-2027 boundary orders", () => {
     for (const b of base.wards) if (newIds.has(b.id)) expect(b.method).toBe("none");
   });
 });
+
+// Seats up on 6 May 2027 and their sources (R994, R995): the second pass,
+// scripts/wards-2027-seats-up.mjs.
+import { NULL_REASONS, VACANCY, normaliseCycle } from "../scripts/lib/wards-2027-seats.mjs";
+import { parseCouncilPage } from "../scripts/wards-2027-fetch-leap2023.mjs";
+
+const orders2023 = JSON.parse(readFileSync("data/identity/wards-2027-retirement-orders-2023.json", "utf8"));
+const leap2023 = JSON.parse(readFileSync("data/identity/wards-2027-leap-2023.json", "utf8"));
+const CYCLES = new Set(["all_out", "thirds", "halves"]);
+const SOURCES = new Set(["dc2027", "dc", "leap2023", "leap2019", "order"]);
+// Thirds councils whose known seats fall more than one short of a third of the
+// council, because some wards are blank (each blank carries its reason).
+const THIRDS_SHORT_BY_BLANKS = { "st-albans": 3, worthing: 2 };
+
+describe("wards-2027 seats up and sources", () => {
+  const council = new Map(wards.councils.map((c) => [c.slug, c]));
+  const listed = wards.councils.filter((c) => c.wards_listed > 0);
+
+  it("give every listed council and ward a cycle, with the council's source for it", () => {
+    for (const c of listed) {
+      expect(CYCLES.has(c.cycle_code), c.slug).toBe(true);
+      expect(c.cycle_source?.file, c.slug).toMatch(/^data\/identity\/councils-2027/);
+    }
+    for (const w of wards.wards) expect(w.cycle, w.id).toBe(council.get(w.council_slug).cycle_code);
+  });
+
+  it("give every ward either a source for its seats or a stated reason for the blank", () => {
+    for (const w of wards.wards) {
+      if (w.seats_up != null) {
+        expect(SOURCES.has(w.seats_up_source?.source), w.id).toBe(true);
+        expect(w.seats_up_null_reason, w.id).toBeUndefined();
+        const s = w.seats_up_source;
+        if (s.source === "dc2027") expect(s.ballot_paper_id, w.id).toMatch(/^local\..+\.2023-\d\d-\d\d$/);
+        if (s.source === "order") expect(s.url, w.id).toMatch(/^https:\/\/www\.legislation\.gov\.uk\/uksi\/\d{4}\/\d+\/made$/);
+        if (s.source === "leap2023") expect(s.url, w.id).toMatch(/^https:\/\/www\.andrewteale\.me\.uk\/leap\/results\/2023\/\d+\/#ward\d+$/);
+      } else {
+        expect(Object.keys(NULL_REASONS), w.id).toContain(w.seats_up_null_reason);
+        expect(w.seats_up_null_note, w.id).toBe(NULL_REASONS[w.seats_up_null_reason]);
+        expect(w.seats_up_source, w.id).toBeNull();
+      }
+    }
+  });
+
+  it("never put more seats up than the ward filled, and at most one a ward where the council elects in parts", () => {
+    for (const w of wards.wards) {
+      if (w.seats_up == null) continue;
+      expect(w.seats_up, w.id).toBeGreaterThanOrEqual(1);
+      expect(w.seats_up, w.id).toBeLessThanOrEqual(3);
+      const s = w.seats_up_source;
+      if (s.elected_2023 != null && typeof s.elected_2023 === "number") expect(w.seats_up, w.id).toBeLessThanOrEqual(s.elected_2023);
+      if (s.corroboration) expect(w.seats_up, w.id).toBeLessThanOrEqual(s.corroboration.seats);
+      if (s.source === "leap2023") expect(w.seats_up, w.id).toBeLessThanOrEqual(s.seats);
+      if (w.cycle === "thirds" || w.cycle === "halves") expect(w.seats_up, w.id).toBe(1);
+    }
+  });
+
+  it("agree with LEAP wherever both sources hold the 2023 poll", () => {
+    for (const w of wards.wards) {
+      const s = w.seats_up_source;
+      if (s?.source === "dc2027" && s.corroboration) expect(s.corroboration.seats, w.id).toBe(s.elected_2023);
+    }
+  });
+
+  it("reconcile each council's ward seats with its own total", () => {
+    for (const c of listed) {
+      const mine = wards.wards.filter((w) => w.council_slug === c.slug);
+      const known = mine.filter((w) => w.seats_up != null);
+      expect(c.ward_seats_known, c.slug).toBe(known.length);
+      expect(c.ward_seats_known_sum, c.slug).toBe(known.reduce((t, w) => t + w.seats_up, 0));
+      expect(c.ward_seats_sum, c.slug).toBe(known.length === mine.length ? c.ward_seats_known_sum : null);
+      if (c.ward_seats_check === "matches_council_total") expect(c.ward_seats_sum, c.slug).toBe(c.council_seats_up);
+      expect(c.ward_seats_vs_council_size, c.slug).not.toBe("differs");
+    }
+  });
+
+  it("put close to a third of a thirds council's seats up, with the exceptions listed", () => {
+    for (const c of listed.filter((x) => x.cycle_code === "thirds" && x.council_total_seats != null)) {
+      const third = c.council_total_seats / 3;
+      const blanks = c.wards_listed - c.ward_seats_known;
+      if (THIRDS_SHORT_BY_BLANKS[c.slug] != null) {
+        expect(blanks, c.slug).toBe(THIRDS_SHORT_BY_BLANKS[c.slug]);
+        expect(c.ward_seats_known_sum + blanks, c.slug).toBeGreaterThanOrEqual(third - 1);
+        expect(c.ward_seats_known_sum, c.slug).toBeLessThanOrEqual(third + 1);
+      } else {
+        expect(Math.abs(c.ward_seats_known_sum - third), `${c.slug}: ${c.ward_seats_known_sum} up of ${c.council_total_seats}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("put one seat per ward up in the nine councils polled whole in 2023, as their orders say", () => {
+    expect(orders2023.orders.length).toBe(9);
+    for (const o of orders2023.orders) {
+      expect(o.retirement_2027?.basis, o.council_slug).toBe("one_per_ward");
+      expect(o.retirement_2027.elected_in, o.council_slug).toBe(2023);
+      expect(o.retirement_2027.quote, o.council_slug).toMatch(/one is to retire[^.]*in 2027/);
+      const mine = wards.wards.filter((w) => w.council_slug === o.council_slug);
+      expect(mine.length, o.council_slug).toBeGreaterThan(0);
+      for (const w of mine) {
+        expect(w.seats_up, w.id).toBe(1);
+        expect(w.seats_up_source.url, w.id).toBe(o.url);
+      }
+    }
+  });
+
+  it("agree with their own seats summary", () => {
+    for (const b of ["verified", "unverified"]) {
+      const ws = wards.wards.filter((w) => w.block === b);
+      const s = wards.summary.seats_up[b];
+      expect(s.wards).toBe(ws.length);
+      expect(s.seats_up).toBe(ws.reduce((t, w) => t + (w.seats_up || 0), 0));
+      expect(s.wards_with_null_seats_up).toBe(ws.filter((w) => w.seats_up == null).length);
+      expect(Object.values(s.null_seats_up_by_reason).reduce((a, x) => a + x, 0)).toBe(s.wards_with_null_seats_up);
+    }
+  });
+
+  it("read LEAP's council pages, unopposed seats and casual vacancies included", () => {
+    const html = `<h4 id="ward1"><a href="/leap/ward/1/">Alpha (2) [Resignation of A Person]</a></h4>
+<table><tr><th class="cand">A</th><td class="party">Lab</td><td class="votes">500</td><td class="votes">50%</td></tr>
+<tr><th class="cand">B</th><td class="party">C</td><td class="votes">400</td><td class="votes">40%</td></tr></table>
+<h4 id="ward2"><a href="/leap/ward/2/">Beta &amp; Gamma</a></h4>
+<table><tr><th class="cand">C</th><td class="party">Ind</td><td class="unop">unop.</td><td class="votes"></td></tr></table>`;
+    const [a, b] = parseCouncilPage(html);
+    expect(a).toMatchObject({ name: "Alpha", seats: 2, seats_stated: true, notes: ["Resignation of A Person"], candidates: 2, unopposed: false });
+    expect(b).toMatchObject({ name: "Beta & Gamma", seats: 1, candidates: 1, unopposed: true });
+    expect(VACANCY.test("Resignation of Bernard Priest")).toBe(true);
+    expect(VACANCY.test("Postponed poll; held 15th June 2023; death of candidate Syed Ali (C)")).toBe(false);
+    expect(VACANCY.test("Ordinary election on 4th May abandoned: death of candidate Graham Galton (C) on polling day")).toBe(false);
+    expect(normaliseCycle("All out")).toBe("all_out");
+    expect(normaliseCycle("Thirds")).toBe("thirds");
+    expect(leap2023.source.licence).toMatch(/CC BY-SA/);
+  });
+});

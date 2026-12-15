@@ -473,7 +473,7 @@ function main() {
   printSummary(summary, validation);
 }
 
-function buildSummary(councilRows, wardRows, baseRows, councils27) {
+export function buildSummary(councilRows, wardRows, baseRows, councils27) {
   const block = (b) => {
     const cs = councilRows.filter((c) => c.block === b);
     const listed = cs.filter((c) => c.wards_listed > 0);
@@ -531,7 +531,7 @@ function buildSummary(councilRows, wardRows, baseRows, councils27) {
 
 // Pretty top level, one line per record in the long arrays, so the files stay
 // readable in a diff without tripling in size.
-function compactJson(obj, listKeys) {
+export function compactJson(obj, listKeys) {
   const parts = Object.entries(obj).map(([k, v]) => {
     if (listKeys.includes(k) && Array.isArray(v)) return ` ${JSON.stringify(k)}: [\n${v.map((x) => `  ${JSON.stringify(x)}`).join(",\n")}\n ]`;
     return ` ${JSON.stringify(k)}: ${JSON.stringify(v, null, 1).replace(/\n/g, "\n ")}`;

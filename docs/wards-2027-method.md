@@ -63,6 +63,8 @@ Wards that an order says elect nobody in 2027 are left out of the list and recor
 
 ### Seats up per ward
 
+The figures in this section are the first cut's. Section 11 corrects them (nine councils counted three seats a ward where one is up) and gives every ward a source or a reason for its blank; read the counts there.
+
 Every figure carries a `seats_up_basis`:
 
 | Basis | Rule | Verified wards |
@@ -191,9 +193,14 @@ The differences are not forced into agreement:
 ```bash
 node scripts/wards-2027-fetch-orders.mjs        # legislation.gov.uk, 5 s between requests
 node scripts/build-wards-2027.mjs               # writes both files and prints the summary
-node scripts/build-wards-2027.mjs --check       # exit 1 if a fresh build differs
+node scripts/wards-2027-fetch-retirement-orders.mjs   # nine 2022/2023 orders (section 11)
+node scripts/wards-2027-fetch-leap2023.mjs      # LEAP 2023 council pages (section 11)
+node scripts/wards-2027-seats-up.mjs            # the seats pass; must follow every build
+node scripts/wards-2027-seats-up.mjs --check    # exit 1 if the pass would change the file
 npx vitest run tests/wards-2027.test.mjs
 ```
+
+`build-wards-2027.mjs --check` compares against the first cut alone, so it reports a difference once the seats pass has run. Rebuild, then rerun the pass.
 
 Copy these inputs into `.cache/wards-2027/` first:
 
@@ -224,3 +231,65 @@ Check each file against the sha256 in the output's `inputs` block.
 - **The 2027-scope export is only in `/tmp` on vps-main** (`/tmp/uke-2027-ingest/`). It is now the main source for 2,688 baselines. It may be worth keeping somewhere durable.
 - **Access.** At Tom's instruction on 27 November 2026, the export was read from vps-main with `ssh ls`, `find`, `sha256sum` and one `scp` copy. Nothing on the server was changed.
 - **A disclosure.** While checking whether Democracy Club could be read, two requests were sent to `candidates.democracyclub.org.uk`: one results API call, which returned 401, and one CSV export. They went in the same command that first read its robots.txt, which disallows all paths. Nothing from either response was kept or used.
+
+## 11. Seats up: the second pass (13 December 2026)
+
+`scripts/wards-2027-seats-up.mjs` runs after the build and rewrites `wards-2027.json` in place. It changes no baseline and no other file. The rules are in `scripts/lib/wards-2027-seats.mjs`. Every ward now carries:
+
+- `cycle`: its council's cycle (`all_out`, `thirds` or `halves`). Council rows carry `cycle_code` and `cycle_source`. For verified councils the source is `councils-2027.json`. For the seven unverified councils with no stored cycle (Bolsover, Braintree, Dartford, East Hampshire, East Staffordshire, Tewkesbury, Wychavon) it is `councils-2027-cycle-evidence.json`, where Democracy Club's results show a whole-council poll in 2019 and in 2023. No council in scope elects by halves: Adur and Hastings do, and neither is due in 2027.
+- `seats_up_source`: where the figure came from (a Democracy Club ballot id, an order's title, URL and quote, or a LEAP page). Where seats up is null it is null too, and `seats_up_null_reason` and `seats_up_null_note` say why.
+
+### New sources
+
+| Key | Source | Retrieved | Used for |
+|---|---|---|---|
+| `orders2023` | legislation.gov.uk: the Electoral Changes Orders that redrew Bolton (SI 2022/964), Oldham (SI 2022/778), Southampton (SI 2023/204), Stockport (SI 2022/1135), Tameside (SI 2022/661), Trafford (SI 2022/1375), West Lancashire (SI 2022/1179), Wigan (SI 2022/1372) and Wolverhampton (SI 2022/967) for a whole-council poll in 2023. Read into `data/identity/wards-2027-retirement-orders-2023.json` with the quoted article and each order's hash | 13 December 2026 | Seats up in those nine councils |
+| `leap2023` | Andrew Teale, Local Elections Archive Project, one results page per council for 4 May 2023 (CC BY-SA 3.0). Read into `data/identity/wards-2027-leap-2023.json`: each ward polled, its seats, LEAP's note, and whether it was returned unopposed. 85 councils: every council in scope that elects by thirds except City of Lincoln, plus the all-out councils with a blank ward. Twelve councils (City of Lincoln and eleven all-out) link from LEAP's 2023 index to their own results pages, which were not read | 13 December 2026 | A second source for every 2023 figure in a council elected in parts; unopposed wards; casual vacancies |
+
+legislation.gov.uk's robots.txt sets a five-second crawl delay, which the order script keeps. LEAP's robots.txt disallows only its upload pages and sets no delay; the script waits three seconds anyway. Neither script refetches a cached page.
+
+### What changed
+
+1. **Nine councils had three seats a ward up where one is.** Each held a whole-council poll on new wards in 2023 and returns to thirds. Each order says (article 4(3) in Bolton's) that of the councillors elected for a ward in 2023, one is to retire in 2024, one in 2026 and one in 2027. The first cut counted all three 2023 winners as up in 2027: 534 seats over 178 wards, now 178. Basis `order_retirement_2027`.
+2. **Thirteen wards that filled two seats in 2023 in a council elected in parts.** LEAP names the councillor the second seat replaced (Manchester, Ardwick: "Resignation of Bernard Priest"). A councillor elected to a casual vacancy holds office only until the predecessor would have retired (Local Government Act 1972, s.90), and in a council electing by thirds that is 2024 or 2026, not 2027. So one seat is up. Basis `elected_2023_less_casual_vacancy`. This settles Cambridge, which section 10 flagged: its 2023 winners summed to 16 because Castle and Coleridge each filled a vacancy, and its 14 wards now match the 14 seats in `councils-2027.json`.
+3. **Five wards returned unopposed in 2023**, which Democracy Club's results do not hold: Alston and Hothersall (2 seats), Bowland, and Clayton-le-Dale and Salesbury in Ribble Valley; Bourne Vale in Lichfield; Ipstones in Staffordshire Moorlands. Basis `elected_2023_unopposed`.
+4. **Liverpool, Waterfront North** has a 2023 poll in LEAP that is not in Democracy Club's file. Basis `elected_2023_leap_only`.
+
+Of the 701 thirds wards that keep `elected_2023_same_ward`, 690 have a LEAP record and all 690 agree with Democracy Club on the seats filled; the other 11 are City of Lincoln's. In all-out councils, 64 councils' ward seats sum to the council size that `councils-2027.json` sources, and none differs.
+
+### Counts after the pass
+
+| | Verified | Unverified (flagged) |
+|---|---|---|
+| Councils with wards listed | 158 | 59 |
+| Wards | 3,696 | 1,170 |
+| of which all-out / thirds | 2,628 / 1,068 | 801 / 369 |
+| Wards with seats up known | 3,662 (was 3,643) | 1,151 (was 1,150) |
+| Seats up on those wards | 5,742 (was 6,083) | 1,819 (was 1,824) |
+| Wards with seats up null | 34 | 19 |
+
+Councils elected in parts: 82 councils, 1,437 wards, 1,405 seats up, 32 wards blank.
+
+Section 7's reconciliation becomes 7,208 seats known for 200 councils, with 17 unknown (was 7,427 for 197). The fall is the nine councils above. Cambridge, Ribble Valley and Liverpool became complete.
+
+### Why the 53 blank wards are blank
+
+| Reason | Wards | Meaning |
+|---|---|---|
+| `no_2023_poll_in_either_source` | 27 | Thirds council; neither Democracy Club nor LEAP has a 2023 poll in the ward. Usually a ward with fewer councillors skipping this year of the cycle (West Oxfordshire 10, Hyndburn 4). Probably not voting in 2027, but not set to zero. |
+| `no_2023_result_on_hand` | 12 | All-out council; no 2023 result in Democracy Club, and LEAP links the council to its own results page, which was not read. Probably unopposed. |
+| `withheld_2019_unreconciled` | 9 | All-out council (East Lindsey 7, North Devon 1, West Devon 1); the 2019 figure cannot be checked against a sourced total. |
+| `ward_code_newer_than_2023` | 3 | St Albans (Marshalswick East and Jersey Farm; Marshalswick West) and Sheffield (Stocksbridge and Upper Don). The ward's ONS code is newer than 2023, so the 2023 winners cannot be read as this ward's. |
+| `ward_not_in_order` | 1 | Tunbridge Wells, Rural Tunbridge Wells (section 10). |
+| `only_casual_vacancy_2023` | 1 | West Oxfordshire, Ducklington: its only 2023 contest filled a vacancy, so it probably has no seat due in 2027. |
+
+Each council's notice of election, due by late March 2027, settles all of them. The 12 `no_2023_result_on_hand` wards could be settled sooner from each council's 2023 declaration.
+
+### Tests
+
+`tests/wards-2027.test.mjs` now also checks that every ward has a cycle and either a source or a stated reason; that no ward puts up more seats than it filled in 2023, and none more than one in a council elected in parts; that Democracy Club and LEAP agree wherever both hold the 2023 poll; that each council's ward seats sum to its own totals and no all-out council differs from its sourced size; that each thirds council with a sourced size puts within one seat of a third of it up (St Albans and Worthing are short by exactly their blank wards, and are listed); and that the nine councils carry one seat a ward from their orders.
+
+### Not changed, for Tom
+
+- **PR 219's research dry run** (`data/forecasts/research/wards-2027-dryrun.json`, `research/ward-model-2026-11/v2027_*`) read the first-cut seats, so its seat totals count three seats a ward in the nine councils. Its defended-seat rule for `order_retirement_2027` takes the lowest-polling May 2026 winners, which does not fit these councils: the 2027 retiree is the 2023 winner with the most votes (Bolton's order, article 4(4)). It is unpublished research; rerun it before using its seat totals.
+- No page reads `wards-2027.json`, so nothing on the site changes.
