@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/build-byelection-barometer.mjs",
-  "generated_at": "2026-11-27",
+  "generated_at": "2026-12-23",
   "corpus_source": "Council by-election results from Democracy Club candidate and result records, with results checked against the council's own declaration where the review status says so (data/history/byelection-appends.json); each paired with the ward's previous ordinary result by scripts/lib/local-byelection-model.mjs (buildSwingCorpus).",
   "rules": {
     "contests": "A council by-election for which the corpus holds the same ward's previous ordinary result. Scottish STV contests are excluded, as in the model.",
@@ -16,8 +16,8 @@
   "starting_share": 0.25,
   "min_contests": 5,
   "window_from": "2024-07",
-  "latest_contest_date": "2026-11-19",
-  "contests_in_window": 463,
+  "latest_contest_date": "2026-12-17",
+  "contests_in_window": 482,
   "parties_shown": [
     "Reform UK",
     "Labour",
@@ -34,7 +34,7 @@
     },
     {
       "party": "Restore Britain",
-      "by_elections_stood_in_window": 26,
+      "by_elections_stood_in_window": 40,
       "reason": "It stands in no previous ordinary result in the record, so it has no contest where it stood before."
     }
   ],
@@ -1609,39 +1609,39 @@
     },
     {
       "month": "2026-11",
-      "contests": 16,
-      "hand_verified_declaration": 13,
-      "hand_verified_two_sources": 3,
+      "contests": 22,
+      "hand_verified_declaration": 17,
+      "hand_verified_two_sources": 5,
       "parties": {
         "Reform UK": {
-          "contests": 9,
-          "median_logit_change": -0.5822,
-          "median_points_at_start": -9.3,
-          "hand_verified_declaration": 7
+          "contests": 14,
+          "median_logit_change": -0.5989,
+          "median_points_at_start": -9.5,
+          "hand_verified_declaration": 10
         },
         "Labour": {
-          "contests": 13,
+          "contests": 19,
           "median_logit_change": -0.0174,
           "median_points_at_start": -0.3,
-          "hand_verified_declaration": 11
+          "hand_verified_declaration": 15
         },
         "Conservative": {
-          "contests": 15,
+          "contests": 21,
           "median_logit_change": -0.2916,
           "median_points_at_start": -5.1,
-          "hand_verified_declaration": 13
+          "hand_verified_declaration": 17
         },
         "Liberal Democrats": {
-          "contests": 8,
-          "median_logit_change": 0.1641,
-          "median_points_at_start": 3.2,
-          "hand_verified_declaration": 6
+          "contests": 10,
+          "median_logit_change": 0.001,
+          "median_points_at_start": 0,
+          "hand_verified_declaration": 7
         },
         "Green Party": {
-          "contests": 7,
-          "median_logit_change": -0.6781,
-          "median_points_at_start": -10.5,
-          "hand_verified_declaration": 6
+          "contests": 11,
+          "median_logit_change": -0.9027,
+          "median_points_at_start": -13.1,
+          "hand_verified_declaration": 8
         },
         "SNP": {
           "contests": 0,
@@ -1662,64 +1662,120 @@
           "hand_verified_declaration": 0
         }
       }
+    },
+    {
+      "month": "2026-12",
+      "contests": 13,
+      "hand_verified_declaration": 9,
+      "hand_verified_two_sources": 4,
+      "parties": {
+        "Reform UK": {
+          "contests": 8,
+          "median_logit_change": -0.3644,
+          "median_points_at_start": -6.2,
+          "hand_verified_declaration": 4
+        },
+        "Labour": {
+          "contests": 9,
+          "median_logit_change": 0.0161,
+          "median_points_at_start": 0.3,
+          "hand_verified_declaration": 7
+        },
+        "Conservative": {
+          "contests": 13,
+          "median_logit_change": 0.0688,
+          "median_points_at_start": 1.3,
+          "hand_verified_declaration": 9
+        },
+        "Liberal Democrats": {
+          "contests": 8,
+          "median_logit_change": 0.1847,
+          "median_points_at_start": 3.6,
+          "hand_verified_declaration": 5
+        },
+        "Green Party": {
+          "contests": 6,
+          "median_logit_change": -0.3946,
+          "median_points_at_start": -6.7,
+          "hand_verified_declaration": 3
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "hand_verified_declaration": 0
+        },
+        "Plaid Cymru": {
+          "contests": 1,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "hand_verified_declaration": 1
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "hand_verified_declaration": 0
+        }
+      }
     }
   ],
   "entrants": [
     {
       "party": "Restore Britain",
       "first_seen": "2026-07-16",
-      "by_elections_stood": 26,
-      "by_elections_since_first_seen": 87,
+      "by_elections_stood": 40,
+      "by_elections_since_first_seen": 106,
       "qualifies": true,
       "comparisons": [
         {
           "party": "Conservative",
           "with_entrant": {
-            "contests": 25,
-            "median_logit_change": -0.2916,
-            "median_points_at_start": -5.1
+            "contests": 39,
+            "median_logit_change": -0.273,
+            "median_points_at_start": -4.8
           },
           "without_entrant": {
-            "contests": 54,
-            "median_logit_change": -0.2822,
-            "median_points_at_start": -4.9
+            "contests": 59,
+            "median_logit_change": -0.2647,
+            "median_points_at_start": -4.6
           }
         },
         {
           "party": "Green Party",
           "with_entrant": {
-            "contests": 12,
-            "median_logit_change": -0.5883,
-            "median_points_at_start": -9.4
+            "contests": 20,
+            "median_logit_change": -0.7904,
+            "median_points_at_start": -11.9
           },
           "without_entrant": {
-            "contests": 33,
-            "median_logit_change": -0.5837,
-            "median_points_at_start": -9.3
+            "contests": 35,
+            "median_logit_change": -0.572,
+            "median_points_at_start": -9.2
           }
         },
         {
           "party": "Labour",
           "with_entrant": {
-            "contests": 23,
-            "median_logit_change": 0.0163,
-            "median_points_at_start": 0.3
+            "contests": 35,
+            "median_logit_change": 0.2811,
+            "median_points_at_start": 5.6
           },
           "without_entrant": {
-            "contests": 48,
-            "median_logit_change": -0.5448,
-            "median_points_at_start": -8.8
+            "contests": 51,
+            "median_logit_change": -0.57,
+            "median_points_at_start": -9.1
           }
         },
         {
           "party": "Liberal Democrats",
           "with_entrant": {
-            "contests": 13,
-            "median_logit_change": -0.7564,
-            "median_points_at_start": -11.5
+            "contests": 21,
+            "median_logit_change": -0.599,
+            "median_points_at_start": -9.5
           },
           "without_entrant": {
-            "contests": 27,
+            "contests": 29,
             "median_logit_change": 0.0721,
             "median_points_at_start": 1.4
           }
@@ -1732,22 +1788,22 @@
             "median_points_at_start": null
           },
           "without_entrant": {
-            "contests": 5,
-            "median_logit_change": 0.1345,
-            "median_points_at_start": 2.6
+            "contests": 6,
+            "median_logit_change": -0.0046,
+            "median_points_at_start": -0.1
           }
         },
         {
           "party": "Reform UK",
           "with_entrant": {
-            "contests": 17,
-            "median_logit_change": -0.5448,
-            "median_points_at_start": -8.8
+            "contests": 27,
+            "median_logit_change": -0.4597,
+            "median_points_at_start": -7.6
           },
           "without_entrant": {
-            "contests": 25,
-            "median_logit_change": -0.2111,
-            "median_points_at_start": -3.7
+            "contests": 28,
+            "median_logit_change": -0.2252,
+            "median_points_at_start": -4
           }
         }
       ]
