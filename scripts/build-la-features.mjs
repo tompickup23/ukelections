@@ -10,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { buildSlugToLad, slugify } from "./lib/council-slug-to-lad.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CLAWD_CANDIDATES = [
@@ -19,10 +20,6 @@ const CLAWD_CANDIDATES = [
   "/root/clawd/burnley-council/data",
 ].filter(Boolean);
 const CLAWD = CLAWD_CANDIDATES.find((p) => existsSync(p)) || CLAWD_CANDIDATES[0];
-
-function slugify(s) {
-  return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
 
 function readJson(p) {
   return JSON.parse(readFileSync(p, "utf8"));
@@ -37,66 +34,6 @@ function writeJson(rel, payload) {
   mkdirSync(path.dirname(full), { recursive: true });
   writeFileSync(full, JSON.stringify(payload, null, 2));
   return full;
-}
-
-// ----------------------------------------------------------------------
-// 1. Council slug → LAD24 code
-// ----------------------------------------------------------------------
-
-function buildSlugToLad(identity, hpAreas) {
-  const slugToCode = {};
-  const codeToName = {};
-  for (const [code, area] of Object.entries(hpAreas)) {
-    slugToCode[slugify(area.areaName)] = code;
-    codeToName[code] = area.areaName;
-  }
-  // Try variants for common DC slug ↔ HP name mismatches
-  const stripPrefixes = [
-    /^city-of-/,
-    /^royal-borough-of-/,
-    /^london-borough-of-/,
-    /^borough-of-/,
-  ];
-  const suffixVariants = ["-city-of", "-the-city-of", " the city of"].map(slugify);
-
-  function tryMatch(slug) {
-    if (slugToCode[slug]) return slugToCode[slug];
-    // try with -city-of appended (Kingston upon Hull, City of)
-    for (const sv of suffixVariants) {
-      if (slugToCode[slugify(slug + " " + sv)]) return slugToCode[slugify(slug + " " + sv)];
-      if (slugToCode[`${slug}-city-of`]) return slugToCode[`${slug}-city-of`];
-    }
-    // try stripping common prefixes
-    for (const pat of stripPrefixes) {
-      const stripped = slug.replace(pat, "");
-      if (slugToCode[stripped]) return slugToCode[stripped];
-    }
-    // append " london borough" or similar
-    if (slugToCode[`${slug}-london`]) return slugToCode[`${slug}-london`];
-    // direct partial match
-    for (const [s, c] of Object.entries(slugToCode)) {
-      if (s.startsWith(slug + "-") || s === slug) return c;
-    }
-    return null;
-  }
-
-  const councilSlugs = [...new Set(identity.wards
-    .filter((w) => w.tier === "local" || w.tier === "mayor")
-    .map((w) => w.council_slug))].sort();
-
-  const map = {};
-  const matched = [];
-  const unmatched = [];
-  for (const slug of councilSlugs) {
-    const lad = tryMatch(slug);
-    map[slug] = {
-      lad24cd: lad,
-      lad_name: lad ? codeToName[lad] : null,
-      match_type: lad === slugToCode[slug] ? "exact" : (lad ? "fuzzy" : "unmatched"),
-    };
-    if (lad) matched.push(slug); else unmatched.push(slug);
-  }
-  return { map, matched, unmatched, codeToName };
 }
 
 // ----------------------------------------------------------------------
