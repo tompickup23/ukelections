@@ -605,7 +605,7 @@ export interface AidogeLink {
 /**
  * Resolves a UKE council_slug to its AI DOGE council-spending page, if the
  * two registries agree on an ONS code. Returns null rather than guessing:
- * ten council_slugs in council-slug-to-lad24.json have no lad24cd at all
+ * eleven council_slugs in council-slug-to-lad24.json have no lad24cd at all
  * (county-tier remnants), and anything else genuinely absent from the
  * aidoge crosswalk stays unlinked rather than pointed at a guess.
  */
