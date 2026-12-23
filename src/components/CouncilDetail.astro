@@ -430,7 +430,7 @@ const breadcrumbs: Crumb[] = [
     </div>
   )}
 
-  <PlaceLinks title={`By-elections and constituencies in ${councilName}`} groups={placeGroups} />
+  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${councilName}` : `Constituencies in ${councilName}`} groups={placeGroups} />
 
   <SisterSiteLinks links={sisterSiteLinks} placeName={councilName} />
 

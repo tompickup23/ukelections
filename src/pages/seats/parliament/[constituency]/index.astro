@@ -6,7 +6,7 @@ import PartyBars from "../../../../components/PartyBars.astro";
 import ExploreNext from "../../../../components/ExploreNext.astro";
 import SisterSiteLinks from "../../../../components/SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "../../../../components/PlaceLinks.astro";
-import { neighbouringSeats, councilsForSeat, contestsForCouncils } from "../../../../lib/seatGeography";
+import { neighbouringSeats, councilsForSeat, contestsForSeat } from "../../../../lib/seatGeography";
 import { loadLocalContests, prettyElectionDate } from "../../../../lib/byElections";
 import { constituencySisterLinks } from "../../../../lib/sisterLinks";
 import { loadGePredictions, loadGeBacktestForSeat, partyColour } from "../../../../lib/predictions";
@@ -161,6 +161,7 @@ const ge2024Top = ge2024Ranked.slice(0, 3);
 // those councils, all from the generated boundary lookup.
 const today = new Date().toISOString().slice(0, 10);
 const seatCouncils = councilsForSeat(slug);
+const seatContests = contestsForSeat(slug, loadLocalContests(), today);
 const placeGroups: PlaceLinkGroup[] = [
   {
     heading: "Neighbouring constituencies",
@@ -182,13 +183,15 @@ const placeGroups: PlaceLinkGroup[] = [
     caption: "Worked out from ONS boundaries by land area. A council holding only a small corner of the seat may not be listed.",
   },
   {
-    heading: "Council by-elections in these councils",
-    links: contestsForCouncils(seatCouncils.map((c) => c.slug), loadLocalContests(), today).map((contest) => ({
+    heading: "Council by-elections in this constituency",
+    links: seatContests.map((contest) => ({
       href: contest.href,
       label: contest.label,
       note: `${contest.pollingDay >= today ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
     })),
-    caption: "A ward listed here is in one of the councils above and may lie outside this constituency.",
+    caption: seatContests.some((contest) => contest.wardMatched === false)
+      ? "Wards and divisions wholly or partly inside the seat, from ONS boundaries. Where a ward's boundary is not on file, any contest in the councils listed here is shown."
+      : "Wards and divisions wholly or partly inside the seat, from ONS boundaries.",
   },
 ];
 const votes2027 = seatCouncils.some((council) => council.nextYear === 2027);

@@ -15,7 +15,7 @@ import MiniMap from "../../../components/MiniMap.astro";
 import PartyBars from "../../../components/PartyBars.astro";
 import ExploreNext from "../../../components/ExploreNext.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "../../../components/PlaceLinks.astro";
-import { councilPage, seatsForCouncil } from "../../../lib/seatGeography";
+import { councilPage, seatsForCouncil, seatsForWard } from "../../../lib/seatGeography";
 import VoteTracker from "../../../components/VoteTracker.astro";
 import ChanceDots from "../../../components/ChanceDots.astro";
 import HistoryStrip from "../../../components/HistoryStrip.astro";
@@ -80,26 +80,36 @@ const profile = d.ward_profile;
 const holder = d.previous_holder;
 const result = d.result;
 
-// The council's own page and the Westminster seats its area overlaps, from the
-// generated boundary lookup. The ward's own seat is not claimed: a council
-// often spans several.
+// The council's own page and the Westminster seat this ward lies in, from the
+// generated boundary lookup. Where the ward's boundary is not on file the
+// block lists every seat the council overlaps and says so.
 const councilHref = councilPage(c.council_slug)?.href ?? null;
+const wardSeats = seatsForWard(c.ward_gss);
+const seatLink = (seat: { slug: string; name: string; winner: string | null }) => ({
+  href: `/seats/parliament/${seat.slug}/`,
+  label: seat.name,
+  note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
+  swatch: seat.winner ? partyColour(seat.winner) : undefined,
+});
 const placeGroups: PlaceLinkGroup[] = [
+  wardSeats?.length
+    ? {
+        heading: wardSeats.length === 1 ? "Westminster constituency" : "Westminster constituencies",
+        links: wardSeats.map(seatLink),
+        caption: wardSeats.length === 1
+          ? `${c.ward_name} lies in this constituency, from ONS boundaries. The party named is ahead in the current general election forecast.`
+          : `${c.ward_name} is split between these constituencies, largest part first, from ONS boundaries by land area.`,
+      }
+    : {
+        heading: `Westminster constituencies covering ${c.council_name}`,
+        links: seatsForCouncil(c.council_slug).map(seatLink),
+        caption: "This ward's boundary is not on file, so the list is for the whole council, from ONS boundaries by land area.",
+      },
   {
     heading: `${c.council_name} council`,
     links: councilHref
       ? [{ href: councilHref, label: `${c.council_name} council seats, results and next election` }]
       : [],
-  },
-  {
-    heading: `Westminster constituencies covering ${c.council_name}`,
-    links: seatsForCouncil(c.council_slug).map((seat) => ({
-      href: `/seats/parliament/${seat.slug}/`,
-      label: seat.name,
-      note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
-      swatch: seat.winner ? partyColour(seat.winner) : undefined,
-    })),
-    caption: "Worked out from ONS boundaries by land area. This ward lies in one of them; the list is for the whole council.",
   },
 ];
 
@@ -677,7 +687,7 @@ const breadcrumbs: Crumb[] = [
     </section>
   )}
 
-  <PlaceLinks title={`${c.council_name}: council and constituencies`} eyebrow="The same area" groups={placeGroups} />
+  <PlaceLinks title={`${c.ward_name}: constituency and council`} eyebrow="The same area" groups={placeGroups} />
 
   <ExploreNext links={relatedLinks} title="Where to go next" eyebrow="Related election pages" />
 

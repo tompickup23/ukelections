@@ -2,8 +2,11 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import links from "../data/geography/pcon24-links.json";
+import wardLinks from "../data/geography/ward26-seats.json";
 import {
   contestsForCouncils,
+  contestsForSeat,
+  seatsForWard,
   councilPage,
   councilsForSeat,
   neighbouringSeats,
@@ -92,6 +95,64 @@ describe.skipIf(!hasCorpus)("seat and council links", () => {
       for (const n of neighbouringSeats(slug)) expect(seatSlugs.has(n.slug), n.slug).toBe(true);
       for (const c of councilsForSeat(slug)) expect(councilPage(c.slug), c.slug).not.toBeNull();
     }
+  });
+});
+
+describe("ward26-seats.json", () => {
+  const wards = (wardLinks as any).wards as Record<string, Array<{ pcon24cd: string; share: number }>>;
+  const camden = JSON.parse(readFileSync(path.join(process.cwd(), "data/geography/wd26-bgc.geojson"), "utf8")).features
+    .filter((f: any) => f.properties.LAD26NM === "Camden")
+    .map((f: any) => ({ code: f.properties.WD26CD, name: f.properties.WD26NM }));
+  const holborn = Object.entries(seats).find(([, s]) => s.name === "Holborn and St Pancras")![0];
+
+  it("places every ward and division in a known constituency", () => {
+    expect(Object.keys(wards).length).toBeGreaterThan(9000);
+    for (const rows of Object.values(wards)) {
+      expect(rows.length).toBeGreaterThan(0);
+      for (const row of rows) expect(seats[row.pcon24cd]).toBeDefined();
+    }
+  });
+
+  it("reproduces the Boundary Commission make-up of Holborn and St Pancras", () => {
+    // Ten whole Camden wards plus part of Primrose Hill. A centroid test drops
+    // the part ward; the area share keeps it and shows it is a part.
+    const inSeat = camden
+      .map((w: any) => ({ ...w, row: (wards[w.code] || []).find((r) => r.pcon24cd === holborn) }))
+      .filter((w: any) => w.row);
+    expect(inSeat).toHaveLength(11);
+    const part = inSeat.filter((w: any) => w.row.share < 0.9);
+    expect(part.map((w: any) => w.name)).toEqual(["Primrose Hill"]);
+    expect(wards[part[0].code]).toHaveLength(2);
+  });
+});
+
+describe.skipIf(!hasCorpus)("contests by ward", () => {
+  const camdenWard = (name: string) =>
+    JSON.parse(readFileSync(path.join(process.cwd(), "data/geography/wd26-bgc.geojson"), "utf8")).features
+      .find((f: any) => f.properties.LAD26NM === "Camden" && f.properties.WD26NM === name).properties.WD26CD;
+  const contest = (slug: string, council: string, gss: string | null, day: string) => ({
+    slug,
+    contest: { council_slug: council, council_name: council, ward_name: slug, ward_gss: gss, polling_day: day },
+  });
+
+  it("returns null for a ward with no boundary on file and seats for one with", () => {
+    expect(seatsForWard(null)).toBeNull();
+    expect(seatsForWard("NFK:old-catton")).toBeNull();
+    expect(seatsForWard(camdenWard("Bloomsbury"))!.map((s) => s.slug)).toEqual(["holborn-and-st-pancras"]);
+    expect(seatsForWard(camdenWard("Primrose Hill"))!.map((s) => s.slug)).toContain("holborn-and-st-pancras");
+  });
+
+  it("lists a contest on a seat page only when its ward is in the seat", () => {
+    const all = [
+      contest("in-seat", "camden", camdenWard("Bloomsbury"), "2027-01-14"),
+      // A Camden ward outside the seat: same council, different constituency.
+      contest("other-seat", "camden", camdenWard("Hampstead Town"), "2027-01-14"),
+      contest("no-boundary", "camden", null, "2027-01-21"),
+      contest("elsewhere", "wigan", null, "2027-01-21"),
+    ];
+    const out = contestsForSeat("holborn-and-st-pancras", all, "2026-12-23");
+    expect(out.map((c) => c.href)).toEqual(["/by-elections/local/in-seat/", "/by-elections/local/no-boundary/"]);
+    expect(out.map((c) => c.wardMatched)).toEqual([true, false]);
   });
 });
 

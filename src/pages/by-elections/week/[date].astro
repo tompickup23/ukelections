@@ -9,7 +9,7 @@
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PartyBars from "../../../components/PartyBars.astro";
-import { isDeclared, prettyElectionDate } from "../../../lib/byElections";
+import { isDeclared, prettyElectionDate, archiveYears } from "../../../lib/byElections";
 import { loadPollingDays, pollingDayDescription, pollingDayTitle, type PollingDay } from "../../../lib/byElectionDays";
 import { pollingDaySummary } from "../../../lib/pageSummaries";
 import { councilAreaNoun } from "../../../lib/councilAreaNoun";
@@ -177,7 +177,9 @@ const statusLine = day.phase === "declared"
   </section>
 
   <p class="day-foot">
-    <a href="/by-elections/this-week/">This week</a> · <a href="/by-elections/local/">Every council by-election we track</a> · <a href={`/by-elections/archive/${day.date.slice(0, 4)}/`}>{day.date.slice(0, 4)} archive</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a>
+    <a href="/by-elections/this-week/">This week</a> · <a href="/by-elections/local/">Every council by-election we track</a> · {archiveYears().includes(day.date.slice(0, 4))
+      ? <a href={`/by-elections/archive/${day.date.slice(0, 4)}/`}>{day.date.slice(0, 4)} archive</a>
+      : <a href="/by-elections/archive/">Results archive</a>} · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a>
   </p>
   <p class="note">Contest data from Democracy Club, used under their open licence; results from each council's declaration where linked. Shares are of valid votes. Forecasts are the ones published before polling day and are never revised after it.</p>
 </BaseLayout>

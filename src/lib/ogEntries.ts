@@ -1,4 +1,7 @@
 import { byElectionResultCards } from "./byElectionCards";
+import { loadPollingDays, type PollingDay } from "./byElectionDays";
+import { prettyElectionDate } from "./byElections";
+import councils2027 from "../../data/identity/councils-2027.json";
 import { loadScoreboard } from "./byelectionScoreboard";
 import { loadModelRecord } from "./forecastRecord";
 /**
@@ -105,12 +108,95 @@ function topSharesAbsolute(
   }));
 }
 
+const NEUTRAL_ACCENT = "#e3d9c3";
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/**
+ * One card per council by-election polling day. Once results are in, the bar
+ * is the seats won by each party that day, the page's own headline figure.
+ * Before that it is a plain card: the date, the count and the councils.
+ */
+export function pollingDayCard(day: PollingDay): OgEntry {
+  const n = day.contests.length;
+  const date = prettyElectionDate(day.date);
+  const winners = day.tally.filter((row) => row.won > 0).sort((x, y) => y.won - x.won || x.party.localeCompare(y.party));
+  // The bar holds six segments. On a day when more parties won, the smallest
+  // are counted together as "Other" so every seat is still on the card.
+  const named = winners.length > 6 ? winners.filter((row) => row.party !== "Other").slice(0, 5) : winners;
+  const won: Record<string, number> = {};
+  for (const row of named) won[row.party] = row.won;
+  const rest = winners.filter((row) => !named.includes(row)).reduce((sum, row) => sum + row.won, 0);
+  if (rest > 0) won.Other = (won.Other || 0) + rest;
+  // The bar is seats won, so each segment prints the count. A percentage of
+  // three seats would read as a vote share.
+  const shares = topSharesAbsolute(won, 6, () => undefined).map((share) => ({
+    ...share,
+    subLabel: undefined,
+    valueLabel: `${won[share.party]} won`,
+  }));
+  const councilLine = day.councils.length > 4
+    ? `${day.councils.slice(0, 4).join(", ")} and ${day.councils.length - 4} more`
+    : day.councils.join(", ");
+  const base = { slug: `by-elections/week/${day.date}`, accentColour: NEUTRAL_ACCENT };
+  if (day.declared > 0 && shares.length > 0) {
+    return {
+      ...base,
+      eyebrow: `Council by-election results · ${date}`,
+      headline: day.declared === n ? `${plural(n, "result")} declared` : `${day.declared} of ${n} results declared`,
+      shares,
+      sharesCaption: `Seats won, ${councilLine}`,
+    };
+  }
+  return {
+    ...base,
+    eyebrow: `Council by-elections · ${date}`,
+    headline: day.phase === "upcoming" ? `${plural(n, "contest")} on ${date}` : `${plural(n, "contest")}, results awaited`,
+    subline: councilLine,
+  };
+}
+
+/** Cards for the hub pages a reader is most likely to share. Counts only, no party data. */
+export function hubCards(days: PollingDay[]): OgEntry[] {
+  const upcoming = days.filter((d) => d.phase === "upcoming");
+  const upcomingContests = upcoming.reduce((sum, d) => sum + d.contests.length, 0);
+  const declared = days.reduce((sum, d) => sum + d.declared, 0);
+  const verified2027 = (councils2027 as { councils: unknown[] }).councils.length;
+  return [
+    {
+      slug: "by-elections",
+      eyebrow: "UK by-elections",
+      headline: "By-election results and upcoming polls",
+      subline: `${plural(declared, "council by-election result")} recorded · ${plural(upcomingContests, "contest")} still to poll`,
+      accentColour: NEUTRAL_ACCENT,
+    },
+    {
+      slug: "elections",
+      eyebrow: "Election calendar",
+      headline: "When is the next election?",
+      subline: "Council by-elections, 6 May 2027 councils, London 2028 and the general election, each with its source",
+      accentColour: NEUTRAL_ACCENT,
+    },
+    {
+      slug: "elections/2027",
+      eyebrow: "Local elections · Thursday 6 May 2027",
+      headline: "Which councils vote in 2027?",
+      subline: `${plural(verified2027, "council")} verified as voting, each with its source`,
+      accentColour: NEUTRAL_ACCENT,
+    },
+  ];
+}
+
 function buildEntries(): OgEntry[] {
   if (!BUILD_OG) return [];
 
   // A scoped build validates the complete by-election card set without rendering unrelated cards.
   if (process.env.BUILD_OG_SCOPE === "by-elections") return byElectionResultCards();
   const out: OgEntry[] = byElectionResultCards();
+
+  // Hub pages and one card per by-election polling day: the pages shared on
+  // a results morning were all falling back to the generic card.
+  const pollingDays = loadPollingDays();
+  out.push(...hubCards(pollingDays), ...pollingDays.map(pollingDayCard));
 
   // 1. Homepage. promote whatever the soonest upcoming contest is
   const upcoming = loadUpcomingElections();

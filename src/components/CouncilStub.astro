@@ -101,7 +101,7 @@ const description = isAbolished
     </ul>
   </section>
 
-  <PlaceLinks title={`By-elections and constituencies in ${record.name}`} groups={placeGroups} />
+  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${record.name}` : `Constituencies in ${record.name}`} groups={placeGroups} />
 
   <section class="section">
     <SisterSiteLinks links={sisterSiteLinks} placeName={record.name} />

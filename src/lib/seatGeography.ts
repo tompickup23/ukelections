@@ -1,4 +1,5 @@
 import links from "../../data/geography/pcon24-links.json";
+import wardSeatLinks from "../../data/geography/ward26-seats.json";
 import lookupCodes from "../../data/identity/parliament-lookup-codes.json";
 import slugToLad from "../../data/identity/council-slug-to-lad24.json";
 import { allCouncilRecords, councilNextRecord } from "./nextElections";
@@ -28,6 +29,7 @@ export interface CouncilRef {
 
 type SeatEntry = { name: string; neighbours: string[]; councils: Array<{ lad24cd: string; name: string }> };
 const SEATS = (links as { seats: Record<string, SeatEntry> }).seats;
+const WARD_SEATS = (wardSeatLinks as { wards: Record<string, Array<{ pcon24cd: string; share: number }>> }).wards;
 const LOOKUP = (lookupCodes as { entries: Record<string, { code?: string | null }> }).entries;
 
 let _seatByCode: Map<string, SeatRef> | null = null;
@@ -143,19 +145,53 @@ export function seatsForCouncil(councilSlug: string): SeatRef[] {
   return [...found.values()].sort(byName);
 }
 
+/**
+ * The constituency or constituencies a ward or county division lies in,
+ * largest share of the ward first. Null when the ward's code is not in the
+ * May 2026 ONS files (a ward redrawn since, or a contest with no code), so a
+ * caller can tell "not known" from "none".
+ */
+export function seatsForWard(wardGss: string | null | undefined): SeatRef[] | null {
+  const rows = wardGss ? WARD_SEATS[wardGss] : null;
+  if (!rows) return null;
+  const { seatByCode } = seatMaps();
+  return rows.map((row) => seatByCode.get(row.pcon24cd)).filter((s): s is SeatRef => Boolean(s));
+}
+
 export interface ContestRef {
   href: string;
   label: string;
   pollingDay: string;
   declared: boolean;
+  /** False where the ward's boundary is not on file, so the contest is listed
+   *  because its council overlaps the seat, not because the ward is known to. */
+  wardMatched?: boolean;
 }
 
 /**
- * Council by-elections in the councils a seat overlaps: every one still to
- * poll, then the most recent declared ones. A by-election ward may lie in a
- * neighbouring constituency, so the page says "in councils covering" and not
- * "in this constituency".
+ * Council by-elections inside a constituency: every one still to poll, then
+ * the most recent. A contest counts when its ward or division lies wholly or
+ * partly in the seat. Where the ward's boundary is not on file it is listed
+ * if its council overlaps the seat, and marked wardMatched: false so the page
+ * can say so.
  */
+export function contestsForSeat(seatSlug: string, contests: any[], today: string, recentLimit = 3): ContestRef[] {
+  const councils = new Set(councilsForSeat(seatSlug).map((c) => c.slug));
+  const mine: any[] = [];
+  const unmatched = new Set<string>();
+  for (const d of contests) {
+    const seats = seatsForWard(d?.contest?.ward_gss);
+    if (seats) {
+      if (seats.some((seat) => seat.slug === seatSlug)) mine.push(d);
+    } else if (d?.contest?.council_slug && councils.has(d.contest.council_slug)) {
+      mine.push(d);
+      unmatched.add(d.slug);
+    }
+  }
+  return pickContests(mine, today, recentLimit).map((ref) => ({ ...ref, wardMatched: !unmatched.has(ref.href.split("/")[3]) }));
+}
+
+/** Council by-elections in the given councils: every one still to poll, then the most recent. */
 export function contestsForCouncils(
   councilSlugs: string[],
   contests: any[],
@@ -163,7 +199,11 @@ export function contestsForCouncils(
   recentLimit = 3,
 ): ContestRef[] {
   const wanted = new Set(councilSlugs);
-  const mine = contests.filter((d) => d?.contest?.council_slug && wanted.has(d.contest.council_slug) && d.contest.polling_day);
+  return pickContests(contests.filter((d) => d?.contest?.council_slug && wanted.has(d.contest.council_slug)), today, recentLimit);
+}
+
+function pickContests(contests: any[], today: string, recentLimit: number): ContestRef[] {
+  const mine = contests.filter((d) => d?.contest?.polling_day);
   const ref = (d: any): ContestRef => ({
     href: `/by-elections/local/${d.slug}/`,
     label: `${d.contest.ward_name}, ${d.contest.council_name}`,

@@ -70,6 +70,9 @@ export interface OgShare {
   colour: string;
   /** Optional secondary value to render under the % (e.g. seat count, candidate name) */
   subLabel?: string;
+  /** Printed in place of the percentage where pct is a share of a count, not
+   *  of votes: "2 won" on a results-day card, never "66.7%". */
+  valueLabel?: string;
 }
 
 export interface OgCardOpts {
@@ -321,7 +324,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                                           type: "div",
                                           props: {
                                             style: { display: "flex", fontSize: 22, marginTop: 1 },
-                                            children: `${(s.pct * 100).toFixed(1)}%`,
+                                            children: s.valueLabel ?? `${(s.pct * 100).toFixed(1)}%`,
                                           },
                                         },
                                       ]
@@ -375,7 +378,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                                     type: "div",
                                     props: {
                                       style: { display: "flex", fontWeight: 600, color: COLORS.muted },
-                                      children: `${(s.pct * 100).toFixed(1)}%`,
+                                      children: s.valueLabel ?? `${(s.pct * 100).toFixed(1)}%`,
                                     },
                                   },
                                   s.subLabel
