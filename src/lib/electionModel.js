@@ -53,7 +53,9 @@ export const DEFAULT_ASSUMPTIONS = {
 // which is how the candidates were tested.
 export const BASELINE_HALF_LIFE_YEARS = 1;
 
-function getBaseline(wardData, electionType = 'borough') {
+// `forecastYear` is the year of the election being forecast. Callers that do not
+// set assumptions.electionYear keep the old behaviour, today's year.
+function getBaseline(wardData, electionType = 'borough', forecastYear = new Date().getFullYear()) {
   if (!wardData?.history?.length) return null;
 
   // Find most recent election of the right type (or any if no match)
@@ -117,8 +119,7 @@ function getBaseline(wardData, electionType = 'borough') {
 
   // Calculate staleness. how many years since this baseline election
   const baselineYear = election.year || parseInt(election.date?.substring(0, 4)) || 2020;
-  const currentYear = new Date().getFullYear();
-  const staleness = currentYear - baselineYear;
+  const staleness = forecastYear - baselineYear;
 
   return {
     parties,
@@ -648,9 +649,10 @@ export function predictWard(
   wardContext = null,
 ) {
   const methodology = [];
+  const forecastYear = assumptions?.electionYear ?? new Date().getFullYear();
 
   // Step 1: Baseline
-  let baseline = getBaseline(wardData, 'borough');
+  let baseline = getBaseline(wardData, 'borough', forecastYear);
   let baselineSource = 'direct';
 
   // 20 May 2026 — ward predecessor inheritance. When a ward has no
@@ -662,7 +664,7 @@ export function predictWard(
   if (!baseline && wardContext?.wardKey && typeof wardContext.predecessorLookup === 'function') {
     const blended = blendPredecessorShares(wardContext.wardKey, wardContext.predecessorLookup);
     if (blended && Object.keys(blended).length > 0) {
-      const blendedYear = wardContext.blendedYear || new Date().getFullYear() - 3;
+      const blendedYear = wardContext.blendedYear || forecastYear - 3;
       const blendedDate = wardContext.blendedDate || `${blendedYear}-05-01`;
       baseline = {
         parties: blended,
@@ -671,7 +673,7 @@ export function predictWard(
         turnout: null,
         turnoutVotes: null,
         electorate: null,
-        staleness: Math.max(0, new Date().getFullYear() - blendedYear),
+        staleness: Math.max(0, forecastYear - blendedYear),
       };
       baselineSource = 'predecessor_blend';
     }
