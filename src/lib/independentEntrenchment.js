@@ -146,12 +146,12 @@ export function detectDefectionCrystallisation(historyRows) {
 /**
  * Apply the continuation bonus to the prediction map. Bonus = min(drop_pp/2,
  * 0.10), added to the recipient party's share, taken pro-rata from every
- * other party. No-op if the recipient is not on the 2026 ballot.
+ * other party. No-op if the recipient is not on the ballot.
  */
-export function applyDefectionBonus(prediction, signal, partiesOnBallot) {
+export function applyDefectionBonus(prediction, signal, partiesOnBallot, electionYear = 2026) {
   if (!signal?.defected) return { prediction: { ...(prediction || {}) }, applied: null };
   if (!partiesOnBallot?.has(signal.recipient)) {
-    return { prediction: { ...prediction }, applied: { ...signal, skipped: "recipient not on 2026 ballot" } };
+    return { prediction: { ...prediction }, applied: { ...signal, skipped: `recipient not on ${electionYear} ballot` } };
   }
   const bonus = Math.min(signal.drop_pp / 2, 0.10);
   const out = { ...prediction };

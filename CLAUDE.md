@@ -259,6 +259,8 @@ Three fitted corrections sit between the raw model and the published forecast. E
 | `baseline-recency.json` | half-life for blending a ward's earlier contests into its baseline | hold-out sweep, see the file | -0.135pp MAE |
 | `reform-regional-multiplier.json` | step 9b uplift multipliers per region tier | `scripts/sweep-uplift-multipliers.mjs` | +1.50pp winners (metropolitan tier) |
 
+**The ward engine takes the election as an input (Dec 2026).** `node scripts/run-bulk-predictions.mjs --election=may-2027` reads its polling day, ward list, history, rosters and output paths from `scripts/lib/local-election-config.mjs`; with no flag it is May 2026, byte for byte as before. The 2027 entry is a dry run of the engine on main, not the pre-registered U1 forecast, and writes only to `.cache/`. It stops at the first missing input, which today is the 2027 ward history.
+
 **A calibration is a property of the model, so refit every one of them whenever the engine changes.** Changing the baseline rule or an uplift multiplier moves the residual error the calibrations describe.
 
 **Never apply a calibration to the election it was fitted on.** Both apply-time libraries refuse it by polling date, and the fitters refuse to run on predictions already carrying a correction. Two circularity bugs were caught this way and one only by comparing the live page against working notes: a fit computed on already-corrected predictions came out a quarter too small and looked fine.
