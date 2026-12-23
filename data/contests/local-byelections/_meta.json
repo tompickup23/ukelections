@@ -3,22 +3,22 @@
   "window_from": "2026-09-11",
   "contests": 186,
   "forecast_count": 149,
-  "corpus_size": 1015,
-  "corpus_newest": "2026-12-10",
+  "corpus_size": 1019,
+  "corpus_newest": "2026-12-17",
   "corpus_oldest": "2017-05-04",
   "backtest": {
-    "n": 902,
-    "mae_pp": 7.628978123852208,
-    "winner_called": 632,
-    "winner_called_pct": 0.7006651884700665,
-    "reform_bias_pp": -1.597870987910269,
-    "reform_n": 410,
+    "n": 906,
+    "mae_pp": 7.624838703993029,
+    "winner_called": 633,
+    "winner_called_pct": 0.6986754966887417,
+    "reform_bias_pp": -1.5464475999556564,
+    "reform_n": 414,
     "recent_since": "2025-05-01",
     "recent": {
-      "n": 341,
-      "mae_pp": 7.508312713117304,
-      "winner_called": 204,
-      "winner_called_pct": 0.5982404692082112,
+      "n": 345,
+      "mae_pp": 7.498841255872444,
+      "winner_called": 205,
+      "winner_called_pct": 0.5942028985507246,
       "confident_n": 164,
       "confident_called": 110,
       "confident_called_pct": 0.6707317073170732
@@ -28,10 +28,10 @@
     {
       "from": 0.3,
       "to": 0.55,
-      "n": 175,
-      "mean_stated": 0.4436228571428572,
-      "observed": 0.5371428571428571,
-      "standard_error": 0.03769201568830235
+      "n": 179,
+      "mean_stated": 0.44483798882681574,
+      "observed": 0.5307262569832403,
+      "standard_error": 0.03730112232886962
     },
     {
       "from": 0.55,
@@ -53,66 +53,66 @@
   "method_comparison": {
     "note": "Same corpus, same window, one switch: the stratified method measures swing only from by-elections in the same era and the same Reform-entry condition; pooled uses every paired contest at once.",
     "stratified": {
-      "n": 341,
-      "mae_pp": 7.508312713117304,
-      "winner_called": 204,
-      "winner_called_pct": 0.5982404692082112,
+      "n": 345,
+      "mae_pp": 7.498841255872444,
+      "winner_called": 205,
+      "winner_called_pct": 0.5942028985507246,
       "confident_n": 164,
       "confident_called": 110,
       "confident_called_pct": 0.6707317073170732
     },
     "pooled": {
-      "n": 341,
-      "mae_pp": 8.036086090673487,
-      "winner_called": 192,
-      "winner_called_pct": 0.5630498533724341,
-      "confident_n": 179,
+      "n": 345,
+      "mae_pp": 8.009535006302654,
+      "winner_called": 194,
+      "winner_called_pct": 0.5623188405797102,
+      "confident_n": 180,
       "confident_called": 113,
-      "confident_called_pct": 0.6312849162011173
+      "confident_called_pct": 0.6277777777777778
     }
   },
   "party_accuracy": [
     {
       "party": "Reform UK",
-      "n": 332,
-      "bias_pp": -0.655561560056881,
-      "mae_pp": 9.229111024976945
+      "n": 336,
+      "bias_pp": -0.6034185692777266,
+      "mae_pp": 9.266517844518095
     },
     {
       "party": "Labour",
-      "n": 317,
-      "bias_pp": 0.13890468685665275,
-      "mae_pp": 6.051529236470419
+      "n": 321,
+      "bias_pp": 0.13155918844630776,
+      "mae_pp": 6.03248712302942
     },
     {
       "party": "Conservative",
-      "n": 341,
-      "bias_pp": 0.8664006688805177,
-      "mae_pp": 7.3640006934766795
+      "n": 345,
+      "bias_pp": 0.8515199681268264,
+      "mae_pp": 7.368791015877299
     },
     {
       "party": "Liberal Democrats",
-      "n": 293,
-      "bias_pp": -0.5410390567972926,
-      "mae_pp": 6.774488796210737
+      "n": 296,
+      "bias_pp": -0.5402609919100855,
+      "mae_pp": 6.760243305838472
     },
     {
       "party": "Green Party",
-      "n": 290,
-      "bias_pp": 0.5717522926966064,
-      "mae_pp": 6.252115568177345
+      "n": 292,
+      "bias_pp": 0.5624603315198391,
+      "mae_pp": 6.241102432537373
     },
     {
       "party": "Plaid Cymru",
-      "n": 24,
-      "bias_pp": -3.3642994403569286,
-      "mae_pp": 10.709455306546488
+      "n": 25,
+      "bias_pp": -3.0635050506112487,
+      "mae_pp": 10.447299506416032
     },
     {
       "party": "Restore Britain",
-      "n": 38,
-      "bias_pp": -2.4782246099014116,
-      "mae_pp": 4.82223316889448
+      "n": 40,
+      "bias_pp": -2.652708701888178,
+      "mae_pp": 4.879516832931594
     },
     {
       "party": "Independent",
@@ -122,12 +122,12 @@
     },
     {
       "party": "Other",
-      "n": 61,
-      "bias_pp": -1.0012113898002886,
-      "mae_pp": 4.742964432427747
+      "n": 62,
+      "bias_pp": -0.9961025399129134,
+      "mae_pp": 4.677504727014122
     }
   ],
   "sigma_inflation": 1.75,
   "method_note": "One method, never blended: the ward's own last ordinary result moved by the median swing measured across recent council by-elections that we hold a paired prior result for. Contests without a like-for-like baseline get no number.",
-  "results_updated_at": "2026-12-13T01:31:36.416Z"
+  "results_updated_at": "2026-12-23T20:49:50.890Z"
 }
