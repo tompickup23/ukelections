@@ -1,9 +1,89 @@
 {
   "_about": "Public changelog for ukelections.co.uk, one entry per merged pull request on main since 2026-08-01. Written by scripts/build-changelog.mjs from GitHub's merge records and the reader copy in changelog-copy.json. date is the UK date of the merge. Dependency updates, CI and internal tooling are left out.",
   "since": "2026-08-01",
-  "updated_at": "2026-11-29T00:17:12Z",
-  "omitted_count": 22,
+  "updated_at": "2026-12-15T09:27:33Z",
+  "omitted_count": 23,
   "entries": [
+    {
+      "date": "2026-12-15",
+      "merged_at": "2026-12-15T09:27:33Z",
+      "pr": 240,
+      "url": "https://github.com/tompickup23/ukelections/pull/240",
+      "category": "data",
+      "summary": "The council election calendar has been checked against council and statutory sources. 17 more councils now have a verified year for their next election, eight others have a clearer source, and any council whose date could not be confirmed is shown as unverified instead of being given an assumed year. Surrey County Council's record had carried Surrey Heath's area code; that is corrected."
+    },
+    {
+      "date": "2026-12-13",
+      "merged_at": "2026-12-13T01:45:48Z",
+      "pr": 244,
+      "url": "https://github.com/tompickup23/ukelections/pull/244",
+      "category": "data",
+      "summary": "The list of wards voting on 6 May 2027 now gives each ward its council's election cycle and a named source for its seats up. Nine councils elected by thirds had all three of each ward's 2023 seats counted as due in 2027; their boundary orders say one, so their figures now follow the orders. This list feeds the 2027 forecasts, which are not yet published."
+    },
+    {
+      "date": "2026-12-13",
+      "merged_at": "2026-12-13T01:43:44Z",
+      "pr": 245,
+      "url": "https://github.com/tompickup23/ukelections/pull/245",
+      "category": "data",
+      "summary": "Council by-election results for 3, 8 and 10 December 2026 are now on the site, read from each council's own declaration where one could be read and otherwise from two independent reports that agree count for count. The by-election scorecard now runs to 10 December, and each contest page shows the party that held the seat before, including Royton North."
+    },
+    {
+      "date": "2026-12-13",
+      "merged_at": "2026-12-13T01:00:19Z",
+      "pr": 243,
+      "url": "https://github.com/tompickup23/ukelections/pull/243",
+      "category": "corrections",
+      "summary": "Share cards, the pictures shown when a page is posted on social media, have their footer back: the rule, the site address and the line beneath it. A change in the drawing library on 3 November 2026 had pushed the footer below the edge of the card, and a new test now looks for it."
+    },
+    {
+      "date": "2026-12-10",
+      "merged_at": "2026-12-10T03:13:18Z",
+      "pr": 241,
+      "url": "https://github.com/tompickup23/ukelections/pull/241",
+      "category": "data",
+      "summary": "The result of the Royton North by-election in Oldham on 3 December 2026 is now on the site, read from the council results page: Patrick Maher of Reform UK was elected with 987 votes. Each council by-election polling on 10 December now has a recorded place to find its declaration."
+    },
+    {
+      "date": "2026-12-10",
+      "merged_at": "2026-12-10T03:13:16Z",
+      "pr": 242,
+      "url": "https://github.com/tompickup23/ukelections/pull/242",
+      "category": "data",
+      "summary": "Council by-election results for 26 November and 3 December 2026 now appear on the by-election scorecard, each with the party that held the seat before, checked against the seat's last election. The nightly update also no longer stops on a polling check that wrongly rejected polls verified against an archived copy of their source."
+    },
+    {
+      "date": "2026-12-03",
+      "merged_at": "2026-12-03T01:42:54Z",
+      "pr": 239,
+      "url": "https://github.com/tompickup23/ukelections/pull/239",
+      "category": "pages",
+      "summary": "Constituency and council pages now link to the same place on UK Demographics, UK Places, UK Councils and UK Council Tax. Each link is generated from those sites' own published sitemaps, read on 2 December 2026, and is only shown when the page is listed there."
+    },
+    {
+      "date": "2026-12-02",
+      "merged_at": "2026-12-02T19:46:35Z",
+      "pr": 238,
+      "url": "https://github.com/tompickup23/ukelections/pull/238",
+      "category": "data",
+      "summary": "The scripts that collect council by-election candidates and results from Democracy Club can now send the access token its service has required since late November 2026. Nothing on the site changes until a token is in place; once it is, results can arrive overnight again instead of being entered by hand."
+    },
+    {
+      "date": "2026-12-02",
+      "merged_at": "2026-12-02T18:17:12Z",
+      "pr": 237,
+      "url": "https://github.com/tompickup23/ukelections/pull/237",
+      "category": "results",
+      "summary": "The Castle Bromwich by-election in Solihull on 26 November 2026 filled three seats, and its result is now published from the council declaration: Reform UK won all three, and the third seat was won by 144 votes. Pages for a by-election that fills several seats now name every winner, give the margin for the last seat instead of a majority, and show party shares as each party's best-placed candidate, the same basis as a previous multi-member result."
+    },
+    {
+      "date": "2026-11-29",
+      "merged_at": "2026-11-29T11:15:13Z",
+      "pr": 236,
+      "url": "https://github.com/tompickup23/ukelections/pull/236",
+      "category": "corrections",
+      "summary": "The data quality, releases, transparency, methodology, coverage and sources pages now use the latest scoring from the forecast record. The data quality page had still led with the first May 2026 figures of 49.6% and 55.2%; it now shows 50.5% for the locked forecast and 56.0% on polling day. The releases page now lists every model change, research test and correction since April. The coverage page counts its demographic figure from the data instead of estimating it, and the transparency page lists the files behind each accuracy figure with their hashes."
+    },
     {
       "date": "2026-11-29",
       "merged_at": "2026-11-29T00:17:12Z",
@@ -331,6 +411,14 @@
       "url": "https://github.com/tompickup23/ukelections/pull/186",
       "category": "model",
       "summary": "Research: rolling tests of ways to use by-election results in the ward model; no published forecast changes."
+    },
+    {
+      "date": "2026-11-28",
+      "merged_at": "2026-11-28T03:09:45Z",
+      "pr": 185,
+      "url": "https://github.com/tompickup23/ukelections/pull/185",
+      "category": "model",
+      "summary": "Research: a ward vote share model covering every party, tested on the May 2026 elections and later by-elections; no published forecast changes."
     },
     {
       "date": "2026-11-28",
