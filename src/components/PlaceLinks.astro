@@ -1,0 +1,99 @@
+---
+/**
+ * Groups of links from one place page to the related place pages: bordering
+ * constituencies, the councils a seat overlaps, the seats a council overlaps
+ * and council by-elections in those councils.
+ *
+ * Every link comes from src/lib/seatGeography.ts, which reads the generated
+ * data/geography/pcon24-links.json. This component never builds an address.
+ */
+export interface PlaceLink {
+  href: string;
+  label: string;
+  /** Short plain text after the link: a projected leader, a date, a status. */
+  note?: string;
+  /** Party colour for a small swatch before the label. */
+  swatch?: string;
+}
+
+export interface PlaceLinkGroup {
+  heading: string;
+  links: PlaceLink[];
+  caption?: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  groups: PlaceLinkGroup[];
+}
+
+const { title, eyebrow = "Nearby and related", groups } = Astro.props;
+const shown = groups.filter((group) => group.links.length > 0);
+---
+
+{shown.length > 0 && (
+  <section class="section place-links">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+    </div>
+    <div class="place-link-groups">
+      {shown.map((group) => (
+        <div class="place-link-group">
+          <h3>{group.heading}</h3>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                {link.swatch && <span class="place-swatch" style={`background:${link.swatch}`}></span>}
+                <a href={link.href}>{link.label}</a>
+                {link.note && <span class="place-note">{link.note}</span>}
+              </li>
+            ))}
+          </ul>
+          {group.caption && <p class="caption">{group.caption}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .place-link-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-lg);
+  }
+  .place-link-group h3 {
+    margin: 0 0 var(--space-xs);
+    color: var(--ink);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .place-link-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .place-link-group li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-xs);
+    padding-block: var(--space-2xs);
+    border-bottom: 1px solid var(--border);
+  }
+  .place-swatch {
+    display: inline-block;
+    width: var(--space-xs);
+    height: var(--space-xs);
+    border-radius: 50%;
+    align-self: center;
+  }
+  .place-note {
+    margin-left: auto;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .place-link-group .caption { margin-top: var(--space-xs); }
+</style>

@@ -1,0 +1,126 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import links from "../data/geography/pcon24-links.json";
+import {
+  contestsForCouncils,
+  councilPage,
+  councilsForSeat,
+  neighbouringSeats,
+  seatsForCouncil,
+} from "../src/lib/seatGeography";
+
+/**
+ * The seat and council pages link to each other only through the generated
+ * boundary lookup. These lock the lookup's shape, pin it to seats whose make-up
+ * is known from the Boundary Commission, and check that no link is returned
+ * for a page the site does not build.
+ */
+const seats = (links as any).seats as Record<string, { name: string; neighbours: string[]; councils: Array<{ lad24cd: string; name: string }> }>;
+const byName = new Map(Object.values(seats).map((s) => [s.name, s]));
+const hasCorpus = existsSync(path.join(process.cwd(), "data/predictions/ge-next/constituencies.json"));
+
+describe("pcon24-links.json", () => {
+  it("covers all 650 constituencies, each with at least one council", () => {
+    expect(Object.keys(seats)).toHaveLength(650);
+    for (const seat of Object.values(seats)) expect(seat.councils.length, seat.name).toBeGreaterThan(0);
+  });
+
+  it("has symmetric neighbours and no seat bordering itself", () => {
+    for (const [code, seat] of Object.entries(seats)) {
+      expect(seat.neighbours).not.toContain(code);
+      for (const other of seat.neighbours) expect(seats[other].neighbours, `${seat.name} and ${seats[other].name}`).toContain(code);
+    }
+  });
+
+  it("leaves only the three island seats without a land neighbour", () => {
+    const alone = Object.values(seats).filter((s) => s.neighbours.length === 0).map((s) => s.name).sort();
+    expect(alone).toEqual(["Na h-Eileanan an Iar", "Orkney and Shetland", "Ynys Môn"]);
+  });
+
+  it("matches seats whose make-up is known", () => {
+    // Burnley is the borough plus Brierfield from Pendle; Holborn and St
+    // Pancras lies wholly inside Camden; the Cities seat spans two authorities.
+    expect(byName.get("Burnley")!.councils.map((c) => c.name)).toEqual(["Burnley", "Pendle"]);
+    expect(byName.get("Holborn and St Pancras")!.councils.map((c) => c.name)).toEqual(["Camden"]);
+    expect(byName.get("Cities of London and Westminster")!.councils.map((c) => c.name).sort()).toEqual(["City of London", "Westminster"]);
+    expect(byName.get("Isle of Wight East")!.neighbours.map((c) => seats[c].name)).toEqual(["Isle of Wight West"]);
+  });
+
+  it("names its sources and method", () => {
+    expect((links as any).sources.join(" ")).toMatch(/Office for National Statistics/);
+    expect((links as any).method).toMatch(/land area/);
+  });
+});
+
+describe.skipIf(!hasCorpus)("seat and council links", () => {
+  it("gives Burnley its bordering seats and both councils", () => {
+    expect(neighbouringSeats("burnley").map((s) => s.slug)).toContain("pendle-and-clitheroe");
+    expect(councilsForSeat("burnley").map((c) => c.slug)).toEqual(["burnley", "pendle"]);
+  });
+
+  it("links a council back to every seat that lists it", () => {
+    for (const seat of ["burnley", "holborn-and-st-pancras", "makerfield"]) {
+      for (const council of councilsForSeat(seat)) {
+        expect(seatsForCouncil(council.slug).map((s) => s.slug), `${council.slug} to ${seat}`).toContain(seat);
+      }
+    }
+  });
+
+  it("finds seats for a council whose code differs between the two council files", () => {
+    // Barnsley and Sheffield: E08000038 and E08000039 in the slug file,
+    // E08000016 and E08000019 in the next-election and ONS boundary files.
+    expect(seatsForCouncil("barnsley").length).toBeGreaterThan(0);
+    expect(seatsForCouncil("sheffield").length).toBeGreaterThan(0);
+    expect(councilsForSeat("barnsley-north").map((c) => c.slug)).toContain("barnsley");
+  });
+
+  it("returns no seats for a county council and no page for an unknown slug", () => {
+    expect(seatsForCouncil("essex")).toEqual([]);
+    expect(councilPage("essex")).toEqual({ href: "/seats/essex/" });
+    expect(councilPage("no-such-council")).toBeNull();
+    expect(councilPage(null)).toBeNull();
+  });
+
+  it("only links seats and councils the site builds a page for", () => {
+    const seatSlugs = new Set(
+      Object.entries(JSON.parse(readFileSync(path.join(process.cwd(), "data/predictions/ge-next/constituencies.json"), "utf8")).predictions || {})
+        .filter(([, r]: any) => r?.prediction)
+        .map(([slug]) => slug),
+    );
+    for (const slug of seatSlugs) {
+      for (const n of neighbouringSeats(slug)) expect(seatSlugs.has(n.slug), n.slug).toBe(true);
+      for (const c of councilsForSeat(slug)) expect(councilPage(c.slug), c.slug).not.toBeNull();
+    }
+  });
+});
+
+describe("contestsForCouncils", () => {
+  const contest = (slug: string, council: string, day: string, declared = false) => ({
+    slug,
+    contest: { council_slug: council, council_name: council, ward_name: slug, polling_day: day },
+    result: declared ? { declared: true } : null,
+  });
+  const all = [
+    contest("old", "burnley", "2026-01-08", true),
+    contest("recent", "burnley", "2026-11-12", true),
+    contest("awaited", "burnley", "2026-12-17"),
+    contest("next", "pendle", "2027-01-14"),
+    contest("elsewhere", "camden", "2027-01-14"),
+  ];
+
+  it("lists upcoming contests first, then the most recent, for the given councils only", () => {
+    const out = contestsForCouncils(["burnley", "pendle"], all, "2026-12-23", 2);
+    expect(out.map((c) => c.href)).toEqual([
+      "/by-elections/local/next/",
+      "/by-elections/local/awaited/",
+      "/by-elections/local/recent/",
+    ]);
+    expect(out[2].declared).toBe(true);
+    expect(out[1].declared).toBe(false);
+  });
+
+  it("returns nothing for a council with no contest", () => {
+    expect(contestsForCouncils(["wigan"], all, "2026-12-23")).toEqual([]);
+  });
+});
