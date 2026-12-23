@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Phase 2: bulk-run electionModel.predictWard() across all 2,977 local + 6 mayor wards.
-// Persist data/predictions/may-2026/local-and-mayor.json + summary.json.
+// Phase 2: bulk-run electionModel.predictWard() across every local and mayoral
+// ward of one election. --election=<id> picks it from
+// scripts/lib/local-election-config.mjs; the default, may-2026, writes
+// data/predictions/may-2026/local-and-mayor.json + summary.json.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -23,6 +25,7 @@ import { calibratedConfidence, confidenceApplies } from "../src/lib/confidenceCa
 import { applyLocalStrength } from "../src/lib/localPartyStrength.js";
 import { buildCounty2025WinnerIndex, applyCounty2025Continuity } from "../src/lib/county2025Winners.js";
 import { applyReformRealignmentUplift } from "../src/lib/reformRealignmentUplift.js";
+import { ElectionInputError, electionYear, loadElectionHistory, loadElectionIdentity, resolveLocalElection } from "./lib/local-election-config.mjs";
 
 function applyCandidateOverrides(prediction, overrides, ballotPaperId, candidates2026) {
   if (!prediction || !overrides?.length) return { prediction, applied: [] };
@@ -86,7 +89,6 @@ const CLAWD = CLAWD_CANDIDATES.find((p) => {
   try { return readFileSync(path.join(p, "burnley", "lcc_2025_reference.json"), "utf8") && true; }
   catch { return false; }
 }) || CLAWD_CANDIDATES[0];
-const MODEL_VERSION = "ukelections.local.v0.2.0-may2026-lcc2025";
 
 // Lancashire districts where AI DOGE has lcc_2025_reference.json — load and
 // pass to the model so Reform's actual May 2025 LCC shares feed the
@@ -169,11 +171,11 @@ function buildLaContext(ladCode, laProj, laImd, laGe24) {
   return { demographics, deprivation, ethnicProjections, constituencyResult };
 }
 
-function classifyConfidence(wardData, prediction) {
+function classifyConfidence(wardData, prediction, year) {
   if (!prediction) return "none";
   const cycleHistory = (wardData.history || []).filter((h) => h.type !== "by-election");
   const latest = wardData.history[wardData.history.length - 1];
-  const yearsAgo = latest ? new Date().getFullYear() - (latest.year || 0) : 99;
+  const yearsAgo = latest ? year - (latest.year || 0) : 99;
   if (cycleHistory.length >= 3 && yearsAgo <= 4) return "high";
   if (cycleHistory.length >= 1 && yearsAgo <= 8) return "medium";
   if (yearsAgo > 8) return "low";
@@ -210,9 +212,11 @@ function rolledUpByCouncil(predictions, identity) {
 }
 
 function main() {
+  const election = resolveLocalElection(process.argv.slice(2));
+  const year = electionYear(election);
   console.log("Loading inputs...");
-  const identity = readJson("data/identity/wards-may-2026.json");
-  const history = readJson("data/history/dc-historic-results.json");
+  const identity = loadElectionIdentity(ROOT, election);
+  const history = loadElectionHistory(ROOT, election);
   // Per-party bias calibration, fitted by scripts/calibrate-party-bias.mjs on
   // the last completed election. Optional: absent file means no correction.
   let partyBias = null;
@@ -272,16 +276,17 @@ function main() {
   console.log(`  ${winnerCount} 2025 county winners indexed across ${Object.keys(county2025Winners).length} counties`);
 
   let candidateOverrides = [];
-  try {
-    candidateOverrides = readJson("data/overrides/candidate-bonuses.json").overrides || [];
+  if (election.candidateOverrides) try {
+    candidateOverrides = readJson(election.candidateOverrides).overrides || [];
     console.log(`Loaded ${candidateOverrides.length} hand-curated candidate overrides`);
   } catch {}
 
-  // Load 2026 candidate rosters per ballot (for candidate-continuity detection)
-  console.log("Loading 2026 candidate rosters...");
+  // Load this election's candidate rosters per ballot (for candidate-continuity detection)
   const candidateRosters = {};
-  const rosterDir = path.join(ROOT, "data/candidates/may-2026");
-  try {
+  if (!election.rosterDir) console.log(`No candidate rosters for ${election.id} yet: party-level run`);
+  else try {
+    console.log(`Loading ${year} candidate rosters...`);
+    const rosterDir = path.join(ROOT, election.rosterDir);
     for (const file of readdirSync(rosterDir)) {
       if (!file.endsWith(".json")) continue;
       const roster = JSON.parse(readFileSync(path.join(rosterDir, file), "utf8"));
@@ -350,7 +355,7 @@ function main() {
         confidence: "none",
         cancelled: true,
         baseline_date: null,
-        model_version: MODEL_VERSION,
+        model_version: election.modelVersion,
         methodology: [{ step: 0, name: "Cancelled", description: "Election cancelled (likely candidate-death postponement). No prediction." }],
       };
       tally.cancelled += 1;
@@ -362,6 +367,9 @@ function main() {
       // Fallback: synthesise prediction from council-level GE2024 + county-2025 anchor
       // restricted to the parties on the ballot. Marked confidence: low.
       const onBallotSet = new Set(partiesOnBallotCanonical(ward));
+      // With no history and no parties there is nothing to share votes between,
+      // and Final-B3 would then hand Reform UK the whole ward.
+      if (!onBallotSet.size) throw new ElectionInputError(`Cannot forecast ${election.id}: missing input, the parties standing in ${ward.ballot_paper_id}, which has no ward history to fall back on.`);
       const ge24 = councilGe24[ward.council_slug]?.shares || ge2024Result;
       // Apply 2024→2026 swing using national polling
       const swung = {};
@@ -389,10 +397,10 @@ function main() {
         prediction: anchored.prediction,
         confidence: "low",
         baseline_date: null,
-        model_version: MODEL_VERSION,
+        model_version: election.modelVersion,
         county_2025_anchor: anchored.anchor_used ? anchored.anchor_source : null,
         methodology: [
-          { step: 0, name: "Fallback (no historic match)", description: "No prior contest results in DC bundle for this ward (likely 2026 boundary change). Synthesised prediction from council-level GE2024 aggregate + national 2024→2026 swing + county-2025 anchor where available, restricted to the parties on the 2026 ballot. Marked low confidence." },
+          { step: 0, name: "Fallback (no historic match)", description: `No prior contest results in DC bundle for this ward (likely ${year} boundary change). Synthesised prediction from council-level GE2024 aggregate + national 2024→${year} swing + county-2025 anchor where available, restricted to the parties on the ${year} ballot. Marked low confidence.` },
         ],
       };
       tally.no_history += 1;
@@ -426,6 +434,7 @@ function main() {
     const wardAssumptions = {
       ...DEFAULT_ASSUMPTIONS,
       nationalToLocalDampening: dampening,
+      electionYear: year,
       useStrongTransitionSwing: true,
     };
 
@@ -485,7 +494,7 @@ function main() {
         prediction: null,
         confidence: "none",
         baseline_date: null,
-        model_version: MODEL_VERSION,
+        model_version: election.modelVersion,
         methodology: result.methodology,
       };
       tally.no_baseline += 1;
@@ -514,7 +523,7 @@ function main() {
     const baselineAge = (() => {
       const latest = wd.history[wd.history.length - 1];
       if (!latest?.year) return 99;
-      return 2026 - latest.year;
+      return year - latest.year;
     })();
     let dynamicAnchorWeight = baselineAge >= 5 ? 0.65 : baselineAge >= 3 ? 0.55 : 0.45;
     // Bug fix (26 Apr 2026): in wards where the most-recent borough cycle was
@@ -559,7 +568,7 @@ function main() {
     // West + Birmingham Yardley + Leicester East is monotonic decline:
     // a flat-baseline model under-prices the continuation.
     const defection = detectDefectionCrystallisation(wd.history);
-    const defectionOut = applyDefectionBonus(postAnchor, defection, onBallot);
+    const defectionOut = applyDefectionBonus(postAnchor, defection, onBallot, year);
     postAnchor = defectionOut.prediction;
 
     // 3. Local-party-strength + candidate continuity (Phases C + D)
@@ -686,7 +695,7 @@ function main() {
       }
     }
 
-    let confidence = classifyConfidence(wd, finalPrediction);
+    let confidence = classifyConfidence(wd, finalPrediction, year);
     let calibratedWinner = null;
     if (confidenceCal && confidenceApplies(confidenceCal, ward.election_group_id)) {
       calibratedWinner = calibratedConfidence(finalPrediction, confidenceCal);
@@ -720,15 +729,15 @@ function main() {
       county_2025_anchor: anchored.anchor_used ? anchored.anchor_source : null,
       cross_tier_continuity: crossTier.applied,
       candidate_overrides: overrideOut.applied,
-      model_version: MODEL_VERSION,
+      model_version: election.modelVersion,
       methodology: [
         ...result.methodology,
         {
           step: "Final-A",
           name: "Restrict to ballot",
           description: dropped.length
-            ? `Removed ${dropped.length} party/parties not standing in 2026 (${dropped.map((d) => `${d.party} ${(d.share * 100).toFixed(1)}pp`).join(", ")}). Their share redistributed pro-rata.`
-            : "All predicted parties are on the 2026 ballot, so no redistribution was needed.",
+            ? `Removed ${dropped.length} party/parties not standing in ${year} (${dropped.map((d) => `${d.party} ${(d.share * 100).toFixed(1)}pp`).join(", ")}). Their share redistributed pro-rata.`
+            : `All predicted parties are on the ${year} ballot, so no redistribution was needed.`,
         },
         anchored.anchor_used
           ? {
@@ -1020,7 +1029,7 @@ function main() {
   const payload = {
     snapshot: {
       generated_at: new Date().toISOString(),
-      model_version: MODEL_VERSION,
+      model_version: election.modelVersion,
       sha256: sha,
       input_polling: pollingPair().nationalPolling,
       input_ge2024_baseline: pollingPair().ge2024Result,
@@ -1030,11 +1039,11 @@ function main() {
     tally,
     predictions,
   };
-  writeJson("data/predictions/may-2026/local-and-mayor.json", payload);
+  writeJson(election.outputs.predictions, payload);
 
   console.log("\nBuilding per-council rollup...");
   const rollups = rolledUpByCouncil(predictions, identity);
-  writeJson("data/predictions/may-2026/summary.json", {
+  writeJson(election.outputs.summary, {
     snapshot: payload.snapshot,
     council_count: rollups.length,
     councils: rollups.sort((a, b) => a.council_name.localeCompare(b.council_name)),
@@ -1042,4 +1051,11 @@ function main() {
   console.log(`  ${rollups.length} councils rolled up.`);
 }
 
-main();
+try {
+  main();
+} catch (error) {
+  // A missing input is an answer, not a crash: say which one and stop.
+  if (!(error instanceof ElectionInputError)) throw error;
+  console.error(error.message);
+  process.exitCode = 1;
+}
