@@ -312,7 +312,7 @@ describe("seats changing hands", () => {
     for (const view of tallyViews()) {
       const f = seatFlows(view)!;
       // A period that ended before the record of holders began has no such table, and never a nought.
-      if (view.to < holdersFrom!) { expect(f, view.id).toBeNull(); continue; }
+      if (!view.list.some((c) => c.defending)) { expect(view.to <= holdersFrom!, view.id).toBe(true); expect(f, view.id).toBeNull(); continue; }
       if (view.from < holdersFrom!) { expect(f.before, view.id).toBeGreaterThan(0); expect(f.coverage, view.id).toContain("are not counted here"); }
       for (const r of f.rows) {
         expect(r.net, `${view.id} ${r.party}`).toBe(r.won - r.defended);
