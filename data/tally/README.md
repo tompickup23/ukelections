@@ -11,7 +11,8 @@ chart and card about "wins since a date" reads these files and nothing else.
 
 `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD` moves the end date
 on. `--check` compares and writes nothing. The archive of older results is not
-in git; without it, its rows are carried over from the committed file.
+in git; without it, its rows are carried over from the committed file. The party
+defending each seat is read again on every run, archive or not.
 
 ## The rule
 
@@ -30,9 +31,12 @@ in git; without it, its rows are carried over from the committed file.
 `winners` (one `{party, label}` per seat, never a person's name),
 `votes` (cast for candidates), `winning_share` and `margin` (percentage points
 over second place), each null where the record does not support it,
-`parties_standing` (one `{party, label}` per ballot label), `provenance`,
-`basis` (which input it came from), `source`, and `left_out`, whose `seats` and
-`shares` are each null or the reason the contest is not in that count.
+`parties_standing` (one `{party, label, votes}` per ballot label; `votes` adds
+up that label's candidates and is null where a count is not held for every
+candidate, and always under the single transferable vote), `provenance`,
+`basis` (which input it came from), `source`, `defending`, and `left_out`,
+whose `seats`, `shares` and `changes` are each null or the reason the contest
+is not in that count.
 
 `party` is a key that `shortPartyLabel()` and `partyColour()` take. `label` is
 the name on the ballot paper. Independent also holds registered local parties
@@ -42,6 +46,46 @@ and list the parties under Other by `label`.
 `provenance`, best first: `hand_verified_declaration`,
 `hand_verified_two_sources`, `corrected_against_declaration`,
 `auto_ingested_dc`, `pending`.
+
+## Who was defending
+
+`defending` is null, or `{seats, provenance, sources}`: one `{party, label}` for
+each seat, the party the member sat for when the seat fell vacant. It is filled
+only where a source names that party:
+
+1. `hand_verified_two_sources`: `data/contests/local-byelection-holders.json`.
+2. `published_roundup`: `previous` in `data/results/local-byelections.json`, matched by polling day and ward.
+
+Everything else stays null, with the reason in `left_out.changes`. Never fill it
+from the ward's last election: a ward with several councillors can have several
+parties, and members change party. So these two are not used either, though
+`data/seats/` holds them: the `derived` tier of `seats-defended.json`, and the
+single-source entries in `hand-recorded.json`. If the two records above differ,
+the contest is left out and the build prints a warning.
+
+The record begins on `holders_from`, 19 June 2026. At 23 December 2026 it covers
+165 of 771 contests since July 2024: none of the 603 before that day, and all
+but 3 of the 168 since (Portchester Wicor, Tring Central, Cross Gates and
+Whinmoor). To add one, put it in the holders file with two sources and rebuild.
+
+`seatChanges(contests)` counts them. A seat a party both defended and won is
+held; net is won less defended; `flows` says who took seats from whom.
+
+## Votes
+
+`votesCast()` in `src/lib/byElectionTally.ts` uses the contests that have a
+`winning_share`: one seat, a count for every candidate, two candidates or more.
+Contests for several seats are out because each voter has several votes. Scottish
+contests are out because our record holds who was elected and no first
+preferences: a party with no counted contest reads "no full count held", never
+nought. An average share under 20 contests is blank. Change in share belongs to
+the barometer and must not be printed on a tally page.
+
+## Where the contests are listed
+
+A tally page lists all its contests up to 200, and above that the latest 100 by
+whole polling days. Every contest is on its year page,
+`/by-elections/archive/<year>/`. A test on the built site checks each one.
 
 ## Counting
 
