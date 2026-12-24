@@ -34,13 +34,13 @@ const groups = [rows.slice(0, latest), rows.slice(latest)];
 
     {record.ranked && (
       <figure>
-        <figcaption>Seats won by party at these by-elections, with the number of contests each stood in.</figcaption>
+        <figcaption>Seats won by party at these by-elections, and the number of contests each stood in.{record.parties.some((p) => p.party === "Independent") && " Independents are not a party: the count takes in local groups with the word in their name."}</figcaption>
         <ul class="bars">
           {record.parties.map((p) => (
             <li>
               <span>{name(p.party)}</span>
               <span class="track"><i style={`width:${((100 * p.seats) / top).toFixed(1)}%;background:${partyColour(p.party)}`}></i></span>
-              <span><b>{p.seats}</b>{" "}<small>of {p.stood}</small></span>
+              <span><b>{p.seats}</b>{" "}<small>stood in {p.stood}</small></span>
             </li>
           ))}
         </ul>
@@ -56,9 +56,9 @@ const groups = [rows.slice(0, latest), rows.slice(latest)];
       )
     ))}
 
-    <ChartFooter source={tallySource(record.from)} updated={record.asAt}>
+    <ChartFooter source={tallySource(record.from)} updated={record.asAt} standing>
       {wards.size > 0 && "A ward link goes to today's ward of that name, whose boundary may have changed since. "}
-      {record.holders && <Fragment>Previous holders are from councils' records and published sources, including <a href="https://opencouncildata.co.uk/" rel="noopener">Open Council Data UK</a>. </Fragment>}
+      {record.holders && <Fragment>Our record of previous holders begins on 5 July 2024. They are from councils' records and published sources, including <a href="https://opencouncildata.co.uk/" rel="noopener">Open Council Data UK</a>. </Fragment>}
       {record.from < "2024-07-05" && <Fragment>Contests before 5 July 2024 adapt the Local Elections Archive Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>. </Fragment>}
     </ChartFooter>
     <p class="more">
@@ -72,7 +72,7 @@ const groups = [rows.slice(0, latest), rows.slice(latest)];
   figure { margin: var(--space-md) 0; }
   figcaption, small { color: var(--muted); font-size: var(--text-small); }
   ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
-  .bars li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(4.5rem, auto); gap: var(--space-xs); align-items: center; padding-block: var(--space-2xs); }
+  .bars li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(6.5rem, auto); gap: var(--space-xs); align-items: center; padding-block: var(--space-2xs); }
   .bars li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
   .track { display: block; height: var(--space-sm); background: var(--border); border-radius: var(--space-2xs); overflow: hidden; }
   .track i { display: block; height: 100%; }

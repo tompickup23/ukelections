@@ -77,6 +77,19 @@ export function placeContest(c: Pick<TallyContest, "council_slug" | "date">): { 
   return { page: SPELLINGS[slug] ?? EARLIER_NAMES[slug]?.page ?? slug, remainder: null };
 }
 
+/**
+ * One key and one name for the body that held a contest, for lists of councils:
+ * spellings and earlier names join, and a former county council stays apart
+ * from the council that took its name. Null name means the record's own.
+ */
+export function councilIdentity(c: Pick<TallyContest, "council_slug" | "date" | "council">): { key: string; name: string | null } {
+  const slug = c.council_slug;
+  if (FORMER_COUNTIES[slug] && c.date < FORMER_COUNTIES[slug]) {
+    return { key: `${slug}:former-county`, name: `${c.council.replace(/ (County )?Council$/, "")} County Council (former)` };
+  }
+  return { key: SPELLINGS[slug] ?? EARLIER_NAMES[slug]?.page ?? slug, name: null };
+}
+
 let _byPage: { data: TallyData; map: Map<string, TallyContest[]> } | null = null;
 function byPage(data: TallyData): Map<string, TallyContest[]> {
   if (_byPage?.data === data) return _byPage.map;

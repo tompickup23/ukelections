@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { ballotParty, defendingParties } from "../scripts/lib/byelection-tally.mjs";
-import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome, settledHolder } from "../scripts/lib/seat-holders.mjs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome, settledHolder, winnerLabel } from "../scripts/lib/seat-holders.mjs";
 import { benchmarkHolder } from "../scripts/lib/seats-defended.mjs";
 
 // The site prints who held a seat in four places: the tally, the weekly
@@ -45,12 +45,14 @@ describe("one answer to who held the seat", () => {
   it("calls a hold or a gain on the contest page from that party", () => {
     for (const d of pages) {
       if (!d.result?.declared || (d.contest.seats_contested ?? 1) > 1) continue;
-      expect(d.result.outcome, d.slug).toBe(seatOutcome(d.result.winner_party, d.result.winner_party_name, d.previous_holder));
+      expect(d.result.outcome, d.slug).toBe(seatOutcome(d.result.winner_party, winnerLabel(d), d.previous_holder));
     }
   });
 
   it("gives the same party in the weekly scorecard as in the tally", () => {
-    const { byBallot, unmatched, conflicts } = defendingParties(tally.contests, { scorecard, holders: {}, records: {} });
+    // A round added to the scorecard waits for the tally to reach its date.
+    const counted = { ...scorecard, dates: scorecard.dates.filter((d) => d.date <= tally.as_at) };
+    const { byBallot, unmatched, conflicts } = defendingParties(tally.contests, { scorecard: counted, holders: {}, records: {} });
     expect(unmatched).toEqual([]);
     expect(conflicts).toEqual([]);
     const wrong = [];
@@ -108,8 +110,9 @@ describe("how a holder is settled", () => {
     expect(seatOutcome("Labour", "Labour Party", pageHolder("x", files))).toBeNull();
   });
 
-  it("keeps two small parties apart and pools independents as the tally does", () => {
+  it("keeps two small parties apart and claims no hold for a local group among independents", () => {
     expect(seatOutcome("Other", "Residents for Uttlesford", { established: true, party: "Together for Bury" })).toBe("Residents for Uttlesford gain from Together for Bury");
-    expect(seatOutcome("Independent", "Boston Independent", { established: true, party: "Independent" })).toBe("Independent hold");
+    expect(seatOutcome("Independent", "Independent", { established: true, party: "Independent" })).toBe("Independent hold");
+    expect(seatOutcome("Independent", "Boston Independent", { established: true, party: "Independent" })).toBeNull();
   });
 });

@@ -72,7 +72,7 @@ const description = isAbolished
     <h1>{record.name}</h1>
     <p class="lede">
       {isAbolished
-        ? "This council is being abolished, so it has no further ordinary elections. We publish no results or forecast for it."
+        ? `This council is being abolished, so it has no further ordinary elections. ${byElections ? "We publish no forecast for it. Its council by-elections since 2016 are below." : "We publish no results or forecast for it."}`
         : byElections
           ? "We have not published a forecast for this council yet. It had no contest on 7 May 2026. Its council by-elections since 2016 are below."
           : "We have not published a forecast for this council yet. It had no contest on 7 May 2026, so we hold no recent results here either."}

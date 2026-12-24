@@ -1,5 +1,5 @@
 import { gzipSync } from "node:zlib";
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -137,6 +137,27 @@ describe.skipIf(!built)("tally pages in the built site", () => {
         expect(listed.has(c.ballot_paper_id) || (own && html.includes(`href="/by-elections/local/${own}/"`)), c.ballot_paper_id).toBeTruthy();
       }
     }
+  });
+
+  it("names no former member where a contest page says who held the seat", () => {
+    const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
+    const records = read("data/contests/local-byelection-holder-records.json").contests;
+    const hand = read("data/contests/local-byelection-holders.json").holders;
+    let checked = 0;
+    for (const f of readdirSync("data/contests/local-byelections").filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+      const d = read(`data/contests/local-byelections/${f}`);
+      const page = `dist/by-elections/local/${d.slug}/index.html`;
+      if (!existsSync(page)) continue;
+      const card = readFileSync(page, "utf8").match(/<section class="card holder"[\s\S]*?<\/section>/)?.[0]
+        // A cited source keeps its own title.
+        .replace(/<a [\s\S]*?<\/a>/g, "");
+      if (!card) continue;
+      const id = d.contest.ballot_paper_id;
+      const names = [hand[id]?.member, ...(records[id]?.seats ?? []).map((s: any) => s.member)].filter(Boolean);
+      for (const name of names) expect(card.includes(name), d.slug).toBe(false);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(150);
   });
 
   // The chart over time adds about 43 kB to every page (its drawing, table and a 20 kB series

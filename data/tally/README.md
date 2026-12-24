@@ -179,7 +179,8 @@ each seat, the party the member sat for when the seat fell vacant. It is filled
 only where a source names that party:
 
 1. `council_record`: the council's own list or page names the member's party. A
-   list counts when it is dated within 183 days before the vacancy, gives the
+   list counts when it is dated within 183 days before the vacancy, names the
+   party or says independent (a group status is not enough), gives the
    same ward, is later than any change of party in the log, has no ordinary
    election between it and the vacancy, and agrees with the change log.
 2. `two_published_sources`: two independent published sources name the same

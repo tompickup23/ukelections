@@ -12,6 +12,7 @@ import {
   OWN_ROW_CONTESTS, TALLY_PATH, TIERS, loadTallyData, loadTallyViews, tallyPartyName, tallySource,
   type TallyContest, type TallyData, type TallyView,
 } from "./byElectionTally";
+import { councilIdentity } from "./councilByElections";
 import { archiveYears, isIndexedYear, prettyElectionDate } from "./byElections";
 import type { OgEntry } from "./ogEntries";
 import { partyHolderCoverage, partyTallyDescription, partyTallySentence, partyTallyTitle, partyTitleName } from "./pageSummaries";
@@ -103,7 +104,7 @@ export function tallyParties(data: TallyData = loadTallyData(), views: TallyView
   for (const c of inRecord) {
     for (const key of new Set(c.parties_standing.map((p) => p.party))) stood.set(key, [...(stood.get(key) ?? []), c]);
   }
-  const keys = [...stood].filter(([key, list]) => !NOT_PARTIES.has(key) && list.length >= OWN_ROW_CONTESTS).map(([key]) => key).sort(byText);
+  const keys = [...stood].filter(([key, list]) => !NOT_PARTIES.has(key) && list.length >= OWN_ROW_CONTESTS).map(([key]) => key).sort((a, b) => a.localeCompare(b, "en-GB"));
 
   // What is left of the limit after the tally pages, the year pages and the list of parties.
   const others = views.filter((v) => v.indexed).length + archiveYears().filter(isIndexedYear).length + 1;
@@ -127,10 +128,11 @@ export function tallyParties(data: TallyData = loadTallyData(), views: TallyView
     const councils = new Map<string, { name: string; seats: number; stood: number }>();
     for (const c of list) {
       // Newest first, so a council keeps its latest name.
-      const row = councils.get(c.council_slug) ?? { name: c.council, seats: 0, stood: 0 };
+      const body = councilIdentity(c);
+      const row = councils.get(body.key) ?? { name: body.name ?? c.council, seats: 0, stood: 0 };
       row.stood += 1;
       row.seats += wonIn(c, key);
-      councils.set(c.council_slug, row);
+      councils.set(body.key, row);
     }
 
     const years = [];
@@ -145,14 +147,14 @@ export function tallyParties(data: TallyData = loadTallyData(), views: TallyView
 
     const slug = partySlug(key);
     const path = `${PARTY_INDEX_PATH}${slug}/`;
-    const summary = { party: key, from, to, last, ...total };
+    const summary = { party: key, from, to, first, last, ...total };
     const source = tallySource(from);
     const card: OgEntry = {
       slug: path.replace(/^\/|\/$/g, ""),
       eyebrow: `${partyTitleName(key)} at council by-elections`,
       headline: `${total.stood.toLocaleString("en-GB")} contests stood in, ${total.seats.toLocaleString("en-GB")} ${total.seats === 1 ? "seat" : "seats"} won`,
-      points: years.map((y) => ({ label: y.year, value: y.seats, valueLabel: String(y.seats), subLabel: `stood in ${y.stood}` })),
-      subline: `Seats won each year, ${prettyElectionDate(from)} to ${prettyElectionDate(to)}`,
+      points: years.map((y) => ({ label: y.year, value: y.seats, valueLabel: String(y.seats), subLabel: y.stood.toLocaleString("en-GB") })),
+      subline: `Seats won ${years.length > 1 ? "each year" : `in ${years[0].year}`} to ${prettyElectionDate(to)}. Small figures: contests stood in`,
       accentColour: "#e3d9c3",
       footerNote: "Source: Democracy Club, Local Elections Archive Project",
     };

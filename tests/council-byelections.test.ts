@@ -52,7 +52,7 @@ describe("council pages and the by-election record", () => {
     for (const { slug, record } of records) {
       for (const s of record?.sentences ?? []) {
         expect([slug, /[\u2013\u2014]| - /.test(s)]).toEqual([slug, false]);
-        // "Independent" is also how a label reads; the sentence says "independent candidates".
+        // "Independent" is also how a label reads; the sentence says "independents".
         expect([slug, [...smaller].filter((label) => label.includes(" ") && s.includes(label))]).toEqual([slug, []]);
       }
     }

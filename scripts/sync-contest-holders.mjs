@@ -11,7 +11,7 @@
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome } from "./lib/seat-holders.mjs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome, winnerLabel } from "./lib/seat-holders.mjs";
 
 const DIR = "data/contests/local-byelections";
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -25,7 +25,7 @@ for (const name of readdirSync(DIR).filter((f) => f.endsWith(".json") && !f.star
   const before = [doc.previous_holder?.party ?? null, doc.result?.outcome ?? null];
   doc.previous_holder = pageHolder(doc.contest.ballot_paper_id, files);
   if (doc.result && (doc.contest.seats_contested ?? 1) === 1) {
-    doc.result.outcome = seatOutcome(doc.result.winner_party, doc.result.winner_party_name, doc.previous_holder);
+    doc.result.outcome = seatOutcome(doc.result.winner_party, winnerLabel(doc), doc.previous_holder);
   }
   const next = `${JSON.stringify(doc, null, 2)}${text.endsWith("\n") ? "\n" : ""}`;
   if (next === text) continue;

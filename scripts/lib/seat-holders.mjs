@@ -69,6 +69,10 @@ export function pageHolder(id, files) {
   };
 }
 
+/** The winner's ballot label in a contest file: older files hold it only on the candidate. */
+export const winnerLabel = (doc) => doc.result?.winner_party_name
+  ?? doc.field?.candidates?.find((c) => c.elected)?.party_name ?? null;
+
 /**
  * "Labour hold" or "Reform UK gain from Labour" for a contest for one seat, or
  * null. `winnerParty` is the site's party key and `winnerName` the ballot label,
@@ -76,6 +80,9 @@ export function pageHolder(id, files) {
  */
 export function seatOutcome(winnerParty, winnerName, holder) {
   if (!winnerParty || !holder?.established || !holder.party || holder.seats) return null;
+  // "Independent" also holds local groups with the word in their name. Where the
+  // winner stood for one, the label does not say whether it held the seat.
+  if (winnerParty === "Independent" && shown(holder.party) === "Independent" && winnerName && !/^independent$/i.test(winnerName.trim())) return null;
   const winner = winnerParty === "Other" ? winnerName : winnerParty;
   return winner === shown(holder.party) ? `${winner} hold` : `${winner} gain from ${shown(holder.party)}`;
 }

@@ -6,6 +6,7 @@ import { archiveYears, isIndexedYear } from "../src/lib/byElections";
 import {
   INDEXED_LIMIT, INDEX_FROM, PARTY_INDEX_PATH, getTallyPartyPaths, partyPagePath, smallerNames, tallyParties,
 } from "../src/lib/tallyParties";
+import { CONTINUING_COUNTIES, FORMER_COUNTIES, councilIdentity } from "../src/lib/councilByElections";
 import { partySlug } from "../src/lib/partySlug";
 import { LOADED_WORDS } from "./loaded-words.mjs";
 
@@ -21,7 +22,7 @@ describe.skipIf(!live)("party pages of the by-election tally", () => {
     const expected = table.parties
       .filter((r: any) => r.party !== "Independent" && r.party !== "Other" && r.contests_stood >= OWN_ROW_CONTESTS)
       .map((r: any) => r.party).sort();
-    expect(parties.map((p) => p.key)).toEqual(expected);
+    expect(parties.map((p) => p.key)).toEqual(expected.sort((a: string, b: string) => a.localeCompare(b, "en-GB")));
     expect(new Set(parties.map((p) => p.path)).size).toBe(parties.length);
     for (const p of parties) {
       expect(p.path).toBe(`${PARTY_INDEX_PATH}${partySlug(p.key)}/`);
@@ -49,6 +50,29 @@ describe.skipIf(!live)("party pages of the by-election tally", () => {
         expect(p.changes.gained - p.changes.lost, p.key).toBe(p.changes.net);
         expect(p.changes.held + p.changes.gained, p.key).toBe(p.changes.won);
       }
+    }
+  });
+
+  it("lists each council once, and a former county council apart from the council that took its name", () => {
+    for (const p of parties) {
+      const names = p.councils.map((c) => c.name);
+      expect(new Set(names).size, p.key).toBe(names.length);
+      expect(names, p.key).not.toContain("Shepway");
+    }
+    const early = record.filter((c) => c.council_slug === "dorset" && c.date < "2019-04-01");
+    expect(councilIdentity(early[0]).key).not.toBe(councilIdentity({ ...early[0], date: "2024-01-01" }).key);
+  });
+
+  it("files no contest as a county council's once the council is a single one", () => {
+    const from: Record<string, string> = { ...FORMER_COUNTIES, ...CONTINUING_COUNTIES };
+    const wrong = record.filter((c) => from[c.council_slug] && (c.tier === "county_council") !== (c.date < from[c.council_slug]));
+    expect(wrong.map((c) => c.ballot_paper_id)).toEqual([]);
+  });
+
+  it("dates a party's description by the years it stood", () => {
+    for (const p of parties) {
+      const [a, b] = [p.first.slice(0, 4), p.last.slice(0, 4)];
+      expect(p.description, p.key).toContain(a === b ? `, ${a}:` : `, ${a} to ${b}:`);
     }
   });
 

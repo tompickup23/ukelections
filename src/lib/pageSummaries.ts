@@ -509,7 +509,7 @@ export const partySubject = (party: string) => PARTY_SUBJECTS[party] ?? partyPro
 export const partyTitleName = (party: string) => PARTY_TITLE_NAMES[party] ?? party;
 
 export interface PartySummaryInput {
-  party: string; from: string; to: string; last: string;
+  party: string; from: string; to: string; first: string; last: string;
   stood: number; seats: number; contestsWon: number;
 }
 const times = (n: number, one: string) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : `${one}s`}`;
@@ -519,11 +519,13 @@ export function partyTallySentence(t: PartySummaryInput): string {
   const won = t.seats === 0 ? "won no seats"
     : `won ${times(t.seats, "seat")}${t.seats === t.contestsWon ? "" : ` in ${times(t.contestsWon, "contest")}`}`;
   return `From ${prettyDate(t.from)} to ${prettyDate(t.to)}, ${partySubject(t.party)} stood in ${times(t.stood, "council by-election")} and ${won}. `
-    + `The latest contest on our record in which a candidate stood for the party was on ${prettyDate(t.last)}.`;
+    + (t.first === t.last ? `That contest was on ${prettyDate(t.last)}.`
+      : `The first of those contests was on ${prettyDate(t.first)} and the latest on ${prettyDate(t.last)}.`);
 }
 
 export function partyTallyDescription(t: PartySummaryInput): string {
-  const years = `${t.from.slice(0, 4)} to ${t.to.slice(0, 4)}`;
+  const [a, b] = [t.first.slice(0, 4), t.last.slice(0, 4)];
+  const years = a === b ? a : `${a} to ${b}`;
   return `${partyTitleName(t.party)} at council by-elections, ${years}: ${times(t.stood, "contest")} stood in, ${times(t.seats, "seat")} won. By year and by council, with sources.`;
 }
 
@@ -589,7 +591,7 @@ export interface CouncilByElectionInput {
 }
 
 /** Parties too small to have a name of their own in the tally are one group, so no ballot label reaches a sentence. */
-const groupName = (party: string) => (party === "Independent" ? "independent candidates"
+const groupName = (party: string) => (party === "Independent" ? "independents"
   : party === "Other" ? "other parties and local groups" : partyProse(party));
 
 export function councilByElectionSummary(c: CouncilByElectionInput): string[] {
