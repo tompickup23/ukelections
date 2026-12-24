@@ -77,15 +77,14 @@ describe("the method", () => {
   const shares = { Labour: 0.2, "Reform UK": 0.25, "Plaid Cymru": 0 };
   const late = (fieldwork_end, extra = {}) => ({ fieldwork_end, pollster: "A", area: "GB", shares, ...extra });
 
-  it("leaves out United Kingdom samples, except in the ledger held as first published", () => {
+  it("leaves out United Kingdom samples from every source", () => {
     const out = loadPolls(sources({
       fixed: [{ fieldwork_end: "2025-01-01", area: "UK", shares: {} }],
       ledger: [{ date: "2026-05-01", pollster: "A", area: "UK", shares }],
       later: [late("2026-12-01", { area: "UK" })],
     }));
-    expect(out.polls.map((p) => p.date)).toEqual(["2026-05-01"]);
-    expect(out.ukRows).toBe(4);
-    expect(out.ledger).toEqual({ from: "2026-05-01", ukRowsKept: 1 });
+    expect(out.polls).toEqual([]);
+    expect(out.ukRows).toBe(5);
   });
 
   it("reads the later file only after the join date and counts each poll once", () => {
@@ -157,29 +156,54 @@ describe("period figures on the barometer", () => {
 });
 
 describe("figures to the join date", () => {
-  // The committed comparison as it stood with polls to 6 November 2026, and
-  // the paired contests of 24 December 2026 it was built from.
-  const before = read("tests/fixtures/polls-against-byelections-at-2026-11-06.json");
+  // Built from the paired contests of 24 December 2026 and polls to 6 November
+  // 2026. "main" is the file as merged in pull request 262, which counted 13
+  // United Kingdom samples; "gb" is the same with them left out.
+  const main = read("tests/fixtures/polls-against-byelections-at-2026-11-06.json");
+  const gb = read("tests/fixtures/polls-against-byelections-at-2026-11-06-gb.json");
+  const moves = read("tests/fixtures/polls-against-byelections-uk-moves.json");
   const held = read("tests/fixtures/polls-against-byelections-contests.json")
     .contests.map(([date, prior_date, from, to]) => ({ date, prior_date, from, to }));
   const real = loadPolls(read).polls;
-  const same = (now, keys) => {
-    for (const key of keys) expect(JSON.stringify(now[key], null, 2), key).toBe(JSON.stringify(before[key], null, 2));
-  };
+  const toJoin = real.filter((p) => p.date <= JOIN_DATE);
+  const bytes = (x) => JSON.stringify(x, null, 2);
 
-  it("rebuilds the whole committed file byte for byte from polls to that date", () => {
-    const out = buildPollsAgainst(held, real.filter((p) => p.date <= JOIN_DATE));
-    same(out, Object.keys(out));
+  it("rebuilds the corrected figures byte for byte from polls to that date", () => {
+    expect(bytes(buildPollsAgainst(held, toJoin))).toBe(bytes(gb));
   });
 
   it("does not move an earlier figure when the later polls are read too", () => {
     const out = buildPollsAgainst(held.filter((c) => c.date <= JOIN_DATE), real);
-    same(out, ["table"]);
+    expect(bytes(out.table)).toBe(bytes(gb.table));
     const { paired, left_out, ...rest } = out.by_elections;
-    for (const [key, value] of Object.entries(rest)) expect(value, key).toEqual(before.by_elections[key]);
-    for (const month of before.months) {
-      expect(JSON.stringify(out.months.find((m) => m.month === month.month))).toBe(JSON.stringify(month));
+    for (const [key, value] of Object.entries(rest)) expect(value, key).toEqual(gb.by_elections[key]);
+    for (const month of gb.months) {
+      expect(bytes(out.months.find((m) => m.month === month.month))).toBe(bytes(month));
     }
+  });
+
+  it("differs from main only by the 13 recorded United Kingdom samples", () => {
+    const record = read("data/polling/polls-against/uk-samples-left-out.json").polls;
+    const marked = read(LEDGER_FILE).polls.filter((p) => p.area === "UK");
+    expect(record).toHaveLength(13);
+    expect(record.map((p) => [p.pollster, p.fieldwork_end])).toEqual(marked.map((p) => [p.pollster, p.date]));
+    const asMain = [...toJoin, ...marked].sort((a, b) => a.date.localeCompare(b.date));
+    const out = buildPollsAgainst(held, asMain);
+    for (const key of Object.keys(out)) expect(bytes(out[key]), key).toBe(bytes(main[key]));
+  });
+
+  it("moves exactly these figures from main", () => {
+    const found = [];
+    const compare = (scope, party, was, now) => {
+      for (const key of Object.keys(was)) if (was[key] !== now[key]) found.push([scope, party, key, was[key], now[key]]);
+    };
+    for (const row of main.table) compare("all contests", row.party, row, gb.table.find((r) => r.party === row.party));
+    for (const m of main.months) {
+      for (const [party, was] of Object.entries(m.parties)) compare(m.month, party, was, gb.months.find((x) => x.month === m.month).parties[party]);
+    }
+    expect(found).toEqual(moves);
+    expect(gb.by_elections).toEqual(main.by_elections);
+    expect(gb.polls.count).toBe(main.polls.count - 13);
   });
 });
 

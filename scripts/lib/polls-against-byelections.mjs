@@ -31,9 +31,9 @@ export const POLL_FILES = [
   "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25-v2.json",
 ];
 /**
- * The site's polling record from 26 April 2026 to the join date, held as it was
- * first published. It did not note sample areas, so it is read whole; the rows
- * since found to be United Kingdom samples are marked, not removed.
+ * The site's polling record from 26 April 2026 to the join date, held so that
+ * later edits to the source page cannot move earlier figures. The record did
+ * not note sample areas, so each row carries the area matched from the page.
  */
 export const LEDGER_FILE = "data/polling/polls-against/ledger-2026-04-26-to-2026-11-06.json";
 /** Fieldwork ending on or before this date comes from the files above. */
@@ -50,7 +50,7 @@ const sameShares = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])
 
 /**
  * @param {(file: string) => {polls: any[]}} read
- * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number, ledger: {from: string|null, ukRowsKept: number}}}
+ * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number}}
  */
 export function loadPolls(read) {
   const polls = [];
@@ -62,7 +62,11 @@ export function loadPolls(read) {
       polls.push({ date: p.fieldwork_end, pollster: p.pollster, shares: p.shares });
     }
   }
-  const held = read(LEDGER_FILE).polls;
+  const held = [];
+  for (const p of read(LEDGER_FILE).polls) {
+    if (p.area === "UK") { ukRows += 1; continue; }
+    held.push(p);
+  }
   for (const p of held) polls.push({ date: p.date, pollster: p.pollster, shares: p.shares });
   const later = [];
   for (const p of read(AFTER_JOIN_FILE).polls) {
@@ -76,11 +80,7 @@ export function loadPolls(read) {
   }
   polls.push(...later);
   polls.sort((a, b) => a.date.localeCompare(b.date));
-  const ledger = {
-    from: held.map((p) => p.date).sort()[0] ?? null,
-    ukRowsKept: held.filter((p) => p.area === "UK").length,
-  };
-  return { polls, ukRows, ledger };
+  return { polls, ukRows };
 }
 
 const addDays = (iso, n) => {

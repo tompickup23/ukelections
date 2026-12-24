@@ -196,12 +196,9 @@ const by = doc.by_elections;
   </details>
 
   <p class="caption">
-    <strong>Polls:</strong> {doc.polls.count.toLocaleString("en-GB")} Westminster polls with fieldwork ending
+    <strong>Polls:</strong> {doc.polls.count.toLocaleString("en-GB")} Great Britain Westminster polls with fieldwork ending
     {" "}{longDate(doc.polls.first)} to {longDate(doc.polls.last)}, from <a href="/polling/">the polling record</a> and
-    Wikipedia's opinion polling tables (CC BY-SA 4.0), each naming its pollster. They are Great Britain samples, and
-    United Kingdom samples are left out, with one exception: the polls from {longDate(doc.join.ledger_from)} to
-    {" "}{longDate(doc.join.date)} come from the site's polling record, which did not note the sample area, and
-    {" "}{doc.join.ledger_uk_sample_rows_kept} of them are United Kingdom samples.
+    Wikipedia's opinion polling tables (CC BY-SA 4.0), each naming its pollster; United Kingdom samples are left out.
     The average is the unweighted mean of polls ending in the {doc.window_days} days to a date, at least {doc.min_polls} of them.
     <strong> By-elections:</strong> {by.compared} of {by.paired} paired council by-elections from {longDate(doc.counts_from)},
     compared to {longDate(by.last)}, from Democracy Club and councils' declarations where checked.
