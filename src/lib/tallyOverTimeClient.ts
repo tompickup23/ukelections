@@ -12,7 +12,7 @@ export function initTallyOverTime(root: HTMLElement): void {
   const find = <E extends HTMLElement = HTMLElement>(part: string) => root.querySelector<E>(`[data-tot="${part}"]`)!;
   const series: TallySeries = JSON.parse(find("series").textContent!);
   const days = countDays(series);
-  const own: State = { start: root.dataset.start!, end: root.dataset.end!, measure: MEASURES[0].id, hidden: [] };
+  const own: State = { start: root.dataset.start!, end: root.dataset.end!, measure: MEASURES[0].id, hidden: root.dataset.hidden?.split(".") ?? [] };
   let state = readHash(series, location.hash, own) ?? own;
 
   const [startRange, endRange, startDate, endDate] = ["start-range", "end-range", "start-date", "end-date"].map((p) => find<HTMLInputElement>(p));

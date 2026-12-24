@@ -7,10 +7,20 @@
 import { contestPages, count, seatOutcome, type TallyContest } from "../lib/byElectionTally";
 import { prettyElectionDate } from "../lib/byElections";
 import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
 import { externalHref } from "../lib/seo";
 
-interface Props { contests: TallyContest[] }
-const { contests } = Astro.props;
+interface Props {
+  contests: TallyContest[];
+  /** A party page prints this party's share beside each contest that has a full count. */
+  shareFor?: string;
+}
+const { contests, shareFor } = Astro.props;
+const share = (c: TallyContest) => {
+  if (!shareFor || typeof c.winning_share !== "number") return null;
+  const mine = c.parties_standing.filter((p) => p.party === shareFor);
+  return mine.length ? `${((100 * mine.reduce((n, p) => n + p.votes!, 0)) / c.votes!).toFixed(1)}% of the vote` : null;
+};
 const pages = contestPages();
 const months: Array<{ name: string; contests: TallyContest[] }> = [];
 for (const c of contests) {
@@ -43,7 +53,7 @@ const winners = (c: TallyContest) => {
               {href ? <a href={href}>{c.ward}, {c.council}</a> : source ? <a href={source} rel="nofollow noopener">{c.ward}, {c.council}</a> : `${c.ward}, ${c.council}`}
               <time datetime={c.date}>{prettyElectionDate(c.date)}</time>
             </span>
-            <span>{c.winners[0] && <i class="party-pill" style={`background:${partyColour(c.winners[0].party)}`}></i>}{winners(c)}{outcome && <small>{outcome}</small>}</span>
+            <span>{c.winners[0] && <i class="party-pill" style={`background:${partyColour(c.winners[0].party)}`}></i>}{winners(c)}{outcome && <small>{outcome}</small>}{share(c) && <small>{`${shortPartyLabel(shareFor!)} ${share(c)}`}</small>}</span>
           </li>
         );
       })}

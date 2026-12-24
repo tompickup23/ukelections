@@ -153,10 +153,21 @@ number.** So:
   name each stands for. Two codes could not be resolved and are kept as printed:
   BPP (Tupton, 2016) and Republic (Claremont, 2017).
 
+## Party pages
+
+`/by-elections/tally/party/<party>/` for each party that has stood in 20 or more
+contests in the whole record, and `/by-elections/tally/party/`, every ballot name
+A to Z. All are made by `src/lib/tallyParties.ts` from the contests above.
+Independents and "Other parties and local groups" are not parties and have no
+page. The list and the pages for parties with 20 or more contests since 5 July
+2024 are offered to search engines, as many as the 16 page limit leaves room
+for, most contests first.
+
 ## Which pages search engines are offered
 
-Three tally pages and the year pages for 2024, 2025 and 2026: 6 of the 16
-allowed. The 15 earlier starting points are `noindex, follow`, because each is
+Three tally pages, the year pages for 2024, 2025 and 2026, the party list and
+nine party pages: the 16 allowed. A further indexed year page takes the place of
+the party page with fewest contests since July 2024. The 15 earlier starting points are `noindex, follow`, because each is
 largely the same list with more on the end. The year pages for 2016 to 2023 are
 `noindex, follow` and out of the sitemap until the first batch is indexed; then
 change `isIndexedYear()` in `src/lib/byElections.ts`.

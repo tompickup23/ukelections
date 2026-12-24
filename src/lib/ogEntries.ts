@@ -1,6 +1,7 @@
 import { byElectionResultCards } from "./byElectionCards";
 import { loadPollingDays, type PollingDay } from "./byElectionDays";
 import { loadTallyViews, winningShare, winningShareCard } from "./byElectionTally";
+import { loadTallyParties } from "./tallyParties";
 import { prettyElectionDate } from "./byElections";
 import councils2027 from "../../data/identity/councils-2027.json";
 import { loadScoreboard } from "./byelectionScoreboard";
@@ -204,6 +205,7 @@ function buildEntries(): OgEntry[] {
   out.push(...hubCards(pollingDays), ...pollingDays.map(pollingDayCard));
   // One card per tally page, made by the function that writes the page.
   out.push(...loadTallyViews().map((view) => view.card));
+  out.push(...loadTallyParties().map((party) => party.card));
   // And one for the winning share chart, which only the main tally draws.
   for (const view of loadTallyViews().filter((v) => v.main)) {
     const chart = winningShare(view);

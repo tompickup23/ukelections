@@ -1,0 +1,48 @@
+---
+/** One party's seats beside the contests it stood in, a row for each place, year or starting point. */
+import type { PartyCount } from "../lib/tallyParties";
+import { MIN_SHARE_CONTESTS } from "../lib/byElectionTally";
+
+interface Props {
+  head: string; caption: string; colour: string;
+  rows: Array<PartyCount & { label: string; href?: string; sub?: boolean }>;
+}
+const { head, caption, colour, rows } = Astro.props;
+const top = Math.max(1, ...rows.map((r) => r.seats));
+const n = (x: number) => x.toLocaleString("en-GB");
+---
+
+<table class="party-count">
+  <caption>{caption}</caption>
+  <thead><tr><th scope="col">{head}</th><th scope="col">Seats won</th><th scope="col">Contests won, of those stood in</th></tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr data-stood={r.stood} data-seats={r.seats}>
+        <th scope="row" class:list={{ sub: r.sub }}>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</th>
+        <td class="seats">
+          <span class="figure">{n(r.seats)}</span>
+          <span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * r.seats) / top).toFixed(1)}%;background:${colour}`}></span></span>
+        </td>
+        <td class="figure">
+          {r.stood ? <>{n(r.contestsWon)}{" "}<span class="of">of {n(r.stood)}</span>{r.stood >= MIN_SHARE_CONTESTS && <span class="of">, {((100 * r.contestsWon) / r.stood).toFixed(1)}%</span>}</> : <span class="of">did not stand</span>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .party-count { width: 100%; border-collapse: collapse; margin-top: var(--space-md); }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  th, td { padding: var(--space-xs); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); }
+  th:first-child { padding-left: 0; }
+  thead th { color: var(--muted); font-size: var(--text-small); font-weight: 600; vertical-align: bottom; }
+  tbody th { color: var(--ink); font-weight: 600; }
+  tbody th.sub { padding-left: var(--space-md); font-weight: 400; }
+  .seats { width: 38%; }
+  .figure { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .seats .figure { display: block; }
+  .track { display: block; height: var(--space-xs); background: var(--surface-muted); }
+  .fill { display: block; height: 100%; }
+  .of { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+</style>

@@ -6,6 +6,7 @@ import PollsAgainstResults from "../../components/PollsAgainstResults.astro";
 import against from "../../../data/transparency/polls-against-byelections.json";
 import periodList from "../../../data/tally/periods.json";
 import { shortPartyLabel } from "../../lib/siteData";
+import { partySlug } from "../../lib/partySlug";
 import { TALLY_PATH, mainTally } from "../../lib/byElectionTally";
 import bar from "../../../data/transparency/byelection-barometer.json";
 import { barometerSummary, monthName } from "../../../scripts/lib/byelection-barometer.mjs";
@@ -58,7 +59,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
             <th scope="col">Month</th>
             <th scope="col">By-elections</th>
             <th scope="col">Checked against declaration</th>
-            {parties.map((p) => <th scope="col">{shortPartyLabel(p)}</th>)}
+            {parties.map((p) => <th scope="col" id={`barometer-${partySlug(p)}`}>{shortPartyLabel(p)}</th>)}
           </tr>
         </thead>
         <tbody>
