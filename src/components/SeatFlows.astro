@@ -65,6 +65,7 @@ const tint = (seats: number) => `background:color-mix(in srgb, var(--ink) ${Math
     <p class="caption">
       Outlined squares are seats held. A blank square is no seats; a stronger tint is more. Net is seats won less seats defended. A party missing from the grid neither defended nor won a seat in these contests.
       {chart.rows.some((r) => r.party === "Independent") && " Independents are counted together, so one independent following another reads as a hold."}
+      {chart.unpaired > 0 && ` ${count(chart.unpaired, "seat")} changed hands where two parties lost and two gained in one contest. No source says who took which, so they are in the table of parties and not in the grid.`}
     </p>
     <details>
       <summary>Every change of hands as a list</summary>
@@ -77,7 +78,7 @@ const tint = (seats: number) => `background:color-mix(in srgb, var(--ink) ${Math
       The party defending is the one the member sat for when the seat fell vacant, not the one the ward last elected.
       {chart.open.length > 0 && ` Not established, and left out: ${chart.open.map((c) => `${c.ward}, ${c.council}`).join("; ")}.`}
     </p>
-    <ChartFooter source={`results, ${TALLY_SOURCE}; previous holders, ALDC, councils and the other reports named for each polling day in our weekly roundup`} updated={view.to}>
+    <ChartFooter source={`results, ${TALLY_SOURCE}; previous holders, council records, Open Council Data UK, LocalCouncils.co.uk and the reports named in our weekly roundup`} updated={view.to}>
       <a href="/by-elections/#weekly-roundup">The weekly roundup</a>. <a href="#how">How this is counted</a>.
     </ChartFooter>
   </figure>

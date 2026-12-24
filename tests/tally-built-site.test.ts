@@ -85,7 +85,7 @@ describe.skipIf(!built)("tally pages in the built site", () => {
   it("shows the chart over time and votes on every page, changes of hands where holders are on record, and the winning share on the main page only", () => {
     const { holders_from } = JSON.parse(readFileSync(path.join(process.cwd(), "data/tally/council-byelections.json"), "utf8"));
     const { periods } = JSON.parse(readFileSync(path.join(process.cwd(), "data/tally/periods.json"), "utf8"));
-    const ended = new Set(periods.filter((p: any) => p.end_date && p.end_date < holders_from).map((p: any) => `${ROOT}${p.id}/`));
+    const ended = new Set(periods.filter((p: any) => p.end_date && p.end_date <= holders_from).map((p: any) => `${ROOT}${p.id}/`));
     for (const { url, html } of pages) if (live) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]).sort(), url)
       .toEqual(url === ROOT ? ["over-time", "seat-flows", "votes-cast", "winning-share"] : ended.has(url) ? ["over-time", "votes-cast"] : ["over-time", "seat-flows", "votes-cast"]);
     if (!live) return;

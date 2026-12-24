@@ -60,7 +60,8 @@ function longRecord(): { data: TallyData; series: TallySeries } {
   const length = dayNumber(doc.as_at) - dayNumber(doc.counts_from) + 1;
   const contests = [2, 1, 0].flatMap((back) => doc.contests.map((c: any, i: number) => {
     const date = isoOf(dayNumber(c.date) - back * length);
-    const defending = c.defending ?? (back && Math.floor(i / 40) % 3 === 0 ? { seats: c.winners.map((_: any, k: number) => c.parties_standing[(i + k) % c.parties_standing.length]), provenance: "test", sources: [] } : null);
+    // The copies further back keep holders in patches only, whatever the real record now holds.
+    const defending = !back ? c.defending ?? null : (Math.floor(i / 40) % 3 === 0 ? { seats: c.winners.map((_: any, k: number) => c.parties_standing[(i + k) % c.parties_standing.length]), provenance: "test", sources: [] } : null);
     return { ...c, date, ballot_paper_id: `${c.ballot_paper_id}-${back}`, defending };
   }));
   const from = isoOf(dayNumber(doc.counts_from) - 2 * length);
