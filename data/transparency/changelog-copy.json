@@ -1,5 +1,5 @@
 {
-  "_about": "Reader-language copy for the public changelog at /changelog/. Keyed by pull request number. scripts/build-changelog.mjs joins this to the merged pull requests on main and writes changelog.json. Categories: data, results, model, pages, corrections. An entry with omit: true is left out of the public list (dependency bumps, CI and internal tooling) and must say why. A merged pull request with no entry here makes the script fail, so nothing reaches the page in developer language.",
+  "_about": "Reader-language copy for pull requests up to 263, keyed by number. Do not add to this file: write one file per pull request in changelog-copy/ (see CLAUDE.md), so that open pull requests do not conflict.",
   "entries": {
     "38": {
       "category": "model",
@@ -820,6 +820,14 @@
     "263": {
       "omit": true,
       "reason": "rebuilds this list, no other change readers see"
+    },
+    "265": {
+      "category": "corrections",
+      "summary": "The by-election barometer's comparison with national polls now runs past 6 November 2026 and updates with the polls. With polls to 23 December 2026 it compares 430 council by-elections, up from 394. It also leaves out 13 United Kingdom sample polls from May to October 2026 that had been counted as Great Britain polls."
+    },
+    "266": {
+      "category": "corrections",
+      "summary": "The polling trends page is set to show every poll since the 2024 general election, where it showed only those from 2026. This also stops the current year's polls dropping out when a new year starts."
     }
   }
 }

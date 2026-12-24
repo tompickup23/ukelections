@@ -1,0 +1,60 @@
+name: Changelog
+
+# Rebuilds data/transparency/changelog.json, the source of /changelog/, from the
+# pull requests merged into main, and commits it when it has changed. The
+# nightly publisher on vps-main then deploys it with everything else; nothing
+# here can delay or fail that run.
+#
+# The nightly schedule picks up anything a push run missed, for example a pull
+# request GitHub marked as merged a little after the push that carried it.
+#
+# A commit pushed with GITHUB_TOKEN starts no other workflow, so this cannot
+# loop.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "40 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Rebuild and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          # Give GitHub a moment to mark the pull request just pushed as merged.
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then sleep 60; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main || continue
+            status=0
+            node scripts/build-changelog.mjs || status=$?
+            # A non-zero status can still have written the entries that are ready.
+            if git diff --quiet -- data/transparency/changelog.json; then exit "$status"; fi
+            git add data/transparency/changelog.json
+            git commit -m "Rebuild the public changelog"
+            if git push origin HEAD:main; then exit "$status"; fi
+          done
+          echo "::error::could not push the rebuilt changelog after three attempts"
+          exit 1
