@@ -68,6 +68,27 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     if (!live) expect([...(inbound.get(ROOT) ?? [])].filter((u) => !u.startsWith(ROOT))).toEqual([]);
   });
 
+  it("leaves no tally page an orphan: each links to every other from its start dates", () => {
+    if (!live) return;
+    for (const { url, html } of pages) {
+      const presets = html.match(/<nav[^>]*class="tally-presets"[\s\S]*?<\/nav>/)?.[0] ?? "";
+      for (const other of pages) expect(presets, `${url} does not link ${other.url}`).toContain(`href="${other.url}"`);
+    }
+  });
+
+  it("draws the charts on the main page only, each ending on the table's figures", () => {
+    for (const { url, html } of pages) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]), url)
+      .toEqual(live && url === ROOT ? ["winning-share", "running-total"] : []);
+    if (!live) return;
+    const html = pages.find((p) => p.url === ROOT)!.html;
+    const table = html.match(/<table[^>]*class="tally-table"[\s\S]*?<\/table>/)![0];
+    const seats = [...table.matchAll(/<span class="figure"[^>]*>([\d,]+)<\/span>\s*<span class="track"/g)].map((m) => Number(m[1].replace(",", "")));
+    const ends = [...html.matchAll(/data-final="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(ends.length).toBeGreaterThan(0);
+    expect(ends).toEqual(seats.filter((n) => n > 0));
+    expect(html).not.toMatch(/<script[^>]*>[^<]*(winning-share|running-total)/);
+  });
+
   it("points every tally link at a page or file that was built", () => {
     for (const target of inbound.keys()) expect(existsSync(path.join(DIST, target, "index.html")), target).toBe(true);
     for (const { url, html } of pages) {

@@ -28,6 +28,8 @@ in git; without it, its rows are carried over from the committed file.
 `ballot_paper_id`, `date`, `council_slug`, `council`, `ward_slug`, `ward`,
 `ward_gss`, `tier` (council type), `nation`, `voting_system`, `seats`,
 `winners` (one `{party, label}` per seat, never a person's name),
+`votes` (cast for candidates), `winning_share` and `margin` (percentage points
+over second place), each null where the record does not support it,
 `parties_standing` (one `{party, label}` per ballot label), `provenance`,
 `basis` (which input it came from), `source`, and `left_out`, whose `seats` and
 `shares` are each null or the reason the contest is not in that count.

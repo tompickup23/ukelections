@@ -4,8 +4,9 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
   MIN_CONTESTS, byCouncilType, csvCell, daysInTally, leaderRanges, loadTallyData, mainTally, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
-  tallyView, tallyViews, yearTally, type Period, type TallyData,
+  tallyView, tallyViews, yearTally, chartFiles, runningTotals, winningShare, winningShareCard, type Period, type TallyData,
 } from "../src/lib/byElectionTally";
+import { voteFigures } from "../scripts/lib/byelection-tally.mjs";
 import { renderOgCard } from "../src/lib/ogRenderer";
 import { tallySentence } from "../src/lib/pageSummaries";
 import { NAV_GROUPS } from "../src/lib/site";
@@ -210,6 +211,93 @@ describe("menu and page source", () => {
       expect(s, file).not.toMatch(/#[0-9a-f]{3,8}\b(?=[;\s"])/i);
       expect(s, file).not.toMatch(/[\u2013\u2014]/);
     }
+  });
+});
+
+describe("the share it takes to win", () => {
+  const candidates = (...votes: number[]) => votes.map((v, i) => ({ party_name: `P${i}`, votes: v, elected: i === 0 }));
+  const fptp = { seats: 1, votingSystem: "FPTP" };
+
+  it("takes share and margin from the votes, and says why where it cannot", () => {
+    expect(voteFigures(candidates(50, 30, 20), fptp)).toEqual({ votes: 100, winning_share: 50, margin: 20, reason: null });
+    expect(voteFigures(candidates(50, 30), { seats: 1, votingSystem: "STV" }).reason).toContain("transferable");
+    expect(voteFigures(candidates(50, 40, 30), { seats: 2, votingSystem: "FPTP" })).toMatchObject({ votes: 120, winning_share: null });
+    expect(voteFigures(candidates(50), fptp).reason).toContain("One candidate");
+    expect(voteFigures([{ party_name: "A", elected: true }], fptp).reason).toContain("No count");
+  });
+
+  it("gives every contest in the record a share or a reason", () => {
+    for (const c of real.contests) expect(typeof c.winning_share === "number" ? !c.left_out!.shares : Boolean(c.left_out!.shares), c.ballot_paper_id).toBe(true);
+  });
+
+  // The record as it stood at the research's date, so later results do not move the check.
+  const until = "2026-12-23";
+  const then: TallyData = { ...real, asAt: until, contests: real.contests.filter((c) => c.date <= until) };
+  const chart = winningShare(tallyView(main(then), then))!;
+
+  it("reproduces the research's figures for the years the record covers", () => {
+    expect(chart.years.map((y) => [y.label, y.contests, y.share.toFixed(1), y.margin.toFixed(1)])).toEqual([
+      // The research counts all of 2024; this record starts on 5 July.
+      ["2024 from 5 July", 140, "46.8", "18.0"],
+      ["2025", 320, "43.7", "16.4"],
+      ["2026 so far", 234, "42.7", "14.1"],
+    ]);
+  });
+
+  it("accounts for every contest, counted or left out", () => {
+    const left = then.contests.filter((c) => typeof c.winning_share !== "number");
+    expect(chart.counted + left.length).toBe(chart.polled);
+    const said = [...chart.leftOut.matchAll(/([\d,]+) contests? /g)].reduce((n, m) => n + Number(m[1].replace(",", "")), 0);
+    expect(said).toBe(left.length);
+  });
+
+  it("names no party in its summary or card", () => {
+    const view = tallyView(main(then), then);
+    const card = winningShareCard(chart, view);
+    const words = [chart.summary, card.headline, card.subline, ...card.points!.map((p) => p.label)].join(" ");
+    for (const row of view.rows) expect(words).not.toContain(row.party);
+    expect(words).not.toMatch(/Reform|Labour|Conservative|Liberal|Green|Plaid|SNP/);
+  });
+});
+
+describe("the running total", () => {
+  const view = mainTally()!;
+  const chart = runningTotals(view)!;
+
+  it("draws every party with a seat, in the table's order, and ends on its figure", () => {
+    const won = view.rows.filter((r) => r.seats > 0);
+    expect(chart.series.map((s) => [s.party, s.total])).toEqual(won.map((r) => [r.party, r.seats]));
+    for (const s of chart.series) {
+      expect(s.steps.at(-1)!.total, s.party).toBe(s.total);
+      expect(s.total, s.party).toBeLessThanOrEqual(chart.top);
+    }
+  });
+
+  it("marks the May election days inside the period", () => {
+    expect(chart.elections).toEqual(["2025-05-01", "2026-05-07"]);
+  });
+
+  it("names no party as ahead when the top two are level", () => {
+    const data = made([...Array(20).fill("Labour"), ...Array(20).fill("Conservative")]);
+    const { summary } = runningTotals(tallyView(main(data), data), data)!;
+    expect(summary).toContain("end level: the Conservatives and Labour, on 20 seats each");
+    expect(summary).not.toContain("followed by");
+  });
+
+  it("names no party below the minimum number of contests", () => {
+    const data = made(["Labour", "Labour", "Conservative"]);
+    expect(runningTotals(tallyView(main(data), data), data)!.summary).not.toMatch(/Labour|Conservative/);
+  });
+
+  it("is drawn, with the share chart, for no period that starts before the record", () => {
+    const early = { ...view, period: { ...view.period, start_date: "2024-05-02" } };
+    expect(() => runningTotals(early)).toThrow("before the record");
+    expect(() => winningShare(early)).toThrow("before the record");
+  });
+
+  it("gives its files to the main page only", () => {
+    expect(chartFiles(view)).toHaveLength(2);
+    for (const other of tallyViews().filter((v) => !v.main)) expect(chartFiles(other)).toEqual([]);
   });
 });
 

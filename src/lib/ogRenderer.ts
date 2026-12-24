@@ -75,6 +75,48 @@ export interface OgShare {
   valueLabel?: string;
 }
 
+/** One point of a series that names no party, such as a year's average. */
+export interface OgPoint {
+  label: string;
+  value: number;
+  valueLabel: string;
+  subLabel: string;
+}
+
+/**
+ * A line through the points on a scale that starts at nought, with each value
+ * above its column and its label and count below. Columns are equal, so the
+ * line's points sit at their centres.
+ */
+function pointsChart(points: OgPoint[], colour: string, caption?: string): any {
+  const width = OG_WIDTH - 200;
+  const height = 130;
+  const top = Math.ceil(Math.max(...points.map((p) => p.value)) / 10) * 10 || 10;
+  const at = points.map((p, i) => [((i + 0.5) * width) / points.length, 8 + (1 - p.value / top) * (height - 16)]);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`
+    + `<line x1="0" x2="${width}" y1="${height - 8}" y2="${height - 8}" stroke="#98a3ac" stroke-width="1"/>`
+    + `<polyline points="${at.map(([x, y]) => `${x},${y}`).join(" ")}" fill="none" stroke="${colour}" stroke-width="5"/>`
+    + at.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${colour}"/>`).join("")
+    + "</svg>";
+  const row = (children: any[]) => ({ type: "div", props: { style: { display: "flex", width }, children } });
+  const cell = (text: string, style: object) => ({
+    type: "div", props: { style: { display: "flex", justifyContent: "center", width: width / points.length, ...style }, children: text },
+  });
+  return {
+    type: "div",
+    props: {
+      style: { display: "flex", flexDirection: "column" },
+      children: [
+        caption ? { type: "div", props: { style: { display: "flex", fontSize: 20, color: COLORS.muted, marginBottom: 14 }, children: caption } } : null,
+        row(points.map((p) => cell(p.valueLabel, { fontSize: 44, fontWeight: 600, color: COLORS.text }))),
+        { type: "img", props: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, width, height } },
+        row(points.map((p) => cell(p.label, { fontSize: 22, fontWeight: 600, color: COLORS.text }))),
+        row(points.map((p) => cell(p.subLabel, { fontSize: 18, color: COLORS.muted }))),
+      ].filter(Boolean),
+    },
+  };
+}
+
 export interface OgCardOpts {
   /** Big top-line eyebrow text (e.g. "GENERAL ELECTION FORECAST") */
   eyebrow: string;
@@ -102,6 +144,8 @@ export interface OgCardOpts {
   partyChipColour?: string | null;
   /** Replaces the tagline at the foot, for a card that must name its source. */
   footerNote?: string;
+  /** A short series drawn as a line, in place of the share bar. */
+  points?: OgPoint[];
 }
 
 /**
@@ -119,6 +163,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
     partyChipLabel = null,
     partyChipColour = null,
     footerNote = "Every forecast backtested.",
+    points,
   } = opts;
 
   // Each share segment is sized by pct relative to the sum of all
@@ -243,20 +288,24 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                   style: {
                     display: "flex",
                     fontFamily: "Source Serif 4",
-                    fontSize: hasShares
+                    fontSize: points?.length
+                      ? 48
+                      : hasShares
                       ? headline.length > 22 ? 64 : 84
                       : headline.length > 24 ? 80 : 96,
                     fontWeight: 600,
                     lineHeight: 1.02,
                     letterSpacing: -1.5,
                     color: COLORS.text,
-                    marginBottom: hasShares ? 28 : 18,
+                    marginBottom: hasShares || points?.length ? 20 : 18,
                   },
                   children: headline,
                 },
               },
-              // Shares bar (preferred) OR fallback subline text.
-              hasShares
+              // A line of points, else the shares bar, else the subline text.
+              points?.length
+                ? pointsChart(points, accentColour, subline)
+                : hasShares
                 ? {
                     type: "div",
                     props: {

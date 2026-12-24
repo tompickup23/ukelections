@@ -8,8 +8,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ChartFooter from "./ChartFooter.astro";
 import ExploreNext from "./ExploreNext.astro";
 import LeaderByStart from "./LeaderByStart.astro";
+import RunningTotalChart from "./RunningTotalChart.astro";
 import TallyPresets from "./TallyPresets.astro";
 import TallyTable from "./TallyTable.astro";
+import WinningShareChart from "./WinningShareChart.astro";
 import {
   TALLY_PATH, TALLY_SOURCE, byCouncilType, contestPages, count, loadTallyViews, mainTally, pollsSince, tallyDataset, tallyPartyName, type TallyView,
 } from "../lib/byElectionTally";
@@ -102,12 +104,25 @@ const next = [
     </section>
 
     {view.main && (
-      <section aria-labelledby="start">
-        <h2 id="start">It depends when you start</h2>
-        <LeaderByStart asAt={view.asAt} />
-      </section>
+      <div class="side">
+        <section aria-labelledby="start">
+          <h2 id="start">It depends when you start</h2>
+          <LeaderByStart asAt={view.asAt} />
+        </section>
+        <section class="tally-block" aria-labelledby="winning-share">
+          <h2 id="winning-share">The share it takes to win</h2>
+          <WinningShareChart view={view} />
+        </section>
+      </div>
     )}
   </div>
+
+  {view.main && (
+    <section class="tally-block" aria-labelledby="running-total">
+      <h2 id="running-total">Running total</h2>
+      <RunningTotalChart view={view} />
+    </section>
+  )}
 
   <section class="tally-block" aria-labelledby="contests">
     <h2 id="contests">Every contest</h2>
@@ -172,7 +187,7 @@ const next = [
   .compact-hero .lede { font-size: var(--text-h3); margin-block: var(--space-md) var(--space-lg); color: var(--ink); }
   h2 { font-family: var(--font-display); font-size: var(--text-h2); margin: 0; }
   .tally-grid { display: grid; gap: var(--space-2xl); }
-  .tally-grid > section { min-width: 0; }
+  .tally-grid > section, .side { min-width: 0; }
   @media (min-width: 64rem) { .with-strip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
   .tally-block { margin-top: var(--space-2xl); }
   details { border-bottom: 1px solid var(--border); padding-block: var(--space-sm); }

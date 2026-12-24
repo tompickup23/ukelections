@@ -108,6 +108,27 @@ export function partiesStanding(candidates) {
 }
 
 /**
+ * The winner's share of the votes and the margin over second place, in points.
+ * Only a contest for one seat, not under the single transferable vote, with a
+ * count for every candidate and at least two candidates has them. `reason` says
+ * why a contest has none.
+ */
+export function voteFigures(candidates, { seats, votingSystem }) {
+  const none = (reason) => ({ votes: null, winning_share: null, margin: null, reason });
+  if (votingSystem === "STV") return none("Single transferable vote: the winner is reached by transfers, so no share is given.");
+  const list = candidates || [];
+  const total = list.reduce((n, c) => n + (Number.isFinite(c.votes) ? c.votes : 0), 0);
+  if (!list.length || !list.every((c) => Number.isFinite(c.votes)) || total <= 0) return none("No count for every candidate is held.");
+  if (seats > 1) return { votes: total, winning_share: null, margin: null, reason: "Several seats: each voter has more than one vote, so shares do not compare." };
+  if (list.length < 2) return { votes: total, winning_share: null, margin: null, reason: "One candidate only, so there was no contest of shares." };
+  const winner = list.find((c) => c.elected === true);
+  if (!winner) return { votes: total, winning_share: null, margin: null, reason: "No winner is on record." };
+  const second = Math.max(...list.filter((c) => c !== winner).map((c) => c.votes));
+  const points = (votes) => Math.round((1e6 * votes) / total) / 1e4;
+  return { votes: total, winning_share: points(winner.votes), margin: points(winner.votes - second), reason: null };
+}
+
+/**
  * One row of data/tally/council-byelections.json.
  * `register` supplies names, council type, nation, voting system and seats.
  */
@@ -122,7 +143,7 @@ export function tallyRow({ id, register, candidates, source, tier, basis }) {
   if (winners.length && winners.length !== seats) {
     throw new Error(`${id} has ${winners.length} elected for ${seats} seats`);
   }
-  const counts = (candidates || []).length > 0 && candidates.every((c) => Number.isFinite(c.votes));
+  const figures = voteFigures(candidates, { seats, votingSystem: register.voting_system });
   return {
     ballot_paper_id: id,
     date: parts.date,
@@ -136,15 +157,16 @@ export function tallyRow({ id, register, candidates, source, tier, basis }) {
     voting_system: register.voting_system,
     seats,
     winners,
+    votes: figures.votes,
+    winning_share: figures.winning_share,
+    margin: figures.margin,
     parties_standing: partiesStanding(candidates),
     provenance: winners.length ? tier : "pending",
     basis,
     source: publicSource(source, id),
     left_out: {
       seats: winners.length ? null : "No winner has been read from a source we can publish, so no seat is counted.",
-      shares: register.voting_system === "STV"
-        ? "Single transferable vote: the winner is reached by transfers, so no share is given."
-        : counts ? null : "No count for every candidate is held.",
+      shares: figures.reason,
     },
   };
 }

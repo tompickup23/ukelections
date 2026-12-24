@@ -20,7 +20,7 @@ import {
 import { canonParty } from "../../scripts/lib/local-byelection-model.mjs";
 import type { OgEntry } from "./ogEntries";
 import { loadLocalContests, prettyElectionDate } from "./byElections";
-import { tallySentence } from "./pageSummaries";
+import { partyProse, tallySentence } from "./pageSummaries";
 import { partyColour } from "./predictions";
 import { buildDataset } from "./seo";
 import { shortPartyLabel } from "./siteData";
@@ -42,6 +42,7 @@ export interface TallyContest {
   tier: string; nation: string; voting_system: string; seats: number;
   winners: Array<{ party: string; label: string }>; parties_standing: Array<{ party: string; label: string }>;
   provenance: string; source: string;
+  winning_share?: number | null; margin?: number | null; left_out?: { seats: string | null; shares: string | null };
 }
 export interface TallyData {
   asAt: string; countsFrom: string; contests: TallyContest[]; periods: Period[]; holders: Holders;
@@ -345,6 +346,163 @@ export const loadTallyViews = () => (_views ??= tallyViews());
 export const mainTally = () => loadTallyViews().find((v) => v.main) ?? null;
 
 /* ------------------------------------------------------------------ */
+/* The two charts under the main table                                 */
+/* ------------------------------------------------------------------ */
+
+export const WINNING_SHARE_CARD = `${TALLY_PATH}winning-share`;
+const listAnd = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
+const pct = (x: number) => `${x.toFixed(1)}%`;
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+/** A chart of a period that starts before the record would show years we do not hold. */
+function insideRecord(view: TallyView) {
+  if (view.period.start_date < RECORD_EVENT_DATE) {
+    throw new Error(`${view.id} starts before the record does, so it has no chart`);
+  }
+}
+
+export interface ShareYear {
+  year: number;
+  /** "2026 so far", "2024 from 5 July". */
+  label: string;
+  note: string | null;
+  contests: number; polled: number; share: number; margin: number;
+}
+export interface WinningShare {
+  years: ShareYear[]; counted: number; polled: number;
+  leftOut: string; summary: string; file: TallyView["files"][number];
+}
+
+/** The mean share of the winner, by calendar year. A year with nothing to count is absent, never filled. */
+export function winningShare(view: TallyView): WinningShare | null {
+  insideRecord(view);
+  const byYear = new Map<number, TallyContest[]>();
+  for (const c of view.list) {
+    const year = Number(c.date.slice(0, 4));
+    byYear.set(year, [...(byYear.get(year) || []), c]);
+  }
+  const years: ShareYear[] = [];
+  for (const [year, list] of [...byYear].sort((a, b) => a[0] - b[0])) {
+    const counted = list.filter((c) => typeof c.winning_share === "number");
+    if (!counted.length) continue;
+    const starts = view.from > `${year}-01-01`;
+    const unfinished = view.to < `${year}-12-31`;
+    const note = [starts && `from ${prettyElectionDate(view.from).replace(/ \d{4}$/, "")}`, unfinished && "so far"].filter(Boolean).join(", ") || null;
+    years.push({
+      year, note, label: note ? `${year} ${note}` : String(year),
+      contests: counted.length, polled: list.length,
+      share: mean(counted.map((c) => c.winning_share!)), margin: mean(counted.map((c) => c.margin!)),
+    });
+  }
+  if (!years.length) return null;
+
+  const stv = view.list.filter((c) => c.voting_system === "STV");
+  const several = view.list.filter((c) => c.voting_system !== "STV" && c.seats > 1 && typeof c.winning_share !== "number");
+  const counted = years.reduce((n, y) => n + y.contests, 0);
+  const other = view.contests - counted - stv.length - several.length;
+  const reasons = [
+    stv.length && `${count(stv.length, "contest")} under the single transferable vote${stv.every((c) => c.nation === "Scotland") ? " (all in Scotland)" : ""}`,
+    several.length && `${count(several.length, "contest")} for several seats`,
+    other && `${count(other, "contest")} without a count for every candidate or with only one candidate`,
+  ].filter(Boolean) as string[];
+  const leftOut = reasons.length ? `Left out: ${listAnd(reasons)}.` : "No contest is left out.";
+
+  const last = years.at(-1)!;
+  const first = years[0];
+  const said = (y: ShareYear) => `${y.year}${y.note ? ` ${y.note}` : ""}`;
+  const summary = `The winner of a council by-election took ${pct(last.share)} of the vote on average in ${said(last)}, from ${count(last.contests, "contest")}.`
+    + (years.length > 1 ? ` In ${said(first)} the average was ${pct(first.share)}, from ${count(first.contests, "contest")}.` : "");
+
+  const csv = csvText([
+    ["year", "coverage", "contests_counted", "contests_polled", "mean_winning_share_percent", "mean_margin_points", "counted_from", "counted_to"],
+    ...years.map((y) => [y.year, y.note ?? "whole year", y.contests, y.polled, y.share.toFixed(1), y.margin.toFixed(1), view.from, view.to]),
+  ]);
+  return {
+    years, counted, polled: view.contests, leftOut, summary,
+    file: { href: `/data/tally/${view.id}-winning-share.csv`, name: `${view.id}-winning-share.csv`, label: "The winning share by year (CSV)", csv },
+  };
+}
+
+export function winningShareCard(chart: WinningShare, view: TallyView): OgEntry {
+  return {
+    slug: WINNING_SHARE_CARD.replace(/^\//, ""),
+    eyebrow: "Council by-elections in Great Britain",
+    headline: "The winner's average share of the vote",
+    points: chart.years.map((y) => ({ label: y.label, value: y.share, valueLabel: pct(y.share), subLabel: count(y.contests, "contest") })),
+    subline: `Contests for one seat with a full count, ${prettyElectionDate(view.from)} to ${prettyElectionDate(view.to)}`,
+    accentColour: "#e3d9c3",
+    footerNote: "Source: Democracy Club and council declarations",
+  };
+}
+
+export interface RunningSeries {
+  party: string; name: string; total: number;
+  /** One step for each day the party won: the day and its total from then. */
+  steps: Array<{ date: string; total: number }>;
+}
+export interface RunningTotal {
+  from: string; to: string; top: number; series: RunningSeries[];
+  elections: string[]; summary: string; file: TallyView["files"][number];
+}
+
+/** Seats won by each party as the period goes on. Every party in the table with a seat, in the table's order. */
+export function runningTotals(view: TallyView, data: TallyData = loadTallyData()): RunningTotal | null {
+  insideRecord(view);
+  const byDate = [...view.list].sort((a, b) => byText(a.date, b.date));
+  const series: RunningSeries[] = view.rows.filter((r) => r.seats > 0).map((r) => {
+    const steps: RunningSeries["steps"] = [];
+    let total = 0;
+    for (const c of byDate) {
+      const won = c.winners.filter((w) => w.party === r.party).length;
+      if (!won) continue;
+      total += won;
+      if (steps.at(-1)?.date === c.date) steps.at(-1)!.total = total;
+      else steps.push({ date: c.date, total });
+    }
+    return { party: r.party, name: r.name, total, steps };
+  });
+  if (!series.length) return null;
+
+  const max = Math.max(...series.map((s) => s.total));
+  const unit = max > 100 ? 50 : 10;
+  const top = Math.ceil(max / unit) * unit;
+  const elections = data.periods
+    .filter((p) => p.id.startsWith("since-may-") && p.start_date >= view.from && p.start_date <= view.to)
+    .map((p) => p.start_date).sort();
+
+  // Independents and pooled groups are not a party, so the sentence does not rank them.
+  const parties = series.filter((s) => s.party !== "Independent" && s.party !== "Other").sort((a, b) => b.total - a.total || byText(a.party, b.party));
+  const span = `From ${prettyElectionDate(view.from)} to ${prettyElectionDate(view.to)}`;
+  const at = (total: number) => parties.filter((s) => s.total === total).map((s) => partyProse(s.party));
+  let ending = "";
+  if (parties.length && view.ranked) {
+    const first = at(parties[0].total);
+    const next = parties.find((s) => s.total < parties[0].total);
+    const then = next ? at(next.total) : [];
+    ending = first.length > 1
+      ? ` The highest party lines end level: ${listAnd(first)}, on ${num(parties[0].total)} seats each.`
+      : ` The highest party line ends on ${num(parties[0].total)} seats, for ${first[0]}`
+        + (next ? `, followed by ${listAnd(then)} on ${num(next.total)}${then.length > 1 ? " each" : ""}.` : ".");
+  }
+  const summary = `${span}, each line adds up the council by-election seats won by one party or group.${ending}`;
+
+  const csv = csvText([
+    ["polling_day", "party", "seats_won_to_date"],
+    ...series.flatMap((s) => s.steps.map((p) => [p.date, s.name, p.total])),
+  ]);
+  return {
+    from: view.from, to: view.to, top, series, elections, summary,
+    file: { href: `/data/tally/${view.id}-running-total.csv`, name: `${view.id}-running-total.csv`, label: "The running total (CSV)", csv },
+  };
+}
+
+/** The charts' own files. Only the main tally carries the charts. */
+export function chartFiles(view: TallyView): TallyView["files"] {
+  if (!view.main) return [];
+  return [winningShare(view)?.file, runningTotals(view)?.file].filter(Boolean) as TallyView["files"];
+}
+
+/* ------------------------------------------------------------------ */
 /* It depends when you start                                           */
 /* ------------------------------------------------------------------ */
 
@@ -472,7 +630,7 @@ export const getTallyPaths = () => (mainTally() ? loadTallyViews().filter((v) =>
 
 /** Both files for every page, in the shape the downloads page lists. */
 export function tallyDownloads() {
-  return loadTallyViews().flatMap((v) => v.files.map((f) => ({
+  return loadTallyViews().flatMap((v) => [...v.files, ...chartFiles(v)].map((f) => ({
     path: `tally/${f.name}`,
     href: f.href,
     label: `Council by-elections, ${v.short}: ${f.label.replace(" (CSV)", "").toLowerCase()}`,
