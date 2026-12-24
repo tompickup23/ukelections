@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
-  MIN_CONTESTS, byCouncilType, csvCell, daysInTally, leaderRanges, loadTallyData, mainTally, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
+  MIN_CONTESTS, OWN_ROW_CONTESTS, byCouncilType, daysInTally, leaderRanges, loadTallyData, mainTally, nameSmallerParties, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
   tallyView, tallyViews, yearTally, type Period, type TallyData,
 } from "../src/lib/byElectionTally";
 import { renderOgCard } from "../src/lib/ogRenderer";
@@ -27,7 +27,7 @@ function made(winners: Array<string | null>, scorecard: any = null): TallyData {
       ballot_paper_id: `local.made-up.ward-${i}.by.${date}`, date, council_slug: "made-up", council: "Made Up", ward_slug: `ward-${i}`, ward: `Ward ${i}`,
       tier: i % 2 ? "district_council" : "unitary_authority", nation: "England", voting_system: "FPTP", seats: 1,
       winners: party ? [{ party, label: party }] : [],
-      parties_standing: ["Conservative", "Green Party", "Labour", "Other"].map((p) => ({ party: p, label: p === "Other" ? "Made Up First" : p })),
+      parties_standing: ["Conservative", "Green Party", "Labour", "Other"].map((p) => ({ party: p, label: p === "Other" ? `Residents of Ward ${i}` : p })),
       provenance: "test", source: "https://example.org/",
     };
   });
@@ -36,29 +36,18 @@ function made(winners: Array<string | null>, scorecard: any = null): TallyData {
 }
 const main = (d: TallyData) => d.periods.find((p) => p.default)!;
 const mix = [...Array(20).fill("Labour"), ...Array(15).fill("Conservative"), ...Array(5).fill("Green Party")];
-const csvRows = (csv: string) => csv.trim().split("\n").map((l) => l.split(","));
 
 describe("one count behind every part of a tally page", () => {
   const data = made(mix);
   const view = tallyView(main(data), data);
 
-  it("says the same in the sentence, table, card, description and file", () => {
+  it("says the same in the sentence, table, card and description", () => {
     expect(view.sentence).toBe("After 4 July 2024, 40 council by-elections filled 40 seats. Labour won 20, the Conservatives 15 and the Green Party 5.");
     expect(view.rows.map((r) => [r.party, r.seats, r.contestsStood])).toEqual([["Labour", 20, 40], ["Conservative", 15, 40], ["Green Party", 5, 40], ["Other", 0, 40]]);
     expect(view.description).toContain("40 contests, 40 seats");
     expect(view.card.headline).toBe("40 contests held, 40 seats filled");
     expect(view.card.shares!.map((s: any) => [s.party, s.valueLabel, s.subLabel])).toEqual(
       view.rows.filter((r) => r.seats).map((r) => [r.party, `${r.seats} won`, `stood in ${r.contestsStood}`]));
-    const [head, ...rows] = csvRows(view.files[0].csv);
-    expect(rows.map((r) => [r[0], Number(r[head.indexOf("seats_won")]), Number(r[head.indexOf("contests_stood_in")])])).toEqual(
-      view.rows.map((r) => [r.name, r.seats, r.contestsStood]));
-    expect(csvRows(view.files[1].csv)).toHaveLength(1 + view.contests);
-  });
-
-  it("writes names that a spreadsheet cannot run as a formula, and leaves numbers alone", () => {
-    expect(csvCell("=1+1")).toBe("'=1+1");
-    expect(csvCell('@a,"b"')).toBe(`"'@a,""b"""`);
-    expect(csvCell(-3)).toBe("-3");
   });
 
   it("lists every party that stood, with or without a win", () => {
@@ -150,6 +139,15 @@ describe("gains and losses", () => {
 });
 
 describe("the committed record", () => {
+  it("gives every party with enough contests its own row, and pools only the rest", () => {
+    const stood = new Map<string, number>();
+    for (const c of real.contests) for (const l of new Set(c.parties_standing.filter((p) => p.party === "Other").map((p) => p.label))) stood.set(l, (stood.get(l) || 0) + 1);
+    expect(Math.max(...stood.values())).toBeLessThan(OWN_ROW_CONTESTS);
+    const sample = (n: number) => nameSmallerParties(Array.from({ length: n }, () => ({ ...real.contests[0], winners: [], parties_standing: [{ party: "Other", label: "Small Party" }] })));
+    expect(sample(OWN_ROW_CONTESTS)[0].parties_standing[0].party).toBe("Small Party");
+    expect(sample(OWN_ROW_CONTESTS - 1)[0].parties_standing[0].party).toBe("Other");
+  });
+
   it("matches every scorecard row to one contest", () => {
     expect(real.holders.unmatched).toEqual([]);
   });

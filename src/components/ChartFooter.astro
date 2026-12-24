@@ -1,7 +1,7 @@
 ---
 /**
  * The line under a table or chart: where the figures come from, the last day
- * they cover, the files behind them, and the picture where this build made one.
+ * they cover, and the picture where this build made one.
  */
 import { hasOgCard, ogSlugForPathname } from "../lib/ogEntries";
 import { prettyElectionDate } from "../lib/byElections";
@@ -10,20 +10,18 @@ interface Props {
   source: string;
   /** Last day the figures cover. A date in the data, never the build date. */
   updated: string;
-  files?: Array<{ href: string; label: string; name: string }>;
   /** Page path whose share card can be saved. */
   cardPath?: string;
 }
-const { source, updated, files = [], cardPath } = Astro.props;
+const { source, updated, cardPath } = Astro.props;
 const image = cardPath && hasOgCard(cardPath) ? `/og/${ogSlugForPathname(cardPath)}.png` : null;
 ---
 
 <div class="chart-footer">
   <p>Source: {source}. Results to <time datetime={updated}>{prettyElectionDate(updated)}</time>. <slot /></p>
-  {(files.length > 0 || image) && (
+  {image && (
     <ul>
-      {files.map((f) => <li><a href={f.href} download={f.name}>Download {f.label.charAt(0).toLowerCase() + f.label.slice(1)}</a></li>)}
-      {image && <li><a href={image} download={`ukelections-${ogSlugForPathname(cardPath!).split("/").at(-1)}.png`}>Save as an image</a></li>}
+      <li><a href={image} download={`ukelections-${ogSlugForPathname(cardPath!).split("/").at(-1)}.png`}>Save as an image</a></li>
     </ul>
   )}
 </div>

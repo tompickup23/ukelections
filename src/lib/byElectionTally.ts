@@ -2,8 +2,8 @@
  * Council by-election seats won by party since a chosen date.
  *
  * tallyView() is the one function behind a tally page. The opening sentence,
- * the table, the share card, the description and both data files are made from
- * the single count it returns, so none can disagree with another. The counting
+ * the table, the share card and the description are made from the single count
+ * it returns, so none can disagree with another. The counting
  * rule is in scripts/lib/byelection-tally.mjs and the record in data/tally/;
  * nothing is counted again here.
  *
@@ -22,15 +22,12 @@ import type { OgEntry } from "./ogEntries";
 import { loadLocalContests, prettyElectionDate } from "./byElections";
 import { tallySentence } from "./pageSummaries";
 import { partyColour } from "./predictions";
-import { buildDataset } from "./seo";
 import { shortPartyLabel } from "./siteData";
-import { SITE_URL } from "./site";
 
 export const TALLY_PATH = "/by-elections/tally/";
 /** Below this many contests the page draws no order between parties. */
 export const MIN_CONTESTS = 30;
 export const TALLY_SOURCE = "Democracy Club, and councils' own declarations where we have read them";
-const LICENCE = "https://creativecommons.org/licenses/by/4.0/";
 
 export interface Period {
   id: string; kind: "since" | "fixed"; label: string; start_date: string; end_date: string | null;
@@ -72,7 +69,6 @@ export interface TallyView {
   onTheDay: number | null;
   list: TallyContest[];
   card: OgEntry;
-  files: Array<{ href: string; label: string; name: string; csv: string }>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -171,13 +167,31 @@ export function readHolders(scorecard: any, contests: TallyContest[]): Holders {
   return { from: scorecard?.window?.from ?? null, byBallot, unmatched };
 }
 
+/** A party with this many contests in the whole record has a row of its own, won or not. */
+export const OWN_ROW_CONTESTS = 20;
+/**
+ * The counting library names the larger parties and files the rest as "Other".
+ * Any ballot name there that stood in OWN_ROW_CONTESTS or more contests is
+ * counted under its own name instead, on every page alike, so whether a party
+ * is shown by name rests on how often it stood and not on our choice.
+ */
+export function nameSmallerParties(contests: TallyContest[]): TallyContest[] {
+  const stood = new Map<string, number>();
+  for (const c of contests) {
+    for (const label of new Set(c.parties_standing.filter((p) => p.party === "Other").map((p) => p.label))) stood.set(label, (stood.get(label) || 0) + 1);
+  }
+  const own = (p: { party: string; label: string }) => (p.party === "Other" && (stood.get(p.label) || 0) >= OWN_ROW_CONTESTS ? { ...p, party: p.label } : p);
+  return contests.map((c) => ({ ...c, parties_standing: c.parties_standing.map(own), winners: c.winners.map(own) }));
+}
+
 export function tallyData(contestsDoc: any, periodsDoc: any, scorecard: any): TallyData {
+  const contests = nameSmallerParties(contestsDoc.contests);
   return {
     asAt: contestsDoc.as_at,
     countsFrom: contestsDoc.counts_from,
-    contests: contestsDoc.contests,
+    contests,
     periods: periodsDoc.periods,
-    holders: readHolders(scorecard, contestsDoc.contests),
+    holders: readHolders(scorecard, contests),
   };
 }
 
@@ -237,14 +251,6 @@ function rowsFor(count: any, list: TallyContest[], holders: Holders | null) {
   return { ranked, rows, known: ch?.known ?? 0 };
 }
 
-/** Ward and party names come from outside, so text a spreadsheet would run as a formula is quoted off. Numbers are left alone. */
-export const csvCell = (value: unknown) => {
-  const raw = String(value ?? "");
-  const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
-  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
-};
-const csvText = (rows: unknown[][]) => `${rows.map((r) => r.map(csvCell).join(",")).join("\n")}\n`;
-
 export const tallyPath = (period: Period) => (period.default ? TALLY_PATH : `${TALLY_PATH}${period.id}/`);
 
 /** Whether a period may have a page. The record supports nothing before 4 July 2024. */
@@ -275,7 +281,7 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
   const where = tallyPath(period);
 
   const description = period.default
-    ? `Seats won by every party at council by-elections since ${start}: ${totals}. Change the start date and download the data.`
+    ? `Seats won by every party at council by-elections since ${start}: ${totals}. Change the start date and see every contest.`
     : fixed
       ? `Council by-elections held from ${from} to ${to}: ${totals}. Seats won and contests fought by every party.`
       : hasChanges
@@ -301,19 +307,6 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
     footerNote: "Source: Democracy Club and council declarations",
   };
 
-  const tableCsv = csvText([
-    ["party", "seats_won", "contests_won", "contests_stood_in", ...(hasChanges ? ["seats_gained", "seats_lost", "net_change"] : []), "counted_from", "counted_to"],
-    ...rows.map((r) => [r.name, r.seats, r.contestsWon, r.contestsStood, ...(hasChanges ? [r.gained, r.lost, r.net] : []), c.counts_from, c.counts_to]),
-  ]);
-  const contestCsv = csvText([
-    ["ballot_paper_id", "polling_day", "council", "ward", "nation", "council_type", "voting_system", "seats", "winning_party", "winner_ballot_label", "parties_standing", "source"],
-    ...list.map((d) => [
-      d.ballot_paper_id, d.date, d.council, d.ward, d.nation, TIER_NAMES[d.tier] ?? d.tier, d.voting_system, d.seats,
-      d.winners.map((w) => tallyPartyName(w.party)).join("; "), d.winners.map((w) => w.label).join("; "),
-      d.parties_standing.map((p) => p.label).join("; "), d.source,
-    ]),
-  ]);
-
   return {
     id: period.id, path: where, indexed: period.indexed, main: period.default, period,
     asAt: data.asAt, from: c.counts_from, to: c.counts_to,
@@ -323,10 +316,6 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
     changes: hasChanges ? { known, from: holdersFrom! } : null,
     onTheDay: period.start_date >= data.countsFrom ? data.contests.filter((d) => d.date === period.start_date).length : null,
     list, card,
-    files: [
-      { href: `/data/tally/${period.id}.csv`, name: `${period.id}.csv`, label: "The table (CSV)", csv: tableCsv },
-      { href: `/data/tally/${period.id}-contests.csv`, name: `${period.id}-contests.csv`, label: "Every contest (CSV)", csv: contestCsv },
-    ],
   };
 }
 
@@ -469,39 +458,6 @@ export function tallyLinkGroup(ballotId: string | null = null) {
 
 /** Sitemap paths: pages marked indexed whose period is complete, and none until the main tally is. */
 export const getTallyPaths = () => (mainTally() ? loadTallyViews().filter((v) => v.indexed).map((v) => v.path) : []);
-
-/** Both files for every page, in the shape the downloads page lists. */
-export function tallyDownloads() {
-  return loadTallyViews().flatMap((v) => v.files.map((f) => ({
-    path: `tally/${f.name}`,
-    href: f.href,
-    label: `Council by-elections, ${v.short}: ${f.label.replace(" (CSV)", "").toLowerCase()}`,
-    format: "text/csv",
-    date: v.asAt,
-    dateBasis: "Last polling day covered",
-    licence: LICENCE,
-    source: {
-      publisher: "UK Elections", document: "Council by-election tally", edition: `Results to ${prettyElectionDate(v.to)}`,
-      section: "whole file", upstream: `${TALLY_SOURCE}. Each contest row gives its own source.`,
-    },
-  })));
-}
-
-export function tallyDataset(view: TallyView) {
-  return buildDataset({
-    name: "Council by-elections in Great Britain won by party since July 2024",
-    description: `${count(view.contests, "council by-election")} held from ${prettyElectionDate(view.from)} to ${prettyElectionDate(view.to)}: seats won, contests won and contests stood in for every party, and one row for each contest with its source.`,
-    url: `${SITE_URL}${view.path}`,
-    dateModified: view.asAt,
-    temporalCoverage: `${view.from}/${view.to}`,
-    spatialCoverage: "Great Britain",
-    variableMeasured: ["Seats won", "Contests won", "Contests stood in"],
-    keywords: ["council by-elections", "by-election results", "seats won by party"],
-    distributions: view.files.map((f) => ({
-      "@type": "DataDownload", name: f.label, contentUrl: `${SITE_URL}${f.href}`, encodingFormat: "text/csv", license: LICENCE,
-    })),
-  });
-}
 
 /** Contest page address for each ballot that has one. */
 export function contestPages(): Map<string, string> {

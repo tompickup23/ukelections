@@ -68,10 +68,10 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     if (!live) expect([...(inbound.get(ROOT) ?? [])].filter((u) => !u.startsWith(ROOT))).toEqual([]);
   });
 
-  it("points every tally link at a page or file that was built", () => {
+  it("points every tally link at a page that was built, and publishes no data file", () => {
     for (const target of inbound.keys()) expect(existsSync(path.join(DIST, target, "index.html")), target).toBe(true);
-    for (const { url, html } of pages) {
-      for (const [, href] of html.matchAll(/href="(\/data\/tally\/[^"]*)"/g)) expect(existsSync(path.join(DIST, href)), `${url} ${href}`).toBe(true);
-    }
+    // The figures are on the page only: no data file is published.
+    expect(existsSync(path.join(DIST, "data/tally"))).toBe(false);
+    for (const { url, html } of pages) expect(html, url).not.toMatch(/\.csv|"DataDownload"/);
   });
 });
