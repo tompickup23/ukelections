@@ -9,7 +9,8 @@
 //
 // Stages:
 //   1. Fetch wikitext via the MediaWiki API for each polling page.
-//   2. Parse the polling table (first wikitable on the page) into rows.
+//   2. Parse the polling tables into rows: every table under a "=== YYYY ==="
+//      heading, or the first wikitable on a page with no year headings.
 //   3. Take all polls within the last 14 days, share-weighted average per
 //      party, write to data/polling/override.json.
 //   4. If parse fails, surface an error and keep the prior override (do
@@ -76,6 +77,9 @@ const SOURCES = {
       "Restore Britain", "Other",
     ],
     fold_into_other: ["Restore Britain"],
+    // Tables for earlier years have no column for a party that did not yet
+    // exist. Each is recognised by its header link.
+    optional_columns: { "Restore Britain": /\|RB\]\]/ },
     // RB + Plaid are both frequently blank in the same row; tolerate two
     // missing share cells (the 0.85 sum floor still guards row validity).
     max_missing: 2,
@@ -195,6 +199,43 @@ function extractFirstTable(wt) {
   const end = after.indexOf("\n|}");
   if (end < 0) throw new Error("unterminated wikitable");
   return after.slice(0, end);
+}
+
+// The page keeps one table per year under "=== YYYY ===" headings, newest
+// first. Tables under any other heading (sub-national, sub-sample) are not
+// national polls.
+function extractYearTables(wt) {
+  const tables = [];
+  let heading = "";
+  for (const m of wt.matchAll(/^(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$|^\{\| class="wikitable/gm)) {
+    if (m[1]) { heading = m[2]; continue; }
+    if (!/^\d{4}$/.test(heading)) continue;
+    const table = extractFirstTable(wt.slice(m.index));
+    if (/Pollster/.test(table)) tables.push(table);
+  }
+  return tables;
+}
+
+// Rows from every year table, newest first. A table without one of the
+// optional columns gets a blank cell there, so every row has the same layout.
+function pollRows(wt, spec) {
+  const tables = extractYearTables(wt);
+  if (!tables.length) return parseRows(extractFirstTable(wt));
+  return tables.flatMap((table) => {
+    const rows = parseRows(table);
+    const absent = Object.entries(spec.optional_columns || {})
+      .filter(([, header]) => !header.test(table))
+      .map(([label]) => spec.columns.indexOf(label))
+      .sort((a, b) => a - b);
+    if (!absent.length) return rows;
+    return rows
+      .filter((cells) => cells.length >= spec.preamble + spec.columns.length - absent.length)
+      .map((cells) => {
+        const out = cells.slice();
+        for (const i of absent) out.splice(spec.preamble + i, 0, "");
+        return out;
+      });
+  });
 }
 
 function insideMarkup(text) {
@@ -484,8 +525,7 @@ async function main() {
     try {
       const wt = await fetchWikitext(spec.page);
       const sha = createHash("sha256").update(wt).digest("hex");
-      const tableBody = extractFirstTable(wt);
-      const rows = parseRows(tableBody);
+      const rows = pollRows(wt, spec);
       let avg = averageRecentPolls(rows, spec, WINDOW_DAYS);
       if (!avg) throw new Error(`no valid polls in last ${WINDOW_DAYS} days`);
       let refreshMethod = "Wikipedia table, unweighted trailing 14-day mean";
