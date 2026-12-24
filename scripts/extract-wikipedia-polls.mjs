@@ -30,6 +30,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { sampleArea } from "./lib/poll-sample-area.mjs";
 
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 const HEADER_PARTY = [
@@ -234,10 +235,11 @@ export function extractPolls(wikitext, { from, to, section = null, stats = null 
         note(s.dropped.short_row.examples, { fieldwork_end: end, pollster, cells: grid.length, needed });
         continue;
       }
-      const area = hasArea ? plainText(cellValue(grid[3].raw)) : section;
-      if (hasArea && area !== "GB" && area !== "UK") {
+      const stated = hasArea ? plainText(cellValue(grid[3].raw)) : section;
+      const area = hasArea ? sampleArea(stated) : section;
+      if (hasArea && !area) {
         s.dropped.area_not_gb_or_uk.count++;
-        s.dropped.area_not_gb_or_uk.areas[area] = (s.dropped.area_not_gb_or_uk.areas[area] || 0) + 1;
+        s.dropped.area_not_gb_or_uk.areas[stated] = (s.dropped.area_not_gb_or_uk.areas[stated] || 0) + 1;
         continue;
       }
       const shares = {};
