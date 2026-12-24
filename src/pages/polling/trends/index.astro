@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PollScatterChart from "../../../components/PollScatterChart.astro";
+import PollingCorrection from "../../../components/PollingCorrection.astro";
 import { partyColour } from "../../../lib/predictions";
 import { shortPartyLabel } from "../../../lib/siteData";
 import { readFileSync } from "node:fs";
@@ -165,6 +166,7 @@ const firstDate = polls[0]?.date;
   <section class="section prose-block">
     <h2>Method and source</h2>
     <p>{series.method}</p>
+    <PollingCorrection />
     <p>
       Source: <a href={series.source.url} rel="noopener">Wikipedia, opinion polling for the next United Kingdom
       general election</a> (every poll cited there to its primary publication). Parsed
