@@ -222,9 +222,11 @@ const webAddresses = (sources) => [...new Set((sources || []).map((s) => s?.url)
 export const partyKey = (p) => (p.party === "Other" ? `Other: ${p.label}` : p.party);
 
 /**
- * The party defending each seat, from the two records that name it:
- *   1. data/contests/local-byelection-holders.json, two sources for each member
- *   2. data/results/local-byelections.json, the weekly scorecard's "previous"
+ * The party defending each seat, from the three records that name it, best first:
+ *   1. data/contests/local-byelection-holder-records.json, one party for each
+ *      seat, from the council's own member list or two published sources
+ *   2. data/contests/local-byelection-holders.json, two sources for each member
+ *   3. data/results/local-byelections.json, the weekly scorecard's "previous"
  * Single-source entries (data/seats/hand-recorded.json) and holders worked out
  * from the ward's last result (data/seats/seats-defended.json, tier "derived")
  * are not used: data/seats/README.md keeps both off pages that call a gain.
@@ -232,9 +234,10 @@ export const partyKey = (p) => (p.party === "Other" ? `Other: ${p.label}` : p.pa
  * The scorecard carries names and no ballot ids, so a row is matched by polling
  * day and ward, and only where that names one contest. Returns `byBallot`;
  * `unmatched`, the scorecard rows that match no contest; and `conflicts`, the
- * contests where the two records differ, which are left out until settled.
+ * contests where the records differ, which are left out until settled. An entry
+ * in the first record settles a difference only by naming it in `disagrees_with`.
  */
-export function defendingParties(contests, { scorecard, holders }) {
+export function defendingParties(contests, { scorecard, holders, records = {} }) {
   const index = new Map();
   for (const c of contests) {
     const key = `${c.date} ${wardKey(c.ward)}`;
@@ -273,6 +276,25 @@ export function defendingParties(contests, { scorecard, holders }) {
       continue;
     }
     byBallot.set(c.ballot_paper_id, { seats: roundup?.seats ?? seats, provenance: "hand_verified_two_sources", sources: webAddresses(hand.sources).slice(0, 2) });
+  }
+  const partiesOf = (seats) => seats.map((p) => p.party).sort().join();
+  for (const c of contests) {
+    const record = records[c.ballot_paper_id];
+    // Named sources that differ outrank an older single reading: nothing is shown.
+    if (record?.sources_differ) byBallot.delete(c.ballot_paper_id);
+    if (record?.seats?.length !== c.seats) continue;
+    const seats = record.seats.map((s) => partyAndLabel({ party_name: s.party }));
+    const other = byBallot.get(c.ballot_paper_id);
+    const clash = conflicts.indexOf(c.ballot_paper_id);
+    if ((other && partiesOf(other.seats) !== partiesOf(seats)) || clash >= 0) {
+      if (!record.disagrees_with?.length) {
+        if (clash < 0) conflicts.push(c.ballot_paper_id);
+        byBallot.delete(c.ballot_paper_id);
+        continue;
+      }
+      if (clash >= 0) conflicts.splice(clash, 1);
+    }
+    byBallot.set(c.ballot_paper_id, { seats, provenance: record.provenance, sources: webAddresses(record.sources) });
   }
   return { byBallot, unmatched, conflicts };
 }
