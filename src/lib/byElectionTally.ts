@@ -15,9 +15,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  RECORD_EVENT_DATE, contestsInPeriod, dayAfter, parseBallotId, scopeExclusion, tallyPeriod,
+  RECORD_EVENT_DATE, contestsInPeriod, dayAfter, parseBallotId, scopeExclusion, seatChanges, tallyPeriod,
 } from "../../scripts/lib/byelection-tally.mjs";
-import { canonParty } from "../../scripts/lib/local-byelection-model.mjs";
 import type { OgEntry } from "./ogEntries";
 import { loadLocalContests, prettyElectionDate } from "./byElections";
 import { partyProse, tallySentence } from "./pageSummaries";
@@ -34,18 +33,22 @@ export interface Period {
   counts_from: string; complete: boolean; incomplete_because: string[]; indexed: boolean; default: boolean;
   source: { publisher: string; title: string; url: string; accessed_at: string };
 }
+export interface PartyLabel { party: string; label: string }
 export interface TallyContest {
   ballot_paper_id: string; date: string; council_slug: string; council: string; ward_slug: string; ward: string;
   tier: string; nation: string; voting_system: string; seats: number;
-  winners: Array<{ party: string; label: string }>; parties_standing: Array<{ party: string; label: string }>;
+  winners: PartyLabel[]; parties_standing: Array<PartyLabel & { votes?: number | null }>;
   provenance: string; source: string;
-  winning_share?: number | null; margin?: number | null; left_out?: { seats: string | null; shares: string | null };
+  votes?: number | null; winning_share?: number | null; margin?: number | null;
+  /** The party each seat's member sat for when it fell vacant, or null where no source names it. */
+  defending?: { seats: PartyLabel[]; provenance: string; sources: string[] } | null;
+  left_out?: { seats: string | null; shares: string | null; changes: string | null };
 }
 export interface TallyData {
-  asAt: string; countsFrom: string; contests: TallyContest[]; periods: Period[]; holders: Holders;
+  asAt: string; countsFrom: string; contests: TallyContest[]; periods: Period[];
+  /** First day of the record of previous holders. */
+  holdersFrom: string | null;
 }
-/** What the scorecard says of the seat before: known only inside its window. */
-export interface Holders { from: string | null; byBallot: Map<string, { previous: string; hold: boolean }>; unmatched: string[] }
 
 export interface TallyRow {
   party: string;
@@ -130,44 +133,6 @@ export const count = (n: number, one: string, many = `${one}s`) => `${num(n)} ${
 /* Reading the record                                                  */
 /* ------------------------------------------------------------------ */
 
-const FILLER = new Set(["and", "the", "of", "with"]);
-/** A ward name as a key: no accents, punctuation, seat count or small words. */
-const wardKey = (name: string) => name
-  .replace(/\(\d+ seats?\)/i, "").normalize("NFKD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase()
-  .split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).join(" ");
-/** The scorecard's ward names that Democracy Club spells another way. */
-const WARD_ALIASES: Record<string, string> = {
-  "2026-06-25 george street harbour": "george st harbour",
-  "2026-07-02 yscir honddu isaf llandew": "yscir honddu isaf llanddew",
-  "2026-07-16 old catton sprowston west": "old catton",
-};
-
-/**
- * The previous holder of each seat, from the hand-checked weekly scorecard.
- * It carries names and no ballot ids, so a row is matched by polling day and
- * ward, and only where that names one contest. Late May polls are not
- * by-elections and are skipped.
- */
-export function readHolders(scorecard: any, contests: TallyContest[]): Holders {
-  const index = new Map<string, TallyContest[]>();
-  for (const c of contests) {
-    const key = `${c.date} ${wardKey(c.ward)}`;
-    index.set(key, [...(index.get(key) || []), c]);
-  }
-  const byBallot: Holders["byBallot"] = new Map();
-  const unmatched: string[] = [];
-  for (const day of scorecard?.dates || []) {
-    for (const row of day.contests) {
-      if (row.late_ordinary_poll) continue;
-      const key = wardKey(row.ward);
-      const found = index.get(`${day.date} ${WARD_ALIASES[`${day.date} ${key}`] ?? key}`) || [];
-      if (found.length !== 1) { unmatched.push(`${day.date} ${row.ward}, ${row.council}`); continue; }
-      if (row.previous) byBallot.set(found[0].ballot_paper_id, { previous: canonParty(row.previous), hold: row.previous === row.winner });
-    }
-  }
-  return { from: scorecard?.window?.from ?? null, byBallot, unmatched };
-}
-
 /** A party with this many contests in the whole record has a row of its own, won or not. */
 export const OWN_ROW_CONTESTS = 20;
 /**
@@ -181,18 +146,18 @@ export function nameSmallerParties(contests: TallyContest[]): TallyContest[] {
   for (const c of contests) {
     for (const label of new Set(c.parties_standing.filter((p) => p.party === "Other").map((p) => p.label))) stood.set(label, (stood.get(label) || 0) + 1);
   }
-  const own = (p: { party: string; label: string }) => (p.party === "Other" && (stood.get(p.label) || 0) >= OWN_ROW_CONTESTS ? { ...p, party: p.label } : p);
-  return contests.map((c) => ({ ...c, parties_standing: c.parties_standing.map(own), winners: c.winners.map(own) }));
+  const own = <P extends PartyLabel>(p: P): P => (p.party === "Other" && (stood.get(p.label) || 0) >= OWN_ROW_CONTESTS ? { ...p, party: p.label } : p);
+  return contests.map((c) => ({ ...c, parties_standing: c.parties_standing.map(own), winners: c.winners.map(own),
+    ...(c.defending ? { defending: { ...c.defending, seats: c.defending.seats.map(own) } } : {}) }));
 }
 
-export function tallyData(contestsDoc: any, periodsDoc: any, scorecard: any): TallyData {
-  const contests = nameSmallerParties(contestsDoc.contests);
+export function tallyData(contestsDoc: any, periodsDoc: any): TallyData {
   return {
     asAt: contestsDoc.as_at,
     countsFrom: contestsDoc.counts_from,
-    contests,
+    contests: nameSmallerParties(contestsDoc.contests),
     periods: periodsDoc.periods,
-    holders: readHolders(scorecard, contests),
+    holdersFrom: contestsDoc.holders_from ?? null,
   };
 }
 
@@ -200,7 +165,7 @@ let _data: TallyData | null = null;
 export function loadTallyData(): TallyData {
   if (_data) return _data;
   const read = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8"));
-  _data = tallyData(read("data/tally/council-byelections.json"), read("data/tally/periods.json"), read("data/results/local-byelections.json"));
+  _data = tallyData(read("data/tally/council-byelections.json"), read("data/tally/periods.json"));
   return _data;
 }
 
@@ -208,29 +173,11 @@ export function loadTallyData(): TallyData {
 /* One period                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Seats gained and lost by party, and how many contests have a known previous holder. */
-function changesIn(list: TallyContest[], holders: Holders) {
-  const gained = new Map<string, number>();
-  const lost = new Map<string, number>();
-  const add = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) || 0) + 1);
-  let known = 0;
-  for (const c of list) {
-    const before = holders.byBallot.get(c.ballot_paper_id);
-    // One vacancy, one previous holder. A contest for several seats is counted
-    // only where the scorecard records it as a hold.
-    if (!before || (c.seats > 1 && !before.hold)) continue;
-    known += 1;
-    if (before.hold) continue;
-    add(gained, c.winners[0].party);
-    add(lost, before.previous);
-  }
-  return { known, gained, lost };
-}
-
 /** Rows for any set of contests: most seats first, then alphabetical; alphabetical only below MIN_CONTESTS. */
-function rowsFor(count: any, list: TallyContest[], holders: Holders | null) {
+function rowsFor(count: any, list: TallyContest[], withChanges: boolean) {
   const ranked = count.contests >= MIN_CONTESTS;
-  const ch = holders ? changesIn(list, holders) : null;
+  const ch = withChanges ? seatChanges(list) : null;
+  const change = new Map<string, any>((ch?.parties ?? []).map((r: any) => [r.party, r]));
   const rows: TallyRow[] = count.parties.map((r: any) => ({
     party: r.party,
     name: tallyPartyName(r.party),
@@ -238,18 +185,18 @@ function rowsFor(count: any, list: TallyContest[], holders: Holders | null) {
     contestsWon: r.contests_won,
     contestsStood: r.contests_stood,
     labels: r.labels.length > 1 ? r.labels : [],
-    gained: ch ? ch.gained.get(r.party) || 0 : null,
-    lost: ch ? ch.lost.get(r.party) || 0 : null,
-    net: ch ? (ch.gained.get(r.party) || 0) - (ch.lost.get(r.party) || 0) : null,
+    gained: ch ? change.get(r.party)?.gained ?? 0 : null,
+    lost: ch ? change.get(r.party)?.lost ?? 0 : null,
+    net: ch ? change.get(r.party)?.net ?? 0 : null,
   }));
   // A party can lose a seat without standing for it.
-  for (const party of ch ? ch.lost.keys() : []) {
+  for (const { party, lost, net } of change.values()) {
     if (!rows.some((r) => r.party === party)) {
-      rows.push({ party, name: tallyPartyName(party), seats: 0, contestsWon: 0, contestsStood: 0, labels: [], gained: 0, lost: ch!.lost.get(party)!, net: -ch!.lost.get(party)! });
+      rows.push({ party, name: tallyPartyName(party), seats: 0, contestsWon: 0, contestsStood: 0, labels: [], gained: 0, lost, net });
     }
   }
   rows.sort((a, b) => (ranked ? b.seats - a.seats : 0) || byText(a.party, b.party));
-  return { ranked, rows, known: ch?.known ?? 0 };
+  return { ranked, rows, known: ch?.contests ?? 0 };
 }
 
 export const tallyPath = (period: Period) => (period.default ? TALLY_PATH : `${TALLY_PATH}${period.id}/`);
@@ -269,9 +216,9 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
   }
   const list = (contestsInPeriod(data.contests, period, data.asAt) as TallyContest[])
     .sort((a, b) => byText(b.date, a.date) || byText(a.council, b.council) || byText(a.ward, b.ward));
-  const holdersFrom = data.holders.from;
+  const { holdersFrom } = data;
   const hasChanges = Boolean(holdersFrom && period.counts_from >= holdersFrom);
-  const { ranked, rows, known } = rowsFor(c, list, hasChanges ? data.holders : null);
+  const { ranked, rows, known } = rowsFor(c, list, hasChanges);
 
   const fixed = Boolean(period.end_date);
   const start = prettyElectionDate(period.start_date);
@@ -362,6 +309,20 @@ export interface WinningShare {
   leftOut: string; summary: string;
 }
 
+/** The contests with no vote shares, by reason, in one sentence. */
+function leftOutOfShares(view: TallyView): string {
+  const out = view.list.filter((c) => typeof c.winning_share !== "number");
+  const stv = out.filter((c) => c.voting_system === "STV");
+  const several = out.filter((c) => c.voting_system !== "STV" && c.seats > 1);
+  const other = out.length - stv.length - several.length;
+  const reasons = [
+    stv.length && `${count(stv.length, "contest")} under the single transferable vote${stv.every((c) => c.nation === "Scotland") ? " (all in Scotland)" : ""}`,
+    several.length && `${count(several.length, "contest")} for several seats`,
+    other && `${count(other, "contest")} without a count for every candidate or with only one candidate`,
+  ].filter(Boolean) as string[];
+  return reasons.length ? `Left out: ${listAnd(reasons)}.` : "No contest is left out.";
+}
+
 /** The mean share of the winner, by calendar year. A year with nothing to count is absent, never filled. */
 export function winningShare(view: TallyView): WinningShare | null {
   insideRecord(view);
@@ -385,16 +346,8 @@ export function winningShare(view: TallyView): WinningShare | null {
   }
   if (!years.length) return null;
 
-  const stv = view.list.filter((c) => c.voting_system === "STV");
-  const several = view.list.filter((c) => c.voting_system !== "STV" && c.seats > 1 && typeof c.winning_share !== "number");
   const counted = years.reduce((n, y) => n + y.contests, 0);
-  const other = view.contests - counted - stv.length - several.length;
-  const reasons = [
-    stv.length && `${count(stv.length, "contest")} under the single transferable vote${stv.every((c) => c.nation === "Scotland") ? " (all in Scotland)" : ""}`,
-    several.length && `${count(several.length, "contest")} for several seats`,
-    other && `${count(other, "contest")} without a count for every candidate or with only one candidate`,
-  ].filter(Boolean) as string[];
-  const leftOut = reasons.length ? `Left out: ${listAnd(reasons)}.` : "No contest is left out.";
+  const leftOut = leftOutOfShares(view);
 
   const last = years.at(-1)!;
   const first = years[0];
@@ -476,6 +429,142 @@ export function runningTotals(view: TallyView, data: TallyData = loadTallyData()
 }
 
 /* ------------------------------------------------------------------ */
+/* Votes cast by party                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Below this many contests a party's average share is left blank. */
+export const MIN_SHARE_CONTESTS = 20;
+
+export interface VotesRow {
+  party: string; name: string;
+  /** Null where no contest the party stood in has a full count: never nought. */
+  votes: number | null;
+  /** Contests with a full count that the party stood in, and all it stood in. */
+  counted: number; stood: number;
+  /** Mean of the party's share in those contests, in points. Null below MIN_SHARE_CONTESTS. */
+  share: number | null;
+}
+export interface VotesCast { rows: VotesRow[]; votes: number; counted: number; ranked: boolean; leftOut: string; summary: string }
+
+/**
+ * Votes for each party in contests for one seat with a count for every
+ * candidate, and its mean share of the vote where it stood. The same contests
+ * as the winning share chart. A party's candidates in one contest are added.
+ */
+export function votesCast(view: TallyView): VotesCast | null {
+  const list = view.list.filter((c) => typeof c.winning_share === "number");
+  if (!list.length) return null;
+  const parties = new Map<string, { votes: number; shares: number[] }>();
+  for (const c of list) {
+    const here = new Map<string, number>();
+    for (const p of c.parties_standing) here.set(p.party, (here.get(p.party) || 0) + p.votes!);
+    if ([...here.values()].reduce((a, b) => a + b, 0) !== c.votes) throw new Error(`${c.ballot_paper_id}: party votes do not add up to the votes cast`);
+    for (const [party, votes] of here) {
+      const row = parties.get(party) ?? { votes: 0, shares: [] };
+      row.votes += votes;
+      row.shares.push((100 * votes) / c.votes!);
+      parties.set(party, row);
+    }
+  }
+  const ranked = list.length >= MIN_CONTESTS;
+  const rows: VotesRow[] = view.rows.map((r) => {
+    const p = parties.get(r.party);
+    return {
+      party: r.party, name: r.name, votes: p?.votes ?? null, counted: p?.shares.length ?? 0, stood: r.contestsStood,
+      share: p && p.shares.length >= MIN_SHARE_CONTESTS ? mean(p.shares) : null,
+    };
+  }).sort((a, b) => (ranked ? (b.votes ?? -1) - (a.votes ?? -1) : 0) || byText(a.party, b.party));
+  const votes = list.reduce((n, c) => n + c.votes!, 0);
+  return {
+    rows, votes, counted: list.length, ranked, leftOut: leftOutOfShares(view),
+    summary: `${num(votes)} votes were cast for candidates in the ${count(list.length, "contest")} we hold a full count for, of ${num(view.contests)} in this period.`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Seats changing hands                                                */
+/* ------------------------------------------------------------------ */
+
+export interface ChangeRow { party: string; name: string; defended: number; won: number; held: number; gained: number; lost: number; net: number }
+export interface SeatFlows {
+  /** Contests and seats whose defending party is on record, and all contests in the period. */
+  contests: number; seats: number; of: number;
+  from: string; to: string;
+  held: number; changed: number;
+  rows: ChangeRow[];
+  flows: Array<{ from: string; to: string; seats: number; fromName: string; toName: string }>;
+  /** Contests polled since the record of holders began whose holder is not established. */
+  open: TallyContest[];
+  /** Contests polled before that record began. */
+  before: number;
+  coverage: string; summary: string;
+}
+
+/** Who took seats from whom, over the contests in the period whose defending party a source names. */
+export function seatFlows(view: TallyView, data: TallyData = loadTallyData()): SeatFlows | null {
+  const { holdersFrom } = data;
+  if (!holdersFrom) return null;
+  const c = seatChanges(view.list);
+  if (!c.contests) return null;
+  if (c.unpaired) throw new Error(`${view.id}: ${c.unpaired} seats changed hands in a contest where no source pairs the parties`);
+  const open = view.list.filter((x) => !x.defending && x.date >= holdersFrom);
+  const before = view.list.filter((x) => !x.defending && x.date < holdersFrom).length;
+  const flows = c.flows.map((f: any) => ({ ...f, fromName: tallyPartyName(f.from), toName: tallyPartyName(f.to) }));
+
+  const span = `${prettyElectionDate(view.from > holdersFrom ? view.from : holdersFrom)} to ${prettyElectionDate(view.to)}`;
+  const coverage = `We know which party was defending in ${num(c.contests)} of the ${count(view.contests, "contest")} in this period.`
+    + (before ? ` Our record of previous holders begins on ${prettyElectionDate(holdersFrom)}, so the ${count(before, "contest")} before that ${before === 1 ? "is" : "are"} not counted here.` : "");
+  let summary = `From ${span}, ${num(c.changed)} of ${count(c.seats, "seat")} changed hands and ${num(c.held)} ${c.held === 1 ? "was" : "were"} held.`;
+  // Independents and pooled groups are not a party, and few contests support no order.
+  const said = flows.filter((f: any) => ![f.from, f.to].some((p) => p === "Independent" || p === "Other"));
+  if (c.contests >= MIN_CONTESTS && said.length) {
+    const top = said.filter((f: any) => f.seats === said[0].seats);
+    const phrase = top.map((f: any) => `from ${partyProse(f.from)} to ${partyProse(f.to)}`);
+    summary += ` The most frequent change between two parties was ${listAnd(phrase)}: ${count(said[0].seats, "seat")}${top.length > 1 ? " each" : ""}.`;
+  }
+  return {
+    contests: c.contests, seats: c.seats, of: view.contests, from: view.from > holdersFrom ? view.from : holdersFrom, to: view.to,
+    held: c.held, changed: c.changed,
+    rows: c.parties.map((r: any) => ({ ...r, name: tallyPartyName(r.party) })),
+    flows, open, before, coverage, summary,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* The list of contests                                                */
+/* ------------------------------------------------------------------ */
+
+/** A page lists every contest up to this many; above it, the latest ones and links to the year pages. */
+export const LIST_WHOLE = 200;
+export const LIST_LATEST = 100;
+
+/** The contests a tally page lists, newest first, never splitting a polling day, and the years that hold the rest. */
+export function listedContests(view: TallyView): { shown: TallyContest[]; years: Array<{ year: string; contests: number }> } {
+  if (view.list.length <= LIST_WHOLE) return { shown: view.list, years: [] };
+  const cut = view.list[LIST_LATEST - 1].date;
+  const shown = view.list.filter((c) => c.date >= cut);
+  const years = new Map<string, number>();
+  for (const c of view.list) years.set(c.date.slice(0, 4), (years.get(c.date.slice(0, 4)) || 0) + 1);
+  return { shown, years: [...years].map(([year, contests]) => ({ year, contests })) };
+}
+
+/** "Held" or "gained from Labour", or null where the party defending is not on record or the contest is for several seats of more than one party. */
+export function seatOutcome(c: TallyContest): string | null {
+  if (!c.defending || !c.winners.length) return null;
+  const { changed, held, flows } = seatChanges([c]);
+  if (!changed) return held === 1 ? "held" : `all ${held} held`;
+  if (held || flows.length !== 1) return null;
+  const from = c.defending.seats[0];
+  if (from.party === "Independent") return `gained from ${c.seats === 1 ? "an independent" : "independents"}`;
+  return `gained from ${from.party === "Other" ? from.label : partyProse(from.party)}`;
+}
+
+/** Every contest the record holds in one year, newest first, for the year pages. */
+export const contestsInYear = (year: string, data: TallyData = loadTallyData()) => data.contests
+  .filter((c) => c.date.startsWith(year))
+  .sort((a, b) => byText(b.date, a.date) || byText(a.council, b.council) || byText(a.ward, b.ward));
+
+/* ------------------------------------------------------------------ */
 /* It depends when you start                                           */
 /* ------------------------------------------------------------------ */
 
@@ -537,7 +626,7 @@ export function yearTally(year: string, data: TallyData = loadTallyData()) {
   const period = { id: `year-${year}`, counts_from: first, end_date: `${year}-12-31` };
   const c = tallyPeriod(data.contests, period, data.asAt);
   if (!c.contests) return null;
-  const { ranked, rows } = rowsFor(c, contestsInPeriod(data.contests, period, data.asAt), null);
+  const { ranked, rows } = rowsFor(c, contestsInPeriod(data.contests, period, data.asAt) as TallyContest[], false);
   const to = prettyElectionDate(c.counts_to);
   return {
     contests: c.contests as number, seats: c.seats as number, rows, ranked, to: c.counts_to as string,
