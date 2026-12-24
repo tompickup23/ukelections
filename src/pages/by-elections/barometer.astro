@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BarometerChart from "../../components/BarometerChart.astro";
+import PeriodChanges from "../../components/PeriodChanges.astro";
+import PollsAgainstResults from "../../components/PollsAgainstResults.astro";
+import against from "../../../data/transparency/polls-against-byelections.json";
+import periodList from "../../../data/tally/periods.json";
 import { shortPartyLabel } from "../../lib/siteData";
 import { TALLY_PATH, mainTally } from "../../lib/byElectionTally";
 import bar from "../../../data/transparency/byelection-barometer.json";
@@ -23,7 +27,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
 ---
 <BaseLayout
   title="Council by-election barometer"
-  description="The median change in each party's share at council by-elections, month by month, measured against the same ward's previous result. Every party by the same rule, with the contest counts and the limits stated."
+  description="Change in each party's share at council by-elections, by month and starting point, and beside the change in national polls over the same dates."
   breadcrumbs={[{ name: "By-elections", href: "/by-elections/" }, { name: "Council results", href: "/by-elections/local/" }, { name: "Barometer", href: "/by-elections/barometer/" }]}
 >
   <section class="page-hero">
@@ -99,6 +103,10 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
     )}
   </section>
 
+  <PeriodChanges periods={doc.periods} startingShare={doc.starting_share} minContests={min} recordAsAt={periodList.as_at} />
+
+  <PollsAgainstResults doc={against} />
+
   <section class="section">
     <h2>When a party new to the by-election record stands</h2>
     <p>
@@ -160,7 +168,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
       Sources: council by-election candidates and results from Democracy Club, with {verified} of the {doc.contests_in_window} results
       checked against the returning officer's own declaration, as the record notes for each contest; previous ordinary results from
       Democracy Club and the Local Elections Archive Project. Data: <a href={dataUrl}>byelection-barometer.json</a>, generated
-      on {longDate(doc.generated_at)} by <code>scripts/build-byelection-barometer.mjs</code>.
+      on <span data-discovery-ignore>{longDate(doc.generated_at)}</span> by <code>scripts/build-byelection-barometer.mjs</code>.
     </p>
     <p>
       {mainTally() && <><a href={TALLY_PATH}>Council by-election seats won by party</a> · </>}<a href="/by-elections/this-week/">This week's by-elections</a> · <a href="/by-elections/post-mortem/">How our by-election forecasts did</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a> · <a href="/data-quality/">Accuracy record</a>

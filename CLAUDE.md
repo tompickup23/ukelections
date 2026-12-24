@@ -40,6 +40,20 @@ day is what makes an entry live on `/by-elections/scoreboard/`. The log lives in
 `.cache/` because this checkout resets and never commits; the Friday sweep folds
 it into the tracked ledger with `--merge-only`. See `data/scoreboard/README.md`.
 
+**The by-election tally and barometer are the next two soft steps (Dec 2026).**
+The cron calls `publish-polling-update.mjs`, which calls
+`scripts/nightly-byelection-tally.mjs` and then
+`scripts/nightly-byelection-barometer.mjs`. Each runs the ordinary builder and
+keeps the committed files, with a warning, if the result has lost contests,
+seats, months or a complete period, or changed a winner without a hand-verified
+source. The tally never reads the gitignored archive; the barometer cannot be
+rebuilt without it, so a missing or old archive leaves the committed months up.
+The tally's `as_at` stops the day before the first contest with no winner, and
+the log names that contest. Neither result is committed by the nightly.
+`tests/nightly-publisher-steps.test.mjs` is in the publishing gate so neither
+step can be dropped unnoticed; it reads the script, not the data, so a tally
+fault can never fail the gate.
+
 **The by-election contest refresh inside it is a deliberate soft step, and it
 warns on most nights.** It reaches two Democracy Club APIs across an ~8 minute
 sweep, and DC rate-limits a few requests in a run that long, so the step exits
@@ -362,9 +376,11 @@ declaration, never as a gradeable result. Tests fail any contest left
 
 `data/tally/` holds who won each council by-election since 4 July 2024 and the
 one list of starting points. Read `data/tally/README.md` before touching it.
-Rebuild with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`; it is
-not in the nightly yet. Scottish winners without counts live in `winner_only` in
+Rebuild by hand with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`. Scottish winners without counts live in `winner_only` in
 `byelection-appends.json`, never in `results`: every forecast reads `results`.
+The nightly also rebuilds it, through `scripts/nightly-byelection-tally.mjs`.
+`defending` on a contest row is the party the member sat for at the vacancy,
+from a named source only; never fill it from the ward's last election.
 
 ## Critical rules
 

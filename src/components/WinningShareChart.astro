@@ -1,0 +1,76 @@
+---
+/**
+ * The winner's average share of the vote, by year. It names no party. A line
+ * through the years the record covers, each with the number of contests it
+ * rests on; a part year says so. Server drawn, with a table of the figures.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import { TALLY_SOURCE, WINNING_SHARE_CARD, winningShare, type TallyView } from "../lib/byElectionTally";
+
+interface Props { view: TallyView }
+const { view } = Astro.props;
+const chart = winningShare(view);
+
+const W = 320;
+const H = 190;
+const M = { top: 22, right: 8, bottom: 52, left: 34 };
+const years = chart?.years ?? [];
+const top = Math.ceil(Math.max(0, ...years.map((y) => y.share)) / 10) * 10 + 10;
+const x = (i: number) => M.left + ((i + 0.5) * (W - M.left - M.right)) / Math.max(1, years.length);
+const y = (v: number) => M.top + (1 - v / top) * (H - M.top - M.bottom);
+const ticks = Array.from({ length: Math.floor(top / 20) + 1 }, (_, i) => i * 20);
+const pct = (v: number) => `${v.toFixed(1)}%`;
+---
+
+{chart && (
+  <figure class="share-chart" data-chart="winning-share">
+    <p class="summary" id="winning-share-summary">{chart.summary}</p>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="winning-share-summary">
+      {ticks.map((t) => (
+        <g>
+          <line x1={M.left} x2={W - M.right} y1={y(t)} y2={y(t)} class="grid" />
+          <text x={M.left - 6} y={y(t) + 4} text-anchor="end">{t}%</text>
+        </g>
+      ))}
+      {years.length > 1 && <polyline class="line" points={years.map((d, i) => `${x(i).toFixed(1)},${y(d.share).toFixed(1)}`).join(" ")} />}
+      {years.map((d, i) => (
+        <g>
+          <circle cx={x(i)} cy={y(d.share)} r="4.5" class:list={["dot", { part: d.note }]} />
+          <text x={x(i)} y={y(d.share) - 10} text-anchor="middle" class="value">{pct(d.share)}</text>
+          <text x={x(i)} y={H - M.bottom + 18} text-anchor="middle" class="year">{d.year}</text>
+          {d.note && <text x={x(i)} y={H - M.bottom + 32} text-anchor="middle">{d.note}</text>}
+          <text x={x(i)} y={H - M.bottom + 46} text-anchor="middle">{d.contests} contests</text>
+        </g>
+      ))}
+    </svg>
+    <p class="caption">
+      The mean, over contests for one seat with a count for every candidate, of the winning candidate's share of the votes cast. {chart.counted} of {chart.polled} contests. {chart.leftOut} A hollow point is part of a year.
+    </p>
+    <details>
+      <summary>The figures as a table</summary>
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Contests</th><th scope="col">Winner's share</th><th scope="col">Margin over second, points</th></tr></thead>
+        <tbody>
+          {years.map((d) => <tr><th scope="row">{d.label}</th><td>{d.contests} of {d.polled}</td><td>{pct(d.share)}</td><td>{d.margin.toFixed(1)}</td></tr>)}
+        </tbody>
+      </table>
+    </details>
+    <ChartFooter source={TALLY_SOURCE} updated={view.to} cardPath={WINNING_SHARE_CARD} />
+  </figure>
+)}
+
+<style>
+  .share-chart { margin: var(--space-md) 0 0; }
+  .summary { margin: 0 0 var(--space-sm); }
+  svg { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+  text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .value, .year { fill: var(--ink); font-weight: 600; font-size: 12px; }
+  .grid { stroke: var(--border); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .dot { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
+  .dot.part { fill: var(--surface); }
+  .caption { color: var(--ink-soft); font-size: var(--text-small); }
+  summary { cursor: pointer; font-weight: 600; font-size: var(--text-small); }
+  table { border-collapse: collapse; font-size: var(--text-small); width: 100%; }
+  th, td { padding: var(--space-xs); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+</style>

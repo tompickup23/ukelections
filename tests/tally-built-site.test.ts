@@ -14,6 +14,11 @@ const urlOf = (file: string) => `/${file.replace(/index\.html$/, "")}`;
 const noindex = (html: string) => /<meta name="robots" content="[^"]*noindex/.test(html);
 const one = (html: string, re: RegExp) => html.match(re)?.[1] ?? null;
 
+let slugs: Map<string, string> | null = null;
+/** Result page slug for each ballot with a contest file. */
+const contestSlugs = () => (slugs ??= new Map(globSync("data/contests/local-byelections/*.json").map((f) => JSON.parse(readFileSync(f, "utf8")))
+  .filter((d) => d.contest).map((d) => [d.contest.ballot_paper_id, d.slug])));
+
 /** Body text only: inside main, without navigation. */
 const body = (html: string) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<nav[\s\S]*?<\/nav>/g, "");
 
@@ -66,6 +71,50 @@ describe.skipIf(!built)("tally pages in the built site", () => {
   it("links to nothing while the count is incomplete, and never to an address with a query", () => {
     expect(withQuery).toEqual([]);
     if (!live) expect([...(inbound.get(ROOT) ?? [])].filter((u) => !u.startsWith(ROOT))).toEqual([]);
+  });
+
+  it("leaves no tally page an orphan: each links to every other from its start dates", () => {
+    if (!live) return;
+    for (const { url, html } of pages) {
+      const presets = html.match(/<nav[^>]*class="tally-presets"[\s\S]*?<\/nav>/)?.[0] ?? "";
+      for (const other of pages) expect(presets, `${url} does not link ${other.url}`).toContain(`href="${other.url}"`);
+    }
+  });
+
+  it("shows votes and changes of hands on every page, and the two yearly charts on the main page only", () => {
+    for (const { url, html } of pages) if (live) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]).sort(), url)
+      .toEqual(url === ROOT ? ["running-total", "seat-flows", "votes-cast", "winning-share"] : ["seat-flows", "votes-cast"]);
+    if (!live) return;
+    const html = pages.find((p) => p.url === ROOT)!.html;
+    const table = html.match(/<table[^>]*class="tally-table"[\s\S]*?<\/table>/)![0];
+    const seats = [...table.matchAll(/<span class="figure"[^>]*>([\d,]+)<\/span>\s*<span class="track"/g)].map((m) => Number(m[1].replace(",", "")));
+    const ends = [...html.matchAll(/data-final="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(ends.length).toBeGreaterThan(0);
+    expect(ends).toEqual(seats.filter((n) => n > 0));
+    expect(html).not.toMatch(/<script[^>]*>[^<]*(winning-share|running-total)/);
+  });
+
+  it("keeps every contest reachable: listed on its year's page, which each long count links to", () => {
+    if (!live) return;
+    const { contests, as_at } = JSON.parse(readFileSync(path.join(process.cwd(), "data/tally/council-byelections.json"), "utf8"));
+    const main = pages.find((p) => p.url === ROOT)!.html;
+    // An older build is checked against itself, never against newer data.
+    if (!main.includes(`datetime="${as_at}"`)) return;
+    for (const year of [...new Set<string>(contests.map((c: any) => c.date.slice(0, 4)))]) {
+      const address = `/by-elections/archive/${year}/`;
+      expect(main).toContain(`href="${address}#contests"`);
+      const html = read(`${address.slice(1)}index.html`);
+      expect(html).toContain('id="contests"');
+      const listed = new Set([...html.matchAll(/data-ballot="([^"]+)"/g)].map((m) => m[1]));
+      for (const c of contests.filter((x: any) => x.date.startsWith(year))) {
+        const own = contestSlugs().get(c.ballot_paper_id);
+        expect(listed.has(c.ballot_paper_id) || (own && html.includes(`href="/by-elections/local/${own}/"`)), c.ballot_paper_id).toBeTruthy();
+      }
+    }
+  });
+
+  it("keeps the main page under 200 kB of HTML", () => {
+    if (live) expect(Buffer.byteLength(pages.find((p) => p.url === ROOT)!.html)).toBeLessThan(200_000);
   });
 
   it("points every tally link at a page that was built, and publishes no data file", () => {

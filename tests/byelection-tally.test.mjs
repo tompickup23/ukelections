@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import {
-  contestsInPeriod, dayAfter, inPeriod, leaderOf, parseBallotId, partiesStanding, periodCompleteness,
+  contestsInPeriod, dayAfter, defendingParties, inPeriod, leaderOf, parseBallotId, partiesStanding, periodCompleteness,
   publicSource, scopeExclusion, tallyPeriod, tallyRow, winnersFromCandidates,
 } from "../scripts/lib/byelection-tally.mjs";
 import { CONTESTS_FILE, PERIODS_FILE, buildTally, loadInputs } from "../scripts/build-byelection-tally.mjs";
-import { PARTIES } from "../scripts/lib/local-byelection-model.mjs";
+import { PARTIES, canonParty } from "../scripts/lib/local-byelection-model.mjs";
 import { partyColour } from "../src/lib/predictions";
 import { shortPartyLabel } from "../src/lib/siteData";
 
@@ -225,6 +225,46 @@ describe("the presets", () => {
     expect(check(p, contests.filter((c) => c !== first), known).reasons.join()).toMatch(/not in the tally/);
     expect(check(p, contests.map((c) => (c === first ? { ...c, winners: [] } : c)), known).reasons.join()).toMatch(/no winner/);
     expect(check({ ...p, start_date: "2024-05-02" }, contests, known).complete).toBe(false);
+  });
+
+  it("names a defending party only from a source that names the member's party", () => {
+    const scorecard = read("data/results/local-byelections.json");
+    const { holders } = read("data/contests/local-byelection-holders.json");
+    const { contestsDoc, holderProblems } = buildTally(loadInputs(), asAt);
+    // Every scorecard row meets one contest, and the two records never differ.
+    expect(holderProblems).toEqual([]);
+    const rows = scorecard.dates.filter((d) => d.date <= asAt).flatMap((d) => d.contests).filter((c) => !c.late_ordinary_poll && c.previous);
+    const known = contestsDoc.contests.filter((c) => c.defending);
+    const onlyInHolders = known.filter((c) => holders[c.ballot_paper_id]).length;
+    expect(known.length).toBeGreaterThanOrEqual(rows.length);
+    expect(known.length).toBeLessThanOrEqual(rows.length + onlyInHolders);
+    expect(contestsDoc.totals.contests_with_defending_party).toBe(known.length);
+    for (const c of contestsDoc.contests) {
+      expect(Boolean(c.defending), c.ballot_paper_id).toBe(c.left_out.changes === null);
+      if (!c.defending) continue;
+      expect(c.date >= contestsDoc.holders_from, c.ballot_paper_id).toBe(true);
+      expect(c.defending.seats, c.ballot_paper_id).toHaveLength(c.seats);
+      expect(["hand_verified_two_sources", "published_roundup"]).toContain(c.defending.provenance);
+      expect(c.defending.sources.length, c.ballot_paper_id).toBeGreaterThan(0);
+      for (const p of c.defending.seats) expect(Object.keys(p)).toEqual(["party", "label"]);
+      if (holders[c.ballot_paper_id]) expect(c.defending.seats[0].party).toBe(canonParty(holders[c.ballot_paper_id].party));
+    }
+    // One named source only, so they are not published as gains or holds.
+    for (const id of ["local.fareham.portchester-wicor.by.2026-11-19", "local.leeds.cross-gates-whinmoor.by.2026-12-10"]) {
+      if (!holders[id]) expect(contestsDoc.contests.find((c) => c.ballot_paper_id === id).defending).toBeNull();
+    }
+  });
+
+  it("leaves a seat out, and says so, when the two records of its holder differ or miss a seat", () => {
+    const c = { ballot_paper_id: "local.a.b.by.2026-07-02", date: "2026-07-02", ward: "Bee", seats: 1, winners: [{ party: "Labour", label: "Labour Party" }] };
+    const card = (previous) => ({ dates: [{ date: c.date, sources: [{ url: "https://example.org/" }], contests: [{ ward: "Bee", council: "A", winner: "Labour", previous }] }] });
+    const run = (contest, previous, party) => defendingParties([contest], { scorecard: card(previous), holders: party ? { [c.ballot_paper_id]: { party, sources: [] } } : {} });
+    expect(run(c, "Conservative", "Green Party")).toMatchObject({ conflicts: [c.ballot_paper_id] });
+    expect(run(c, "Conservative", "Green Party").byBallot.size).toBe(0);
+    expect(run(c, "Conservative").byBallot.get(c.ballot_paper_id).seats).toEqual([{ party: "Conservative", label: "Conservative" }]);
+    expect(run({ ...c, seats: 3 }, "Labour").byBallot.size).toBe(0);
+    expect(run({ ...c, seats: 3 }, "Labour x3").byBallot.get(c.ballot_paper_id).seats).toHaveLength(3);
+    expect(run({ ...c, ward: "Sea" }, "Labour").unmatched).toEqual(["2026-07-02 Bee, A"]);
   });
 
   it("rebuilds from the tracked inputs without losing a ballot", () => {

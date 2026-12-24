@@ -1,6 +1,6 @@
 import { byElectionResultCards } from "./byElectionCards";
 import { loadPollingDays, type PollingDay } from "./byElectionDays";
-import { loadTallyViews } from "./byElectionTally";
+import { loadTallyViews, winningShare, winningShareCard } from "./byElectionTally";
 import { prettyElectionDate } from "./byElections";
 import councils2027 from "../../data/identity/councils-2027.json";
 import { loadScoreboard } from "./byelectionScoreboard";
@@ -53,7 +53,7 @@ import {
   partySlugToName,
 } from "./siteData";
 import { UK_WESTMINSTER_2026_APRIL_AVERAGE } from "./nationalPolling.js";
-import type { OgShare } from "./ogRenderer";
+import type { OgShare, OgPoint } from "./ogRenderer";
 
 export const BUILD_OG = process.env.BUILD_OG === "1";
 
@@ -69,6 +69,8 @@ export interface OgEntry {
   partyChipColour?: string | null;
   /** Printed at the foot in place of the tagline, for a card that names its source. */
   footerNote?: string;
+  /** A short series drawn as a line, in place of the share bar. */
+  points?: OgPoint[];
 }
 
 // Helper: convert {party → number} into the top-N OgShare list with
@@ -202,6 +204,11 @@ function buildEntries(): OgEntry[] {
   out.push(...hubCards(pollingDays), ...pollingDays.map(pollingDayCard));
   // One card per tally page, made by the function that writes the page.
   out.push(...loadTallyViews().map((view) => view.card));
+  // And one for the winning share chart, which only the main tally draws.
+  for (const view of loadTallyViews().filter((v) => v.main)) {
+    const chart = winningShare(view);
+    if (chart) out.push(winningShareCard(chart, view));
+  }
 
   // 1. Homepage. promote whatever the soonest upcoming contest is
   const upcoming = loadUpcomingElections();

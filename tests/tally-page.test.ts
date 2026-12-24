@@ -4,9 +4,12 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
   MIN_CONTESTS, OWN_ROW_CONTESTS, byCouncilType, daysInTally, leaderRanges, loadTallyData, mainTally, nameSmallerParties, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
-  tallyView, tallyViews, yearTally, type Period, type TallyData,
+  tallyView, tallyViews, yearTally, runningTotals, winningShare,
+  LIST_LATEST, LIST_WHOLE, MIN_SHARE_CONTESTS, contestsInYear, listedContests, seatFlows, seatOutcome, votesCast, winningShareCard, type Period, type TallyData,
 } from "../src/lib/byElectionTally";
+import { seatChanges, voteFigures } from "../scripts/lib/byelection-tally.mjs";
 import { renderOgCard } from "../src/lib/ogRenderer";
+import { archiveYears } from "../src/lib/byElections";
 import { tallySentence } from "../src/lib/pageSummaries";
 import { NAV_GROUPS } from "../src/lib/site";
 import { SITEMAP_GROUPS, getAllSitemapPaths, sitemapGroupFor } from "../src/lib/sitemapPaths";
@@ -20,7 +23,7 @@ const real = loadTallyData();
 const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 /** `winners` holds one party for each contest, a week apart from 11 July 2024; every contest has the same four parties standing. */
-function made(winners: Array<string | null>, scorecard: any = null): TallyData {
+function made(winners: Array<string | null>, { holdersFrom = null, defending = {} }: { holdersFrom?: string | null; defending?: Record<number, string> } = {}): TallyData {
   const contests = winners.map((party, i) => {
     const date = addDays("2024-07-11", i * 7);
     return {
@@ -29,10 +32,11 @@ function made(winners: Array<string | null>, scorecard: any = null): TallyData {
       winners: party ? [{ party, label: party }] : [],
       parties_standing: ["Conservative", "Green Party", "Labour", "Other"].map((p) => ({ party: p, label: p === "Other" ? `Residents of Ward ${i}` : p })),
       provenance: "test", source: "https://example.org/",
+      defending: defending[i] ? { seats: [{ party: defending[i], label: defending[i] }], provenance: "test", sources: ["https://example.org/"] } : null,
     };
   });
   const periods = real.periods.map((p) => ({ ...p, complete: p.default, incomplete_because: p.default ? [] : ["not in this test"] }));
-  return tallyData({ as_at: contests.at(-1)!.date, counts_from: "2024-07-05", contests }, { periods }, scorecard);
+  return tallyData({ as_at: contests.at(-1)!.date, counts_from: "2024-07-05", holders_from: holdersFrom, contests }, { periods });
 }
 const main = (d: TallyData) => d.periods.find((p) => p.default)!;
 const mix = [...Array(20).fill("Labour"), ...Array(15).fill("Conservative"), ...Array(5).fill("Green Party")];
@@ -117,12 +121,7 @@ describe("what the page will not do", () => {
 
 describe("gains and losses", () => {
   it("add up to nothing across parties, and count only contests with a known holder", () => {
-    const scorecard = {
-      window: { from: "2024-07-05" },
-      dates: [{ date: "2024-07-11", contests: [{ ward: "Ward 0", council: "Made Up", winner: "Labour", previous: "Conservative" }] },
-        { date: "2024-07-18", contests: [{ ward: "Ward 1", council: "Made Up", winner: "Labour", previous: "Labour" }] }],
-    };
-    const data = made(mix, scorecard);
+    const data = made(mix, { holdersFrom: "2024-07-05", defending: { 0: "Conservative", 1: "Labour" } });
     const view = tallyView(main(data), data);
     expect(view.changes).toEqual({ known: 2, from: "2024-07-05" });
     expect(view.rows.reduce((n, r) => n + r.net!, 0)).toBe(0);
@@ -131,7 +130,7 @@ describe("gains and losses", () => {
   });
 
   it("are left out where the count starts before the record of holders", () => {
-    const data = made(mix, { window: { from: "2025-01-01" }, dates: [] });
+    const data = made(mix, { holdersFrom: "2025-01-01" });
     const view = tallyView(main(data), data);
     expect(view.changes).toBeNull();
     expect(view.rows.every((r) => r.net === null)).toBe(true);
@@ -146,10 +145,6 @@ describe("the committed record", () => {
     const sample = (n: number) => nameSmallerParties(Array.from({ length: n }, () => ({ ...real.contests[0], winners: [], parties_standing: [{ party: "Other", label: "Small Party" }] })));
     expect(sample(OWN_ROW_CONTESTS)[0].parties_standing[0].party).toBe("Small Party");
     expect(sample(OWN_ROW_CONTESTS - 1)[0].parties_standing[0].party).toBe("Other");
-  });
-
-  it("matches every scorecard row to one contest", () => {
-    expect(real.holders.unmatched).toEqual([]);
   });
 
   it("has a title and a neutral heading for every period it could show", () => {
@@ -202,12 +197,236 @@ describe("menu and page source", () => {
   });
 
   it("uses no script and no literal colour in the tally components", () => {
-    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter"]) {
+    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter", "SeatFlows", "VotesTable", "TallyContests"]) {
       const s = readFileSync(path.join("src/components", `${file}.astro`), "utf8");
       expect(s, file).not.toMatch(/<script/);
       expect(s, file).not.toMatch(/#[0-9a-f]{3,8}\b(?=[;\s"])/i);
       expect(s, file).not.toMatch(/[\u2013\u2014]/);
     }
+  });
+});
+
+describe("the share it takes to win", () => {
+  const candidates = (...votes: number[]) => votes.map((v, i) => ({ party_name: `P${i}`, votes: v, elected: i === 0 }));
+  const fptp = { seats: 1, votingSystem: "FPTP" };
+
+  it("takes share and margin from the votes, and says why where it cannot", () => {
+    expect(voteFigures(candidates(50, 30, 20), fptp)).toEqual({ votes: 100, winning_share: 50, margin: 20, reason: null });
+    expect(voteFigures(candidates(50, 30), { seats: 1, votingSystem: "STV" }).reason).toContain("transferable");
+    expect(voteFigures(candidates(50, 40, 30), { seats: 2, votingSystem: "FPTP" })).toMatchObject({ votes: 120, winning_share: null });
+    expect(voteFigures(candidates(50), fptp).reason).toContain("One candidate");
+    expect(voteFigures([{ party_name: "A", elected: true }], fptp).reason).toContain("No count");
+  });
+
+  it("gives every contest in the record a share or a reason", () => {
+    for (const c of real.contests) expect(typeof c.winning_share === "number" ? !c.left_out!.shares : Boolean(c.left_out!.shares), c.ballot_paper_id).toBe(true);
+  });
+
+  // The record as it stood at the research's date, so later results do not move the check.
+  const until = "2026-12-23";
+  const then: TallyData = { ...real, asAt: until, contests: real.contests.filter((c) => c.date <= until) };
+  const chart = winningShare(tallyView(main(then), then))!;
+
+  it("reproduces the research's figures for the years the record covers", () => {
+    expect(chart.years.map((y) => [y.label, y.contests, y.share.toFixed(1), y.margin.toFixed(1)])).toEqual([
+      // The research counts all of 2024; this record starts on 5 July.
+      ["2024 from 5 July", 140, "46.8", "18.0"],
+      ["2025", 320, "43.7", "16.4"],
+      ["2026 so far", 234, "42.7", "14.1"],
+    ]);
+  });
+
+  it("accounts for every contest, counted or left out", () => {
+    const left = then.contests.filter((c) => typeof c.winning_share !== "number");
+    expect(chart.counted + left.length).toBe(chart.polled);
+    const said = [...chart.leftOut.matchAll(/([\d,]+) contests? /g)].reduce((n, m) => n + Number(m[1].replace(",", "")), 0);
+    expect(said).toBe(left.length);
+  });
+
+  it("names no party in its summary or card", () => {
+    const view = tallyView(main(then), then);
+    const card = winningShareCard(chart, view);
+    const words = [chart.summary, card.headline, card.subline, ...card.points!.map((p) => p.label)].join(" ");
+    for (const row of view.rows) expect(words).not.toContain(row.party);
+    expect(words).not.toMatch(/Reform|Labour|Conservative|Liberal|Green|Plaid|SNP/);
+  });
+});
+
+describe("the running total", () => {
+  const view = mainTally()!;
+  const chart = runningTotals(view)!;
+
+  it("draws every party with a seat, in the table's order, and ends on its figure", () => {
+    const won = view.rows.filter((r) => r.seats > 0);
+    expect(chart.series.map((s) => [s.party, s.total])).toEqual(won.map((r) => [r.party, r.seats]));
+    for (const s of chart.series) {
+      expect(s.steps.at(-1)!.total, s.party).toBe(s.total);
+      expect(s.total, s.party).toBeLessThanOrEqual(chart.top);
+    }
+  });
+
+  it("marks the May election days inside the period", () => {
+    expect(chart.elections).toEqual(["2025-05-01", "2026-05-07"]);
+  });
+
+  it("names no party as ahead when the top two are level", () => {
+    const data = made([...Array(20).fill("Labour"), ...Array(20).fill("Conservative")]);
+    const { summary } = runningTotals(tallyView(main(data), data), data)!;
+    expect(summary).toContain("end level: the Conservatives and Labour, on 20 seats each");
+    expect(summary).not.toContain("followed by");
+  });
+
+  it("names no party below the minimum number of contests", () => {
+    const data = made(["Labour", "Labour", "Conservative"]);
+    expect(runningTotals(tallyView(main(data), data), data)!.summary).not.toMatch(/Labour|Conservative/);
+  });
+
+  it("is drawn, with the share chart, for no period that starts before the record", () => {
+    const early = { ...view, period: { ...view.period, start_date: "2024-05-02" } };
+    expect(() => runningTotals(early)).toThrow("before the record");
+    expect(() => winningShare(early)).toThrow("before the record");
+  });
+});
+
+// The record at the research's date, so later results do not move the checks.
+const thenAt = "2026-12-23";
+const atResearch: TallyData = { ...real, asAt: thenAt, contests: real.contests.filter((c) => c.date <= thenAt) };
+const viewsThen = tallyViews(atResearch);
+
+describe("seats changing hands", () => {
+  it("reconciles for every party on every page: net is won less defended, and gained less lost", () => {
+    for (const view of tallyViews()) {
+      const f = seatFlows(view)!;
+      for (const r of f.rows) {
+        expect(r.net, `${view.id} ${r.party}`).toBe(r.won - r.defended);
+        expect(r.net, `${view.id} ${r.party}`).toBe(r.gained - r.lost);
+        expect(r.held + r.lost).toBe(r.defended);
+        expect(r.held + r.gained).toBe(r.won);
+        const sum = (key: "from" | "to") => f.flows.filter((x) => x[key] === r.party).reduce((n, x) => n + x.seats, 0);
+        expect([sum("from"), sum("to")], `${view.id} ${r.party}`).toEqual([r.lost, r.gained]);
+      }
+      const total = (key: "defended" | "won" | "gained" | "lost" | "net") => f.rows.reduce((n, r) => n + r[key], 0);
+      expect([total("defended"), total("won"), total("net")]).toEqual([f.seats, f.seats, 0]);
+      expect(f.held + f.changed).toBe(f.seats);
+      expect(f.flows.reduce((n, x) => n + x.seats, 0)).toBe(f.changed);
+      // Every contest is counted, before the record of holders, or named as open.
+      expect(f.contests + f.before + f.open.length).toBe(view.contests);
+      expect(f.coverage).toContain(`${f.contests} of the ${view.contests} contests`);
+    }
+  });
+
+  it("counts seats won only in contests whose holder is known, against the raw record", () => {
+    const f = seatFlows(viewsThen.find((v) => v.main)!, atResearch)!;
+    const known = atResearch.contests.filter((c) => c.defending);
+    for (const r of f.rows) {
+      expect(r.won).toBe(known.flatMap((c) => c.winners).filter((w) => w.party === r.party).length);
+      expect(r.defended).toBe(known.flatMap((c) => c.defending!.seats).filter((w) => w.party === r.party).length);
+    }
+  });
+
+  it("reproduces the research's largest flows and its totals", () => {
+    const f = seatFlows(viewsThen.find((v) => v.main)!, atResearch)!;
+    expect([f.contests, f.seats, f.held, f.changed, f.of]).toEqual([165, 167, 80, 87, 771]);
+    expect(f.flows.slice(0, 5).map((x) => [x.from, x.to, x.seats])).toEqual([
+      ["Labour", "Reform UK", 11], ["Reform UK", "Labour", 8], ["Conservative", "Reform UK", 6], ["Independent", "Reform UK", 6], ["Labour", "Conservative", 5]]);
+    // Research: 43 Labour and 24 Reform UK contests defended. Castle Bromwich is one contest and three seats.
+    expect(Object.fromEntries(f.rows.map((r) => [r.party, [r.defended, r.won]]))).toMatchObject({ Labour: [43, 35], "Reform UK": [26, 37] });
+    expect(f.open.map((c) => c.ward).sort()).toEqual(["Cross Gates & Whinmoor", "Portchester Wicor", "Tring Central"]);
+  });
+
+  it("agrees with the table's net change where the table has one", () => {
+    for (const view of tallyViews().filter((v) => v.changes)) {
+      const rows = new Map(seatFlows(view)!.rows.map((r) => [r.party, r]));
+      expect(view.changes!.known).toBe(seatFlows(view)!.contests);
+      for (const r of view.rows) expect([r.gained, r.lost, r.net], `${view.id} ${r.party}`).toEqual([rows.get(r.party)?.gained ?? 0, rows.get(r.party)?.lost ?? 0, rows.get(r.party)?.net ?? 0]);
+    }
+  });
+
+  it("names level flows together, and none below the minimum number of contests", () => {
+    const parties = [...Array(20).fill("Labour"), ...Array(20).fill("Conservative")];
+    const defending = Object.fromEntries(parties.map((p, i) => [i, p === "Labour" ? "Conservative" : "Labour"]));
+    const data = made(parties, { holdersFrom: "2024-07-05", defending });
+    expect(seatFlows(tallyView(main(data), data), data)!.summary).toContain("was from the Conservatives to Labour and from Labour to the Conservatives: 20 seats each.");
+    const few = made(parties.slice(0, 5), { holdersFrom: "2024-07-05", defending: { 0: "Conservative" } });
+    expect(seatFlows(tallyView(main(few), few), few)!.summary).not.toMatch(/Labour|Conservative/);
+    const none = made(parties, { holdersFrom: "2024-07-05" });
+    expect(seatFlows(tallyView(main(none), none), none)).toBeNull();
+  });
+
+  it("does not pair parties when two lose and two gain in one contest", () => {
+    const p = (party: string) => ({ party, label: party });
+    const c = { seats: 2, defending: { seats: [p("Labour"), p("Conservative")] }, winners: [p("Reform UK"), p("Green Party")] };
+    expect(seatChanges([c])).toMatchObject({ changed: 2, unpaired: 2, flows: [] });
+    expect(seatChanges([{ ...c, winners: [p("Reform UK"), p("Labour")] }])).toMatchObject({ changed: 1, held: 1, unpaired: 0, flows: [{ from: "Conservative", to: "Reform UK", seats: 1 }] });
+  });
+
+  it("says what happened to a seat only where the holder is known", () => {
+    for (const c of real.contests) expect(Boolean(seatOutcome(c)), c.ballot_paper_id).toBe(Boolean(c.defending));
+    const of = (id: string) => seatOutcome(real.contests.find((c) => c.ballot_paper_id === id)!);
+    expect(of("local.solihull.castle-bromwich.by.2026-11-26")).toBe("all 3 held");
+    expect(of("local.staffordshire.brewood.by.2026-12-17")).toBe("gained from an independent");
+  });
+});
+
+describe("votes cast", () => {
+  const table = votesCast(viewsThen.find((v) => v.main)!)!;
+  // The research read Democracy Club's raw file. Our record follows the declaration in three wards where that was higher.
+  const RAW: Record<string, [string, number]> = {
+    "local.nuneaton-and-bedworth.camp-hill.by.2026-06-25": ["Reform UK", 2],
+    "local.wychavon.hartlebury.by.2026-10-22": ["Reform UK", 10],
+    "local.halton.beechwood-heath.by.2026-10-29": ["Independent", 71],
+  };
+  const asRead = votesCast({ ...viewsThen.find((v) => v.main)!, list: atResearch.contests.map((c) => {
+    const [party, extra] = RAW[c.ballot_paper_id] ?? [];
+    return party ? { ...c, votes: c.votes! + extra!, parties_standing: c.parties_standing.map((p) => (p.party === party ? { ...p, votes: p.votes! + extra! } : p)) } : c;
+  }) })!;
+  const row = (party: string) => table.rows.find((r) => r.party === party)!;
+
+  it("reproduces the research's votes, contests and average shares", () => {
+    const raw = (party: string) => asRead.rows.find((r) => r.party === party)!;
+    expect([asRead.counted, asRead.votes, table.votes]).toEqual([694, 1_228_615, 1_228_615 - 83]);
+    expect(["Conservative", "Green Party", "Labour", "Liberal Democrats", "Plaid Cymru", "Reform UK", "Restore Britain", "Independent"]
+      .map((p) => [p, raw(p).votes, raw(p).counted, raw(p).share!.toFixed(1)])).toEqual([
+      ["Conservative", 255546, 680, "21.3"], ["Green Party", 145140, 555, "13.4"], ["Labour", 224081, 628, "19.9"], ["Liberal Democrats", 233011, 592, "21.4"],
+      ["Plaid Cymru", 18118, 55, "31.1"], ["Reform UK", 269822, 585, "26.4"], ["Restore Britain", 5500, 40, "7.1"], ["Independent", 61125, 245, "16.1"]]);
+  });
+
+  it("adds up to the votes cast on every page, with every party of the seats table", () => {
+    for (const view of tallyViews()) {
+      const t = votesCast(view)!;
+      expect(t.rows.reduce((n, r) => n + (r.votes ?? 0), 0), view.id).toBe(t.votes);
+      expect(t.rows.map((r) => r.party).sort()).toEqual(view.rows.map((r) => r.party).sort());
+      for (const r of t.rows) {
+        expect(r.counted).toBeLessThanOrEqual(r.stood);
+        expect(r.share === null, `${view.id} ${r.party}`).toBe(r.counted < MIN_SHARE_CONTESTS);
+      }
+      const votes = t.rows.map((r) => r.votes ?? -1);
+      expect(votes).toEqual([...votes].sort((a, b) => b - a));
+    }
+  });
+
+  it("shows a party with no count as not held, never as nought", () => {
+    expect(row("SNP")).toMatchObject({ votes: null, counted: 0, stood: 65, share: null });
+    for (const c of real.contests.filter((x) => x.voting_system === "STV")) expect(c.parties_standing.every((p) => p.votes === null), c.ballot_paper_id).toBe(true);
+  });
+});
+
+describe("the shorter list of contests", () => {
+  it("lists a long count's latest contests by whole polling days, and links the year of every other", () => {
+    for (const view of tallyViews()) {
+      const { shown, years } = listedContests(view);
+      if (view.contests <= LIST_WHOLE) { expect(shown).toHaveLength(view.contests); continue; }
+      expect(shown.length).toBeGreaterThanOrEqual(LIST_LATEST);
+      const last = shown.at(-1)!.date;
+      expect(shown).toHaveLength(view.list.filter((c) => c.date >= last).length);
+      expect(years.reduce((n, y) => n + y.contests, 0)).toBe(view.contests);
+    }
+  });
+
+  it("loses no contest: every one is on the page of its year", () => {
+    const years = [...new Set(real.contests.map((c) => c.date.slice(0, 4)))];
+    expect(years.flatMap((y) => contestsInYear(y)).map((c) => c.ballot_paper_id).sort()).toEqual(real.contests.map((c) => c.ballot_paper_id).sort());
+    expect(archiveYears("2027-01-01")).toEqual(expect.arrayContaining(years));
   });
 });
 

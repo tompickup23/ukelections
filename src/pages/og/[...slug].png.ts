@@ -30,6 +30,7 @@ export const GET: APIRoute = async ({ props }) => {
     partyChipLabel: entry.partyChipLabel,
     partyChipColour: entry.partyChipColour,
     footerNote: entry.footerNote,
+    points: entry.points,
   });
   return new Response(new Uint8Array(png), {
     status: 200,
