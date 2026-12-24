@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -133,8 +134,13 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     }
   });
 
-  it("keeps the main page under 200 kB of HTML, and every other start under 205 kB", () => {
-    if (live) for (const { url, html } of pages) expect(Buffer.byteLength(html), url).toBeLessThan(url === ROOT ? 200_000 : 205_000);
+  // The chart over time adds about 43 kB to every page (its drawing, table and a 20 kB series
+  // for the ten year record), so the limit is on what a phone downloads: the compressed page.
+  it("keeps every tally page under 40 kB compressed and 250 kB of HTML", () => {
+    if (live) for (const { url, html } of pages) {
+      expect(gzipSync(html).byteLength, url).toBeLessThan(40_000);
+      expect(Buffer.byteLength(html), url).toBeLessThan(250_000);
+    }
   });
 
   it("asks search engines to leave out the starts before July 2024 and the year pages before 2024", () => {

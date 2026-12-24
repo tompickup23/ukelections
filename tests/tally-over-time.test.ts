@@ -81,9 +81,10 @@ describe("the chart counts as the tables do", () => {
       const stood = v.rows.filter((r) => r.contestsStood);
       expect(view.rows.filter((r) => r.count.contestsStood).map((r) => [r.party.name, r.count.seats, r.count.contestsWon, r.count.contestsStood]), v.id)
         .toEqual(stood.map((r) => [r.name, r.seats, r.contestsWon, r.contestsStood]));
-      const flows = seatFlows(v, data)!;
-      expect(view.range.known).toBe(flows.contests);
-      for (const row of flows.rows) {
+      // A period that ended before holders were on record has no changes of hands.
+      const flows = seatFlows(v, data);
+      expect(view.range.known).toBe(flows?.contests ?? 0);
+      for (const row of flows?.rows ?? []) {
         const g = view.rows.find((r) => r.party.key === row.party)!.count;
         expect([g.gained, g.lost, g.net], `${v.id} ${row.party}`).toEqual([row.gained, row.lost, row.net]);
       }
@@ -109,7 +110,8 @@ describe("the chart counts as the tables do", () => {
   it("on a record three times as long, with holders known in patches", () => {
     const long = longRecord();
     const counted = countDays(long.series);
-    expect(counted.reduce((n, d) => n + d.contests, 0)).toBe(3 * data.contests.length);
+    expect(counted.reduce((n, d) => n + d.contests, 0)).toBe(long.data.contests.length);
+    expect(long.data.contests.length).toBe(3 * JSON.parse(readFileSync("data/tally/council-byelections.json", "utf8")).contests.length);
     for (const [start, end] of randomPairs(long.series, 200, 11)) agrees(long.data.contests, long.series, counted, start, end);
     const view = viewOf(long.series, counted, { start: long.series.first, end: long.series.last, measure: "net", hidden: [] });
     expect(view.gaps.length).toBeGreaterThan(2);
@@ -273,7 +275,8 @@ describe("the controls", () => {
 
   /** The parts of TallyOverTime.astro that the script needs, on the committed record. */
   function mount(hash = "") {
-    const home = own(series.first);
+    // The main page opens on its own period, which is no longer the start of the record.
+    const home = own(views.find((v) => v.main)!.period.start_date);
     const view = viewOf(series, days, home);
     const part = (name: string, tag = "div", rest = "") => `<${tag} data-tot="${name}" ${rest}></${tag}>`;
     const input = (name: string, type: string) => `<input data-tot="${name}" type="${type}">`;
@@ -330,7 +333,7 @@ describe("the controls", () => {
     fire(find("end-date"), "change");
     expect(w.location.hash).toBe("");
     vi.advanceTimersByTime(400);
-    expect(w.location.hash).toBe(`#from=${series.first}&to=2025-12-31&show=seats`);
+    expect(w.location.hash).toBe(`#from=${views.find((v) => v.main)!.period.start_date}&to=2025-12-31&show=seats`);
     find("reset").click();
     vi.advanceTimersByTime(400);
     expect(w.location.hash).toBe("");
