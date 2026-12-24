@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONTESTS_FILE, PERIODS_FILE, buildTally, loadInputs } from "./build-byelection-tally.mjs";
-import { RECORD_EVENT_DATE, parseBallotId, scopeExclusion, tallyPeriod } from "./lib/byelection-tally.mjs";
+import { LIVE_EVENT_DATE, parseBallotId, scopeExclusion, tallyPeriod } from "./lib/byelection-tally.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -43,7 +43,7 @@ function lastDayWithAWinner({ register, sidecar, winnerOnly, contestFiles }) {
     ...[...sidecar, ...winnerOnly].filter((r) => elected(r.candidates)).map((r) => r.ballot_paper_id),
     ...contestFiles.filter((d) => d.status !== "cancelled" && elected(d.field?.candidates)).map((d) => d.contest.ballot_paper_id),
   ];
-  return ids.filter((id) => !scopeExclusion(id, register[id]?.territory)).map((id) => parseBallotId(id).date).sort().at(-1) ?? "";
+  return ids.filter((id) => !scopeExclusion(id, register[id]?.territory)).map((id) => parseBallotId(id).date).filter((d) => d > LIVE_EVENT_DATE).sort().at(-1) ?? "";
 }
 
 /** buildTally(), with every committed contest that tonight's inputs would weaken left as it was. */
@@ -71,18 +71,24 @@ function buildKeeping(inputs, asAt) {
   return { ...docs, kept: [...basis.keys()] };
 }
 
-/** Every reason tonight's record may not replace the committed one. */
-export function tallyProblems(was, now) {
+/**
+ * Every reason tonight's record may not replace the committed one. `early` is
+ * the contests to 4 July 2024. Nothing here writes them, so both sides count the
+ * same rows; if that file is damaged or cut short its periods stop being
+ * complete, and that is a reason too.
+ */
+export function tallyProblems(was, now, early = []) {
   const problems = [];
+  const both = (doc) => [...early, ...doc.contestsDoc.contests];
+  const [before, after] = [both(was), both(now)];
   const periods = new Map(now.periodsDoc.periods.map((p) => [p.id, p]));
   if (now.contestsDoc.as_at < was.contestsDoc.as_at) problems.push(`the end date would move back from ${was.contestsDoc.as_at} to ${now.contestsDoc.as_at}`);
   for (const p of was.periodsDoc.periods) {
     const next = periods.get(p.id);
     if (!next) { problems.push(`${p.id} would disappear`); continue; }
     if (p.complete && !next.complete) problems.push(`${p.id} would stop being complete: ${next.incomplete_because.join(" ")}`);
-    if (p.start_date < RECORD_EVENT_DATE) continue;
-    const a = tallyPeriod(was.contestsDoc.contests, p, was.contestsDoc.as_at);
-    const b = tallyPeriod(now.contestsDoc.contests, next, now.contestsDoc.as_at);
+    const a = tallyPeriod(before, p, was.contestsDoc.as_at);
+    const b = tallyPeriod(after, next, now.contestsDoc.as_at);
     for (const [key, words] of [["contests", "contests"], ["seats", "seats"], ["seats_with_a_winner", "seats with a winner"]]) {
       if (b[key] < a[key]) problems.push(`${p.id} would fall from ${a[key]} to ${b[key]} ${words}`);
     }
@@ -116,7 +122,7 @@ export function nightlyTally(input, committedPeriods) {
   return {
     contestsDoc, periodsDoc, kept,
     waiting: waiting.map((c) => c.ballot_paper_id),
-    problems: tallyProblems({ contestsDoc: committed, periodsDoc: committedPeriods }, { contestsDoc, periodsDoc }),
+    problems: tallyProblems({ contestsDoc: committed, periodsDoc: committedPeriods }, { contestsDoc, periodsDoc }, inputs.early?.contests),
   };
 }
 

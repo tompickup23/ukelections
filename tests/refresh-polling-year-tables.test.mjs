@@ -41,12 +41,13 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("refresh-polling with one table per year", () => {
   it("reads every year table and no sub-national table", () => {
-    expect(series.polls.map((p) => p.pollster)).toEqual(["Epsilon", "Delta", "Gamma", "Beta", "Alpha"]);
+    // Delta has a United Kingdom sample, so it is left out.
+    expect(series.polls.map((p) => p.pollster)).toEqual(["Epsilon", "Gamma", "Beta", "Alpha"]);
   });
 
   it("averages the 14 days across the year boundary", () => {
-    expect(latest.sources.uk_westminster.polls_used).toBe(4);
-    expect(latest.sources.uk_westminster.fieldwork_window).toEqual({ earliest: "2026-12-28", latest: "2027-01-04" });
+    expect(latest.sources.uk_westminster.polls_used).toBe(3);
+    expect(latest.sources.uk_westminster.fieldwork_window).toEqual({ earliest: "2026-12-30", latest: "2027-01-04" });
   });
 
   it("reads a table with no Restore Britain column without taking Lead as Others", () => {

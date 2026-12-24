@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { isGreatBritainSample } from "./poll-sample-area.mjs";
 
 export const ROAD_TO_326_ARCHIVE_URL = "https://roadto326.com/data/poll-archive.json";
 
@@ -38,7 +39,7 @@ function normalise(shares) {
  */
 export function normaliseRoadTo326Poll(row) {
   if (!row || row.mrp === true) return null;
-  if (!/^(GB|Great Britain)$/i.test(String(row.area || ""))) return null;
+  if (!isGreatBritainSample(row.area)) return null;
   const fieldworkEnd = isoDate(row.fieldwork_end);
   const publicationDate = isoDate(row.publication_date);
   const pollster = typeof row.pollster === "string" ? row.pollster.trim() : "";

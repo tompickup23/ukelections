@@ -16,6 +16,7 @@
 //
 // No share LEVEL ever leaves this file: the output holds changes and counts.
 
+import { isUnitedKingdomSample } from "./poll-sample-area.mjs";
 import { median, stoodBoth, partyInProse, SHOWN_LANES } from "./byelection-barometer.mjs";
 
 export const WINDOW_DAYS = 14;
@@ -58,20 +59,20 @@ export function loadPolls(read) {
   for (const file of POLL_FILES) {
     for (const p of read(file).polls) {
       // United Kingdom samples are left out, as on the site's GB series.
-      if (p.area === "UK") { ukRows += 1; continue; }
+      if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
       polls.push({ date: p.fieldwork_end, pollster: p.pollster, shares: p.shares });
     }
   }
   const held = [];
   for (const p of read(LEDGER_FILE).polls) {
-    if (p.area === "UK") { ukRows += 1; continue; }
+    if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
     held.push(p);
   }
   for (const p of held) polls.push({ date: p.date, pollster: p.pollster, shares: p.shares });
   const later = [];
   for (const p of read(AFTER_JOIN_FILE).polls) {
     if (p.fieldwork_end <= JOIN_DATE) continue;
-    if (p.area === "UK") { ukRows += 1; continue; }
+    if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
     const row = { date: p.fieldwork_end, pollster: p.pollster, shares: p.shares };
     const sameAs = (q) => q.pollster === row.pollster && sameShares(q.shares, row.shares);
     const redated = held.some((q) => sameAs(q) && q.date >= addDays(row.date, -REDATE_DAYS));

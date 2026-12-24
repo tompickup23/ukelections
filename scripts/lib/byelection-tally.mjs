@@ -24,8 +24,14 @@
 
 import { canonParty } from "./local-byelection-model.mjs";
 
-/** First polling day the record may support. Earlier starts await permission. */
-export const RECORD_EVENT_DATE = "2024-07-04";
+/** The record starts the day after this. */
+export const RECORD_EVENT_DATE = "2015-12-31";
+/**
+ * Contests after this day come from our own results files and are rebuilt every
+ * night. Those up to it are over: scripts/build-tally-2016-2024.mjs wrote them
+ * once, from dated downloads checked against each other.
+ */
+export const LIVE_EVENT_DATE = "2024-07-04";
 
 export const NORTHERN_IRELAND_COUNCILS = new Set([
   "antrim-and-newtownabbey", "ards-and-north-down", "armagh-city-banbridge-and-craigavon", "belfast",
@@ -57,7 +63,7 @@ export function scopeExclusion(id, territory = null) {
   if (NORTHERN_IRELAND_COUNCILS.has(parts.council_slug) || territory === "NIR") {
     return "Northern Ireland: council vacancies there are filled by co-option.";
   }
-  if (parts.date <= RECORD_EVENT_DATE) return "Polled on or before 4 July 2024, where the record starts.";
+  if (parts.date <= RECORD_EVENT_DATE) return "Polled before 1 January 2016, where the record starts.";
   return null;
 }
 
@@ -79,7 +85,17 @@ export function councilTier(divisionType, territory) {
   throw new Error(`no council type for division type ${divisionType}`);
 }
 
-const partyAndLabel = (c) => ({ party: canonParty(c.party_name), label: String(c.party_name || "").trim() });
+/**
+ * The row a ballot label counts in. canonParty() decides, with one addition: the
+ * Brexit Party changed its name to Reform UK on 4 January 2021 and is the same
+ * registered party (PP7931), so it shares that row under the name it stood on.
+ * The rule and the list are in data/tally/README.md.
+ */
+export function ballotParty(name) {
+  const label = String(name || "").trim();
+  return { party: label === "The Brexit Party" ? "Reform UK" : canonParty(name), label };
+}
+const partyAndLabel = (c) => ballotParty(c.party_name);
 
 /**
  * An address fit to publish. Some archive sources are typed notes, paths on a
@@ -377,18 +393,42 @@ export function tallyPeriod(contests, period, asAt) {
 }
 
 /**
- * Whether a period may be shown, and every reason it may not.
- * `knownBallots` is every in-scope ballot any of our inputs holds.
+ * Every reason the record up to 4 July 2024 cannot carry a period that starts
+ * there: no dated downloads, no reconciliation, a year still open, or rows that
+ * are not the ones reconciled. `earlier` is {snapshots, reconciliation}.
  */
-export function periodCompleteness(period, contests, knownBallots, asAt) {
-  if (period.start_date < RECORD_EVENT_DATE) {
-    return { complete: false, reasons: [period.waits_on || "The record starts on 4 July 2024."] };
+export function earlierProblems(period, contests, earlier) {
+  const { snapshots, reconciliation } = earlier ?? {};
+  const taken = (snapshots?.files || []).filter((f) => f.url && f.accessed_at && /^[0-9a-f]{64}$/.test(f.sha256 || ""));
+  const reasons = ["Democracy Club", "Local Elections Archive Project"]
+    .filter((publisher) => !taken.some((f) => f.publisher === publisher))
+    .map((publisher) => `No dated download from ${publisher} is on record.`);
+  if (!reconciliation) return [...reasons, "The contests to 4 July 2024 have not been reconciled."];
+  if (!reconciliation.reconciled_from || period.counts_from < reconciliation.reconciled_from) {
+    reasons.push(`The sources are reconciled only from ${reconciliation.reconciled_from ?? "5 July 2024"}.`);
   }
-  const reasons = [];
+  for (const y of reconciliation.years.filter((x) => x.year >= period.counts_from.slice(0, 4))) {
+    if (y.unexplained.length) reasons.push(`${y.year} has ${y.unexplained.length} differences nobody has explained.`);
+    const held = contests.filter((c) => c.date.startsWith(y.year) && c.date <= LIVE_EVENT_DATE);
+    const seats = held.reduce((n, c) => n + c.seats, 0);
+    if (held.length !== y.contests || seats !== y.seats) {
+      reasons.push(`${y.year} holds ${held.length} contests and ${seats} seats; ${y.contests} and ${y.seats} were reconciled.`);
+    }
+  }
+  return reasons;
+}
+
+/**
+ * Whether a period may be shown, and every reason it may not.
+ * `knownBallots` is every in-scope ballot after 4 July 2024 any of our inputs
+ * holds; `earlier` is the evidence for the contests up to that day.
+ */
+export function periodCompleteness(period, contests, knownBallots, asAt, earlier = null) {
+  const reasons = period.counts_from <= LIVE_EVENT_DATE ? earlierProblems(period, contests, earlier) : [];
   const held = new Set(contests.map((c) => c.ballot_paper_id));
   for (const id of [...knownBallots].sort()) {
     const parts = parseBallotId(id);
-    if (parts && !scopeExclusion(id) && inPeriod(parts.date, period, asAt) && !held.has(id)) {
+    if (parts && parts.date > LIVE_EVENT_DATE && !scopeExclusion(id) && inPeriod(parts.date, period, asAt) && !held.has(id)) {
       reasons.push(`${id} is in our record and not in the tally.`);
     }
   }

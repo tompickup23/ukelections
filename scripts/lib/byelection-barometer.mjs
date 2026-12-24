@@ -188,7 +188,8 @@ export function buildBarometer(corpus, meta = new Map()) {
  * (data/tally/periods.json): the same measure as a month (rule 4), over every
  * contest from the period's first counted day. A period that starts on the day
  * after an election therefore leaves out that day's by-elections, which the
- * monthly line includes. Only periods marked complete are summarised, and two
+ * monthly line includes. Only periods marked complete that start inside the
+ * barometer's own window are summarised (the tally goes back further), and two
  * periods with the same first and last day are summarised once. The plain mean
  * and median change in points are kept in the data file beside the published
  * figure, so a reader can see where they disagree.
@@ -197,7 +198,7 @@ export function buildPeriodSummaries(corpus, periods) {
   const seen = new Set();
   const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
   return periods
-    .filter((p) => p.complete === true)
+    .filter((p) => p.complete === true && p.counts_from >= WINDOW_FROM)
     .filter((p) => {
       const key = `${p.counts_from}|${p.end_date ?? ""}`;
       if (seen.has(key)) return false;

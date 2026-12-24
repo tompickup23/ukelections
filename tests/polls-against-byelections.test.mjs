@@ -143,8 +143,8 @@ describe("committed file", () => {
 });
 
 describe("period figures on the barometer", () => {
-  it("covers each distinct complete starting point, every party in each", () => {
-    const complete = periods.filter((p) => p.complete);
+  it("covers each distinct complete starting point in its window, every party in each", () => {
+    const complete = periods.filter((p) => p.complete && p.counts_from >= bar.window_from);
     const distinct = new Set(complete.map((p) => `${p.counts_from}|${p.end_date ?? ""}`));
     expect(bar.periods).toHaveLength(distinct.size);
     for (const p of bar.periods) {

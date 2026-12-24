@@ -343,6 +343,7 @@ export function partyColour(party: string): string {
     "Workers Party": "#a78bfa",
     "Workers Party of Britain": "#a78bfa",
     "SDP": "#8c1f3a",
+    "UK Independence Party (UKIP)": "#70147a",
     "Restore Britain": "#0f2545",
     // Northern Ireland + Speaker (were falling to the grey default on the
     // 650-seat choropleth and hemicycle).

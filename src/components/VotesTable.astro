@@ -5,7 +5,7 @@
  * is the barometer's. Blank means not held or too few, and says which.
  */
 import ChartFooter from "./ChartFooter.astro";
-import { MIN_CONTESTS, MIN_SHARE_CONTESTS, TALLY_SOURCE, count, votesCast, type TallyView } from "../lib/byElectionTally";
+import { MIN_CONTESTS, MIN_SHARE_CONTESTS, tallySource, count, votesCast, type TallyView } from "../lib/byElectionTally";
 import { partyColour } from "../lib/predictions";
 
 interface Props { view: TallyView }
@@ -48,7 +48,7 @@ const scotland = view.list.some((c) => c.voting_system === "STV");
     <p class="caption">
       The average share is the mean, over the contests a party stood in, of its share of the votes in each. Parties choose where to stand, so one party's average rests on different wards from another's. It is blank for a party with fewer than {count(MIN_SHARE_CONTESTS, "contest")}. These wards are not a sample of the country, and this is not a national share of the vote.
     </p>
-    <ChartFooter source={TALLY_SOURCE} updated={view.to}>For how shares have moved, see <a href="/by-elections/barometer/">change in vote share</a>.</ChartFooter>
+    <ChartFooter source={tallySource(view.from)} updated={view.to}>For how shares have moved, see <a href="/by-elections/barometer/">change in vote share</a>.</ChartFooter>
   </figure>
 )}
 

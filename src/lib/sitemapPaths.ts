@@ -1,4 +1,4 @@
-import { archiveYears } from "./byElections";
+import { archiveYears, isIndexedYear } from "./byElections";
 import { getByElectionDayPaths } from "./byElectionDays";
 import { getTallyPaths, TALLY_PATH } from "./byElectionTally";
 import articles from "../../data/editorial/articles.json";
@@ -126,7 +126,7 @@ export function getAllSitemapPaths(): string[] {
     ...getTallyPaths(),
     "/by-elections/archive/",
     "/by-elections/this-week/",
-    ...archiveYears().map(year => `/by-elections/archive/${year}/`),
+    ...archiveYears().filter(isIndexedYear).map(year => `/by-elections/archive/${year}/`),
   ]);
   return [...paths].sort((a, b) => a.localeCompare(b));
 }

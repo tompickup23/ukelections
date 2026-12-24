@@ -93,12 +93,18 @@ export function partyScorecard(rows: any[]) {
 }
 /** Polling days in the council by-election tally, which reaches back further than the contest files. */
 let _tallyDays: string[] | null = null;
-const tallyDays = () => (_tallyDays ??= JSON.parse(readFileSync("data/tally/council-byelections.json", "utf8")).contests.map((c: any) => c.date) as string[]);
+const tallyDays = () => (_tallyDays ??= ["council-byelections", "council-byelections-2016-2024"]
+  .flatMap((f) => JSON.parse(readFileSync(`data/tally/${f}.json`, "utf8")).contests.map((c: any) => c.date) as string[]));
 export function archiveYears(today = new Date().toISOString().slice(0, 10)) {
   const roundup = JSON.parse(readFileSync("data/results/local-byelections.json", "utf8"));
   return [...new Set([...loadParliamentContests(), ...loadLocalContests()].map(d => d.contest.polling_day)
     .concat(roundup.dates.map((d: any) => d.date), tallyDays()).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
 }
+/**
+ * Year pages offered to search engines. Those before 2024 can be read and are
+ * linked, and wait their turn: see "Which pages are indexed" in data/tally/README.md.
+ */
+export const isIndexedYear = (year: string) => year >= "2024";
 const shiftDay = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
