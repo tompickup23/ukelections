@@ -13,6 +13,9 @@
 //   * Under the single transferable vote the elected candidate's party wins the
 //     seat. No share, majority or swing is given.
 //   * A tie never names a leader.
+//   * The party defending a seat is the one the member sat for when it fell
+//     vacant, and only where a source names it. The ward's last election is
+//     never used to fill a gap: see data/contests/local-byelection-holders.json.
 //   * A contest whose winner is not known stays in the record without one and
 //     makes every period that holds it incomplete.
 //
@@ -97,12 +100,18 @@ export function winnersFromCandidates(candidates) {
     .sort((a, b) => byText(a.party, b.party) || byText(a.label, b.label));
 }
 
-/** Every party label on the ballot paper, once each. */
-export function partiesStanding(candidates) {
+/**
+ * Every party label on the ballot paper, once each, with the votes cast for its
+ * candidates. `votes` is null where a count is not held for every candidate,
+ * and under the single transferable vote, where only first preferences exist.
+ */
+export function partiesStanding(candidates, votingSystem = null) {
+  const list = candidates || [];
+  const counted = votingSystem !== "STV" && list.length > 0 && list.every((c) => Number.isFinite(c.votes));
   const seen = new Map();
-  for (const c of candidates || []) {
+  for (const c of list) {
     const row = partyAndLabel(c);
-    seen.set(row.label, row);
+    seen.set(row.label, { ...row, votes: counted ? (seen.get(row.label)?.votes ?? 0) + c.votes : null });
   }
   return [...seen.values()].sort((a, b) => byText(a.party, b.party) || byText(a.label, b.label));
 }
@@ -160,7 +169,7 @@ export function tallyRow({ id, register, candidates, source, tier, basis }) {
     votes: figures.votes,
     winning_share: figures.winning_share,
     margin: figures.margin,
-    parties_standing: partiesStanding(candidates),
+    parties_standing: partiesStanding(candidates, register.voting_system),
     provenance: winners.length ? tier : "pending",
     basis,
     source: publicSource(source, id),
@@ -168,6 +177,135 @@ export function tallyRow({ id, register, candidates, source, tier, basis }) {
       seats: winners.length ? null : "No winner has been read from a source we can publish, so no seat is counted.",
       shares: figures.reason,
     },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Who was defending the seat                                          */
+/* ------------------------------------------------------------------ */
+
+const FILLER = new Set(["and", "the", "of", "with"]);
+/** A ward name as a key: no accents, punctuation, seat count or small words. */
+const wardKey = (name) => String(name)
+  .replace(/\(\d+ seats?\)/i, "").normalize("NFKD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase()
+  .split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).join(" ");
+/** The scorecard's ward names that Democracy Club spells another way. */
+const WARD_ALIASES = {
+  "2026-06-25 george street harbour": "george st harbour",
+  "2026-07-02 yscir honddu isaf llandew": "yscir honddu isaf llanddew",
+  "2026-07-16 old catton sprowston west": "old catton",
+};
+/** "Reform UK x3" is three seats; a plain name is one. */
+const parsePrevious = (text) => {
+  const m = /^(.*?)\s*x\s*(\d+)$/i.exec(String(text).trim());
+  return m ? Array(Number(m[2])).fill(m[1].trim()) : [String(text).trim()];
+};
+const webAddresses = (sources) => [...new Set((sources || []).map((s) => s?.url).filter((u) => /^https?:\/\//.test(u || "")))];
+
+/** Parties in a list that are the same for counting: a named small group is only itself. */
+export const partyKey = (p) => (p.party === "Other" ? `Other: ${p.label}` : p.party);
+
+/**
+ * The party defending each seat, from the two records that name it:
+ *   1. data/contests/local-byelection-holders.json, two sources for each member
+ *   2. data/results/local-byelections.json, the weekly scorecard's "previous"
+ * Single-source entries (data/seats/hand-recorded.json) and holders worked out
+ * from the ward's last result (data/seats/seats-defended.json, tier "derived")
+ * are not used: data/seats/README.md keeps both off pages that call a gain.
+ *
+ * The scorecard carries names and no ballot ids, so a row is matched by polling
+ * day and ward, and only where that names one contest. Returns `byBallot`;
+ * `unmatched`, the scorecard rows that match no contest; and `conflicts`, the
+ * contests where the two records differ, which are left out until settled.
+ */
+export function defendingParties(contests, { scorecard, holders }) {
+  const index = new Map();
+  for (const c of contests) {
+    const key = `${c.date} ${wardKey(c.ward)}`;
+    index.set(key, [...(index.get(key) || []), c]);
+  }
+  const byBallot = new Map();
+  const unmatched = [];
+  const conflicts = [];
+  for (const day of scorecard?.dates || []) {
+    for (const row of day.contests) {
+      if (row.late_ordinary_poll) continue;
+      const key = wardKey(row.ward);
+      const found = index.get(`${day.date} ${WARD_ALIASES[`${day.date} ${key}`] ?? key}`) || [];
+      if (found.length !== 1) { unmatched.push(`${day.date} ${row.ward}, ${row.council}`); continue; }
+      const [c] = found;
+      const names = row.previous ? parsePrevious(row.previous) : [];
+      // One name for a contest of several seats does not say who held the others.
+      if (names.length !== c.seats) continue;
+      // The scorecard and the ballot paper can spell a local group two ways.
+      const held = c.seats === 1 && row.previous === row.winner && c.winners.length === 1;
+      byBallot.set(c.ballot_paper_id, {
+        seats: held ? [{ ...c.winners[0] }] : names.map((party_name) => partyAndLabel({ party_name })),
+        provenance: "published_roundup",
+        sources: webAddresses(day.sources).slice(0, 2),
+      });
+    }
+  }
+  for (const c of contests) {
+    const hand = holders?.[c.ballot_paper_id];
+    if (!hand?.party) continue;
+    const seats = Array.from({ length: c.seats }, () => partyAndLabel({ party_name: hand.party }));
+    const roundup = byBallot.get(c.ballot_paper_id);
+    if (roundup && roundup.seats.map((p) => p.party).sort().join() !== seats.map((p) => p.party).sort().join()) {
+      conflicts.push(c.ballot_paper_id);
+      byBallot.delete(c.ballot_paper_id);
+      continue;
+    }
+    byBallot.set(c.ballot_paper_id, { seats: roundup?.seats ?? seats, provenance: "hand_verified_two_sources", sources: webAddresses(hand.sources).slice(0, 2) });
+  }
+  return { byBallot, unmatched, conflicts };
+}
+
+/**
+ * Seats held, gained and lost by party, over the contests whose defending party
+ * is on record. A seat a party both defended and won in a contest is held; what
+ * is left on each side changed hands. Net change is seats won less seats
+ * defended. `flows` says who took seats from whom, most seats first.
+ */
+export function seatChanges(contests) {
+  const known = contests.filter((c) => c.defending && c.winners.length === c.seats);
+  const parties = new Map();
+  const row = (party) => {
+    if (!parties.has(party)) parties.set(party, { party, defended: 0, won: 0, held: 0, gained: 0, lost: 0, net: 0 });
+    return parties.get(party);
+  };
+  const flows = new Map();
+  let unpaired = 0;
+  for (const c of known) {
+    const lost = [...c.defending.seats];
+    const gained = [];
+    for (const p of c.defending.seats) row(p.party).defended += 1;
+    for (const w of c.winners) {
+      row(w.party).won += 1;
+      const at = lost.findIndex((p) => partyKey(p) === partyKey(w));
+      if (at < 0) { gained.push(w); continue; }
+      lost.splice(at, 1);
+      row(w.party).held += 1;
+    }
+    for (const p of lost) row(p.party).lost += 1;
+    for (const w of gained) row(w.party).gained += 1;
+    // With two parties losing and two gaining in one contest, no source says who took which seat.
+    if (new Set(lost.map(partyKey)).size > 1 && new Set(gained.map(partyKey)).size > 1) { unpaired += lost.length; continue; }
+    lost.forEach((from, i) => {
+      const key = `${from.party}>${gained[i].party}`;
+      flows.set(key, { from: from.party, to: gained[i].party, seats: (flows.get(key)?.seats ?? 0) + 1 });
+    });
+  }
+  for (const r of parties.values()) r.net = r.won - r.defended;
+  const rows = [...parties.values()].sort((a, b) => byText(a.party, b.party));
+  return {
+    contests: known.length,
+    seats: known.reduce((n, c) => n + c.seats, 0),
+    held: rows.reduce((n, r) => n + r.held, 0),
+    changed: rows.reduce((n, r) => n + r.gained, 0),
+    unpaired,
+    parties: rows,
+    flows: [...flows.values()].sort((a, b) => b.seats - a.seats || byText(a.from, b.from) || byText(a.to, b.to)),
   };
 }
 

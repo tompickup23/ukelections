@@ -17,6 +17,9 @@
 //   data/history/dc-historic-results.json the archive (gitignored)
 //   data/contests/local-byelections       winners the two above do not hold yet
 // A better evidence tier always wins, through mergeHistoryRows().
+// The party defending each seat comes from two more tracked files:
+//   data/contests/local-byelection-holders.json   two sources for each member
+//   data/results/local-byelections.json           the weekly scorecard
 //
 // The archive is not in a clone or in CI. Without it, rows that came from it are
 // carried over from the committed file and everything else is rebuilt, so
@@ -29,6 +32,7 @@ import { mergeHistoryRows } from "./lib/election-history.mjs";
 import {
   RECORD_EVENT_DATE,
   dayAfter,
+  defendingParties,
   parseBallotId,
   periodCompleteness,
   scopeExclusion,
@@ -42,6 +46,8 @@ export const PERIODS_FILE = "data/tally/periods.json";
 const REGISTER_FILE = "data/tally/ballot-register.json";
 const SIDECAR_FILE = "data/history/byelection-appends.json";
 const HISTORY_FILE = "data/history/dc-historic-results.json";
+const HOLDERS_FILE = "data/contests/local-byelection-holders.json";
+const SCORECARD_FILE = "data/results/local-byelections.json";
 const CONTEST_DIR = "data/contests/local-byelections";
 
 // ---------------------------------------------------------------------------
@@ -95,6 +101,8 @@ export function loadInputs({ root = ROOT, history = null } = {}) {
     sidecar: sidecar.results || [],
     winnerOnly: sidecar.winner_only || [],
     contestFiles: readdirSync(dir).filter((f) => /-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().map((f) => read(path.join(CONTEST_DIR, f))),
+    holders: read(HOLDERS_FILE).holders || {},
+    scorecard: read(SCORECARD_FILE),
     archive: history ? read(history).results || [] : null,
     committed: existsSync(path.join(root, CONTESTS_FILE)) ? read(CONTESTS_FILE) : null,
   };
@@ -109,7 +117,7 @@ function registerFromContest({ contest: c }) {
 }
 
 /** Everything both files hold, from inputs already read. */
-export function buildTally({ register, sidecar, winnerOnly, contestFiles, archive, committed }, asAt) {
+export function buildTally({ register, sidecar, winnerOnly, contestFiles, holders, scorecard, archive, committed }, asAt) {
   const wanted = (id) => !scopeExclusion(id, register[id]?.territory) && parseBallotId(id).date <= asAt;
   const files = new Map(contestFiles.filter((d) => d.status !== "cancelled").map((d) => [d.contest.ballot_paper_id, d]));
 
@@ -153,7 +161,23 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, archiv
     }));
   }
 
-  const contests = [...rows.values()].sort((a, b) => (a.date + a.ballot_paper_id < b.date + b.ballot_paper_id ? -1 : 1));
+  const undefended = [...rows.values()].sort((a, b) => (a.date + a.ballot_paper_id < b.date + b.ballot_paper_id ? -1 : 1));
+  const holdersFrom = scorecard.window.from;
+  // Rows after the end date have no contest here to match, so only earlier ones are checked.
+  const { byBallot: defending, unmatched, conflicts } = defendingParties(undefended, {
+    holders, scorecard: { ...scorecard, dates: scorecard.dates.filter((d) => d.date <= asAt) },
+  });
+  const contests = undefended.map(({ defending: _old, left_out, ...c }) => ({
+    ...c,
+    defending: defending.get(c.ballot_paper_id) ?? null,
+    left_out: {
+      seats: left_out.seats,
+      shares: left_out.shares,
+      changes: defending.has(c.ballot_paper_id) ? null
+        : c.date < holdersFrom ? "Polled before our record of previous holders begins."
+          : "Which party the member sat for when the seat fell vacant is not established.",
+    },
+  }));
   const known = new Set([
     ...Object.keys(register), ...files.keys(), ...winnerOnly.map((r) => r.ballot_paper_id),
     ...sidecar.map((r) => r.ballot_paper_id), ...(archive || []).map((r) => r.ballot_paper_id).filter((id) => parseBallotId(id)),
@@ -161,11 +185,17 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, archiv
   const pending = contests.filter((c) => !c.winners.length);
 
   return {
+    // For the run's log and the tests. A contest named here has no defending party in the files.
+    holderProblems: [
+      ...unmatched.map((row) => `the scorecard names a contest the tally does not hold: ${row}`),
+      ...conflicts.map((id) => `the holders file and the scorecard disagree: ${id}`),
+    ],
     contestsDoc: {
       _about: "Council by-elections in Great Britain from 5 July 2024, one row per ballot. Written by scripts/build-byelection-tally.mjs; do not edit. Fields and rules: data/tally/README.md.",
       credit: "Contest and result data: Democracy Club. Results marked hand_verified_declaration were read from the council's own declaration.",
       counts_from: dayAfter(RECORD_EVENT_DATE),
       as_at: asAt,
+      holders_from: holdersFrom,
       left_out_by_rule: [
         "City of London, whose polls are almost all fought without parties.",
         "Northern Ireland, where council vacancies are filled by co-option.",
@@ -177,6 +207,7 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, archiv
         contests: contests.length,
         seats: contests.reduce((n, c) => n + c.seats, 0),
         seats_with_a_winner: contests.reduce((n, c) => n + c.winners.length, 0),
+        contests_with_defending_party: contests.filter((c) => c.defending).length,
       },
       pending: pending.map((c) => c.ballot_paper_id),
       contests,
@@ -203,7 +234,9 @@ function main() {
   if (!history && !inputs.committed) throw new Error("the first run needs --history");
   console.log(history ? "Archive read: every row rebuilt." : "No archive here: its rows are carried over from the committed file.");
 
-  const { contestsDoc, periodsDoc } = buildTally(inputs, asAt);
+  const { contestsDoc, periodsDoc, holderProblems } = buildTally(inputs, asAt);
+  for (const problem of holderProblems) console.warn(`! ${problem}`);
+  console.log(`Defending party on record for ${contestsDoc.totals.contests_with_defending_party} of ${contestsDoc.totals.contests} contests.`);
   const outputs = [
     [CONTESTS_FILE, `${JSON.stringify(contestsDoc, null, 1)}\n`],
     [PERIODS_FILE, `${JSON.stringify(periodsDoc, null, 2)}\n`],

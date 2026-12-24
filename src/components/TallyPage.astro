@@ -9,15 +9,16 @@ import ChartFooter from "./ChartFooter.astro";
 import ExploreNext from "./ExploreNext.astro";
 import LeaderByStart from "./LeaderByStart.astro";
 import RunningTotalChart from "./RunningTotalChart.astro";
+import SeatFlows from "./SeatFlows.astro";
+import TallyContests from "./TallyContests.astro";
 import TallyPresets from "./TallyPresets.astro";
 import TallyTable from "./TallyTable.astro";
+import VotesTable from "./VotesTable.astro";
 import WinningShareChart from "./WinningShareChart.astro";
 import {
-  OWN_ROW_CONTESTS, TALLY_PATH, TALLY_SOURCE, byCouncilType, contestPages, count, loadTallyViews, mainTally, pollsSince, tallyPartyName, type TallyView,
+  OWN_ROW_CONTESTS, TALLY_PATH, TALLY_SOURCE, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
 } from "../lib/byElectionTally";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
-import { partyColour } from "../lib/predictions";
-import { externalHref } from "../lib/seo";
 
 interface Props { view: TallyView }
 const { view } = Astro.props;
@@ -25,30 +26,14 @@ const views = loadTallyViews();
 const main = mainTally();
 const waiting = view.period.end_date ? 0 : pollsSince(view.asAt);
 const types = byCouncilType(view);
-const pages = contestPages();
+const flows = seatFlows(view);
+const votes = votesCast(view);
+const listed = listedContests(view);
 const start = prettyElectionDate(view.period.start_date);
 const from = prettyElectionDate(view.from);
 const to = prettyElectionDate(view.to);
-// The earliest start whose every contest falls inside the previous-holder record.
-const withGains = views.filter((v) => v.changes && v.id !== view.id).sort((a, b) => a.from.localeCompare(b.from))[0];
-
-const months: Array<{ name: string; contests: typeof view.list }> = [];
-for (const c of view.list) {
-  const name = new Date(`${c.date}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-  if (months.at(-1)?.name !== name) months.push({ name, contests: [] });
-  months.at(-1)!.contests.push(c);
-}
 const grouped = view.rows.filter((r) => r.labels.length > 0);
 const year = archiveYears()[0];
-const winners = (c: (typeof view.list)[number]) => {
-  const seen = new Map<string, number>();
-  // A small party or local group is named by its ballot label, never as "Other".
-  for (const w of c.winners) {
-    const name = w.party === "Other" ? w.label : w.party;
-    seen.set(name, (seen.get(name) || 0) + 1);
-  }
-  return [...seen].map(([name, n]) => (n > 1 ? `${name}, ${n} seats` : name)).join("; ");
-};
 const next = [
   { href: "/by-elections/this-week/", label: "This week's by-elections", description: "The last seven days' results and the contests polling next." },
   { href: "/by-elections/barometer/", label: "Change in vote share", description: "How each party's share has moved, ward against the same ward." },
@@ -72,6 +57,12 @@ const next = [
     <h1>{view.h1}</h1>
     <p class="lede">{view.sentence}</p>
     <TallyPresets views={views} current={view.id} />
+    <nav class="on-page" aria-label="On this page">
+      <a href="#seats">Seats won</a>
+      {votes && <a href="#votes">Votes cast</a>}
+      {flows && <a href="#changes">Seats changing hands</a>}
+      <a href="#contests">Contests</a>
+    </nav>
   </section>
 
   <div class:list={["tally-grid", { "with-strip": view.main }]}>
@@ -91,15 +82,21 @@ const next = [
         <p class="caption">Seats won, with the contests that party stood in beside them.</p>
         <div class="table-scroll" role="region" aria-label="Seats won by nation and council type" tabindex="0">
           <table>
-            <thead><tr><th scope="col">Party</th>{types.columns.map((t) => <th scope="col">{t.name} <span>{count(t.contests, "contest")}</span></th>)}</tr></thead>
+            <thead><tr><th scope="col">Party</th>{types.columns.map((t) => <th scope="col">{t.name}{" "}<span>{count(t.contests, "contest")}</span></th>)}</tr></thead>
             <tbody>
               {types.rows.map((r) => (
-                <tr><th scope="row">{r.name}</th>{r.cells.map((c) => <td>{c.stood ? <>{c.seats} <span>stood in {c.stood}</span></> : <span>did not stand</span>}</td>)}</tr>
+                <tr><th scope="row">{r.name}</th>{r.cells.map((c) => <td>{c.stood ? <>{c.seats}{" "}<span>stood in {c.stood}</span></> : <span>did not stand</span>}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
       </details>
+      {votes && (
+        <section class="tally-block" aria-labelledby="votes">
+          <h2 id="votes">Votes cast by party</h2>
+          <VotesTable view={view} />
+        </section>
+      )}
     </section>
 
     {view.main && (
@@ -123,29 +120,20 @@ const next = [
     </section>
   )}
 
+  {flows && (
+    <section class="tally-block" aria-labelledby="changes">
+      <h2 id="changes">Seats changing hands</h2>
+      <SeatFlows view={view} />
+    </section>
+  )}
+
   <section class="tally-block" aria-labelledby="contests">
-    <h2 id="contests">Every contest</h2>
-    <p>All {count(view.contests, "contest")}, newest first. Each links to its result page here, or to the source of the result where we have no page.</p>
-    {months.map((m, i) => (
-      <details open={i === 0}>
-        <summary>{m.name} <span>{count(m.contests.length, "contest")}</span></summary>
-        <ul class="contest-list">
-          {m.contests.map((c) => {
-            const page = pages.get(c.ballot_paper_id);
-            const source = externalHref(c.source);
-            return (
-              <li>
-                <span class="where">
-                  {page ? <a href={page}>{c.ward}, {c.council}</a> : source ? <a href={source} rel="nofollow noopener">{c.ward}, {c.council}</a> : `${c.ward}, ${c.council}`}
-                  <time datetime={c.date}>{prettyElectionDate(c.date)}</time>
-                </span>
-                <span class="won"><span class="party-pill" style={`background:${partyColour(c.winners[0].party)}`}></span>{winners(c)}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </details>
-    ))}
+    <h2 id="contests">{listed.years.length ? "The latest contests" : "Every contest"}</h2>
+    <p>{listed.years.length ? `The latest ${count(listed.shown.length, "contest")} of ${view.contests}` : `All ${count(view.contests, "contest")}`}, newest first. Each links to its result page here, or to the source of the result where we have no page.</p>
+    <TallyContests contests={listed.shown} />
+    {listed.years.length > 0 && (
+      <p>Every contest, by year: {listed.years.map((y, i) => <>{i > 0 && ", "}<a href={`/by-elections/archive/${y.year}/#contests`}>{y.year}</a>{` (${y.contests} in this count)`}</>)}.</p>
+    )}
   </section>
 
   <section class="tally-block" aria-labelledby="how">
@@ -160,7 +148,7 @@ const next = [
       <li><strong>Independents are not a party.</strong> Their row holds every candidate standing as an independent and local groups with the word in their name.</li>
       <li><strong>Smaller parties.</strong> A party that has stood in {OWN_ROW_CONTESTS} or more contests since July 2024 has its own row, whether or not it has won. The rest, with local groups, share one row and are named below.</li>
       <li><strong>Not a sample and not a forecast.</strong> By-elections happen where a seat falls vacant. Parties do not stand everywhere and do not defend equal numbers. Turnout is lower than in May.</li>
-      {!view.changes && withGains && <li><strong>Gains and losses</strong> are counted from {prettyElectionDate(withGains.changes!.from)}, when our record of previous holders begins. See <a href={withGains.path}>the count {withGains.crumb.charAt(0).toLowerCase() + withGains.crumb.slice(1)}</a>.</li>}
+      {flows && <li><strong>Gains and losses</strong> compare the winner with the party the member sat for when the seat fell vacant, where a published source names it. {flows.coverage} We do not work a holder out from the ward's last election: a ward with several councillors can have several parties, and members change party. Others count from the party the member was elected for, so their gains can differ from ours.</li>}
       <li><strong>The starting date</strong> is from {view.period.source.publisher}, <a href={view.period.source.url} rel="noopener">{view.period.source.title}</a>, read on {prettyElectionDate(view.period.source.accessed_at)}.</li>
     </ul>
     {grouped.length > 0 && (
@@ -192,15 +180,13 @@ const next = [
   .tally-block { margin-top: var(--space-2xl); }
   details { border-bottom: 1px solid var(--border); padding-block: var(--space-sm); }
   summary { cursor: pointer; font-weight: 600; }
-  summary span, .types span, .contest-list time { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+  summary span, .types span { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
   .types { margin-top: var(--space-md); }
   .types table { border-collapse: collapse; font-size: var(--text-small); }
   .types th, .types td { padding: var(--space-xs); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
   .types th span, .types td span { display: block; white-space: nowrap; }
-  .contest-list, .labels { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
-  .contest-list li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-sm); padding-block: var(--space-xs); border-top: 1px solid var(--border); }
-  .contest-list time { display: block; }
-  .party-pill { border: 1px solid var(--border); }
+  .on-page { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); margin-top: var(--space-md); font-size: var(--text-small); }
+  .labels { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
   .labels { columns: 18rem; font-size: var(--text-small); }
   .labels li { break-inside: avoid; padding-block: var(--space-2xs); }
   .group-name { margin: var(--space-md) 0 0; }

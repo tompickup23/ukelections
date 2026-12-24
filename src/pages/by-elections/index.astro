@@ -223,7 +223,7 @@ const leaderboard: Lead[] = [
   </section>
 
   <section class="section" id="council-results">
-    <div class="section-head"><p class="eyebrow">Council by-elections · {prettyDate(localData.window.from)} to {prettyDate(localData.window.to)}</p><h2>Historical weekly council roundup</h2></div>
+    <div class="section-head"><p class="eyebrow">Council by-elections · {prettyDate(localData.window.from)} to {prettyDate(localData.window.to)}</p><h2 id="weekly-roundup">Historical weekly council roundup</h2></div>
     <p><a href="/by-elections/local/">Browse council by-elections by council or polling date</a>, including candidates, results and saved forecasts. <a href="/by-elections/archive/">Explore the results archive</a>.</p>
     <CouncilRoundup dates={localDates} contests={councilContests} />
     {tally ? (

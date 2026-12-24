@@ -379,6 +379,8 @@ one list of starting points. Read `data/tally/README.md` before touching it.
 Rebuild by hand with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`. Scottish winners without counts live in `winner_only` in
 `byelection-appends.json`, never in `results`: every forecast reads `results`.
 The nightly also rebuilds it, through `scripts/nightly-byelection-tally.mjs`.
+`defending` on a contest row is the party the member sat for at the vacancy,
+from a named source only; never fill it from the ward's last election.
 
 ## Critical rules
 

@@ -24,5 +24,6 @@ const { views, current = null } = Astro.props;
   }
   a:hover { border-color: var(--accent); }
   a[aria-current] { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; }
-  @media (min-width: 64rem) { ul { flex-wrap: wrap; overflow-x: visible; } }
+  /* Fixed columns: wrapped chips changed from three rows to two as the web font arrived. */
+  @media (min-width: 64rem) { ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-x: visible; } }
 </style>

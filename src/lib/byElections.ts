@@ -91,10 +91,13 @@ export function partyScorecard(rows: any[]) {
     return { party, wins: won.length, holds, gains, losses, net: gains - losses };
   });
 }
+/** Polling days in the council by-election tally, which reaches back further than the contest files. */
+let _tallyDays: string[] | null = null;
+const tallyDays = () => (_tallyDays ??= JSON.parse(readFileSync("data/tally/council-byelections.json", "utf8")).contests.map((c: any) => c.date) as string[]);
 export function archiveYears(today = new Date().toISOString().slice(0, 10)) {
   const roundup = JSON.parse(readFileSync("data/results/local-byelections.json", "utf8"));
   return [...new Set([...loadParliamentContests(), ...loadLocalContests()].map(d => d.contest.polling_day)
-    .concat(roundup.dates.map((d: any) => d.date)).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
+    .concat(roundup.dates.map((d: any) => d.date), tallyDays()).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
 }
 const shiftDay = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
