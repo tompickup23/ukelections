@@ -199,7 +199,7 @@ export const BENCHMARKS = [
     id: "holder",
     name: "The defending party holds",
     description:
-      "Calls the party defending the seat, from the seats-defended record: a named source where one is held, otherwise the party last elected where held results leave only one possibility. Left out where the defending party is not determined.",
+      "Calls the party defending the seat, which is the party the member sat for when the seat fell vacant, from the same record as the by-election tally. Where that record does not hold the contest, a named source is used, or the party last elected if held results leave only one possibility. Left out where the defending party is not determined.",
   },
   {
     id: "last_leader",

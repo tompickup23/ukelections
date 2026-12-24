@@ -257,6 +257,8 @@ describe("the presets", () => {
     const byId = new Map(contestsDoc.contests.map((c) => [c.ballot_paper_id, c]));
     const cached = new Set(read("data/contests/local-byelection-holder-sources.json").pages.map((p) => p.url));
     const PARTISAN = /(^|\.)(aldc\.org|libdemvoice\.org|conservativehome\.com|labourlist\.org|binlabour\.com|libdems?\.[a-z.]+|greenparty\.org\.uk|labour\.org\.uk|conservatives\.com|reformparty\.uk)$/;
+    // Written by a serving councillor for one party, so it may support an entry and never carry one alone.
+    const AFFILIATED = /(^|\.)localcouncils\.co\.uk$/;
     const site = (s) => new URL(s.url).hostname;
     for (const [id, r] of Object.entries(records)) {
       const c = byId.get(id);
@@ -272,7 +274,7 @@ describe("the presets", () => {
       expect(c.defending, id).toMatchObject({ provenance: r.provenance });
       expect(["council_record", "two_published_sources"], id).toContain(r.provenance);
       const neutral = r.sources.filter((s) => !PARTISAN.test(site(s)));
-      expect(neutral.length, id).toBeGreaterThan(0);
+      expect(neutral.filter((s) => !AFFILIATED.test(site(s))).length, `${id} rests on party-affiliated sources only`).toBeGreaterThan(0);
       if (r.provenance === "council_record") expect(r.sources.some((s) => s.kind.startsWith("council")), id).toBe(true);
       else expect(new Set(neutral.map(site)).size, id).toBeGreaterThanOrEqual(2);
       for (const s of r.sources) {
@@ -282,6 +284,34 @@ describe("the presets", () => {
     }
     // The former member is for checking the record and never reaches the tally.
     expect(contestsDoc.contests.some((c) => JSON.stringify(c.defending ?? {}).includes('"member"'))).toBe(false);
+  });
+
+  it("records how the independent archive reads each seat, and never uses it as a source", () => {
+    const { contests: records } = read("data/contests/local-byelection-holder-records.json");
+    let checked = 0;
+    for (const [id, r] of Object.entries(records)) {
+      expect((r.sources ?? []).some((s) => s.url.includes("andrewteale.me.uk")), id).toBe(false);
+      const check = r.archive_check;
+      if (!check) continue;
+      checked += 1;
+      expect(check.url, id).toMatch(/^https:\/\/www\.andrewteale\.me\.uk\/leap\/by\/\d{4}-\d{2}-\d{2}\/$/);
+      expect(["same", "last_elected", "differs"], id).toContain(check.reads);
+      if (check.reads === "last_elected") expect(r.seats.some((s) => s.elected_as), id).toBe(true);
+      if (check.reads === "differs") expect(r.note?.length, id).toBeGreaterThan(20);
+    }
+    expect(checked).toBeGreaterThan(700);
+  });
+
+  it("counts a council's list only from the 183 days before the vacancy", () => {
+    const { contests: records } = read("data/contests/local-byelection-holder-records.json");
+    for (const [id, r] of Object.entries(records)) {
+      if (r.provenance !== "council_record") continue;
+      const first = r.seats.map((s) => s.vacancy_logged).filter(Boolean).sort()[0];
+      const dates = r.sources.filter((s) => s.kind === "council_archived").map((s) => s.page_date);
+      if (!first || !dates.length) continue;
+      const age = Math.min(...dates.map((d) => (Date.parse(first) - Date.parse(d)) / 864e5));
+      expect(age, `${id} ${dates}`).toBeLessThanOrEqual(183);
+    }
   });
 
   it("gives a net change equal to seats won less seats defended", () => {

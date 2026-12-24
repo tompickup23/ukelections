@@ -14,7 +14,7 @@ const newestFirst = [...dates].sort((a,b) => b.date.localeCompare(a.date));
           const href = roundupHref(d.date, c, contests);
           return <tr><td>{href ? <a href={href}>{c.ward}</a> : c.ward}</td><td>{c.council}</td>
             <td><span class="party-pill" style={`background:${partyColour(c.winner.split(" / ")[0])}`}></span>{c.winner}{c.share_pct != null ? ` (${c.share_pct.toFixed(1)}%)` : ""}</td>
-            <td>{c.previous}</td><td>{c.note || ""}</td></tr>;
+            <td>{c.previous ?? <span class="muted">Not established</span>}</td><td>{c.note || ""}</td></tr>;
         })}</tbody>
       </table>
     </div>
