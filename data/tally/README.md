@@ -72,20 +72,48 @@ and list the parties under Other by `label`.
 each seat, the party the member sat for when the seat fell vacant. It is filled
 only where a source names that party:
 
-1. `hand_verified_two_sources`: `data/contests/local-byelection-holders.json`.
-2. `published_roundup`: `previous` in `data/results/local-byelections.json`, matched by polling day and ward.
+1. `council_record`: the council's own list or page names the member's party. A
+   list counts when it is dated within 183 days before the vacancy, gives the
+   same ward, is later than any change of party in the log, has no ordinary
+   election between it and the vacancy, and agrees with the change log.
+2. `two_published_sources`: two independent published sources name the same
+   party. An older council list may be one of them.
+3. `hand_verified_two_sources`: `data/contests/local-byelection-holders.json`.
+4. `published_roundup`: `previous` in `data/results/local-byelections.json`, matched by polling day and ward.
+
+Tiers 1 and 2 are in `data/contests/local-byelection-holder-records.json`, one
+entry for each contest from its `covers_from` day, which sets `holders_from`:
+
+- `seats`: one for each seat, with `party` (the ballot label), `member`,
+  `vacancy_logged`, `reason` (resignation, death, disqualification, or null
+  where no source says), and where they apply `elected_as` (the member had
+  changed party) and `council_group` (a council group that has never been on a
+  ballot paper, counted as Independent).
+- `sources`: address, access date and `kind` (`council_live`,
+  `council_archived`, `published`). Each address is in
+  `local-byelection-holder-sources.json` with its fetch time and sha256.
+- `disagrees_with`: an older record that gives another party. Without it, a
+  difference leaves the contest out and the build prints a warning.
+- `seats: null` with `not_established` and `tried`. `sources_differ: true` also
+  removes what an older record says, because named sources contradict each other.
+
+The member's name is for checking the entry. Never print it on a tally page.
 
 Everything else stays null, with the reason in `left_out.changes`. Never fill it
 from the ward's last election: a ward with several councillors can have several
 parties, and members change party. So these two are not used either, though
 `data/seats/` holds them: the `derived` tier of `seats-defended.json`, and the
-single-source entries in `hand-recorded.json`. If the two records above differ,
-the contest is left out and the build prints a warning.
+single-source entries in `hand-recorded.json`. A party's own body, or a partisan
+site, is never the only source for an entry in tiers 1 and 2.
 
-The record begins on `holders_from`, 19 June 2026. At 23 December 2026 it covers
-165 of 771 contests since July 2024: none of the 603 before that day, and all
-but 3 of the 168 since (Portchester Wicor, Tring Central, Cross Gates and
-Whinmoor). To add one, put it in the holders file with two sources and rebuild.
+The two published sources used most are Open Council Data UK's log of
+councillor changes and the weekly vacancy notes on LocalCouncils.co.uk. The
+first is under an Attribution ShareAlike licence, so credit it wherever these
+counts appear. The author of the second is a serving councillor, so it is only
+ever used beside another source.
+
+`node scripts/report-tally-holders.mjs --built` prints the coverage and the
+defended, gained, lost and net seats for each period. Do not type those figures.
 
 `seatChanges(contests)` counts them. A seat a party both defended and won is
 held; net is won less defended; `flows` says who took seats from whom.

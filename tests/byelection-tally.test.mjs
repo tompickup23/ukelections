@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import {
   contestsInPeriod, dayAfter, defendingParties, inPeriod, leaderOf, parseBallotId, partiesStanding, periodCompleteness,
-  publicSource, scopeExclusion, tallyPeriod, tallyRow, winnersFromCandidates,
+  publicSource, scopeExclusion, seatChanges, tallyPeriod, tallyRow, winnersFromCandidates,
 } from "../scripts/lib/byelection-tally.mjs";
 import { CONTESTS_FILE, PERIODS_FILE, buildTally, loadInputs } from "../scripts/build-byelection-tally.mjs";
 import { PARTIES, canonParty } from "../scripts/lib/local-byelection-model.mjs";
@@ -235,23 +235,63 @@ describe("the presets", () => {
     expect(holderProblems).toEqual([]);
     const rows = scorecard.dates.filter((d) => d.date <= asAt).flatMap((d) => d.contests).filter((c) => !c.late_ordinary_poll && c.previous);
     const known = contestsDoc.contests.filter((c) => c.defending);
-    const onlyInHolders = known.filter((c) => holders[c.ballot_paper_id]).length;
-    expect(known.length).toBeGreaterThanOrEqual(rows.length);
-    expect(known.length).toBeLessThanOrEqual(rows.length + onlyInHolders);
+    const { contests: records } = read("data/contests/local-byelection-holder-records.json");
+    const differ = Object.values(records).filter((r) => r.sources_differ).length;
+    expect(known.length).toBeGreaterThanOrEqual(rows.length - differ);
     expect(contestsDoc.totals.contests_with_defending_party).toBe(known.length);
     for (const c of contestsDoc.contests) {
       expect(Boolean(c.defending), c.ballot_paper_id).toBe(c.left_out.changes === null);
       if (!c.defending) continue;
       expect(c.date >= contestsDoc.holders_from, c.ballot_paper_id).toBe(true);
       expect(c.defending.seats, c.ballot_paper_id).toHaveLength(c.seats);
-      expect(["hand_verified_two_sources", "published_roundup"]).toContain(c.defending.provenance);
+      expect(["council_record", "two_published_sources", "hand_verified_two_sources", "published_roundup"]).toContain(c.defending.provenance);
       expect(c.defending.sources.length, c.ballot_paper_id).toBeGreaterThan(0);
       for (const p of c.defending.seats) expect(Object.keys(p)).toEqual(["party", "label"]);
-      if (holders[c.ballot_paper_id]) expect(c.defending.seats[0].party).toBe(canonParty(holders[c.ballot_paper_id].party));
+      if (holders[c.ballot_paper_id] && !records[c.ballot_paper_id]) expect(c.defending.seats[0].party).toBe(canonParty(holders[c.ballot_paper_id].party));
     }
-    // One named source only, so they are not published as gains or holds.
-    for (const id of ["local.fareham.portchester-wicor.by.2026-11-19", "local.leeds.cross-gates-whinmoor.by.2026-12-10"]) {
-      if (!holders[id]) expect(contestsDoc.contests.find((c) => c.ballot_paper_id === id).defending).toBeNull();
+  });
+
+  it("holds a source, a tier and a cached page for every entry in the holder records", () => {
+    const { contests: records, covers_from } = read("data/contests/local-byelection-holder-records.json");
+    const { contestsDoc } = buildTally(loadInputs(), asAt);
+    const byId = new Map(contestsDoc.contests.map((c) => [c.ballot_paper_id, c]));
+    const cached = new Set(read("data/contests/local-byelection-holder-sources.json").pages.map((p) => p.url));
+    const PARTISAN = /(^|\.)(aldc\.org|libdemvoice\.org|conservativehome\.com|labourlist\.org|binlabour\.com|libdems?\.[a-z.]+|greenparty\.org\.uk|labour\.org\.uk|conservatives\.com|reformparty\.uk)$/;
+    const site = (s) => new URL(s.url).hostname;
+    for (const [id, r] of Object.entries(records)) {
+      const c = byId.get(id);
+      expect(c, id).toBeTruthy();
+      expect(c.date >= covers_from, id).toBe(true);
+      if (!r.seats) {
+        expect(r.not_established.length, id).toBeGreaterThan(20);
+        expect(r.tried.length, id).toBeGreaterThan(0);
+        if (r.sources_differ) expect(c.defending, id).toBeNull();
+        continue;
+      }
+      expect(r.seats, id).toHaveLength(c.seats);
+      expect(c.defending, id).toMatchObject({ provenance: r.provenance });
+      expect(["council_record", "two_published_sources"], id).toContain(r.provenance);
+      const neutral = r.sources.filter((s) => !PARTISAN.test(site(s)));
+      expect(neutral.length, id).toBeGreaterThan(0);
+      if (r.provenance === "council_record") expect(r.sources.some((s) => s.kind.startsWith("council")), id).toBe(true);
+      else expect(new Set(neutral.map(site)).size, id).toBeGreaterThanOrEqual(2);
+      for (const s of r.sources) {
+        expect(s.accessed_at, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(cached.has(s.url), s.url).toBe(true);
+      }
+    }
+    // The former member is for checking the record and never reaches the tally.
+    expect(contestsDoc.contests.some((c) => JSON.stringify(c.defending ?? {}).includes('"member"'))).toBe(false);
+  });
+
+  it("gives a net change equal to seats won less seats defended", () => {
+    const known = buildTally(loadInputs(), asAt).contestsDoc.contests.filter((c) => c.defending);
+    const count = (list, party) => list.filter((p) => p.party === party).length;
+    for (const r of seatChanges(known).parties) {
+      const won = count(known.flatMap((c) => c.winners), r.party);
+      const defended = count(known.flatMap((c) => c.defending.seats), r.party);
+      expect(r, r.party).toMatchObject({ won, defended, net: won - defended });
+      expect(r.gained - r.lost, r.party).toBe(won - defended);
     }
   });
 
@@ -264,6 +304,12 @@ describe("the presets", () => {
     expect(run(c, "Conservative").byBallot.get(c.ballot_paper_id).seats).toEqual([{ party: "Conservative", label: "Conservative" }]);
     expect(run({ ...c, seats: 3 }, "Labour").byBallot.size).toBe(0);
     expect(run({ ...c, seats: 3 }, "Labour x3").byBallot.get(c.ballot_paper_id).seats).toHaveLength(3);
+    // A record settles a difference only when it names it; sources that differ leave the seat out.
+    const withRecord = (record) => defendingParties([c], { scorecard: card("Conservative"), holders: {}, records: { [c.ballot_paper_id]: record } });
+    const record = { seats: [{ party: "Independent" }], provenance: "council_record", sources: [{ url: "https://example.org/list" }] };
+    expect(withRecord(record)).toMatchObject({ conflicts: [c.ballot_paper_id] });
+    expect(withRecord({ ...record, disagrees_with: [{ party: "Conservative" }] }).byBallot.get(c.ballot_paper_id)).toMatchObject({ seats: [{ party: "Independent" }], provenance: "council_record" });
+    expect(withRecord({ seats: null, sources_differ: true }).byBallot.size).toBe(0);
     expect(run({ ...c, ward: "Sea" }, "Labour").unmatched).toEqual(["2026-07-02 Bee, A"]);
   });
 

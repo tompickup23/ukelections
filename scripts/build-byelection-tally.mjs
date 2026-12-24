@@ -17,7 +17,8 @@
 //   data/history/dc-historic-results.json the archive (gitignored)
 //   data/contests/local-byelections       winners the two above do not hold yet
 // A better evidence tier always wins, through mergeHistoryRows().
-// The party defending each seat comes from two more tracked files:
+// The party defending each seat comes from three more tracked files:
+//   data/contests/local-byelection-holder-records.json   council member lists, or two published sources
 //   data/contests/local-byelection-holders.json   two sources for each member
 //   data/results/local-byelections.json           the weekly scorecard
 //
@@ -47,6 +48,7 @@ const REGISTER_FILE = "data/tally/ballot-register.json";
 const SIDECAR_FILE = "data/history/byelection-appends.json";
 const HISTORY_FILE = "data/history/dc-historic-results.json";
 const HOLDERS_FILE = "data/contests/local-byelection-holders.json";
+const HOLDER_RECORDS_FILE = "data/contests/local-byelection-holder-records.json";
 const SCORECARD_FILE = "data/results/local-byelections.json";
 const CONTEST_DIR = "data/contests/local-byelections";
 
@@ -102,6 +104,7 @@ export function loadInputs({ root = ROOT, history = null } = {}) {
     winnerOnly: sidecar.winner_only || [],
     contestFiles: readdirSync(dir).filter((f) => /-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().map((f) => read(path.join(CONTEST_DIR, f))),
     holders: read(HOLDERS_FILE).holders || {},
+    holderRecords: read(HOLDER_RECORDS_FILE),
     scorecard: read(SCORECARD_FILE),
     archive: history ? read(history).results || [] : null,
     committed: existsSync(path.join(root, CONTESTS_FILE)) ? read(CONTESTS_FILE) : null,
@@ -117,7 +120,7 @@ function registerFromContest({ contest: c }) {
 }
 
 /** Everything both files hold, from inputs already read. */
-export function buildTally({ register, sidecar, winnerOnly, contestFiles, holders, scorecard, archive, committed }, asAt) {
+export function buildTally({ register, sidecar, winnerOnly, contestFiles, holders, holderRecords, scorecard, archive, committed }, asAt) {
   const wanted = (id) => !scopeExclusion(id, register[id]?.territory) && parseBallotId(id).date <= asAt;
   const files = new Map(contestFiles.filter((d) => d.status !== "cancelled").map((d) => [d.contest.ballot_paper_id, d]));
 
@@ -162,10 +165,10 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, holder
   }
 
   const undefended = [...rows.values()].sort((a, b) => (a.date + a.ballot_paper_id < b.date + b.ballot_paper_id ? -1 : 1));
-  const holdersFrom = scorecard.window.from;
+  const holdersFrom = [scorecard.window.from, holderRecords.covers_from].sort()[0];
   // Rows after the end date have no contest here to match, so only earlier ones are checked.
   const { byBallot: defending, unmatched, conflicts } = defendingParties(undefended, {
-    holders, scorecard: { ...scorecard, dates: scorecard.dates.filter((d) => d.date <= asAt) },
+    holders, records: holderRecords.contests, scorecard: { ...scorecard, dates: scorecard.dates.filter((d) => d.date <= asAt) },
   });
   const contests = undefended.map(({ defending: _old, left_out, ...c }) => ({
     ...c,
@@ -188,7 +191,7 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, holder
     // For the run's log and the tests. A contest named here has no defending party in the files.
     holderProblems: [
       ...unmatched.map((row) => `the scorecard names a contest the tally does not hold: ${row}`),
-      ...conflicts.map((id) => `the holders file and the scorecard disagree: ${id}`),
+      ...conflicts.map((id) => `the records of who held the seat disagree: ${id}`),
     ],
     contestsDoc: {
       _about: "Council by-elections in Great Britain from 5 July 2024, one row per ballot. Written by scripts/build-byelection-tally.mjs; do not edit. Fields and rules: data/tally/README.md.",

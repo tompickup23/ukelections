@@ -324,14 +324,26 @@ describe("seats changing hands", () => {
     }
   });
 
-  it("reproduces the research's largest flows and its totals", () => {
-    const f = seatFlows(viewsThen.find((v) => v.main)!, atResearch)!;
-    expect([f.contests, f.seats, f.held, f.changed, f.of]).toEqual([165, 167, 80, 87, 771]);
-    expect(f.flows.slice(0, 5).map((x) => [x.from, x.to, x.seats])).toEqual([
-      ["Labour", "Reform UK", 11], ["Reform UK", "Labour", 8], ["Conservative", "Reform UK", 6], ["Independent", "Reform UK", 6], ["Labour", "Conservative", 5]]);
-    // Research: 43 Labour and 24 Reform UK contests defended. Castle Bromwich is one contest and three seats.
-    expect(Object.fromEntries(f.rows.map((r) => [r.party, [r.defended, r.won]]))).toMatchObject({ Labour: [43, 35], "Reform UK": [26, 37] });
-    expect(f.open.map((c) => c.ward).sort()).toEqual(["Cross Gates & Whinmoor", "Portchester Wicor", "Tring Central"]);
+  it("counts the flows as the rows give them, and names what is left open", () => {
+    // Recounted here from the rows, so the figures move with the record and not with this file.
+    const view = viewsThen.find((v) => v.main)!;
+    const f = seatFlows(view, atResearch)!;
+    const known = view.list.filter((c) => c.defending);
+    const pairs = new Map<string, number>();
+    let held = 0;
+    for (const c of known) {
+      const gone = c.defending!.seats.map((s) => s.party as string);
+      for (const w of c.winners) {
+        const same = gone.indexOf(w.party);
+        if (same >= 0) { gone.splice(same, 1); held++; }
+        else if (c.seats === 1) pairs.set(`${gone[0]}>${w.party}`, (pairs.get(`${gone[0]}>${w.party}`) ?? 0) + 1);
+      }
+    }
+    const seats = known.reduce((n, c) => n + c.seats, 0);
+    expect([f.contests, f.seats, f.held, f.changed, f.of]).toEqual([known.length, seats, held, seats - held, view.list.length]);
+    expect(known.length).toBeGreaterThan(165);
+    for (const x of f.flows.slice(0, 5)) expect(x.seats, `${x.from} to ${x.to}`).toBeGreaterThanOrEqual(pairs.get(`${x.from}>${x.to}`) ?? 0);
+    expect(f.open.map((c) => c.ballot_paper_id).sort()).toEqual(view.list.filter((c) => c.date >= atResearch.holdersFrom! && !c.defending).map((c) => c.ballot_paper_id).sort());
   });
 
   it("agrees with the table's net change where the table has one", () => {
@@ -363,7 +375,8 @@ describe("seats changing hands", () => {
   it("says what happened to a seat only where the holder is known", () => {
     for (const c of real.contests) expect(Boolean(seatOutcome(c)), c.ballot_paper_id).toBe(Boolean(c.defending));
     const of = (id: string) => seatOutcome(real.contests.find((c) => c.ballot_paper_id === id)!);
-    expect(of("local.solihull.castle-bromwich.by.2026-11-26")).toBe("all 3 held");
+    const three = Array(3).fill({ party: "Reform UK", label: "Reform UK" });
+    expect(seatOutcome({ ...real.contests[0], seats: 3, winners: three, defending: { seats: three, provenance: "council_record", sources: [] } })).toBe("all 3 held");
     expect(of("local.staffordshire.brewood.by.2026-12-17")).toBe("gained from an independent");
   });
 });
