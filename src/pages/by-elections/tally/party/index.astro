@@ -1,0 +1,90 @@
+---
+/**
+ * Every name on a council by-election ballot paper, in alphabetical order:
+ * the parties with a page first, then the rest, then local groups with
+ * "Independent" in their name.
+ */
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import ChartFooter from "../../../../components/ChartFooter.astro";
+import { OWN_ROW_CONTESTS, TALLY_PATH, count, loadTallyData, tallySource } from "../../../../lib/byElectionTally";
+import { prettyElectionDate } from "../../../../lib/byElections";
+import { partyColour } from "../../../../lib/predictions";
+import { PARTY_INDEX_PATH, loadTallyParties, smallerNames } from "../../../../lib/tallyParties";
+
+const data = loadTallyData();
+const parties = loadTallyParties();
+const { others, independents } = parties.length ? smallerNames() : { others: [], independents: [] };
+const from = prettyElectionDate(data.countsFrom);
+const n = (x: number) => x.toLocaleString("en-GB");
+const top = Math.max(1, ...parties.map((p) => p.seats));
+const groups = [
+  { id: "others", title: "Other parties and local groups", note: `Each has stood in fewer than ${OWN_ROW_CONTESTS} contests under this name.`, rows: others },
+  { id: "independents", title: "Local groups with Independent in their name", note: "Independents are not a party, so they have no page. The tally counts these groups with candidates standing as independents.", rows: independents },
+];
+---
+
+<BaseLayout
+  title="Council by-election results for every party, A to Z"
+  description={`Every party that has stood at a council by-election since ${from}, in alphabetical order, with contests stood in and seats won.`}
+  noIndex={!parties.length}
+  breadcrumbs={[
+    { name: "By-elections", href: "/by-elections/" },
+    { name: "Wins by party", href: TALLY_PATH },
+    { name: "Parties", href: PARTY_INDEX_PATH },
+  ]}
+>
+  <section class="page-hero compact-hero">
+    <p class="eyebrow" data-discovery-ignore>Council by-elections · as at {prettyElectionDate(data.asAt)}</p>
+    <h1>Council by-election results by party</h1>
+    <p class="lede">{count(parties.length, "party", "parties")} stood in {OWN_ROW_CONTESTS} or more council by-elections from {from} and {parties.length === 1 ? "has a page" : "have a page each"}. Every other name on a ballot paper is listed below.</p>
+  </section>
+
+  <section aria-labelledby="pages">
+    <h2 id="pages">Parties with a page</h2>
+    <table class="index">
+      <caption>In alphabetical order. {from} to {prettyElectionDate(data.asAt)}.</caption>
+      <thead><tr><th scope="col">Party</th><th scope="col">Seats won</th><th scope="col">Contests stood in</th><th scope="col">Years stood</th></tr></thead>
+      <tbody>
+        {parties.map((p) => (
+          <tr>
+            <th scope="row"><span class="party-pill" style={`background:${partyColour(p.key)}`}></span><a href={p.path}>{p.name}</a></th>
+            <td class="seats">{n(p.seats)}<span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * p.seats) / top).toFixed(1)}%;background:${partyColour(p.key)}`}></span></span></td>
+            <td>{n(p.stood)}</td>
+            <td>{p.first.slice(0, 4)} to {p.last.slice(0, 4)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ChartFooter source={tallySource(data.countsFrom)} updated={data.asAt}>
+      <a href={`${TALLY_PATH}#how`}>How this is counted</a>.
+    </ChartFooter>
+  </section>
+
+  {groups.map((g) => g.rows.length > 0 && (
+    <section class="tally-block" aria-labelledby={g.id}>
+      <h2 id={g.id}>{g.title}</h2>
+      <p>{g.note}</p>
+      <ul class="names">
+        {g.rows.map((r) => <li data-dash-ok={r.label.includes(" - ") ? "" : undefined}><strong>{r.label}</strong>: {count(r.seats, "seat")} from {count(r.stood, "contest")}</li>)}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .compact-hero { max-width: none; padding-block: var(--space-xl) var(--space-lg); }
+  .compact-hero h1 { font-size: var(--text-h1); }
+  h2 { font-family: var(--font-display); font-size: var(--text-h2); margin: 0 0 var(--space-sm); }
+  .tally-block { margin-top: var(--space-2xl); }
+  .index { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  th, td { padding: var(--space-xs); text-align: left; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  th:first-child { padding-left: 0; }
+  thead th { color: var(--muted); font-size: var(--text-small); vertical-align: bottom; }
+  .party-pill { border: 1px solid var(--border); }
+  .seats { width: 28%; }
+  .track { display: block; height: var(--space-xs); background: var(--surface-muted); }
+  .fill { display: block; height: 100%; }
+  .names { list-style: none; margin: 0; padding: 0; columns: 18rem; font-size: var(--text-small); }
+  .names li { break-inside: avoid; padding-block: var(--space-2xs); }
+</style>

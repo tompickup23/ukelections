@@ -8,6 +8,7 @@
  */
 import type { TallyRow } from "../lib/byElectionTally";
 import { partyColour } from "../lib/predictions";
+import { partyPagePath } from "../lib/tallyParties";
 
 interface Props {
   rows: TallyRow[];
@@ -37,7 +38,7 @@ const signed = (x: number) => (x > 0 ? `+${n(x)}` : x < 0 ? `−${n(-x)}` : "0")
   <tbody>
     {shown.map((r) => (
       <tr>
-        <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span><span>{r.name}</span></span></th>
+        <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span>{partyPagePath(r.party) ? <a href={partyPagePath(r.party)}>{r.name}</a> : <span>{r.name}</span>}</span></th>
         <td class="seats">
           <span class="figure">{n(r.seats)}</span>
           <span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * r.seats) / top).toFixed(1)}%;background:${partyColour(r.party)}`}></span></span>

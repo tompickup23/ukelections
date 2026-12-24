@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LOADED_WORDS } from "./loaded-words.mjs";
 import { readFileSync } from "node:fs";
 import {
   MIN_CONTESTS,
@@ -94,7 +95,7 @@ describe("committed barometer", () => {
   it("writes a neutral summary naming no individual", () => {
     const s = barometerSummary(doc);
     expect(s).toContain(doc.months.at(-1).contests.toString());
-    expect(s).not.toMatch(/collapse|surge|slump|soar|plunge|crash|boom/i);
+    expect(s).not.toMatch(LOADED_WORDS);
     expect(s).not.toMatch(/[–—]| - /);
   });
 });

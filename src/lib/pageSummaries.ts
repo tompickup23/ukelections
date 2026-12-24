@@ -487,6 +487,59 @@ export function pollingDaySummary(day: any): string[] {
 export const tallySentence = (t: TallySentenceInput): string => sentenceFor(t, (party) => partyProse(party));
 
 /* ------------------------------------------------------------------ */
+/* One party in the by-election tally                                  */
+/* ------------------------------------------------------------------ */
+
+/** Ballot names that read with "the" in a sentence and are not covered above. */
+const PARTY_SUBJECTS: Record<string, string> = {
+  "Trade Unionist and Socialist Coalition": "the Trade Unionist and Socialist Coalition",
+  "UK Independence Party (UKIP)": "the UK Independence Party (UKIP)",
+  "Workers Party of Britain": "the Workers Party of Britain",
+  "Yorkshire Party": "the Yorkshire Party",
+  "Women's Equality Party": "the Women's Equality Party",
+  "Scottish Family Party": "the Scottish Family Party",
+};
+/** Used where the registered name would break the length of a title or description. */
+const PARTY_TITLE_NAMES: Record<string, string> = {
+  "Trade Unionist and Socialist Coalition": "TUSC",
+  "UK Independence Party (UKIP)": "UKIP",
+  "Workers Party of Britain": "Workers Party",
+};
+export const partySubject = (party: string) => PARTY_SUBJECTS[party] ?? partyProse(party);
+export const partyTitleName = (party: string) => PARTY_TITLE_NAMES[party] ?? party;
+
+export interface PartySummaryInput {
+  party: string; from: string; to: string; last: string;
+  stood: number; seats: number; contestsWon: number;
+}
+const times = (n: number, one: string) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : `${one}s`}`;
+
+/** The opening of a party's page: the same two sentences, in the same shape, for every party. */
+export function partyTallySentence(t: PartySummaryInput): string {
+  const won = t.seats === 0 ? "won no seats"
+    : `won ${times(t.seats, "seat")}${t.seats === t.contestsWon ? "" : ` in ${times(t.contestsWon, "contest")}`}`;
+  return `From ${prettyDate(t.from)} to ${prettyDate(t.to)}, ${partySubject(t.party)} stood in ${times(t.stood, "council by-election")} and ${won}. `
+    + `The latest contest on our record in which a candidate stood for the party was on ${prettyDate(t.last)}.`;
+}
+
+export function partyTallyDescription(t: PartySummaryInput): string {
+  const years = `${t.from.slice(0, 4)} to ${t.to.slice(0, 4)}`;
+  return `${partyTitleName(t.party)} at council by-elections, ${years}: ${times(t.stood, "contest")} stood in, ${times(t.seats, "seat")} won. By year and by council, with sources.`;
+}
+
+export const partyTallyTitle = (party: string) => {
+  const full = `${party} council by-election results and wins`;
+  return full.length <= 60 ? full : `${partyTitleName(party)} council by-election results and wins`;
+};
+
+/** How far the record of previous holders reaches for one party. */
+export function partyHolderCoverage(t: { party: string; from: string; known: number; stood: number; defendedOnly: number }): string {
+  return `Our record of who held each seat before begins on ${prettyDate(t.from)}. `
+    + `Since then ${partySubject(t.party)} stood in ${times(t.stood, "contest")}, and we know the previous holder in ${t.known.toLocaleString("en-GB")} of them.`
+    + (t.defendedOnly ? ` ${times(t.defendedOnly, "further contest")} where the party held a seat and put up no candidate ${t.defendedOnly === 1 ? "is" : "are"} counted too.` : "");
+}
+
+/* ------------------------------------------------------------------ */
 /* Forecast record                                                     */
 /* ------------------------------------------------------------------ */
 

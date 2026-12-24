@@ -19,6 +19,7 @@ import {
   OWN_ROW_CONTESTS, TALLY_PATH, tallySource, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
 } from "../lib/byElectionTally";
 import { loadTallySeries } from "../lib/tallyOverTimeData";
+import { PARTY_INDEX_PATH } from "../lib/tallyParties";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
 
 interface Props { view: TallyView }
@@ -40,6 +41,7 @@ const grouped = view.rows.filter((r) => r.labels.length > 0);
 const year = archiveYears()[0];
 const next = [
   { href: "/by-elections/this-week/", label: "This week's by-elections", description: "The last seven days' results and the contests polling next." },
+  { href: PARTY_INDEX_PATH, label: "Results by party", description: "A page for each party that has stood often enough, with its councils and years." },
   { href: "/by-elections/barometer/", label: "Change in vote share", description: "How each party's share has moved, ward against the same ward." },
   { href: `/by-elections/archive/${year}/`, label: `Results in ${year}`, description: "The year's council and parliamentary by-elections by date." },
   { href: "/by-elections/scoreboard/", label: "Forecaster scoreboard", description: "How by-election forecasts have done on the same contests." },
@@ -86,6 +88,7 @@ const next = [
           Gained and lost compare the winner with the party the member sat for when the seat fell vacant. That is on our record for {view.changes.known} of the {view.contests} contests; the rest count as seats won only.
         </p>
       )}
+      <p><a href={PARTY_INDEX_PATH}>Each party's own page, and every other name on a ballot paper</a></p>
       <ChartFooter source={tallySource(view.from)} updated={view.to} cardPath={view.path}>
         <a href="#how">How this is counted</a>.
       </ChartFooter>
