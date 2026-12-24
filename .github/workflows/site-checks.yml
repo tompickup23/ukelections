@@ -16,9 +16,9 @@ name: Site checks
 # this lane as the PR-time gate; the same checks run again on push to main
 # in the checks job of deploy.yml.
 #
-# Security note: every `run:` step below is pure npm/shell invocation
-# against checked-in package.json scripts — no `${{ github.event.* }}`
-# interpolation, no untrusted PR data flows into a shell argument, so
+# Security note: every `run:` step below is pure npm/node invocation of
+# checked-in scripts. No `${{ github.event.* }}` value is interpolated into
+# shell text (the changelog check receives them as environment variables), so
 # there is no command-injection surface.
 
 on:
@@ -30,10 +30,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Two commits: the changelog copy check compares the merge with its base.
+          fetch-depth: 2
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+      # Before the slower steps. PR values reach the script as environment
+      # variables only, never as shell text.
+      - name: This pull request has changelog copy
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node scripts/check-changelog-copy.mjs
       - run: npm ci
       - run: npm test
       - run: npm run validate:backend

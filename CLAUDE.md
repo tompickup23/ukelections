@@ -242,6 +242,31 @@ Every detail page renders data as visual, not text. `/polling/` has a trend char
 - **lastmod and RSS pubDate come from the discovery ledger**, stamped by the publisher before deploy. See `docs/discovery-release.md`. Never date a route by the build clock.
 - **Search Console baseline and re-measure date:** `docs/seo/README.md`.
 
+## Public changelog (Dec 2026)
+
+**Every PR adds one file** saying what readers will see, at
+`data/transparency/changelog-copy/<branch name, with / written as -->.json`
+(branch `claude/fix-x` gives `claude--fix-x.json`; the PR number is not needed):
+
+```json
+{ "category": "pages", "summary": "One or two plain sentences for a reader." }
+```
+
+Categories: `data`, `results`, `model`, `pages`, `corrections`. No change for
+readers: `{ "omit": true, "reason": "why" }`. If an earlier PR used the same
+branch name, name the file `<PR number>.json`. The `validate` check fails a PR
+with no copy and prints what to add. Dependabot PRs need none. Do not add to
+`changelog-copy.json`, which holds the older entries.
+
+**Nobody runs the builder.** `.github/workflows/changelog.yml` rebuilds
+`data/transparency/changelog.json` from GitHub's merge records after each push
+to main (and nightly at 02:40 UTC) and commits it to main; the 04:30 publisher
+picks it up. So do not commit that file in a PR, except to correct the wording
+of a line already published: edit its copy, run
+`node scripts/build-changelog.mjs` (needs `gh`) and commit both. A red
+`Changelog` run means a merged PR lacks usable copy; the other entries are
+still published. Nothing in this touches the polling publisher.
+
 ## Sister-site links (Dec 2026)
 
 Constituency and council pages link the same place on UK Demographics, UK

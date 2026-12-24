@@ -5,9 +5,9 @@ import { authorNode, publisherNode, titleDate } from "../lib/seo";
 import { SITE_URL } from "../lib/site";
 
 // Every line here comes from data/transparency/changelog.json, which
-// scripts/build-changelog.mjs writes from the pull requests merged into main.
-// The page never reads git. Edit the reader copy in changelog-copy.json and
-// rerun the script; never edit an entry by hand.
+// scripts/build-changelog.mjs writes from the pull requests merged into main;
+// .github/workflows/changelog.yml runs it after every push to main. The page
+// never reads git. Edit the reader copy (see CLAUDE.md), never an entry.
 
 type Entry = { date: string; merged_at: string; pr: number; url: string; category: string; summary: string };
 const entries = changelog.entries as Entry[];
