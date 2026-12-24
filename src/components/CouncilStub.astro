@@ -2,6 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MiniMap from "./MiniMap.astro";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
+import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
+import { seatsForCouncil, contestsForCouncils } from "../lib/seatGeography";
+import { loadLocalContests, prettyElectionDate } from "../lib/byElections";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
 import { councilSisterLinks } from "../lib/sisterLinks";
 import { councilNextElection, councilNextRecord } from "../lib/nextElections";
 
@@ -18,6 +23,27 @@ const nationLabel = { E: "England", W: "Wales", S: "Scotland" }[record.nation];
 const route = `/seats/${council}/`;
 const sisterSiteLinks = councilSisterLinks(council, record.name);
 const isAbolished = next.status === "abolished";
+const linkToday = new Date().toISOString().slice(0, 10);
+const placeGroups: PlaceLinkGroup[] = [
+  {
+    heading: `Council by-elections in ${record.name}`,
+    links: contestsForCouncils([council], loadLocalContests(), linkToday, 5).map((contest) => ({
+      href: contest.href,
+      label: contest.label,
+      note: `${contest.pollingDay >= linkToday ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
+    })),
+  },
+  {
+    heading: `Westminster constituencies covering ${record.name}`,
+    links: seatsForCouncil(council).map((seat) => ({
+      href: `/seats/parliament/${seat.slug}/`,
+      label: seat.name,
+      note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
+      swatch: seat.winner ? partyColour(seat.winner) : undefined,
+    })),
+    caption: "Worked out from ONS boundaries by land area, with the party ahead in the current general election forecast.",
+  },
+];
 const description = isAbolished
   ? `${record.name}: no further elections, the council is being abolished. No forecast published.`
   : `${record.name}: next election ${next.date_iso ? next.label : "not yet verified"}. No forecast published yet.`;
@@ -74,6 +100,8 @@ const description = isAbolished
       <li><a href="https://www.gov.uk/find-local-council">Find {record.name}'s website on GOV.UK</a> for its notice of election, candidates and polling stations.</li>
     </ul>
   </section>
+
+  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${record.name}` : `Constituencies in ${record.name}`} groups={placeGroups} />
 
   <section class="section">
     <SisterSiteLinks links={sisterSiteLinks} placeName={record.name} />

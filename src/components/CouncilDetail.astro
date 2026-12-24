@@ -29,6 +29,9 @@ import {
   getAidogeLink,
 } from "../lib/siteData";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
+import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
+import { seatsForCouncil, contestsForCouncils } from "../lib/seatGeography";
+import { loadLocalContests, prettyElectionDate } from "../lib/byElections";
 import { councilSisterLinks } from "../lib/sisterLinks";
 
 interface Props { council: string }
@@ -54,6 +57,27 @@ const spendingCandidate = getAidogeLink(council!);
 const aidogeLink = spendingCandidate?.hasSpendingData && approvedUrls.has(spendingCandidate.url) ? spendingCandidate : null;
 const sisterSiteLinks = councilSisterLinks(council!, councilName);
 const relatedConstituency = (loadGePredictions().predictions || {})[council!] || null;
+const linkToday = new Date().toISOString().slice(0, 10);
+const placeGroups: PlaceLinkGroup[] = [
+  {
+    heading: `Council by-elections in ${councilName}`,
+    links: contestsForCouncils([council!], loadLocalContests(), linkToday, 5).map((contest) => ({
+      href: contest.href,
+      label: contest.label,
+      note: `${contest.pollingDay >= linkToday ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
+    })),
+  },
+  {
+    heading: `Westminster constituencies covering ${councilName}`,
+    links: seatsForCouncil(council!).map((seat) => ({
+      href: `/seats/parliament/${seat.slug}/`,
+      label: seat.name,
+      note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
+      swatch: seat.winner ? partyColour(seat.winner) : undefined,
+    })),
+    caption: "Worked out from ONS boundaries by land area, with the party ahead in the current general election forecast.",
+  },
+];
 
 const summaryEntry = summary.councils.find((c: any) => c.council_slug === council);
 const seatProjection = summaryEntry?.predicted_seat_winners || {};
@@ -405,6 +429,8 @@ const breadcrumbs: Crumb[] = [
       </div>
     </div>
   )}
+
+  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${councilName}` : `Constituencies in ${councilName}`} groups={placeGroups} />
 
   <SisterSiteLinks links={sisterSiteLinks} placeName={councilName} />
 
