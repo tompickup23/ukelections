@@ -270,7 +270,7 @@ function main() {
       source_name: "Democracy Club parl.*.2024-07-04 results, aggregated to UK national average",
       source_path: "data/history/dc-historic-results.json",
       method: ge.method_note,
-      licence: "Democracy Club CC0",
+      licence: "Democracy Club, credit required, licence not yet confirmed",
       sha256: sha(ge),
     },
     national: ge.national,

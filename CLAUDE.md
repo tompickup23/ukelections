@@ -358,6 +358,14 @@ contests without comparable candidate counts remain live and are published as a
 declaration, never as a gradeable result. Tests fail any contest left
 `polls_closed` for more than 30 days with neither a result nor a declaration.
 
+## By-election tally record (Dec 2026)
+
+`data/tally/` holds who won each council by-election since 4 July 2024 and the
+one list of starting points. Read `data/tally/README.md` before touching it.
+Rebuild with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`; it is
+not in the nightly yet. Scottish winners without counts live in `winner_only` in
+`byelection-appends.json`, never in `results`: every forecast reads `results`.
+
 ## Critical rules
 
 1. **Don't render text where a chart can render the data.** The homepage hero + ConstituencyChoropleth + CommonsHorseshoe are the gold standard. Apply the same treatment to any new page.

@@ -1,0 +1,50 @@
+# Council by-election tally: the record
+
+Who won each council by-election in Great Britain from 5 July 2024. Every page,
+chart and card about "wins since a date" reads these files and nothing else.
+
+| file | what it is | written by |
+|---|---|---|
+| `council-byelections.json` | one row per ballot, with `as_at`, the last day covered | `scripts/build-byelection-tally.mjs` |
+| `periods.json` | the only list of starting points | the same script; edit `PERIODS` in it |
+| `ballot-register.json` | names, council type, nation and seats for each ballot, from Democracy Club's Every Election | read on 24 December 2026; holds no result |
+
+`node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD` moves the end date
+on. `--check` compares and writes nothing. The archive of older results is not
+in git; without it, its rows are carried over from the committed file.
+
+## The rule
+
+- A win is one seat filled at a poll. Print contests beside seats.
+- "Since" a date starts the day after it (`counts_from`). A fixed period runs to the end of its last day.
+- Under the single transferable vote the elected candidate's party wins the seat. No share, majority or swing.
+- Parties level on seats share a rank. A tie names no leader.
+- The City of London, Northern Ireland, parish, mayoral, Westminster and devolved contests never enter.
+- A contest with no winner on record stays in the file, with the reason, and makes every period that holds it incomplete.
+- A period with `complete: false` must not be shown. `incomplete_because` says why.
+
+## A contest row
+
+`ballot_paper_id`, `date`, `council_slug`, `council`, `ward_slug`, `ward`,
+`ward_gss`, `tier` (council type), `nation`, `voting_system`, `seats`,
+`winners` (one `{party, label}` per seat, never a person's name),
+`parties_standing` (one `{party, label}` per ballot label), `provenance`,
+`basis` (which input it came from), `source`, and `left_out`, whose `seats` and
+`shares` are each null or the reason the contest is not in that count.
+
+`party` is a key that `shortPartyLabel()` and `partyColour()` take. `label` is
+the name on the ballot paper. Independent also holds registered local parties
+with "Independent" in their name, so print it as "Independents, not a party"
+and list the parties under Other by `label`.
+
+`provenance`, best first: `hand_verified_declaration`,
+`hand_verified_two_sources`, `corrected_against_declaration`,
+`auto_ingested_dc`, `pending`.
+
+## Counting
+
+Use `tallyPeriod(contests, period, asAt)` from `scripts/lib/byelection-tally.mjs`.
+It returns the contests, the seats, one row for each party that stood, and
+`leader`, which is null when `tied` is true; `level` then lists the parties.
+
+Credit Democracy Club wherever these figures appear.

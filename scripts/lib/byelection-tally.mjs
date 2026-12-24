@@ -1,0 +1,239 @@
+// byelection-tally.mjs
+//
+// Counts council by-election seats won by party since a chosen date. Pure
+// functions only: no network, no filesystem, no clock.
+//
+// The counting rule
+//   * A win is one seat filled at a poll. Three seats on one ballot are three
+//     wins in one contest.
+//   * "Since" a date means from the day after it. A fixed period runs to the
+//     end of its last day.
+//   * Principal councils in Great Britain, without the City of London. Parish,
+//     mayoral, Westminster and devolved contests never enter.
+//   * Under the single transferable vote the elected candidate's party wins the
+//     seat. No share, majority or swing is given.
+//   * A tie never names a leader.
+//   * A contest whose winner is not known stays in the record without one and
+//     makes every period that holds it incomplete.
+//
+// Party names come from canonParty() and are the keys shortPartyLabel() and
+// partyColour() already take. There is no second party mapping here.
+
+import { canonParty } from "./local-byelection-model.mjs";
+
+/** First polling day the record may support. Earlier starts await permission. */
+export const RECORD_EVENT_DATE = "2024-07-04";
+
+export const NORTHERN_IRELAND_COUNCILS = new Set([
+  "antrim-and-newtownabbey", "ards-and-north-down", "armagh-city-banbridge-and-craigavon", "belfast",
+  "causeway-coast-and-glens", "derry-city-and-strabane", "fermanagh-and-omagh", "lisburn-and-castlereagh",
+  "mid-and-east-antrim", "mid-ulster", "newry-mourne-and-down",
+]);
+export const CITY_OF_LONDON = new Set(["city-of-london", "city-of-london-alder"]);
+
+const NATIONS = { ENG: "England", SCT: "Scotland", WLS: "Wales" };
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function dayAfter(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Parts of a council by-election ballot id, or null for any other contest. */
+export function parseBallotId(id) {
+  const m = /^local\.([^.]+)\.([^.]+)\.by\.(\d{4}-\d{2}-\d{2})$/.exec(id || "");
+  return m ? { council_slug: m[1], ward_slug: m[2], date: m[3] } : null;
+}
+
+/** Why a ballot is outside the count, or null when it is inside. */
+export function scopeExclusion(id, territory = null) {
+  const parts = parseBallotId(id);
+  if (!parts) return "Not a principal council by-election.";
+  if (CITY_OF_LONDON.has(parts.council_slug)) return "City of London: almost all its polls are fought without parties.";
+  if (NORTHERN_IRELAND_COUNCILS.has(parts.council_slug) || territory === "NIR") {
+    return "Northern Ireland: council vacancies there are filled by co-option.";
+  }
+  if (parts.date <= RECORD_EVENT_DATE) return "Polled on or before 4 July 2024, where the record starts.";
+  return null;
+}
+
+export function nationOf(territory) {
+  const nation = NATIONS[territory];
+  if (!nation) throw new Error(`no Great Britain nation for territory ${territory}`);
+  return nation;
+}
+
+/** Council type from Democracy Club's division type and the nation. */
+export function councilTier(divisionType, territory) {
+  if (divisionType === "CED") return "county_council";
+  if (divisionType === "DIW") return "district_council";
+  if (divisionType === "LBW") return "london_borough";
+  if (divisionType === "MTW") return "metropolitan_borough";
+  if (divisionType === "UTW" || divisionType === "UTE") {
+    return { ENG: "unitary_authority", WLS: "welsh_principal_area", SCT: "scottish_council_area" }[territory];
+  }
+  throw new Error(`no council type for division type ${divisionType}`);
+}
+
+const partyAndLabel = (c) => ({ party: canonParty(c.party_name), label: String(c.party_name || "").trim() });
+
+/**
+ * An address fit to publish. Some archive sources are typed notes, paths on a
+ * volunteer's own computer or Democracy Club sign-in links that carry a login
+ * token. Those are replaced by the public ballot page.
+ */
+export function publicSource(source, id) {
+  const first = String(source || "").trim().split(/\s+/)[0];
+  const usable = /^https?:\/\/[^/]+/.test(first) && !/login_token|\/accounts\//i.test(first);
+  return usable ? first : `https://candidates.democracyclub.org.uk/elections/${id}/`;
+}
+
+/** One entry for each elected candidate, by party and by ballot label. Unnamed. */
+export function winnersFromCandidates(candidates) {
+  return (candidates || [])
+    .filter((c) => c.elected === true)
+    .map(partyAndLabel)
+    .sort((a, b) => byText(a.party, b.party) || byText(a.label, b.label));
+}
+
+/** Every party label on the ballot paper, once each. */
+export function partiesStanding(candidates) {
+  const seen = new Map();
+  for (const c of candidates || []) {
+    const row = partyAndLabel(c);
+    seen.set(row.label, row);
+  }
+  return [...seen.values()].sort((a, b) => byText(a.party, b.party) || byText(a.label, b.label));
+}
+
+/**
+ * One row of data/tally/council-byelections.json.
+ * `register` supplies names, council type, nation, voting system and seats.
+ */
+export function tallyRow({ id, register, candidates, source, tier, basis }) {
+  const excluded = scopeExclusion(id, register?.territory);
+  if (excluded) throw new Error(`${id} cannot enter the tally: ${excluded}`);
+  if (!register) throw new Error(`${id} has no names, council type or seats on record`);
+  const parts = parseBallotId(id);
+  const seats = register.seats_contested;
+  if (!Number.isInteger(seats) || seats < 1) throw new Error(`${id} has no number of seats`);
+  const winners = winnersFromCandidates(candidates);
+  if (winners.length && winners.length !== seats) {
+    throw new Error(`${id} has ${winners.length} elected for ${seats} seats`);
+  }
+  const counts = (candidates || []).length > 0 && candidates.every((c) => Number.isFinite(c.votes));
+  return {
+    ballot_paper_id: id,
+    date: parts.date,
+    council_slug: parts.council_slug,
+    council: register.council_name,
+    ward_slug: parts.ward_slug,
+    ward: register.ward_name,
+    ward_gss: register.ward_gss ?? null,
+    tier: councilTier(register.division_type, register.territory),
+    nation: nationOf(register.territory),
+    voting_system: register.voting_system,
+    seats,
+    winners,
+    parties_standing: partiesStanding(candidates),
+    provenance: winners.length ? tier : "pending",
+    basis,
+    source: publicSource(source, id),
+    left_out: {
+      seats: winners.length ? null : "No winner has been read from a source we can publish, so no seat is counted.",
+      shares: register.voting_system === "STV"
+        ? "Single transferable vote: the winner is reached by transfers, so no share is given."
+        : counts ? null : "No count for every candidate is held.",
+    },
+  };
+}
+
+/** Polled inside the period: after its start date, to its end or the record's date. */
+export function inPeriod(date, period, asAt) {
+  const end = period.end_date && period.end_date < asAt ? period.end_date : asAt;
+  return date >= period.counts_from && date <= end;
+}
+
+export function contestsInPeriod(contests, period, asAt) {
+  return contests.filter((c) => inPeriod(c.date, period, asAt));
+}
+
+/**
+ * Who is ahead. `leader` is null when parties are level or nobody has a seat;
+ * `level` then names every party sharing the top number, in alphabetical order.
+ */
+export function leaderOf(parties) {
+  const top = Math.max(0, ...parties.map((p) => p.seats));
+  if (top === 0) return { leader: null, tied: false, level: [], top_seats: 0 };
+  const level = parties.filter((p) => p.seats === top).map((p) => p.party).sort(byText);
+  return level.length === 1
+    ? { leader: level[0], tied: false, level: [], top_seats: top }
+    : { leader: null, tied: true, level, top_seats: top };
+}
+
+/**
+ * The count for one period. Every party that stood has a row, most seats
+ * first and then alphabetical; parties level on seats share a rank.
+ */
+export function tallyPeriod(contests, period, asAt) {
+  const inside = contestsInPeriod(contests, period, asAt);
+  const parties = new Map();
+  const get = (party) => {
+    if (!parties.has(party)) parties.set(party, { party, seats: 0, contests_won: 0, contests_stood: 0, labels: new Map() });
+    return parties.get(party);
+  };
+  const label = (row, name) => {
+    if (!row.labels.has(name)) row.labels.set(name, { label: name, seats: 0, contests_stood: 0 });
+    return row.labels.get(name);
+  };
+  for (const c of inside) {
+    for (const party of new Set(c.parties_standing.map((p) => p.party))) get(party).contests_stood += 1;
+    for (const p of c.parties_standing) label(get(p.party), p.label).contests_stood += 1;
+    for (const party of new Set(c.winners.map((w) => w.party))) get(party).contests_won += 1;
+    for (const w of c.winners) {
+      get(w.party).seats += 1;
+      label(get(w.party), w.label).seats += 1;
+    }
+  }
+  const rows = [...parties.values()]
+    .sort((a, b) => b.seats - a.seats || byText(a.party, b.party))
+    .map((r) => ({ ...r, labels: [...r.labels.values()].sort((a, b) => b.seats - a.seats || byText(a.label, b.label)) }));
+  for (const r of rows) {
+    r.rank = 1 + rows.filter((o) => o.seats > r.seats).length;
+    r.tied = r.seats > 0 && rows.some((o) => o !== r && o.seats === r.seats);
+  }
+  return {
+    period_id: period.id,
+    counts_from: period.counts_from,
+    counts_to: period.end_date && period.end_date < asAt ? period.end_date : asAt,
+    contests: inside.length,
+    seats: inside.reduce((n, c) => n + c.seats, 0),
+    seats_with_a_winner: inside.reduce((n, c) => n + c.winners.length, 0),
+    contests_without_a_winner: inside.filter((c) => !c.winners.length).map((c) => c.ballot_paper_id),
+    parties: rows,
+    ...leaderOf(rows),
+  };
+}
+
+/**
+ * Whether a period may be shown, and every reason it may not.
+ * `knownBallots` is every in-scope ballot any of our inputs holds.
+ */
+export function periodCompleteness(period, contests, knownBallots, asAt) {
+  if (period.start_date < RECORD_EVENT_DATE) {
+    return { complete: false, reasons: [period.waits_on || "The record starts on 4 July 2024."] };
+  }
+  const reasons = [];
+  const held = new Set(contests.map((c) => c.ballot_paper_id));
+  for (const id of [...knownBallots].sort()) {
+    const parts = parseBallotId(id);
+    if (parts && !scopeExclusion(id) && inPeriod(parts.date, period, asAt) && !held.has(id)) {
+      reasons.push(`${id} is in our record and not in the tally.`);
+    }
+  }
+  for (const c of contestsInPeriod(contests, period, asAt)) {
+    if (c.winners.length !== c.seats) reasons.push(`${c.ballot_paper_id} has no winner on record.`);
+  }
+  return { complete: reasons.length === 0, reasons };
+}
