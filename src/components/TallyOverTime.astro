@@ -13,12 +13,21 @@
 import ChartFooter from "./ChartFooter.astro";
 import TallyPresets from "./TallyPresets.astro";
 import { TALLY_PATH, TALLY_SOURCE, type TallyView } from "../lib/byElectionTally";
-import { MEASURES, captionOf, countDays, dayNumber, renderParties, renderPlot, renderTable, viewOf, type TallySeries } from "../lib/tallyOverTime";
+import { MEASURES, captionOf, countDays, dayNumber, renderParties, renderPlot, renderTable, settle, slugOf, viewOf, type TallySeries } from "../lib/tallyOverTime";
 
-interface Props { view: TallyView; views: TallyView[]; series: TallySeries }
-const { view: page, views, series } = Astro.props;
+interface Props {
+  views: TallyView[]; series: TallySeries;
+  /** A tally page's own period. A party page gives `own` in its place. */
+  view?: TallyView;
+  /** A party page: the whole record with one party's line on, shared as a fragment of that page. */
+  own?: { start: string; end: string; party: string; path: string; source: string };
+}
+const { view: page, views, series, own: party } = Astro.props;
 const days = countDays(series);
-const own = { start: page.period.start_date, end: page.to, measure: MEASURES[0].id, hidden: [] };
+const own = settle(series, {
+  start: party?.start ?? page!.period.start_date, end: party?.end ?? page!.to, measure: MEASURES[0].id,
+  hidden: party ? series.parties.filter((p) => p.key !== party.party).map(slugOf) : [],
+});
 const view = viewOf(series, days, own);
 const marks = new Map(series.starts.filter((s) => s.mark !== null).map((s) => [s.id, s.mark!]));
 
@@ -27,8 +36,8 @@ const along = (iso: string) => ((dayNumber(iso) - dayNumber(series.first)) / spa
 const years = Array.from({ length: Number(series.last.slice(0, 4)) - Number(series.first.slice(0, 4)) }, (_, i) => String(Number(series.first.slice(0, 4)) + i + 1));
 ---
 
-<figure class="tot" data-chart="over-time" data-start={own.start} data-end={own.end} data-home={TALLY_PATH}>
-  <TallyPresets views={views} current={page.id} marks={marks} />
+<figure class="tot" data-chart="over-time" data-start={own.start} data-end={own.end} data-hidden={own.hidden.join(".") || undefined} data-home={party?.path ?? TALLY_PATH}>
+  <TallyPresets views={views} current={page?.id} marks={marks} />
 
   <fieldset class="tot-live tot-measures">
     <legend>Show</legend>
@@ -75,7 +84,7 @@ const years = Array.from({ length: Number(series.last.slice(0, 4)) - Number(seri
     <summary>The figures as a table</summary>
     <div class="table-scroll" role="region" aria-label="The figures in the chart" tabindex="0" data-tot="table" set:html={renderTable(series, days, view)} />
   </details>
-  <ChartFooter source={TALLY_SOURCE} updated={series.last} />
+  <ChartFooter source={party?.source ?? TALLY_SOURCE} updated={series.last} />
   <script type="application/json" is:inline data-tot="series" set:html={JSON.stringify(series).replace(/</g, "\\u003c")} />
 </figure>
 

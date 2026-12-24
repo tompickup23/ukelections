@@ -1,0 +1,2 @@
+/** Words that judge a result instead of stating it. Generated text on the barometer and the tally must hold none. */
+export const LOADED_WORDS = /\b(collaps\w*|surg(e|es|ed|ing)|slump\w*|soar\w*|plung\w*|crash\w*|boom\w*|rout(ed)?|landslide|wipe[ds]?[ -]?out|trounc\w*|thrash\w*|humiliat\w*|disast\w*|triumph\w*|stunning|historic|momentum|struggl\w*|dominan\w*|declin\w*|rising|falling|boost\w*|blow to|far[ -]right|far[ -]left|extrem\w*|populist|fringe|minor part\w*)\b/i;

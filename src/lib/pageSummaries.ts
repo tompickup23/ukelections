@@ -487,6 +487,61 @@ export function pollingDaySummary(day: any): string[] {
 export const tallySentence = (t: TallySentenceInput): string => sentenceFor(t, (party) => partyProse(party));
 
 /* ------------------------------------------------------------------ */
+/* One party in the by-election tally                                  */
+/* ------------------------------------------------------------------ */
+
+/** Ballot names that read with "the" in a sentence and are not covered above. */
+const PARTY_SUBJECTS: Record<string, string> = {
+  "Trade Unionist and Socialist Coalition": "the Trade Unionist and Socialist Coalition",
+  "UK Independence Party (UKIP)": "the UK Independence Party (UKIP)",
+  "Workers Party of Britain": "the Workers Party of Britain",
+  "Yorkshire Party": "the Yorkshire Party",
+  "Women's Equality Party": "the Women's Equality Party",
+  "Scottish Family Party": "the Scottish Family Party",
+};
+/** Used where the registered name would break the length of a title or description. */
+const PARTY_TITLE_NAMES: Record<string, string> = {
+  "Trade Unionist and Socialist Coalition": "TUSC",
+  "UK Independence Party (UKIP)": "UKIP",
+  "Workers Party of Britain": "Workers Party",
+};
+export const partySubject = (party: string) => PARTY_SUBJECTS[party] ?? partyProse(party);
+export const partyTitleName = (party: string) => PARTY_TITLE_NAMES[party] ?? party;
+
+export interface PartySummaryInput {
+  party: string; from: string; to: string; first: string; last: string;
+  stood: number; seats: number; contestsWon: number;
+}
+const times = (n: number, one: string) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : `${one}s`}`;
+
+/** The opening of a party's page: the same two sentences, in the same shape, for every party. */
+export function partyTallySentence(t: PartySummaryInput): string {
+  const won = t.seats === 0 ? "won no seats"
+    : `won ${times(t.seats, "seat")}${t.seats === t.contestsWon ? "" : ` in ${times(t.contestsWon, "contest")}`}`;
+  return `From ${prettyDate(t.from)} to ${prettyDate(t.to)}, ${partySubject(t.party)} stood in ${times(t.stood, "council by-election")} and ${won}. `
+    + (t.first === t.last ? `That contest was on ${prettyDate(t.last)}.`
+      : `The first of those contests was on ${prettyDate(t.first)} and the latest on ${prettyDate(t.last)}.`);
+}
+
+export function partyTallyDescription(t: PartySummaryInput): string {
+  const [a, b] = [t.first.slice(0, 4), t.last.slice(0, 4)];
+  const years = a === b ? a : `${a} to ${b}`;
+  return `${partyTitleName(t.party)} at council by-elections, ${years}: ${times(t.stood, "contest")} stood in, ${times(t.seats, "seat")} won. By year and by council, with sources.`;
+}
+
+export const partyTallyTitle = (party: string) => {
+  const full = `${party} council by-election results and wins`;
+  return full.length <= 60 ? full : `${partyTitleName(party)} council by-election results and wins`;
+};
+
+/** How far the record of previous holders reaches for one party. */
+export function partyHolderCoverage(t: { party: string; from: string; known: number; stood: number; defendedOnly: number }): string {
+  return `Our record of who held each seat before begins on ${prettyDate(t.from)}. `
+    + `Since then ${partySubject(t.party)} stood in ${times(t.stood, "contest")}, and we know the previous holder in ${t.known.toLocaleString("en-GB")} of them.`
+    + (t.defendedOnly ? ` ${times(t.defendedOnly, "further contest")} where the party held a seat and put up no candidate ${t.defendedOnly === 1 ? "is" : "are"} counted too.` : "");
+}
+
+/* ------------------------------------------------------------------ */
 /* Forecast record                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -519,4 +574,54 @@ export function forecastRecordSummary(tests: any[]): string[] {
   }
   s.push("Other forecasters beat the published forecast on several measures. Their own figures are below.");
   return s;
+}
+
+/* ------------------------------------------------------------------ */
+/* One council's by-elections                                          */
+/* ------------------------------------------------------------------ */
+
+export interface CouncilByElectionInput {
+  council: string; contests: number; seats: number; from: string; to: string;
+  /** Seats by the winner's party, or null where there are too few contests to count by party. */
+  won: Array<{ party: string; seats: number }> | null;
+  changes: { from: string; to: string; contests: number; of: number; held: number; changed: number } | null;
+  countyUntil: { date: string; contests: number } | null;
+  leftOutBefore: { date: string; contests: number } | null;
+  earlierName: { name: string; contests: number } | null;
+}
+
+/** Parties too small to have a name of their own in the tally are one group, so no ballot label reaches a sentence. */
+const groupName = (party: string) => (party === "Independent" ? "independents"
+  : party === "Other" ? "other parties and local groups" : partyProse(party));
+
+export function councilByElectionSummary(c: CouncilByElectionInput): string[] {
+  const n = (x: number) => x.toLocaleString("en-GB");
+  const of = (x: number, one: string) => `${n(x)} ${x === 1 ? one : `${one}s`}`;
+  const were = (x: number) => (x === 1 ? "was" : "were");
+  const out = [c.contests === 1
+    ? `${c.council} has had one council by-election since 1 January 2016, on ${prettyDate(c.from)}, for ${of(c.seats, "seat")}.`
+    : `${c.council} has had ${n(c.contests)} council by-elections since 1 January 2016, filling ${of(c.seats, "seat")}. The first on file was on ${prettyDate(c.from)} and the latest on ${prettyDate(c.to)}.`];
+  if (c.won) {
+    const said = [...c.won]
+      .sort((a, b) => b.seats - a.seats || a.party.localeCompare(b.party, "en-GB"))
+      .map((w) => `${groupName(w.party)} ${n(w.seats)}`);
+    out.push(`Seats won: ${said.length > 1 ? `${said.slice(0, -1).join(", ")} and ${said.at(-1)}` : said[0]}.`);
+  }
+  if (c.changes) {
+    const span = c.changes.from === c.changes.to ? `On ${prettyDate(c.changes.from)}` : `From ${prettyDate(c.changes.from)} to ${prettyDate(c.changes.to)}`;
+    const cover = c.changes.contests === c.changes.of ? "" : `, counting the ${n(c.changes.contests)} of ${of(c.changes.of, "contest")} where the previous holder is on record`;
+    const held = c.changes.held ? `${of(c.changes.held, "seat")} ${were(c.changes.held)} held` : "no seat was held";
+    const changed = c.changes.changed ? `${n(c.changes.changed)} changed hands` : "none changed hands";
+    out.push(`${span}${cover}, ${held} and ${changed}.`);
+  }
+  if (c.countyUntil?.contests) {
+    out.push(`${of(c.countyUntil.contests, "contest")} ${were(c.countyUntil.contests)} held before ${prettyDate(c.countyUntil.date)}, when this was a county council.`);
+  }
+  if (c.earlierName?.contests) {
+    out.push(`${of(c.earlierName.contests, "contest")} ${were(c.earlierName.contests)} held when the council was called ${c.earlierName.name}.`);
+  }
+  if (c.leftOutBefore?.contests) {
+    out.push(`The former county council of the same name was wound up on ${prettyDate(c.leftOutBefore.date)}. Its ${of(c.leftOutBefore.contests, "by-election")} ${c.leftOutBefore.contests === 1 ? "is" : "are"} not counted here.`);
+  }
+  return out;
 }

@@ -30,7 +30,9 @@ import {
 } from "../lib/siteData";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
-import { tallyLinkGroup } from "../lib/byElectionTally";
+import CouncilByElections from "./CouncilByElections.astro";
+import { councilRecord } from "../lib/councilByElections";
+import { tallyLinkGroup, contestPages } from "../lib/byElectionTally";
 import { seatsForCouncil, contestsForCouncils } from "../lib/seatGeography";
 import { loadLocalContests, prettyElectionDate } from "../lib/byElections";
 import { councilSisterLinks } from "../lib/sisterLinks";
@@ -59,10 +61,15 @@ const aidogeLink = spendingCandidate?.hasSpendingData && approvedUrls.has(spendi
 const sisterSiteLinks = councilSisterLinks(council!, councilName);
 const relatedConstituency = (loadGePredictions().predictions || {})[council!] || null;
 const linkToday = new Date().toISOString().slice(0, 10);
+// Contests the record block below already links are not listed again.
+const resultPages = contestPages();
+const inRecord = new Set((councilRecord(council!, councilName)?.contests ?? []).map((c) => resultPages.get(c.ballot_paper_id)));
+const otherContests = contestsForCouncils([council!], loadLocalContests(), linkToday, 100)
+  .filter((c) => !inRecord.has(c.href)).slice(0, 5);
 const placeGroups: PlaceLinkGroup[] = [
   {
     heading: `Council by-elections in ${councilName}`,
-    links: contestsForCouncils([council!], loadLocalContests(), linkToday, 5).map((contest) => ({
+    links: otherContests.map((contest) => ({
       href: contest.href,
       label: contest.label,
       note: `${contest.pollingDay >= linkToday ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
@@ -417,6 +424,8 @@ const breadcrumbs: Crumb[] = [
       {" "}The pre-poll forecast is the polling-day version scored in the <a href="/past-results/">post-audit</a> (10 May 2026).
     </p>
   </section>
+
+  <CouncilByElections council={council!} councilName={councilName} wards={new Set(wards.map((w: any) => w.ward_slug))} />
 
   {aidogeLink && (
     <div class="dg-cross-link">

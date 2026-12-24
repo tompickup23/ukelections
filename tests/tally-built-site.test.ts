@@ -1,5 +1,5 @@
 import { gzipSync } from "node:zlib";
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -13,7 +13,8 @@ const built = existsSync(path.join(DIST, ROOT, "index.html"));
 const read = (file: string) => readFileSync(path.join(DIST, file), "utf8");
 const urlOf = (file: string) => `/${file.replace(/index\.html$/, "")}`;
 const noindex = (html: string) => /<meta name="robots" content="[^"]*noindex/.test(html);
-const one = (html: string, re: RegExp) => html.match(re)?.[1] ?? null;
+/** An apostrophe is one character to a reader, however the page writes it. */
+const one = (html: string, re: RegExp) => html.match(re)?.[1].replace(/&#39;/g, "'") ?? null;
 
 let slugs: Map<string, string> | null = null;
 /** Result page slug for each ballot with a contest file. */
@@ -44,6 +45,10 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     }
   }
   const live = pages.some((p) => p.url === ROOT && !noindex(p.html));
+  const PARTIES = `${ROOT}party/`;
+  /** The pages for a starting point. Party pages and their list have their own checks below. */
+  const periodPages = pages.filter((p) => !p.url.startsWith(PARTIES));
+  const partyPages = pages.filter((p) => p.url.startsWith(PARTIES) && p.url !== PARTIES);
   const sitemaps = built ? globSync("sitemap*.xml", { cwd: DIST }).map(read).join("") : "";
 
   it("gives every page one h1, its own canonical, a breadcrumb and a unique title and description", () => {
@@ -76,9 +81,9 @@ describe.skipIf(!built)("tally pages in the built site", () => {
 
   it("leaves no tally page an orphan: each links to every other from its start dates", () => {
     if (!live) return;
-    for (const { url, html } of pages) {
+    for (const { url, html } of periodPages) {
       const presets = html.match(/<nav[^>]*class="tally-presets"[\s\S]*?<\/nav>/)?.[0] ?? "";
-      for (const other of pages) expect(presets, `${url} does not link ${other.url}`).toContain(`href="${other.url}"`);
+      for (const other of periodPages) expect(presets, `${url} does not link ${other.url}`).toContain(`href="${other.url}"`);
     }
   });
 
@@ -86,7 +91,7 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     const { holders_from } = JSON.parse(readFileSync(path.join(process.cwd(), "data/tally/council-byelections.json"), "utf8"));
     const { periods } = JSON.parse(readFileSync(path.join(process.cwd(), "data/tally/periods.json"), "utf8"));
     const ended = new Set(periods.filter((p: any) => p.end_date && p.end_date <= holders_from).map((p: any) => `${ROOT}${p.id}/`));
-    for (const { url, html } of pages) if (live) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]).sort(), url)
+    for (const { url, html } of periodPages) if (live) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]).sort(), url)
       .toEqual(url === ROOT ? ["over-time", "seat-flows", "votes-cast", "winning-share"] : ended.has(url) ? ["over-time", "votes-cast"] : ["over-time", "seat-flows", "votes-cast"]);
     if (!live) return;
     const html = pages.find((p) => p.url === ROOT)!.html;
@@ -100,7 +105,7 @@ describe.skipIf(!built)("tally pages in the built site", () => {
 
   it("draws the chart over time in the page itself, with its table, and sends shared views to the main page", () => {
     if (!live) return;
-    for (const { url, html } of pages) {
+    for (const { url, html } of periodPages) {
       const chart = html.match(/<figure class="tot"[\s\S]*?<\/figure>/)![0];
       expect(chart, url).toContain(`data-home="${ROOT}"`);
       expect(chart.match(/class="tot-line"/g)!.length, url).toBe(chart.match(/data-final="/g)!.length);
@@ -134,12 +139,53 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     }
   });
 
+  it("names no former member where a contest page says who held the seat", () => {
+    const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
+    const records = read("data/contests/local-byelection-holder-records.json").contests;
+    const hand = read("data/contests/local-byelection-holders.json").holders;
+    let checked = 0;
+    for (const f of readdirSync("data/contests/local-byelections").filter((x) => x.endsWith(".json") && !x.startsWith("_"))) {
+      const d = read(`data/contests/local-byelections/${f}`);
+      const page = `dist/by-elections/local/${d.slug}/index.html`;
+      if (!existsSync(page)) continue;
+      const card = readFileSync(page, "utf8").match(/<section class="card holder"[\s\S]*?<\/section>/)?.[0]
+        // A cited source keeps its own title.
+        .replace(/<a [\s\S]*?<\/a>/g, "");
+      if (!card) continue;
+      const id = d.contest.ballot_paper_id;
+      const names = [hand[id]?.member, ...(records[id]?.seats ?? []).map((s: any) => s.member)].filter(Boolean);
+      for (const name of names) expect(card.includes(name), d.slug).toBe(false);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(150);
+  });
+
   // The chart over time adds about 43 kB to every page (its drawing, table and a 20 kB series
   // for the ten year record), so the limit is on what a phone downloads: the compressed page.
   it("keeps every tally page under 40 kB compressed and 250 kB of HTML", () => {
     if (live) for (const { url, html } of pages) {
       expect(gzipSync(html).byteLength, url).toBeLessThan(40_000);
       expect(Buffer.byteLength(html), url).toBeLessThan(250_000);
+    }
+  });
+
+  it("gives each party page the same sections in the same order, with the chart's line on for that party alone", () => {
+    if (!live) return;
+    expect(partyPages.length).toBeGreaterThan(0);
+    const list = pages.find((p) => p.url === PARTIES)!.html;
+    const order = [/^Results over time$/, /^Counted from each starting point$/, /^Where it stood and won$/, /^Seats changing hands since /,
+      /^Year by year$/, /^Latest seats won$/, /^Latest contests stood in$/, /^How this is counted$/];
+    /** Seat changes and seats won are left out where the record holds none. */
+    const optional = new Set([3, 5]);
+    for (const { url, html } of partyPages) {
+      expect(list, `${url} is not in the list of parties`).toContain(`href="${url}"`);
+      const headings = [...body(html).matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1].trim());
+      const found = headings.map((h) => order.findIndex((re) => re.test(h))).filter((i) => i >= 0);
+      expect(found, url).toEqual([...found].sort((a, b) => a - b));
+      for (const [i] of order.entries()) if (!optional.has(i)) expect(found, `${url} ${order[i]}`).toContain(i);
+      const chart = html.match(/<figure class="tot"[\s\S]*?<\/figure>/)![0];
+      expect(chart, url).toContain(`data-home="${url}"`);
+      expect(chart.match(/class="tot-line"/g), url).toHaveLength(1);
     }
   });
 

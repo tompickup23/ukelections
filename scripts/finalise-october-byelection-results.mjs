@@ -5,13 +5,14 @@
 // (default 2026-10-08). Patches only those contests, so it is safe to run
 // without the full rebuild's API cache.
 import { readFileSync, writeFileSync } from "node:fs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome } from "./lib/seat-holders.mjs";
 import { canonParty, declaredWinners, gradeAgainst } from "./lib/local-byelection-model.mjs";
 
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const write = (p, d) => writeFileSync(p, JSON.stringify(d, null, 2) + "\n");
 const published = read("data/cards/published-byelection-forecasts.json").forecasts;
 const history = read("data/history/byelection-appends.json").results;
-const holders = read("data/contests/local-byelection-holders.json").holders;
+const holders = { records: read(HOLDER_RECORDS_FILE).contests, holders: read(HAND_HOLDERS_FILE).holders };
 const dates = new Set(process.argv.length > 2 ? process.argv.slice(2) : ["2026-10-08"]);
 const SOURCE_LABELS = {
   hand_verified_declaration: "Returning officer declaration (verified)",
@@ -36,8 +37,7 @@ for (const row of history.filter((r) => dates.has(r.election_date) && SOURCE_LAB
   d.field.candidate_count = row.candidates.length;
   d.field.parties = [...new Set(d.field.candidates.map((c) => c.party))].sort();
   d.status = "concluded";
-  const holder = holders[row.ballot_paper_id];
-  if (holder) d.previous_holder = { ...holder, established: true };
+  d.previous_holder = pageHolder(row.ballot_paper_id, holders);
   d.result = {
     declared: true, seats_contested: seats, shares, winner_party: winner, winner_candidate: won.winner_candidate,
     winner_party_name: ordered[0].party_name, winner_votes: won.winner_votes,
@@ -53,7 +53,7 @@ for (const row of history.filter((r) => dates.has(r.election_date) && SOURCE_LAB
     source: row.source,
     // A pooled "Other" winner is named by its own ballot label, as the builder does.
     // A hold or gain is a one-seat statement; a holder record covers one seat.
-    outcome: holder && !multi ? (winner === holder.party ? `${winner} hold` : `${winner === "Other" ? ordered[0].party_name : winner} gain from ${holder.party}`) : null,
+    outcome: multi ? null : seatOutcome(winner, ordered[0].party_name, d.previous_holder),
     grading: gradeAgainst(published[slug], d.forecast, shares, new Set(d.field.parties), winner),
     review_status: row.review_status, checked_at: row.reviewed_at, note: row.verification_note,
   };
@@ -71,7 +71,7 @@ for (const [id, declaration] of Object.entries(declarations)) {
   d.status = "polls_closed";
   d.result = null;
   d.declaration = declaration;
-  if (holders[id]) d.previous_holder = { ...holders[id], established: true };
+  d.previous_holder = pageHolder(id, holders);
   d.result_updated_at = declaration.checked_at;
   if (!d.sources.some((s) => s.url === declaration.source)) d.sources.unshift({ label: "Returning officer declaration (verified)", url: declaration.source });
   write(file, d);

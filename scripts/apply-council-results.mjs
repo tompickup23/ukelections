@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { assemble, loadHistory, buildPriorIndex, loadPagePriors, corpusPriorFinder, restoreHistoryCandidates } from "./build-local-byelections.mjs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder } from "./lib/seat-holders.mjs";
 import { buildSwingCorpus, backtest, canonParty, fieldFromCandidates, gradeAgainst } from "./lib/local-byelection-model.mjs";
 
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -20,7 +21,7 @@ export function applyCouncilResults(day, { directory = "data/contests/local-byel
   const rows = new Map(read("data/history/byelection-appends.json").results.map((row) => [row.ballot_paper_id, row]));
   const declarations = read("data/results/local-byelection-declarations.json").declarations;
   const published = read("data/cards/published-byelection-forecasts.json").forecasts;
-  const holders = read("data/contests/local-byelection-holders.json").holders;
+  const holders = { records: read(HOLDER_RECORDS_FILE).contests, holders: read(HAND_HOLDERS_FILE).holders };
   const files = readdirSync(directory).filter((name) => name.endsWith(`${day}.json`));
   if (!files.length) throw new Error("No contests for that date");
   const applied = [];
@@ -70,7 +71,7 @@ export function applyCouncilResults(day, { directory = "data/contests/local-byel
     // show the same holder. Until 13 December 2026 only the outcome read it,
     // and Royton North said "Reform UK gain" while its holder card still read
     // "not established".
-    if (holders[id]) doc.previous_holder = { ...holders[id], established: true };
+    doc.previous_holder = pageHolder(id, holders);
     const source = doc.result || doc.declaration;
     doc.sources = doc.sources.filter((entry) => entry.label !== "Returning officer declaration (verified)");
     doc.sources.unshift({ label: "Returning officer declaration (verified)", url: source.source, accessed_at: source.accessed_at });

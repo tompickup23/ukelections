@@ -153,10 +153,21 @@ number.** So:
   name each stands for. Two codes could not be resolved and are kept as printed:
   BPP (Tupton, 2016) and Republic (Claremont, 2017).
 
+## Party pages
+
+`/by-elections/tally/party/<party>/` for each party that has stood in 20 or more
+contests in the whole record, and `/by-elections/tally/party/`, every ballot name
+A to Z. All are made by `src/lib/tallyParties.ts` from the contests above.
+Independents and "Other parties and local groups" are not parties and have no
+page. The list and the pages for parties with 20 or more contests since 5 July
+2024 are offered to search engines, as many as the 16 page limit leaves room
+for, most contests first.
+
 ## Which pages search engines are offered
 
-Three tally pages and the year pages for 2024, 2025 and 2026: 6 of the 16
-allowed. The 15 earlier starting points are `noindex, follow`, because each is
+Three tally pages, the year pages for 2024, 2025 and 2026, the party list and
+nine party pages: the 16 allowed. A further indexed year page takes the place of
+the party page with fewest contests since July 2024. The 15 earlier starting points are `noindex, follow`, because each is
 largely the same list with more on the end. The year pages for 2016 to 2023 are
 `noindex, follow` and out of the sitemap until the first batch is indexed; then
 change `isIndexedYear()` in `src/lib/byElections.ts`.
@@ -168,7 +179,8 @@ each seat, the party the member sat for when the seat fell vacant. It is filled
 only where a source names that party:
 
 1. `council_record`: the council's own list or page names the member's party. A
-   list counts when it is dated within 183 days before the vacancy, gives the
+   list counts when it is dated within 183 days before the vacancy, names the
+   party or says independent (a group status is not enough), gives the
    same ward, is later than any change of party in the log, has no ordinary
    election between it and the vacancy, and agrees with the change log.
 2. `two_published_sources`: two independent published sources name the same
@@ -189,10 +201,27 @@ entry for each contest from its `covers_from` day, which sets `holders_from`:
   `local-byelection-holder-sources.json` with its fetch time and sha256.
 - `disagrees_with`: an older record that gives another party. Without it, a
   difference leaves the contest out and the build prints a warning.
+- `archive_check`: what the Local Elections Archive Project (Andrew Teale,
+  CC BY-SA 3.0) gives as the party before the poll. It is a third check and never
+  a source: the archive counts a gain from the party last elected, so `reads` is
+  `same`, `last_elected` (it gives `elected_as`, and the member had since changed
+  party) or `differs`. A contest for several seats is not read.
 - `seats: null` with `not_established` and `tried`. `sources_differ: true` also
   removes what an older record says, because named sources contradict each other.
 
 The member's name is for checking the entry. Never print it on a tally page.
+
+One function, `settledHolder()` in `scripts/lib/seat-holders.mjs`, reads this
+record for the contest pages and the scoreboard. After changing an entry run,
+in this order:
+
+    node scripts/build-byelection-tally.mjs
+    node scripts/sync-contest-holders.mjs
+    node scripts/build-seats-defended.mjs
+
+and correct `previous` in `data/results/local-byelections.json` if the contest
+is there, keeping the old party in `previous_corrected` and saying so in `note`.
+`tests/seat-holders-agree.test.mjs` fails until all four agree.
 
 Everything else stays null, with the reason in `left_out.changes`. Never fill it
 from the ward's last election: a ward with several councillors can have several
@@ -208,7 +237,8 @@ counts appear. The author of the second is a serving councillor, so it is only
 ever used beside another source.
 
 `node scripts/report-tally-holders.mjs --built` prints the coverage and the
-defended, gained, lost and net seats for each period. Do not type those figures.
+defended, gained, lost and net seats for each period, then the evidence tier
+behind every contest and every seat that changed hands. Do not type those figures.
 
 `seatChanges(contests)` counts them. A seat a party both defended and won is
 held; net is won less defended; `flows` says who took seats from whom.

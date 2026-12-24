@@ -14,6 +14,7 @@ import { archiveYears } from "../src/lib/byElections";
 import { tallySentence } from "../src/lib/pageSummaries";
 import { NAV_GROUPS } from "../src/lib/site";
 import { SITEMAP_GROUPS, getAllSitemapPaths, sitemapGroupFor } from "../src/lib/sitemapPaths";
+import { getTallyPartyPaths } from "../src/lib/tallyParties";
 
 /**
  * The by-election tally pages. Most of this runs on made-up wards, so it holds
@@ -189,7 +190,7 @@ describe("the committed record", () => {
     // The ward history behind the full path list is not in the repository, so CI has no full list.
     if (!existsSync("data/history/dc-historic-results.json")) return;
     const listed = getAllSitemapPaths().filter((p) => p.startsWith("/by-elections/tally/"));
-    expect(listed.sort()).toEqual(getTallyPaths().sort());
+    expect(listed.sort()).toEqual([...getTallyPaths(), ...getTallyPartyPaths()].sort());
     for (const p of listed) expect(sitemapGroupFor(p)).toBe("tally");
     for (const v of tallyViews().filter((x) => !x.indexed)) expect(listed).not.toContain(v.path);
   });

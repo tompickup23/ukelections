@@ -12,13 +12,15 @@ interface Props {
   updated: string;
   /** Page path whose share card can be saved. */
   cardPath?: string;
+  /** The date moves without this page's own figures changing, so it must not re-date the page. */
+  standing?: boolean;
 }
-const { source, updated, cardPath } = Astro.props;
+const { source, updated, cardPath, standing } = Astro.props;
 const image = cardPath && hasOgCard(cardPath) ? `/og/${ogSlugForPathname(cardPath)}.png` : null;
 ---
 
 <div class="chart-footer">
-  <p>Source: {source}. Results to <time datetime={updated}>{prettyElectionDate(updated)}</time>. <slot /></p>
+  <p>Source: {source}. Results to <time datetime={updated} data-discovery-ignore={standing ? "" : undefined}>{prettyElectionDate(updated)}</time>. <slot /></p>
   {image && (
     <ul>
       <li><a href={image} download={`ukelections-${ogSlugForPathname(cardPath!).split("/").at(-1)}.png`}>Save as an image</a></li>

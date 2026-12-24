@@ -3,7 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import MiniMap from "./MiniMap.astro";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
-import { tallyLinkGroup } from "../lib/byElectionTally";
+import CouncilByElections from "./CouncilByElections.astro";
+import { councilRecord } from "../lib/councilByElections";
+import { tallyLinkGroup, contestPages } from "../lib/byElectionTally";
 import { seatsForCouncil, contestsForCouncils } from "../lib/seatGeography";
 import { loadLocalContests, prettyElectionDate } from "../lib/byElections";
 import { partyColour } from "../lib/predictions";
@@ -25,10 +27,16 @@ const route = `/seats/${council}/`;
 const sisterSiteLinks = councilSisterLinks(council, record.name);
 const isAbolished = next.status === "abolished";
 const linkToday = new Date().toISOString().slice(0, 10);
+// Contests the record block below already links are not listed again.
+const byElections = councilRecord(council, record.name);
+const resultPages = contestPages();
+const inRecord = new Set((byElections?.contests ?? []).map((c) => resultPages.get(c.ballot_paper_id)));
+const otherContests = contestsForCouncils([council], loadLocalContests(), linkToday, 100)
+  .filter((c) => !inRecord.has(c.href)).slice(0, 5);
 const placeGroups: PlaceLinkGroup[] = [
   {
     heading: `Council by-elections in ${record.name}`,
-    links: contestsForCouncils([council], loadLocalContests(), linkToday, 5).map((contest) => ({
+    links: otherContests.map((contest) => ({
       href: contest.href,
       label: contest.label,
       note: `${contest.pollingDay >= linkToday ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
@@ -64,8 +72,10 @@ const description = isAbolished
     <h1>{record.name}</h1>
     <p class="lede">
       {isAbolished
-        ? "This council is being abolished, so it has no further ordinary elections. We publish no results or forecast for it."
-        : "We have not published a forecast for this council yet. It had no contest on 7 May 2026, so we hold no recent results here either."}
+        ? `This council is being abolished, so it has no further ordinary elections. ${byElections ? "We publish no forecast for it. Its council by-elections since 2016 are below." : "We publish no results or forecast for it."}`
+        : byElections
+          ? "We have not published a forecast for this council yet. It had no contest on 7 May 2026. Its council by-elections since 2016 are below."
+          : "We have not published a forecast for this council yet. It had no contest on 7 May 2026, so we hold no recent results here either."}
     </p>
   </section>
 
@@ -92,6 +102,8 @@ const description = isAbolished
       )}
     </div>
   </section>
+
+  <CouncilByElections council={council} councilName={record.name} latest={5} />
 
   <section class="section">
     <h2>What you can do here</h2>
