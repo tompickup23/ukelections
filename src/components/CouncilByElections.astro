@@ -1,0 +1,82 @@
+---
+/**
+ * A council's by-elections since 2016: the generated sentences, seats won by
+ * party from five contests up, and the contests newest first. Renders nothing
+ * where the record holds none, because a line saying so would add no fact a
+ * reader can use. All of it is worked out in src/lib/councilByElections.ts.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import Rows from "./CouncilByElectionRows.astro";
+import { councilRecord, councilContestRows } from "../lib/councilByElections";
+import { TALLY_PATH, tallySource, mainTally } from "../lib/byElectionTally";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+
+interface Props {
+  council: string; councilName: string;
+  /** Ward slugs with a page under this council. */
+  wards?: Set<string>;
+  /** Contests shown before the fold. */
+  latest?: number;
+}
+const { council, councilName, wards = new Set<string>(), latest = 10 } = Astro.props;
+const record = councilRecord(council, councilName);
+const rows = record ? councilContestRows(record, council, wards) : [];
+const top = Math.max(1, ...(record?.parties ?? []).map((p) => p.seats));
+const name = (party: string) => (party === "Independent" ? "Independents" : shortPartyLabel(party));
+const groups = [rows.slice(0, latest), rows.slice(latest)];
+---
+
+{record && (
+  <section class="section council-byelections" aria-labelledby="council-byelections" data-council-byelections={record.contests.length}>
+    <h2 id="council-byelections">Council by-elections since 2016</h2>
+    <p>{record.sentences.join(" ")}</p>
+
+    {record.ranked && (
+      <figure>
+        <figcaption>Seats won by party at these by-elections, with the number of contests each stood in.</figcaption>
+        <ul class="bars">
+          {record.parties.map((p) => (
+            <li>
+              <span>{name(p.party)}</span>
+              <span class="track"><i style={`width:${((100 * p.seats) / top).toFixed(1)}%;background:${partyColour(p.party)}`}></i></span>
+              <span><b>{p.seats}</b>{" "}<small>of {p.stood}</small></span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    )}
+
+    {groups.map((group, i) => group.length > 0 && (
+      i === 0 ? <Rows rows={group} /> : (
+        <details>
+          <summary>{group.length} earlier {group.length === 1 ? "contest" : "contests"}</summary>
+          <Rows rows={group} />
+        </details>
+      )
+    ))}
+
+    <ChartFooter source={tallySource(record.from)} updated={record.asAt}>
+      {wards.size > 0 && "A ward link goes to today's ward of that name, whose boundary may have changed since. "}
+      {record.holders && <Fragment>Previous holders are from councils' records and published sources, including <a href="https://opencouncildata.co.uk/" rel="noopener">Open Council Data UK</a>. </Fragment>}
+      {record.from < "2024-07-05" && <Fragment>Contests before 5 July 2024 adapt the Local Elections Archive Project, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>. </Fragment>}
+    </ChartFooter>
+    <p class="more">
+      {mainTally() && <a href={TALLY_PATH}>Seats won by party across Great Britain</a>}
+      {record.years.map((year) => <a href={`/by-elections/archive/${year}/`}>All {year} results</a>)}
+    </p>
+  </section>
+)}
+
+<style>
+  figure { margin: var(--space-md) 0; }
+  figcaption, small { color: var(--muted); font-size: var(--text-small); }
+  ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
+  .bars li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(4.5rem, auto); gap: var(--space-xs); align-items: center; padding-block: var(--space-2xs); }
+  .bars li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .track { display: block; height: var(--space-sm); background: var(--border); border-radius: var(--space-2xs); overflow: hidden; }
+  .track i { display: block; height: 100%; }
+  details { margin-top: var(--space-xs); }
+  summary { cursor: pointer; font-weight: 600; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
+</style>

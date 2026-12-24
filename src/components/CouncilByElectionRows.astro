@@ -1,0 +1,39 @@
+---
+/** The rows of a council's by-election list: the day, the ward, and who won. */
+import type { CouncilContestRow } from "../lib/councilByElections";
+import { prettyElectionDate } from "../lib/byElections";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+
+interface Props { rows: CouncilContestRow[] }
+const { rows } = Astro.props;
+const name = (party: string) => (party === "Independent" ? "Independent" : shortPartyLabel(party));
+const shortDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+---
+
+<ol>
+  {rows.map((r) => (
+    <li data-byelection={r.id}>
+      <time datetime={r.date}>{shortDate(r.date)}</time>
+      <span data-dash-ok={r.ward.includes(" - ") ? "" : undefined}>
+        {r.wardHref ? <a href={r.wardHref}>{r.ward}</a> : r.ward}
+        {r.resultHref && <a class="result" href={r.resultHref} aria-label={`${r.ward} by-election result, ${prettyElectionDate(r.date)}`}>Result</a>}
+      </span>
+      <span>
+        {r.winners.map((w) => (
+          <span class="winner"><i class="party-pill" style={`background:${partyColour(w.party)}`}></i>{name(w.party)}{w.seats > 1 ? `, ${w.seats} seats` : ""}</span>
+        ))}
+        {r.outcome && <small>{r.outcome}</small>}
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: var(--space-xs); padding-block: var(--space-xs); border-top: 1px solid var(--border); }
+  time, small { color: var(--muted); font-size: var(--text-small); }
+  .result { display: block; font-size: var(--text-small); }
+  .winner, small { display: block; }
+  .party-pill { border: 1px solid var(--border); }
+</style>
