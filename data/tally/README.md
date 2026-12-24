@@ -13,6 +13,25 @@ chart and card about "wins since a date" reads these files and nothing else.
 on. `--check` compares and writes nothing. The archive of older results is not
 in git; without it, its rows are carried over from the committed file.
 
+## The nightly rebuild
+
+The cron on vps-main runs `scripts/publish-polling-update.mjs`, which calls
+`scripts/nightly-byelection-tally.mjs` as a soft step. That script uses the
+builder above and adds the rules for a run nobody is watching:
+
+- It never reads the archive. New results come from
+  `data/history/byelection-appends.json` and the contest files.
+- A committed row stays when tonight's inputs drop it, lose its winner or give
+  it on weaker evidence.
+- `as_at` moves to the latest polling day with every winner in, and never back.
+  One contest with no winner holds it at the day before; the log names it.
+- If a period would lose contests or seats or stop being complete, or a winner
+  would change without a hand-verified source, the committed files stay.
+
+Nothing is committed: the checkout resets every night and starts again from the
+files on main. Rebuild by hand and commit now and then to move that floor up,
+and to apply a correction the nightly refuses.
+
 ## The rule
 
 - A win is one seat filled at a poll. Print contests beside seats.
