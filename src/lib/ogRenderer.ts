@@ -100,6 +100,8 @@ export interface OgCardOpts {
   partyChipLabel?: string | null;
   /** Optional party-pill chip colour */
   partyChipColour?: string | null;
+  /** Replaces the tagline at the foot, for a card that must name its source. */
+  footerNote?: string;
 }
 
 /**
@@ -116,6 +118,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
     accentColour = COLORS.brand,
     partyChipLabel = null,
     partyChipColour = null,
+    footerNote = "Every forecast backtested.",
   } = opts;
 
   // Each share segment is sized by pct relative to the sum of all
@@ -483,10 +486,10 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                     props: {
                       style: {
                         display: "flex",
-                        fontSize: 12,
+                        fontSize: opts.footerNote ? 16 : 12,
                         color: COLORS.muted,
                       },
-                      children: "Every forecast backtested.",
+                      children: footerNote,
                     },
                   },
             ],

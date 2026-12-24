@@ -1,0 +1,28 @@
+---
+/** The start dates, each a link to its own static page, so changing one needs no script. */
+import type { TallyView } from "../lib/byElectionTally";
+interface Props { views: TallyView[]; current?: string | null }
+const { views, current = null } = Astro.props;
+---
+
+<nav class="tally-presets" aria-label="Count from another date">
+  <p>Count from</p>
+  <ul>
+    {views.map((v) => (
+      <li><a href={v.path} aria-current={v.id === current ? "page" : undefined}>{v.short}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  p { margin: 0 0 var(--space-xs); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+  ul { display: flex; gap: var(--space-xs); margin: 0; padding: 0 0 var(--space-xs); list-style: none; overflow-x: auto; }
+  li { flex: none; }
+  a {
+    display: block; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--space-xs);
+    background: var(--surface); color: var(--ink); font-size: var(--text-small); text-decoration: none;
+  }
+  a:hover { border-color: var(--accent); }
+  a[aria-current] { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+  @media (min-width: 64rem) { ul { flex-wrap: wrap; overflow-x: visible; } }
+</style>

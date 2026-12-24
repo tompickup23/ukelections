@@ -1,5 +1,6 @@
 import { byElectionResultCards } from "./byElectionCards";
 import { loadPollingDays, type PollingDay } from "./byElectionDays";
+import { loadTallyViews } from "./byElectionTally";
 import { prettyElectionDate } from "./byElections";
 import councils2027 from "../../data/identity/councils-2027.json";
 import { loadScoreboard } from "./byelectionScoreboard";
@@ -66,6 +67,8 @@ export interface OgEntry {
   accentColour?: string;
   partyChipLabel?: string | null;
   partyChipColour?: string | null;
+  /** Printed at the foot in place of the tagline, for a card that names its source. */
+  footerNote?: string;
 }
 
 // Helper: convert {party → number} into the top-N OgShare list with
@@ -197,6 +200,8 @@ function buildEntries(): OgEntry[] {
   // a results morning were all falling back to the generic card.
   const pollingDays = loadPollingDays();
   out.push(...hubCards(pollingDays), ...pollingDays.map(pollingDayCard));
+  // One card per tally page, made by the function that writes the page.
+  out.push(...loadTallyViews().map((view) => view.card));
 
   // 1. Homepage. promote whatever the soonest upcoming contest is
   const upcoming = loadUpcomingElections();

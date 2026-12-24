@@ -1,5 +1,6 @@
 import { archiveYears } from "./byElections";
 import { getByElectionDayPaths } from "./byElectionDays";
+import { getTallyPaths, TALLY_PATH } from "./byElectionTally";
 import articles from "../../data/editorial/articles.json";
 import { validateEditorialRegistry, type EditorialArticle } from "./editorial";
 import { existsSync, readdirSync } from "node:fs";
@@ -122,6 +123,7 @@ export function getAllSitemapPaths(): string[] {
     ...getParliamentRegionPaths(),
     ...getLocalByElectionPaths(),
     ...getByElectionDayPaths(),
+    ...getTallyPaths(),
     "/by-elections/archive/",
     "/by-elections/this-week/",
     ...archiveYears().map(year => `/by-elections/archive/${year}/`),
@@ -134,8 +136,11 @@ export function getAllSitemapPaths(): string[] {
  * indexing per type and a fall in one (the ward pages, before the reset) is
  * visible rather than averaged away. Order matters only for the index file.
  */
-export const SITEMAP_GROUPS = ["core", "councils", "constituencies", "by-elections"] as const;
-export type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
+export type SitemapGroup = "core" | "councils" | "constituencies" | "by-elections" | "tally";
+/** The tally's group exists only while it has a page to list: an empty sitemap fails the build. */
+export const SITEMAP_GROUPS: readonly SitemapGroup[] = [
+  "core", "councils", "constituencies", "by-elections", ...(getTallyPaths().length ? (["tally"] as const) : []),
+];
 
 /** Listing pages that belong with the core hubs, not with what they list. */
 const HUB_PATHS = new Set([
@@ -155,12 +160,14 @@ const HUB_PATHS = new Set([
  * Which child sitemap a path belongs in: hubs and static pages are core;
  * /seats/parliament/<x>/ (constituencies and the region hubs) are
  * constituencies; other /seats/<council>/... are councils (with any ward the
- * reset re-admits); contest pages under /by-elections/ are by-elections.
+ * reset re-admits); the by-election tally has its own group, so its indexing is
+ * reported on its own; contest pages under /by-elections/ are by-elections.
  */
 export function sitemapGroupFor(path: string): SitemapGroup {
   if (HUB_PATHS.has(path)) return "core";
   if (path.startsWith("/seats/parliament/")) return "constituencies";
   if (path.startsWith("/seats/")) return "councils";
+  if (path.startsWith(TALLY_PATH)) return "tally";
   if (path.startsWith("/by-elections/")) return "by-elections";
   return "core";
 }

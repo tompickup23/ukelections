@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BarometerChart from "../../components/BarometerChart.astro";
 import { shortPartyLabel } from "../../lib/siteData";
+import { TALLY_PATH, mainTally } from "../../lib/byElectionTally";
 import bar from "../../../data/transparency/byelection-barometer.json";
 import { barometerSummary, monthName } from "../../../scripts/lib/byelection-barometer.mjs";
 
@@ -162,7 +163,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
       on {longDate(doc.generated_at)} by <code>scripts/build-byelection-barometer.mjs</code>.
     </p>
     <p>
-      <a href="/by-elections/this-week/">This week's by-elections</a> · <a href="/by-elections/post-mortem/">How our by-election forecasts did</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a> · <a href="/data-quality/">Accuracy record</a>
+      {mainTally() && <><a href={TALLY_PATH}>Council by-election seats won by party</a> · </>}<a href="/by-elections/this-week/">This week's by-elections</a> · <a href="/by-elections/post-mortem/">How our by-election forecasts did</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a> · <a href="/data-quality/">Accuracy record</a>
     </p>
   </section>
 </BaseLayout>

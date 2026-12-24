@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { loadDownloads, OUTPUT_LICENCE } from "../lib/downloads";
+import { tallyDownloads } from "../lib/byElectionTally";
 import { prettyElectionDate } from "../lib/byElections";
-const files = loadDownloads();
+const files = [...loadDownloads(), ...tallyDownloads()];
 ---
 <BaseLayout title="Election data downloads" description={`Download ${files.length} published UK Elections data files, with recorded dates, formats and reuse terms.`} breadcrumbs={[{ name: "Downloads", href: "/downloads/" }]}>
   <section class="page-hero">
