@@ -10,12 +10,13 @@
  * A period that data/tally/periods.json does not mark complete is never shown:
  * tallyView() throws on it, and every link, card, sitemap entry and hub block
  * asks for the main tally through mainTally(), which is null until the record
- * from 4 July 2024 is complete.
+ * from 4 July 2024 is complete. Contests before then come from a second file,
+ * and only from the day data/tally/reconciliation.json says they agree from.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  RECORD_EVENT_DATE, contestsInPeriod, dayAfter, parseBallotId, scopeExclusion, seatChanges, tallyPeriod,
+  LIVE_EVENT_DATE, RECORD_EVENT_DATE, contestsInPeriod, dayAfter, parseBallotId, scopeExclusion, seatChanges, tallyPeriod,
 } from "../../scripts/lib/byelection-tally.mjs";
 import type { OgEntry } from "./ogEntries";
 import { loadLocalContests, prettyElectionDate } from "./byElections";
@@ -27,6 +28,10 @@ export const TALLY_PATH = "/by-elections/tally/";
 /** Below this many contests the page draws no order between parties. */
 export const MIN_CONTESTS = 30;
 export const TALLY_SOURCE = "Democracy Club, and councils' own declarations where we have read them";
+/** The credit for a count: contests to 4 July 2024 also rest on the archive project. */
+export const tallySource = (from: string) => (from <= LIVE_EVENT_DATE
+  ? "Democracy Club, the Local Elections Archive Project, and councils' own declarations where we have read them" : TALLY_SOURCE);
+const cardSource = (from: string) => (from <= LIVE_EVENT_DATE ? "Source: Democracy Club, Local Elections Archive Project" : "Source: Democracy Club and council declarations");
 
 export interface Period {
   id: string; kind: "since" | "fixed"; label: string; start_date: string; end_date: string | null;
@@ -111,6 +116,81 @@ const COPY: Record<string, { title: string; ask: string; crumb: string; short: s
     ask: "between the changes of prime minister in July 2024 and July 2026",
     crumb: "July 2024 to July 2026", short: "Between changes of prime minister, 5 July 2024 to 20 July 2026",
   },
+  "since-may-2024": {
+    title: "Council by-elections since May 2024: wins by party",
+    ask: "since the May 2024 elections",
+    crumb: "Since May 2024", short: "May elections, 2 May 2024",
+  },
+  "since-may-2023": {
+    title: "Council by-elections since May 2023: wins by party",
+    ask: "since the May 2023 elections",
+    crumb: "Since May 2023", short: "May elections, 4 May 2023",
+  },
+  "since-prime-minister-october-2022": {
+    title: "Council by-elections since 25 October 2022: wins by party",
+    ask: "since the change of prime minister in October 2022",
+    crumb: "Since 25 October 2022", short: "Change of prime minister, 25 October 2022",
+  },
+  "since-prime-minister-september-2022": {
+    title: "Council by-elections since 6 September 2022: wins by party",
+    ask: "since the change of prime minister in September 2022",
+    crumb: "Since 6 September 2022", short: "Change of prime minister, 6 September 2022",
+  },
+  "since-may-2022": {
+    title: "Council by-elections since May 2022: wins by party",
+    ask: "since the May 2022 elections",
+    crumb: "Since May 2022", short: "May elections, 5 May 2022",
+  },
+  "since-may-2021": {
+    title: "Council by-elections since May 2021: wins by party",
+    ask: "since the May 2021 elections",
+    crumb: "Since May 2021", short: "May elections, 6 May 2021",
+  },
+  "since-general-election-2019": {
+    title: "Council by-elections since December 2019: wins by party",
+    ask: "since the 2019 general election",
+    crumb: "Since the 2019 general election", short: "General election, 12 December 2019",
+  },
+  "since-prime-minister-july-2019": {
+    title: "Council by-elections since 24 July 2019: wins by party",
+    ask: "since the change of prime minister in July 2019",
+    crumb: "Since 24 July 2019", short: "Change of prime minister, 24 July 2019",
+  },
+  "since-general-election-2017": {
+    title: "Council by-elections since June 2017: wins by party",
+    ask: "since the 2017 general election",
+    crumb: "Since the 2017 general election", short: "General election, 8 June 2017",
+  },
+  "since-may-2017": {
+    title: "Council by-elections since May 2017: wins by party",
+    ask: "since the May 2017 elections",
+    crumb: "Since May 2017", short: "May elections, 4 May 2017",
+  },
+  "since-prime-minister-july-2016": {
+    title: "Council by-elections since 13 July 2016: wins by party",
+    ask: "since the change of prime minister in July 2016",
+    crumb: "Since 13 July 2016", short: "Change of prime minister, 13 July 2016",
+  },
+  "since-may-2016": {
+    title: "Council by-elections since May 2016: wins by party",
+    ask: "since the May 2016 elections",
+    crumb: "Since May 2016", short: "May elections, 5 May 2016",
+  },
+  "parliament-2019": {
+    title: "Council by-elections in the 2019 to 2024 Parliament",
+    ask: "in the Parliament elected in 2019",
+    crumb: "Parliament of 2019 to 2024", short: "Parliament elected in 2019, to 4 July 2024",
+  },
+  "prime-ministers-october-2022-to-july-2024": {
+    title: "Council by-elections, October 2022 to July 2024, by party",
+    ask: "between the changes of prime minister in October 2022 and July 2024",
+    crumb: "October 2022 to July 2024", short: "Between changes of prime minister, 25 October 2022 to 5 July 2024",
+  },
+  "prime-ministers-july-2019-to-september-2022": {
+    title: "Council by-elections, July 2019 to September 2022",
+    ask: "between the changes of prime minister in July 2019 and September 2022",
+    crumb: "July 2019 to September 2022", short: "Between changes of prime minister, 24 July 2019 to 6 September 2022",
+  },
 };
 
 const ROW_NAMES: Record<string, string> = { Independent: "Independents (not a party)", Other: "Other parties and local groups" };
@@ -151,11 +231,13 @@ export function nameSmallerParties(contests: TallyContest[]): TallyContest[] {
     ...(c.defending ? { defending: { ...c.defending, seats: c.defending.seats.map(own) } } : {}) }));
 }
 
-export function tallyData(contestsDoc: any, periodsDoc: any): TallyData {
+/** `early` is the contests to 4 July 2024 and `reconciledFrom` the day they are agreed from; nothing before it is used. */
+export function tallyData(contestsDoc: any, periodsDoc: any, early: { contests: TallyContest[]; reconciledFrom: string | null } | null = null): TallyData {
+  const from = early?.reconciledFrom ?? null;
   return {
     asAt: contestsDoc.as_at,
-    countsFrom: contestsDoc.counts_from,
-    contests: nameSmallerParties(contestsDoc.contests),
+    countsFrom: from ?? contestsDoc.counts_from,
+    contests: nameSmallerParties([...(from ? early!.contests.filter((c) => c.date >= from) : []), ...contestsDoc.contests]),
     periods: periodsDoc.periods,
     holdersFrom: contestsDoc.holders_from ?? null,
   };
@@ -165,7 +247,10 @@ let _data: TallyData | null = null;
 export function loadTallyData(): TallyData {
   if (_data) return _data;
   const read = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8"));
-  _data = tallyData(read("data/tally/council-byelections.json"), read("data/tally/periods.json"));
+  _data = tallyData(read("data/tally/council-byelections.json"), read("data/tally/periods.json"), {
+    contests: read("data/tally/council-byelections-2016-2024.json").contests,
+    reconciledFrom: read("data/tally/reconciliation.json").reconciled_from,
+  });
   return _data;
 }
 
@@ -201,7 +286,7 @@ function rowsFor(count: any, list: TallyContest[], withChanges: boolean) {
 
 export const tallyPath = (period: Period) => (period.default ? TALLY_PATH : `${TALLY_PATH}${period.id}/`);
 
-/** Whether a period may have a page. The record supports nothing before 4 July 2024. */
+/** Whether a period may have a page. The record holds nothing before 1 January 2016. */
 export const canShow = (period: Period) => period.complete === true && period.start_date >= RECORD_EVENT_DATE;
 
 export function tallyView(period: Period, data: TallyData = loadTallyData()): TallyView {
@@ -252,13 +337,13 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
     })),
     sharesCaption: `Seats won, ${from} to ${to}`,
     accentColour: "#e3d9c3",
-    footerNote: "Source: Democracy Club and council declarations",
+    footerNote: cardSource(c.counts_from),
   };
 
   return {
     id: period.id, path: where, indexed: period.indexed, main: period.default, period,
     asAt: data.asAt, from: c.counts_from, to: c.counts_to,
-    title: copy.title, description, h1: `Who has won the most council by-elections ${copy.ask}?`, crumb: copy.crumb, short: copy.short,
+    title: copy.title, description, h1: `Who ${fixed ? "won" : "has won"} the most council by-elections ${copy.ask}?`, crumb: copy.crumb, short: copy.short,
     sentence: tallySentence({ span, contests: c.contests, seats: c.seats, rows, ranked }),
     ranked, contests: c.contests, seats: c.seats, rows,
     changes: hasChanges ? { known, from: holdersFrom! } : null,
@@ -309,15 +394,19 @@ export interface WinningShare {
   leftOut: string; summary: string;
 }
 
+/** The reason scripts/build-tally-2016-2024.mjs gives when two sources disagree on the votes. */
+export const COUNTS_DIFFER = "Our two sources give different counts, so no votes or share are given.";
 /** The contests with no vote shares, by reason, in one sentence. */
 function leftOutOfShares(view: TallyView): string {
   const out = view.list.filter((c) => typeof c.winning_share !== "number");
   const stv = out.filter((c) => c.voting_system === "STV");
   const several = out.filter((c) => c.voting_system !== "STV" && c.seats > 1);
-  const other = out.length - stv.length - several.length;
+  const disputed = out.filter((c) => c.left_out?.shares === COUNTS_DIFFER);
+  const other = out.length - stv.length - several.length - disputed.length;
   const reasons = [
     stv.length && `${count(stv.length, "contest")} under the single transferable vote${stv.every((c) => c.nation === "Scotland") ? " (all in Scotland)" : ""}`,
     several.length && `${count(several.length, "contest")} for several seats`,
+    disputed.length && `${count(disputed.length, "contest")} where our two sources give different counts`,
     other && `${count(other, "contest")} without a count for every candidate or with only one candidate`,
   ].filter(Boolean) as string[];
   return reasons.length ? `Left out: ${listAnd(reasons)}.` : "No contest is left out.";
@@ -577,13 +666,28 @@ export interface LeaderRange { from: string; to: string; parties: string[]; days
  * contests are left. A range with two or more parties is a tie.
  */
 export function leaderRanges(data: TallyData = loadTallyData()): { ranges: LeaderRange[]; stops: string | null } {
-  const days = [...new Set(data.contests.map((c) => c.date))].sort();
+  // One pass back from the last polling day, adding each day's seats: the same
+  // counts as tallyPeriod() from every day, which a test checks, without a
+  // full recount for each of some nine hundred days.
+  const byDay = new Map<string, TallyContest[]>();
+  for (const c of data.contests) if (c.date <= data.asAt) byDay.set(c.date, [...(byDay.get(c.date) || []), c]);
+  const days = [...byDay.keys()].sort();
+  const seats = new Map<string, number>();
+  const counts = new Map<string, { contests: number; parties: string[] }>();
+  let contests = 0;
+  for (const day of [...days].reverse()) {
+    for (const c of byDay.get(day)!) {
+      contests += 1;
+      for (const w of c.winners) seats.set(w.party, (seats.get(w.party) || 0) + 1);
+    }
+    const top = Math.max(0, ...seats.values());
+    counts.set(day, { contests, parties: top ? [...seats].filter(([, n]) => n === top).map(([party]) => party).sort(byText) : [] });
+  }
   const ranges: LeaderRange[] = [];
   let from = data.countsFrom;
   for (const day of days) {
-    const c = tallyPeriod(data.contests, { id: "start", counts_from: day, end_date: null }, data.asAt);
-    if (c.contests < MIN_CONTESTS) return { ranges, stops: from };
-    const parties: string[] = c.leader ? [c.leader] : c.level;
+    const { contests: left, parties } = counts.get(day)!;
+    if (left < MIN_CONTESTS) return { ranges, stops: from };
     const last = ranges.at(-1);
     if (last && last.parties.join() === parties.join()) last.to = day;
     else ranges.push({ from, to: day, parties, days: 0 });

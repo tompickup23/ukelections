@@ -42,7 +42,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
     <ul class="plain-list">
       <li><strong>Democracy Club historic results</strong> for every contest from 2016 onwards.</li>
-      {mainTally() && <li><strong>The council by-election tally.</strong> <a href={TALLY_PATH}>Seats won by party since a chosen date</a> is counted from Democracy Club's ballot records and from councils' own declarations where we have read them.</li>}
+      {mainTally() && <li><strong>The council by-election tally.</strong> <a href={TALLY_PATH}>Seats won by party since a chosen date</a> is counted from Democracy Club's ballot records and from councils' own declarations where we have read them. Contests from January 2016 to 4 July 2024 are also taken from, or checked against, the <a href="https://www.andrewteale.me.uk/leap/" rel="noopener">Local Elections Archive Project</a> compiled by Andrew Teale, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>. To March 2020 they are checked against the Elections Centre's by-elections file as well.</li>}
       <li><strong>Returning officer declarations</strong> for results that have changed wards since (boundary review).</li>
       <li><strong>House of Commons Library</strong> notional 2019 general election results on 2024 boundaries (CBP-9930), used so the 2024 backtest can run on all 650 constituencies including the 211 redrawn between 2019 and 2024.</li>
       <li><strong>Andrew Teale's Local Election Archive Project</strong> for older local election results (1973 onwards).</li>

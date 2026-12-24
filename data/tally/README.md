@@ -1,11 +1,14 @@
 # Council by-election tally: the record
 
-Who won each council by-election in Great Britain from 5 July 2024. Every page,
+Who won each council by-election in Great Britain from 1 January 2016. Every page,
 chart and card about "wins since a date" reads these files and nothing else.
 
 | file | what it is | written by |
 |---|---|---|
 | `council-byelections.json` | one row per ballot, with `as_at`, the last day covered | `scripts/build-byelection-tally.mjs` |
+| `council-byelections-2016-2024.json` | the same rows for 1 January 2016 to 4 July 2024, a closed record | `scripts/build-tally-2016-2024.mjs` |
+| `reconciliation.json` | our count against each source, year by year, with every difference and its reason | the same script |
+| `2016-2024/` | the dated, hashed snapshots cut to what the count needs, and the decisions made by hand | see "2016 to 2024" |
 | `periods.json` | the only list of starting points | the same script; edit `PERIODS` in it |
 | `ballot-register.json` | names, council type, nation and seats for each ballot, from Democracy Club's Every Election | read on 24 December 2026; holds no result |
 
@@ -64,7 +67,99 @@ and list the parties under Other by `label`.
 
 `provenance`, best first: `hand_verified_declaration`,
 `hand_verified_two_sources`, `corrected_against_declaration`,
-`auto_ingested_dc`, `pending`.
+`two_records_agree`, `auto_ingested_dc`, `pending`.
+
+## 2016 to 2024
+
+The council by-elections before 5 July 2024 are finished, so they are built by
+hand from files saved once and are never fetched again.
+
+| file in `2016-2024/` | what it is |
+|---|---|
+| `sources.json` | address, access time and sha256 of each of the 427 files read |
+| `democracy-club.json` | Democracy Club's by-elections, cut to party, votes and who was elected |
+| `leap.json` | the Local Elections Archive Project's by-elections, cut the same way |
+| `elections-centre.json` | counts by year and party, and keys to match contests; not its rows |
+| `councils.json` | council names, type and nation |
+| `decisions.json` | every choice made by hand, with its reason and sources |
+
+No candidate is named in any of them. **Never fetch Democracy Club's file on a
+schedule:** its robots file asks automated clients to stay out, so one
+deliberate download was taken on 24 December 2026. The archive project is
+CC BY-SA 3.0: credit it wherever these years appear. No licence was found for
+the Elections Centre file, so its rows are not kept here. Its "previous party"
+is the ward's last winner and must never fill `defending`.
+
+To change a decision, edit `decisions.json`, then run:
+
+    node scripts/build-tally-2016-2024.mjs
+    node scripts/build-byelection-tally.mjs
+
+The first script stops if a decision matches no contest. `--check` compares and
+writes nothing. The nightly never runs it.
+
+### What counts as reconciled
+
+- Democracy Club and the archive project must both hold the contest, on the same
+  day, with the same seats and winners. The Elections Centre is a third check
+  for England and Wales to March 2020.
+- A contest that only one of the two holds needs a second source in
+  `decisions.json`: the council's own result, or a named report.
+- Where they differ on who won or how many seats, a third source settles it.
+- Anything left is `unexplained`. `reconciled_from` is the first day after the
+  last year with one, and no period that starts earlier can be complete. The
+  build also refuses a complete period without the snapshots.
+
+Democracy Club gives the archive project as its own source for 186 of these contests (15
+in 2016, 128 in 2017 and 43 in 2018). For those the two are one source, and the
+Elections Centre is the second.
+
+The Electoral Management Board for Scotland's log gives a separate count for
+Scotland: 112 entries for these years, of which 111 are our 111 Scottish
+contests and one, Paisley Southeast on 14 December 2021, was cancelled. It gives
+Corstorphine/Murrayfield as 2 March 2023, where both files say 9 March.
+
+### Rules used for these years
+
+- A seat filled without a poll is not a win. One candidate means no poll.
+- An ordinary election put off to a later day is not a by-election.
+- A poll whose result was declared void filled no seat, so it is not a win. There
+  is one: Higher Croft, Blackburn with Darwen, 23 March 2017.
+- Votes are left blank where the two files differ, and shares with them.
+- `provenance` is `two_records_agree` unless a decision says better.
+- `defending` is null throughout, so gains and losses start on 19 June 2026.
+
+## Party labels
+
+One rule: **a row is one registered party, by its Electoral Commission register
+number.** So:
+
+| on the ballot paper or in a source | row | why |
+|---|---|---|
+| The Brexit Party (to 3 January 2021), Reform UK | Reform UK | one registered party, renamed on 4 January 2021 |
+| UK Independence Party (UKIP) | its own row | a different registered party, still separate |
+| Labour Party, Labour and Co-operative Party | Labour | joint candidates of the Labour Party |
+| Green Party, Scottish Green Party | Green Party | two registered parties that never stand against each other, one row as elsewhere on the site |
+| Yorkshire First, Yorkshire Party | Yorkshire Party | one registered party, renamed |
+| Independent, no description, local groups with "Independent" in the name | Independents, not a party | the rule used since July 2024 |
+
+- Two parties that stood against each other are never merged. A test looks for a
+  contest where two labels in one row, other than Independents, met.
+- A party that no longer stands keeps its row, or its line under Other, wherever
+  it won or stood.
+- A party has its own row from 20 contests in the whole record. The rest are
+  named one by one under Other.
+- `decisions.json` holds the archive project's short codes and the registered
+  name each stands for. Two codes could not be resolved and are kept as printed:
+  BPP (Tupton, 2016) and Republic (Claremont, 2017).
+
+## Which pages search engines are offered
+
+Three tally pages and the year pages for 2024, 2025 and 2026: 6 of the 16
+allowed. The 15 earlier starting points are `noindex, follow`, because each is
+largely the same list with more on the end. The year pages for 2016 to 2023 are
+`noindex, follow` and out of the sitemap until the first batch is indexed; then
+change `isIndexedYear()` in `src/lib/byElections.ts`.
 
 ## Who was defending
 
@@ -112,4 +207,5 @@ Use `tallyPeriod(contests, period, asAt)` from `scripts/lib/byelection-tally.mjs
 It returns the contests, the seats, one row for each party that stood, and
 `leader`, which is null when `tied` is true; `level` then lists the parties.
 
-Credit Democracy Club wherever these figures appear.
+Credit Democracy Club wherever these figures appear, and the Local Elections
+Archive Project as well where they start before 5 July 2024.

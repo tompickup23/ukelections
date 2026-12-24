@@ -88,7 +88,7 @@ describe("what may enter", () => {
       "local.belfast.castle.by.2025-03-20", "local.mid-ulster.torrent.by.2025-03-20",
       "parl.makerfield.by.2026-06-18", "mayor.x.by.2025-03-20", "sp.c.x.by.2025-06-05",
       "local.st-helens.st-helens-town-centre.2026-06-25", "local.tamworth.wilnecote.2026-06-25",
-      "local.a.b.by.2024-07-04",
+      "local.a.b.by.2015-12-31",
     ]) {
       expect(scopeExclusion(id), id).toBeTruthy();
       expect(() => row({ id }), id).toThrow();
@@ -202,21 +202,22 @@ describe("the presets", () => {
       expect(p.source.accessed_at).toMatch(/^\d{4}-\d\d-\d\d$/);
       expect([typeof p.complete, typeof p.indexed]).toEqual(["boolean", "boolean"]);
       expect(p.complete, p.id).toBe(p.incomplete_because.length === 0);
-      if (p.start_date < "2024-07-04") expect(p.complete, p.id).toBe(false);
     }
     expect(new Set(periods.map((p) => p.id)).size).toBe(periods.length);
     expect(periods.filter((p) => p.default).map((p) => p.start_date)).toEqual(["2024-07-04"]);
   });
 
   // `complete` is recomputed from the files, never trusted.
-  const check = (period, rows, known) => periodCompleteness(period, rows, known, asAt);
+  const { early } = loadInputs();
+  const all = [...early.contests, ...contests];
+  const check = (period, rows, known, evidence = early) => periodCompleteness(period, rows, known, asAt, evidence);
   const sidecar = read("data/history/byelection-appends.json");
   const known = new Set([
     ...Object.keys(register), ...contestFiles.map((d) => d.contest.ballot_paper_id),
     ...sidecar.results.map((r) => r.ballot_paper_id), ...sidecar.winner_only.map((r) => r.ballot_paper_id),
   ]);
   it("marks a period complete only when it has every ballot and every winner", () => {
-    for (const p of periods.filter((x) => x.complete)) expect(check(p, contests, known).reasons, p.id).toEqual([]);
+    for (const p of periods.filter((x) => x.complete)) expect(check(p, all, known).reasons, p.id).toEqual([]);
     expect(periods.some((p) => p.complete)).toBe(true);
   });
   it("turns a complete period incomplete when a ballot or a winner goes missing", () => {
@@ -224,7 +225,6 @@ describe("the presets", () => {
     const [first] = contestsInPeriod(contests, p, asAt);
     expect(check(p, contests.filter((c) => c !== first), known).reasons.join()).toMatch(/not in the tally/);
     expect(check(p, contests.map((c) => (c === first ? { ...c, winners: [] } : c)), known).reasons.join()).toMatch(/no winner/);
-    expect(check({ ...p, start_date: "2024-05-02" }, contests, known).complete).toBe(false);
   });
 
   it("names a defending party only from a source that names the member's party", () => {

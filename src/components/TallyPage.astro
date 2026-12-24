@@ -16,7 +16,7 @@ import TallyTable from "./TallyTable.astro";
 import VotesTable from "./VotesTable.astro";
 import WinningShareChart from "./WinningShareChart.astro";
 import {
-  OWN_ROW_CONTESTS, TALLY_PATH, TALLY_SOURCE, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
+  OWN_ROW_CONTESTS, TALLY_PATH, tallySource, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
 } from "../lib/byElectionTally";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
 
@@ -32,6 +32,8 @@ const listed = listedContests(view);
 const start = prettyElectionDate(view.period.start_date);
 const from = prettyElectionDate(view.from);
 const to = prettyElectionDate(view.to);
+// The record of who was defending is much shorter than the count, so the heading carries its first day.
+const flowsHeading = flows ? `Seats changing hands${flows.before ? ` since ${prettyElectionDate(flows.from)}` : ""}` : "";
 const grouped = view.rows.filter((r) => r.labels.length > 0);
 const year = archiveYears()[0];
 const next = [
@@ -60,7 +62,7 @@ const next = [
     <nav class="on-page" aria-label="On this page">
       <a href="#seats">Seats won</a>
       {votes && <a href="#votes">Votes cast</a>}
-      {flows && <a href="#changes">Seats changing hands</a>}
+      {flows && <a href="#changes">{flowsHeading}</a>}
       <a href="#contests">Contests</a>
     </nav>
   </section>
@@ -74,7 +76,7 @@ const next = [
           Gained and lost compare the winner with the party the member sat for when the seat fell vacant. That is on our record for {view.changes.known} of the {view.contests} contests; the rest count as seats won only.
         </p>
       )}
-      <ChartFooter source={TALLY_SOURCE} updated={view.to} cardPath={view.path}>
+      <ChartFooter source={tallySource(view.from)} updated={view.to} cardPath={view.path}>
         <a href="#how">How this is counted</a>.
       </ChartFooter>
       <details class="types" id="by-council-type">
@@ -122,7 +124,7 @@ const next = [
 
   {flows && (
     <section class="tally-block" aria-labelledby="changes">
-      <h2 id="changes">Seats changing hands</h2>
+      <h2 id="changes">{flowsHeading}</h2>
       <SeatFlows view={view} />
     </section>
   )}
@@ -146,7 +148,10 @@ const next = [
       <li><strong>Which councils.</strong> Principal councils in Great Britain. The City of London is left out because almost all its polls are fought without parties. Northern Ireland fills council vacancies without a poll. Parish, mayoral, parliamentary and devolved contests are not counted.</li>
       <li><strong>Scotland.</strong> By-elections there use the single transferable vote. The seat goes to the elected candidate's party.</li>
       <li><strong>Independents are not a party.</strong> Their row holds every candidate standing as an independent and local groups with the word in their name.</li>
-      <li><strong>Smaller parties.</strong> A party that has stood in {OWN_ROW_CONTESTS} or more contests since July 2024 has its own row, whether or not it has won. The rest, with local groups, share one row and are named below.</li>
+      <li><strong>Smaller parties.</strong> A party that has stood in {OWN_ROW_CONTESTS} or more contests since January 2016 has its own row, whether or not it has won. The rest, with local groups, share one row and are named below.</li>
+      <li><strong>Parties that changed name.</strong> A renamed party keeps one row under its present name: seats fought as the Brexit Party before it became Reform UK are in the Reform UK row. The UK Independence Party is a different party and has its own row.</li>
+      <li><strong>Seats filled without a poll are not wins.</strong> Where only one candidate stood, nobody voted and the seat is not counted. An ordinary May election held late in one ward is not a by-election and is not counted either.</li>
+      <li><strong>Where the record comes from.</strong> Contests from 5 July 2024 are Democracy Club's and councils' own declarations. Those from 1 January 2016 to 4 July 2024 are from Democracy Club's by-elections file and the <a href="https://www.andrewteale.me.uk/leap/" rel="noopener">Local Elections Archive Project</a> compiled by Andrew Teale, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, with every contest checked against a second source.</li>
       <li><strong>Not a sample and not a forecast.</strong> By-elections happen where a seat falls vacant. Parties do not stand everywhere and do not defend equal numbers. Turnout is lower than in May.</li>
       {flows && <li><strong>Gains and losses</strong> compare the winner with the party the member sat for when the seat fell vacant, where a published source names it. {flows.coverage} We do not work a holder out from the ward's last election: a ward with several councillors can have several parties, and members change party. Others count from the party the member was elected for, so their gains can differ from ours.</li>}
       <li><strong>The starting date</strong> is from {view.period.source.publisher}, <a href={view.period.source.url} rel="noopener">{view.period.source.title}</a>, read on {prettyElectionDate(view.period.source.accessed_at)}.</li>

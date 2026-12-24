@@ -4,6 +4,9 @@
 // Writes the record behind "council by-elections won by party since a date":
 //   data/tally/council-byelections.json   one row per by-election from 5 July 2024
 //   data/tally/periods.json               the only list of presets
+// The contests from 1 January 2016 to 4 July 2024 are over and are not touched
+// here: scripts/build-tally-2016-2024.mjs wrote them, and a starting point there
+// is complete only while they match data/tally/reconciliation.json.
 // The counting itself is in scripts/lib/byelection-tally.mjs. Shape and rules:
 // data/tally/README.md.
 //
@@ -30,7 +33,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeHistoryRows } from "./lib/election-history.mjs";
 import {
-  RECORD_EVENT_DATE,
+  LIVE_EVENT_DATE,
   dayAfter,
   defendingParties,
   parseBallotId,
@@ -48,6 +51,10 @@ const SIDECAR_FILE = "data/history/byelection-appends.json";
 const HISTORY_FILE = "data/history/dc-historic-results.json";
 const HOLDERS_FILE = "data/contests/local-byelection-holders.json";
 const SCORECARD_FILE = "data/results/local-byelections.json";
+/** The contests to 4 July 2024 and the evidence for them, from scripts/build-tally-2016-2024.mjs. */
+export const EARLY_FILE = "data/tally/council-byelections-2016-2024.json";
+const RECONCILIATION_FILE = "data/tally/reconciliation.json";
+const SNAPSHOTS_FILE = "data/tally/2016-2024/sources.json";
 const CONTEST_DIR = "data/contests/local-byelections";
 
 // ---------------------------------------------------------------------------
@@ -60,7 +67,6 @@ const PRIME_MINISTER = { publisher: "GOV.UK", title: "Prime Minister role record
 const MAY_ELECTIONS = { publisher: "legislation.gov.uk", title: "Representation of the People Act 1983, section 37 (the first Thursday in May)", url: "https://www.legislation.gov.uk/ukpga/1983/2/section/37", accessed_at: READ };
 const MAY_2021 = { publisher: "legislation.gov.uk", title: "Coronavirus Act 2020, section 60 (polls due in 2020 held on 6 May 2021)", url: "https://www.legislation.gov.uk/ukpga/2020/7/section/60", accessed_at: READ };
 
-const PERMISSION = "Democracy Club has not yet confirmed in writing which licence covers its full by-elections file.";
 const since = (id, label, start_date, source, extra = {}) => ({ id, kind: "since", label, start_date, end_date: null, source, indexed: false, ...extra });
 const fixed = (id, label, start_date, end_date, source, extra = {}) => ({ id, kind: "fixed", label, start_date, end_date, source, indexed: false, ...extra });
 
@@ -70,23 +76,23 @@ export const PERIODS = [
   since("since-may-2026", "Since the May 2026 elections, 7 May 2026", "2026-05-07", MAY_ELECTIONS, { indexed: true }),
   since("since-may-2025", "Since the May 2025 elections, 1 May 2025", "2025-05-01", MAY_ELECTIONS, { indexed: true }),
   since("since-general-election-2024", "Since the general election, 4 July 2024", "2024-07-04", GENERAL_ELECTIONS, { indexed: true, default: true }),
-  since("since-may-2024", "Since the May 2024 elections, 2 May 2024", "2024-05-02", MAY_ELECTIONS, { waits_on: PERMISSION }),
-  since("since-may-2023", "Since the May 2023 elections, 4 May 2023", "2023-05-04", MAY_ELECTIONS, { waits_on: PERMISSION }),
-  since("since-prime-minister-october-2022", "Since the change of prime minister, 25 October 2022", "2022-10-25", PRIME_MINISTER, { waits_on: `${PERMISSION} One ward is also to be checked by hand.` }),
-  since("since-prime-minister-september-2022", "Since the change of prime minister, 6 September 2022", "2022-09-06", PRIME_MINISTER, { waits_on: `${PERMISSION} One ward is also to be checked by hand.` }),
-  since("since-may-2022", "Since the May 2022 elections, 5 May 2022", "2022-05-05", MAY_ELECTIONS, { waits_on: `${PERMISSION} Three wards are also to be checked by hand.` }),
-  since("since-may-2021", "Since the May 2021 elections, 6 May 2021", "2021-05-06", MAY_2021, { waits_on: `${PERMISSION} Five wards are also to be checked by hand.` }),
-  since("since-general-election-2019", "Since the general election, 12 December 2019", "2019-12-12", GENERAL_ELECTIONS, { waits_on: `${PERMISSION} Five wards are also to be checked by hand.` }),
-  since("since-prime-minister-july-2019", "Since the change of prime minister, 24 July 2019", "2019-07-24", PRIME_MINISTER, { waits_on: `${PERMISSION} Five wards and one polling date are also to be checked by hand.` }),
-  since("since-general-election-2017", "Since the general election, 8 June 2017", "2017-06-08", GENERAL_ELECTIONS, { waits_on: `${PERMISSION} Wards from June to August 2017 are also missing.` }),
-  since("since-may-2017", "Since the May 2017 elections, 4 May 2017", "2017-05-04", MAY_ELECTIONS, { waits_on: "Contests in 2016 and 2017 need a second source." }),
-  since("since-prime-minister-july-2016", "Since the change of prime minister, 13 July 2016", "2016-07-13", PRIME_MINISTER, { waits_on: "Contests in 2016 and 2017 need a second source." }),
-  since("since-may-2016", "Since the May 2016 elections, 5 May 2016", "2016-05-05", MAY_ELECTIONS, { waits_on: "Contests in 2016 and 2017 need a second source." }),
+  since("since-may-2024", "Since the May 2024 elections, 2 May 2024", "2024-05-02", MAY_ELECTIONS),
+  since("since-may-2023", "Since the May 2023 elections, 4 May 2023", "2023-05-04", MAY_ELECTIONS),
+  since("since-prime-minister-october-2022", "Since the change of prime minister, 25 October 2022", "2022-10-25", PRIME_MINISTER),
+  since("since-prime-minister-september-2022", "Since the change of prime minister, 6 September 2022", "2022-09-06", PRIME_MINISTER),
+  since("since-may-2022", "Since the May 2022 elections, 5 May 2022", "2022-05-05", MAY_ELECTIONS),
+  since("since-may-2021", "Since the May 2021 elections, 6 May 2021", "2021-05-06", MAY_2021),
+  since("since-general-election-2019", "Since the general election, 12 December 2019", "2019-12-12", GENERAL_ELECTIONS),
+  since("since-prime-minister-july-2019", "Since the change of prime minister, 24 July 2019", "2019-07-24", PRIME_MINISTER),
+  since("since-general-election-2017", "Since the general election, 8 June 2017", "2017-06-08", GENERAL_ELECTIONS),
+  since("since-may-2017", "Since the May 2017 elections, 4 May 2017", "2017-05-04", MAY_ELECTIONS),
+  since("since-prime-minister-july-2016", "Since the change of prime minister, 13 July 2016", "2016-07-13", PRIME_MINISTER),
+  since("since-may-2016", "Since the May 2016 elections, 5 May 2016", "2016-05-05", MAY_ELECTIONS),
   fixed("parliament-2024", "Parliament elected 4 July 2024, so far", "2024-07-04", null, GENERAL_ELECTIONS),
   fixed("prime-ministers-july-2024-to-july-2026", "Between the changes of prime minister, 5 July 2024 and 20 July 2026", "2024-07-05", "2026-07-20", PRIME_MINISTER),
-  fixed("parliament-2019", "Parliament elected 12 December 2019, to 4 July 2024", "2019-12-12", "2024-07-04", GENERAL_ELECTIONS, { waits_on: `${PERMISSION} Five wards are also to be checked by hand.` }),
-  fixed("prime-ministers-october-2022-to-july-2024", "Between the changes of prime minister, 25 October 2022 and 5 July 2024", "2022-10-25", "2024-07-05", PRIME_MINISTER, { waits_on: `${PERMISSION} One ward is also to be checked by hand.` }),
-  fixed("prime-ministers-july-2019-to-september-2022", "Between the changes of prime minister, 24 July 2019 and 6 September 2022", "2019-07-24", "2022-09-06", PRIME_MINISTER, { waits_on: `${PERMISSION} Wards and one polling date are also to be checked by hand.` }),
+  fixed("parliament-2019", "Parliament elected 12 December 2019, to 4 July 2024", "2019-12-12", "2024-07-04", GENERAL_ELECTIONS),
+  fixed("prime-ministers-october-2022-to-july-2024", "Between the changes of prime minister, 25 October 2022 and 5 July 2024", "2022-10-25", "2024-07-05", PRIME_MINISTER),
+  fixed("prime-ministers-july-2019-to-september-2022", "Between the changes of prime minister, 24 July 2019 and 6 September 2022", "2019-07-24", "2022-09-06", PRIME_MINISTER),
 ];
 
 // ---------------------------------------------------------------------------
@@ -96,7 +102,9 @@ export function loadInputs({ root = ROOT, history = null } = {}) {
   const read = (file) => JSON.parse(readFileSync(path.resolve(root, file), "utf8"));
   const dir = path.join(root, CONTEST_DIR);
   const sidecar = read(SIDECAR_FILE);
+  const maybe = (file) => (existsSync(path.join(root, file)) ? read(file) : null);
   return {
+    early: { contests: maybe(EARLY_FILE)?.contests ?? [], reconciliation: maybe(RECONCILIATION_FILE), snapshots: maybe(SNAPSHOTS_FILE) },
     register: read(REGISTER_FILE).ballots,
     sidecar: sidecar.results || [],
     winnerOnly: sidecar.winner_only || [],
@@ -117,8 +125,8 @@ function registerFromContest({ contest: c }) {
 }
 
 /** Everything both files hold, from inputs already read. */
-export function buildTally({ register, sidecar, winnerOnly, contestFiles, holders, scorecard, archive, committed }, asAt) {
-  const wanted = (id) => !scopeExclusion(id, register[id]?.territory) && parseBallotId(id).date <= asAt;
+export function buildTally({ register, sidecar, winnerOnly, contestFiles, holders, scorecard, archive, committed, early = null }, asAt) {
+  const wanted = (id) => !scopeExclusion(id, register[id]?.territory) && parseBallotId(id).date > LIVE_EVENT_DATE && parseBallotId(id).date <= asAt;
   const files = new Map(contestFiles.filter((d) => d.status !== "cancelled").map((d) => [d.contest.ballot_paper_id, d]));
 
   // Which list a merged row came from. The winner only rows go first, so a
@@ -193,7 +201,7 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, holder
     contestsDoc: {
       _about: "Council by-elections in Great Britain from 5 July 2024, one row per ballot. Written by scripts/build-byelection-tally.mjs; do not edit. Fields and rules: data/tally/README.md.",
       credit: "Contest and result data: Democracy Club. Results marked hand_verified_declaration were read from the council's own declaration.",
-      counts_from: dayAfter(RECORD_EVENT_DATE),
+      counts_from: dayAfter(LIVE_EVENT_DATE),
       as_at: asAt,
       holders_from: holdersFrom,
       left_out_by_rule: [
@@ -215,9 +223,9 @@ export function buildTally({ register, sidecar, winnerOnly, contestFiles, holder
     periodsDoc: {
       _about: "The one list of starting points for the by-election tally. Written by scripts/build-byelection-tally.mjs; do not edit. Counting begins on counts_from, the day after start_date. A period that is not complete must not be shown.",
       as_at: asAt,
-      periods: PERIODS.map(({ waits_on, ...p }) => {
+      periods: PERIODS.map((p) => {
         const period = { ...p, default: p.default === true, counts_from: dayAfter(p.start_date) };
-        const { complete, reasons } = periodCompleteness({ ...period, waits_on }, contests, known, asAt);
+        const { complete, reasons } = periodCompleteness(period, [...(early?.contests ?? []), ...contests], known, asAt, early);
         return { ...period, complete, incomplete_because: reasons };
       }),
     },
@@ -241,8 +249,8 @@ function main() {
     [CONTESTS_FILE, `${JSON.stringify(contestsDoc, null, 1)}\n`],
     [PERIODS_FILE, `${JSON.stringify(periodsDoc, null, 2)}\n`],
   ];
-  for (const p of periodsDoc.periods.filter((x) => x.start_date >= RECORD_EVENT_DATE)) {
-    const t = tallyPeriod(contestsDoc.contests, p, asAt);
+  for (const p of periodsDoc.periods) {
+    const t = tallyPeriod([...(inputs.early?.contests ?? []), ...contestsDoc.contests], p, asAt);
     const count = t.parties.filter((r) => r.seats).map((r) => `${r.party} ${r.seats}${r.tied ? " (level)" : ""}`).join(", ");
     console.log(`${p.complete ? "complete  " : "INCOMPLETE"} ${p.label}: ${t.contests} contests, ${t.seats_with_a_winner} of ${t.seats} seats. ${count}`);
   }

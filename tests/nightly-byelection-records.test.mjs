@@ -90,7 +90,7 @@ describe("the nightly tally", () => {
 
   it("gives the site a record it can build from", () => {
     const night = withFiles(contest("a", "2090-01-05", "Reform UK"));
-    const views = tallyViews(tallyData(night.contestsDoc, night.periodsDoc, read("data/results/local-byelections.json")));
+    const views = tallyViews(tallyData(night.contestsDoc, night.periodsDoc, { contests: inputs.early.contests, reconciledFrom: inputs.early.reconciliation.reconciled_from }));
     expect(views[0]).toMatchObject({ main: true, asAt: "2090-01-05", contests: committed.totals.contests + 1 });
   });
 
@@ -107,6 +107,36 @@ describe("the nightly tally", () => {
     // A contest found late, before the end date, does exactly that.
     const late = withFiles(contest("late", "2026-12-01", null));
     expect(late.problems.join()).toMatch(/stop being complete: local\.leeds\.late/);
+  });
+});
+
+describe("the contests to 4 July 2024 on a nightly run", () => {
+  const { early } = inputs;
+  const files = settled;
+
+  it("leaves every earlier starting point as it was", () => {
+    const night = run({ contestFiles: files });
+    expect(night.problems).toEqual([]);
+    expect(night.periodsDoc).toEqual(periods);
+    expect(night.periodsDoc.periods.filter((p) => p.complete && p.start_date < "2024-07-04")).toHaveLength(15);
+  });
+
+  it("refuses to publish when that file has lost a contest, a seat, its reconciliation or its snapshots", () => {
+    const [first, ...rest] = [...early.contests].reverse();
+    const cases = [
+      { ...early, contests: rest },
+      { ...early, contests: [{ ...first, seats: first.seats + 1 }, ...rest] },
+      { ...early, contests: [] },
+      { ...early, reconciliation: null },
+      { ...early, snapshots: { files: [] } },
+    ];
+    for (const broken of cases) expect(run({ contestFiles: files, early: broken }).problems.join()).toMatch(/since-may-2024 would stop being complete/);
+  });
+
+  it("refuses a new record whose earlier starts fall with it", () => {
+    const was = { contestsDoc: committed, periodsDoc: periods };
+    const now = { contestsDoc: { ...committed, contests: committed.contests.slice(1) }, periodsDoc: periods };
+    expect(tallyProblems(was, now, early.contests).join()).toMatch(/since-may-2016 would fall from/);
   });
 });
 

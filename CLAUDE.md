@@ -399,8 +399,11 @@ declaration, never as a gradeable result. Tests fail any contest left
 
 ## By-election tally record (Dec 2026)
 
-`data/tally/` holds who won each council by-election since 4 July 2024 and the
+`data/tally/` holds who won each council by-election since 1 January 2016 and the
 one list of starting points. Read `data/tally/README.md` before touching it.
+The years before 5 July 2024 are a closed record built from saved, hashed files
+by `scripts/build-tally-2016-2024.mjs`; the nightly reads it and never rebuilds
+it. Do not fetch Democracy Club's by-elections file again: one copy was taken.
 Rebuild by hand with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`. Scottish winners without counts live in `winner_only` in
 `byelection-appends.json`, never in `results`: every forecast reads `results`.
 The nightly also rebuilds it, through `scripts/nightly-byelection-tally.mjs`.
