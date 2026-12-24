@@ -257,10 +257,12 @@ const cardExists = !d.result?.declared && !d.declaration?.declared && existsSync
 // inserting a space before the comma and before the full stop: "held by
 // Independent (Gareth Slater) , who was elected as Labour".
 const esc = (x: string) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const heldBy = holder?.seats ?? (holder?.party ? [holder.party] : []);
 const holderSentence = holder?.established
-  ? `The seat was held by <strong>${esc(shortPartyLabel(holder.party))}</strong>` +
-    (holder.member ? ` (${esc(holder.member)})` : "") +
-    "."
+  ? (heldBy.length > 1
+    ? `The ${heldBy.length} seats were held by ${[...new Set<string>(heldBy)].map((p) => `<strong>${esc(shortPartyLabel(p))}</strong> (${heldBy.filter((x: string) => x === p).length})`).join(" and ")}`
+    : `The seat was held by <strong>${esc(shortPartyLabel(holder.party))}</strong>${holder.member ? ` (${esc(holder.member)})` : ""}`)
+    + ` when ${heldBy.length > 1 ? "they" : "it"} fell vacant.${holder.evidence && holder.elected_as ? ` The member had been elected ${holder.elected_as === "Independent" ? "as an independent" : `for ${esc(shortPartyLabel(holder.elected_as))}`}.` : ""}`
   : "";
 
 // A contest whose winner our source records but whose counts it does not
@@ -455,10 +457,10 @@ const breadcrumbs: Crumb[] = [
         {holder.note && <p class="note">{holder.note}</p>}
         {holder.sources?.length > 0 && (
           <p class="note">
-            Verified against{" "}
+            {holder.evidence === "council_record" ? "Checked against the council's own record and published sources: " : holder.evidence ? "Named by published sources that agree: " : "Verified against "}
             {holder.sources.map((s: any, i: number) => (
               <>
-                {i > 0 ? " and " : ""}
+                {i === 0 ? "" : i === holder.sources.length - 1 ? " and " : ", "}
                 <a href={s.url} rel="nofollow">{s.label}</a>
               </>
             ))}<span>.</span>

@@ -200,10 +200,27 @@ entry for each contest from its `covers_from` day, which sets `holders_from`:
   `local-byelection-holder-sources.json` with its fetch time and sha256.
 - `disagrees_with`: an older record that gives another party. Without it, a
   difference leaves the contest out and the build prints a warning.
+- `archive_check`: what the Local Elections Archive Project (Andrew Teale,
+  CC BY-SA 3.0) gives as the party before the poll. It is a third check and never
+  a source: the archive counts a gain from the party last elected, so `reads` is
+  `same`, `last_elected` (it gives `elected_as`, and the member had since changed
+  party) or `differs`. A contest for several seats is not read.
 - `seats: null` with `not_established` and `tried`. `sources_differ: true` also
   removes what an older record says, because named sources contradict each other.
 
 The member's name is for checking the entry. Never print it on a tally page.
+
+One function, `settledHolder()` in `scripts/lib/seat-holders.mjs`, reads this
+record for the contest pages and the scoreboard. After changing an entry run,
+in this order:
+
+    node scripts/build-byelection-tally.mjs
+    node scripts/sync-contest-holders.mjs
+    node scripts/build-seats-defended.mjs
+
+and correct `previous` in `data/results/local-byelections.json` if the contest
+is there, keeping the old party in `previous_corrected` and saying so in `note`.
+`tests/seat-holders-agree.test.mjs` fails until all four agree.
 
 Everything else stays null, with the reason in `left_out.changes`. Never fill it
 from the ward's last election: a ward with several councillors can have several
@@ -219,7 +236,8 @@ counts appear. The author of the second is a serving councillor, so it is only
 ever used beside another source.
 
 `node scripts/report-tally-holders.mjs --built` prints the coverage and the
-defended, gained, lost and net seats for each period. Do not type those figures.
+defended, gained, lost and net seats for each period, then the evidence tier
+behind every contest and every seat that changed hands. Do not type those figures.
 
 `seatChanges(contests)` counts them. A seat a party both defended and won is
 held; net is won less defended; `flows` says who took seats from whom.

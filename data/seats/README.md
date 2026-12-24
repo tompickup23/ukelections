@@ -36,15 +36,24 @@ filled in from what usually happens.
 
 ## Tiers, best first
 
-1. `hand_verified_two_sources`: `data/contests/local-byelection-holders.json`,
-   two independent sources each, party at the moment the seat fell vacant. The
-   contest pages already publish these. Never overwritten.
+By-elections since 5 July 2024 are settled first by
+`scripts/lib/seat-holders.mjs`, which reads the same record as the by-election
+tally, so the scoreboard, the contest pages, the scorecard and the tally give
+one answer. `tests/seat-holders-agree.test.mjs` compares all four.
+
+1. `council_record` and `two_published_sources`:
+   `data/contests/local-byelection-holder-records.json`, the party the member
+   sat for when the seat fell vacant. Rules in `data/tally/README.md`. An entry
+   there with `sources_differ` leaves the seat unresolved here
+   (`named_sources_differ`), whatever the files below say.
+   `hand_verified_two_sources` is kept as the tier where
+   `data/contests/local-byelection-holders.json` holds the contest and names the
+   same party; it also answers for a contest the first file does not hold yet.
 2. `hand_recorded`: `data/seats/hand-recorded.json`, typed in from one named
    public source with the date it was read. The generator reads this file and
-   never writes it, so a rebuild cannot lose an entry. Single-source entries say
-   so in their note. They feed the scoreboard benchmark only; a contest page
-   still needs the two-source holders file before it calls a result a gain or a
-   hold.
+   never writes it, so a rebuild cannot lose an entry. Used only for a contest
+   the files above do not hold. Portchester Wicor shows why: the single source
+   counted the seat as last elected.
 3. `published_roundup`: the `previous` party in `data/results/local-byelections.json`,
    as published by ALDC and the per-date roundups that file cites (already shown
    on the site's by-election scorecard). Where it disagrees with the

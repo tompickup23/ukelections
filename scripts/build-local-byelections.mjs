@@ -54,6 +54,7 @@ import {
   mergeHistoryRows,
 } from "./lib/election-history.mjs";
 import { dcAuthHeaders } from "./lib/dc-auth.mjs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, pageHolder, seatOutcome } from "./lib/seat-holders.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const p = (rel) => path.join(ROOT, rel);
@@ -238,8 +239,8 @@ const DEMO_FIELDS = [
 ];
 
 /**
- * Who held the seat. Hand verified, never derived, and absent by default.
- * See data/contests/local-byelection-holders.json for why deriving it is wrong.
+ * Who held the seat, from named sources, never derived. The answer comes from
+ * scripts/lib/seat-holders.mjs, which the tally's record decides.
  */
 /** Names differ in punctuation and middle names between sources; compare on the
  * letters alone so "St. John Smith" and "St John Smith" are one person. */
@@ -272,9 +273,8 @@ function loadPublished() {
 }
 
 function loadHolders() {
-  const file = p("data/contests/local-byelection-holders.json");
-  if (!existsSync(file)) return {};
-  return JSON.parse(readFileSync(file, "utf8")).holders || {};
+  const read = (file) => (existsSync(p(file)) ? JSON.parse(readFileSync(p(file), "utf8")) : {});
+  return { records: read(HOLDER_RECORDS_FILE).contests || {}, holders: read(HAND_HOLDERS_FILE).holders || {} };
 }
 
 export function loadWardDemographics() {
@@ -734,7 +734,7 @@ export function assemble(ctx, corpus, demo, holders, published = {}, turnoutFact
     const { ordered, shares } = won;
     const multi = won.seats_contested > 1;
     const winnerParty = ordered[0] ? canonParty(ordered[0].party_name) : null;
-    const holder = holders[ballot.election_id];
+    const holder = pageHolder(ballot.election_id, holders);
     result = {
       declared: true,
       seats_contested: won.seats_contested,
@@ -757,11 +757,7 @@ export function assemble(ctx, corpus, demo, holders, published = {}, turnoutFact
       total_votes: won.total_votes,
       source: resultSource || `https://candidates.democracyclub.org.uk/elections/${ballot.election_id}/`,
       // A hold or gain is a one-seat statement; a holder record covers one seat.
-      outcome: holder && !multi
-        ? winnerParty === holder.party
-          ? `${winnerParty} hold`
-          : `${winnerParty === "Other" ? ordered[0].party_name : winnerParty} gain from ${holder.party}`
-        : null,
+      outcome: multi ? null : seatOutcome(winnerParty, ordered[0]?.party_name, holder),
       grading: gradeAgainst(published[ids.slug], forecast, shares, field, winnerParty),
       ...(ctx.resultReview || {}),
     };
@@ -854,12 +850,7 @@ export function assemble(ctx, corpus, demo, holders, published = {}, turnoutFact
       parties: [...field].sort(),
       candidates,
     },
-    previous_holder: holders[ballot.election_id]
-      ? { ...holders[ballot.election_id], established: true }
-      : {
-          established: false,
-          note: "We have not established which party held this seat. Local by-elections are usually reported as a gain or a hold, and we will not say which until the previous holder is verified: in a ward that returns several councillors the last ordinary result does not tell you.",
-        },
+    previous_holder: pageHolder(ballot.election_id, holders),
     ward_profile: wardProfile(demo, gss),
     prior_result: prior
       ? {
@@ -903,7 +894,7 @@ async function main() {
   console.log(`  history: ${history.length} rows, ${priors.ordinaryCount} wards with an ordinary result`);
 
   const holders = loadHolders();
-  console.log(`  verified seat holders: ${Object.keys(holders).length}`);
+  console.log(`  seat holders on record: ${new Set([...Object.keys(holders.records), ...Object.keys(holders.holders)]).size}`);
   const demo = loadWardDemographics();
   console.log(`  ward demographics: ${Object.keys(demo.wards).length} wards`);
 
