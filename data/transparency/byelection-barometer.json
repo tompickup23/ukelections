@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/build-byelection-barometer.mjs",
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "corpus_source": "Council by-election results from Democracy Club candidate and result records, with results checked against the council's own declaration where the review status says so (data/history/byelection-appends.json); each paired with the ward's previous ordinary result by scripts/lib/local-byelection-model.mjs (buildSwingCorpus).",
   "rules": {
     "contests": "A council by-election for which the corpus holds the same ward's previous ordinary result. Scottish STV contests are excluded, as in the model.",
@@ -1807,6 +1807,500 @@
           }
         }
       ]
+    }
+  ],
+  "periods": [
+    {
+      "id": "since-prime-minister-july-2026",
+      "label": "Since the change of prime minister, 20 July 2026",
+      "counts_from": "2026-07-21",
+      "end_date": null,
+      "paired_contests": 100,
+      "last_contest_date": "2026-12-17",
+      "parties": {
+        "Reform UK": {
+          "contests": 52,
+          "median_logit_change": -0.3283,
+          "median_points_at_start": -5.6,
+          "median_points_change": -5.8,
+          "mean_points_change": -4.9,
+          "new_since_last_time": 47,
+          "stood_last_time_only": 1
+        },
+        "Labour": {
+          "contests": 82,
+          "median_logit_change": -0.2781,
+          "median_points_at_start": -4.8,
+          "median_points_change": -3.4,
+          "mean_points_change": -3.2,
+          "new_since_last_time": 6,
+          "stood_last_time_only": 6
+        },
+        "Conservative": {
+          "contests": 92,
+          "median_logit_change": -0.2823,
+          "median_points_at_start": -4.9,
+          "median_points_change": -2.6,
+          "mean_points_change": -3.3,
+          "new_since_last_time": 5,
+          "stood_last_time_only": 3
+        },
+        "Liberal Democrats": {
+          "contests": 48,
+          "median_logit_change": -0.1776,
+          "median_points_at_start": -3.2,
+          "median_points_change": -0.8,
+          "mean_points_change": 1.3,
+          "new_since_last_time": 10,
+          "stood_last_time_only": 24
+        },
+        "Green Party": {
+          "contests": 50,
+          "median_logit_change": -0.6736,
+          "median_points_at_start": -10.5,
+          "median_points_change": -7.3,
+          "mean_points_change": -6.9,
+          "new_since_last_time": 20,
+          "stood_last_time_only": 16
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 6,
+          "median_logit_change": -0.0046,
+          "median_points_at_start": -0.1,
+          "median_points_change": -0.7,
+          "mean_points_change": -1.9,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 1
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 40,
+          "stood_last_time_only": 0
+        }
+      }
+    },
+    {
+      "id": "since-makerfield-june-2026",
+      "label": "Since the Makerfield by-election, 18 June 2026",
+      "counts_from": "2026-06-19",
+      "end_date": null,
+      "paired_contests": 150,
+      "last_contest_date": "2026-12-17",
+      "parties": {
+        "Reform UK": {
+          "contests": 75,
+          "median_logit_change": -0.2659,
+          "median_points_at_start": -4.6,
+          "median_points_change": -4.9,
+          "mean_points_change": -3.9,
+          "new_since_last_time": 74,
+          "stood_last_time_only": 1
+        },
+        "Labour": {
+          "contests": 120,
+          "median_logit_change": -0.2889,
+          "median_points_at_start": -5,
+          "median_points_change": -3.4,
+          "mean_points_change": -4.2,
+          "new_since_last_time": 8,
+          "stood_last_time_only": 10
+        },
+        "Conservative": {
+          "contests": 131,
+          "median_logit_change": -0.3139,
+          "median_points_at_start": -5.4,
+          "median_points_change": -3,
+          "mean_points_change": -4,
+          "new_since_last_time": 11,
+          "stood_last_time_only": 6
+        },
+        "Liberal Democrats": {
+          "contests": 79,
+          "median_logit_change": -0.2978,
+          "median_points_at_start": -5.2,
+          "median_points_change": -2,
+          "mean_points_change": -0.5,
+          "new_since_last_time": 13,
+          "stood_last_time_only": 26
+        },
+        "Green Party": {
+          "contests": 76,
+          "median_logit_change": -0.5099,
+          "median_points_at_start": -8.3,
+          "median_points_change": -4.2,
+          "mean_points_change": -4.7,
+          "new_since_last_time": 34,
+          "stood_last_time_only": 18
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 14,
+          "median_logit_change": 0.0111,
+          "median_points_at_start": 0.2,
+          "median_points_change": 0.2,
+          "mean_points_change": -0.8,
+          "new_since_last_time": 3,
+          "stood_last_time_only": 2
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 41,
+          "stood_last_time_only": 0
+        }
+      }
+    },
+    {
+      "id": "since-may-2026",
+      "label": "Since the May 2026 elections, 7 May 2026",
+      "counts_from": "2026-05-08",
+      "end_date": null,
+      "paired_contests": 165,
+      "last_contest_date": "2026-12-17",
+      "parties": {
+        "Reform UK": {
+          "contests": 78,
+          "median_logit_change": -0.2745,
+          "median_points_at_start": -4.8,
+          "median_points_change": -4.9,
+          "mean_points_change": -4.2,
+          "new_since_last_time": 86,
+          "stood_last_time_only": 1
+        },
+        "Labour": {
+          "contests": 132,
+          "median_logit_change": -0.3712,
+          "median_points_at_start": -6.3,
+          "median_points_change": -5.3,
+          "mean_points_change": -4.6,
+          "new_since_last_time": 8,
+          "stood_last_time_only": 13
+        },
+        "Conservative": {
+          "contests": 145,
+          "median_logit_change": -0.3139,
+          "median_points_at_start": -5.4,
+          "median_points_change": -3.1,
+          "mean_points_change": -3.7,
+          "new_since_last_time": 11,
+          "stood_last_time_only": 7
+        },
+        "Liberal Democrats": {
+          "contests": 89,
+          "median_logit_change": -0.2999,
+          "median_points_at_start": -5.2,
+          "median_points_change": -2.2,
+          "mean_points_change": -0.9,
+          "new_since_last_time": 15,
+          "stood_last_time_only": 26
+        },
+        "Green Party": {
+          "contests": 83,
+          "median_logit_change": -0.5092,
+          "median_points_at_start": -8.3,
+          "median_points_change": -4.4,
+          "mean_points_change": -4.7,
+          "new_since_last_time": 40,
+          "stood_last_time_only": 19
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 18,
+          "median_logit_change": -0.0179,
+          "median_points_at_start": -0.3,
+          "median_points_change": 0.1,
+          "mean_points_change": -3.4,
+          "new_since_last_time": 4,
+          "stood_last_time_only": 2
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 41,
+          "stood_last_time_only": 0
+        }
+      }
+    },
+    {
+      "id": "since-may-2025",
+      "label": "Since the May 2025 elections, 1 May 2025",
+      "counts_from": "2025-05-02",
+      "end_date": null,
+      "paired_contests": 293,
+      "last_contest_date": "2026-12-17",
+      "parties": {
+        "Reform UK": {
+          "contests": 110,
+          "median_logit_change": -0.1991,
+          "median_points_at_start": -3.5,
+          "median_points_change": -3.6,
+          "mean_points_change": -0.7,
+          "new_since_last_time": 182,
+          "stood_last_time_only": 1
+        },
+        "Labour": {
+          "contests": 243,
+          "median_logit_change": -0.7147,
+          "median_points_at_start": -11,
+          "median_points_change": -8.5,
+          "mean_points_change": -8.5,
+          "new_since_last_time": 9,
+          "stood_last_time_only": 24
+        },
+        "Conservative": {
+          "contests": 271,
+          "median_logit_change": -0.5098,
+          "median_points_at_start": -8.3,
+          "median_points_change": -5.7,
+          "mean_points_change": -6.6,
+          "new_since_last_time": 12,
+          "stood_last_time_only": 8
+        },
+        "Liberal Democrats": {
+          "contests": 183,
+          "median_logit_change": -0.1797,
+          "median_points_at_start": -3.2,
+          "median_points_change": -1.5,
+          "mean_points_change": -0.3,
+          "new_since_last_time": 31,
+          "stood_last_time_only": 33
+        },
+        "Green Party": {
+          "contests": 157,
+          "median_logit_change": -0.2996,
+          "median_points_at_start": -5.2,
+          "median_points_change": -2.6,
+          "mean_points_change": -2.4,
+          "new_since_last_time": 74,
+          "stood_last_time_only": 28
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 19,
+          "median_logit_change": 0.0765,
+          "median_points_at_start": 1.5,
+          "median_points_change": 1.8,
+          "mean_points_change": -3,
+          "new_since_last_time": 6,
+          "stood_last_time_only": 2
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 41,
+          "stood_last_time_only": 0
+        }
+      }
+    },
+    {
+      "id": "since-general-election-2024",
+      "label": "Since the general election, 4 July 2024",
+      "counts_from": "2024-07-05",
+      "end_date": null,
+      "paired_contests": 451,
+      "last_contest_date": "2026-12-17",
+      "parties": {
+        "Reform UK": {
+          "contests": 121,
+          "median_logit_change": -0.162,
+          "median_points_at_start": -2.9,
+          "median_points_change": -2.8,
+          "mean_points_change": 0.7,
+          "new_since_last_time": 273,
+          "stood_last_time_only": 2
+        },
+        "Labour": {
+          "contests": 392,
+          "median_logit_change": -0.7338,
+          "median_points_at_start": -11.2,
+          "median_points_change": -10.5,
+          "mean_points_change": -10.7,
+          "new_since_last_time": 13,
+          "stood_last_time_only": 27
+        },
+        "Conservative": {
+          "contests": 423,
+          "median_logit_change": -0.4234,
+          "median_points_at_start": -7.1,
+          "median_points_change": -4.4,
+          "mean_points_change": -5.2,
+          "new_since_last_time": 15,
+          "stood_last_time_only": 10
+        },
+        "Liberal Democrats": {
+          "contests": 301,
+          "median_logit_change": -0.153,
+          "median_points_at_start": -2.8,
+          "median_points_change": -1.4,
+          "mean_points_change": -0.5,
+          "new_since_last_time": 56,
+          "stood_last_time_only": 36
+        },
+        "Green Party": {
+          "contests": 266,
+          "median_logit_change": -0.2414,
+          "median_points_at_start": -4.2,
+          "median_points_change": -2.1,
+          "mean_points_change": -1.7,
+          "new_since_last_time": 103,
+          "stood_last_time_only": 36
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 20,
+          "median_logit_change": -0.0179,
+          "median_points_at_start": -0.3,
+          "median_points_change": 0.1,
+          "mean_points_change": -3.3,
+          "new_since_last_time": 6,
+          "stood_last_time_only": 2
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 41,
+          "stood_last_time_only": 0
+        }
+      }
+    },
+    {
+      "id": "prime-ministers-july-2024-to-july-2026",
+      "label": "Between the changes of prime minister, 5 July 2024 and 20 July 2026",
+      "counts_from": "2024-07-06",
+      "end_date": "2026-07-20",
+      "paired_contests": 351,
+      "last_contest_date": "2026-07-16",
+      "parties": {
+        "Reform UK": {
+          "contests": 69,
+          "median_logit_change": -0.0001,
+          "median_points_at_start": 0,
+          "median_points_change": 0,
+          "mean_points_change": 5,
+          "new_since_last_time": 226,
+          "stood_last_time_only": 1
+        },
+        "Labour": {
+          "contests": 310,
+          "median_logit_change": -0.7997,
+          "median_points_at_start": -12,
+          "median_points_change": -11.5,
+          "mean_points_change": -12.6,
+          "new_since_last_time": 7,
+          "stood_last_time_only": 21
+        },
+        "Conservative": {
+          "contests": 331,
+          "median_logit_change": -0.4688,
+          "median_points_at_start": -7.7,
+          "median_points_change": -5.4,
+          "mean_points_change": -5.8,
+          "new_since_last_time": 10,
+          "stood_last_time_only": 7
+        },
+        "Liberal Democrats": {
+          "contests": 253,
+          "median_logit_change": -0.153,
+          "median_points_at_start": -2.8,
+          "median_points_change": -1.4,
+          "mean_points_change": -0.8,
+          "new_since_last_time": 46,
+          "stood_last_time_only": 12
+        },
+        "Green Party": {
+          "contests": 216,
+          "median_logit_change": -0.1761,
+          "median_points_at_start": -3.2,
+          "median_points_change": -1.4,
+          "mean_points_change": -0.4,
+          "new_since_last_time": 83,
+          "stood_last_time_only": 20
+        },
+        "SNP": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 0,
+          "stood_last_time_only": 0
+        },
+        "Plaid Cymru": {
+          "contests": 14,
+          "median_logit_change": -0.0179,
+          "median_points_at_start": -0.3,
+          "median_points_change": 0.1,
+          "mean_points_change": -3.8,
+          "new_since_last_time": 6,
+          "stood_last_time_only": 1
+        },
+        "Restore Britain": {
+          "contests": 0,
+          "median_logit_change": null,
+          "median_points_at_start": null,
+          "median_points_change": null,
+          "mean_points_change": null,
+          "new_since_last_time": 1,
+          "stood_last_time_only": 0
+        }
+      }
     }
   ]
 }

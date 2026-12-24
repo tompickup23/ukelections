@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BarometerChart from "../../components/BarometerChart.astro";
+import PeriodChanges from "../../components/PeriodChanges.astro";
+import PollsAgainstResults from "../../components/PollsAgainstResults.astro";
+import against from "../../../data/transparency/polls-against-byelections.json";
+import periodList from "../../../data/tally/periods.json";
 import { shortPartyLabel } from "../../lib/siteData";
 import { TALLY_PATH, mainTally } from "../../lib/byElectionTally";
 import bar from "../../../data/transparency/byelection-barometer.json";
@@ -23,7 +27,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
 ---
 <BaseLayout
   title="Council by-election barometer"
-  description="The median change in each party's share at council by-elections, month by month, measured against the same ward's previous result. Every party by the same rule, with the contest counts and the limits stated."
+  description="Change in each party's share at council by-elections, by month and starting point, and beside the change in national polls over the same dates."
   breadcrumbs={[{ name: "By-elections", href: "/by-elections/" }, { name: "Council results", href: "/by-elections/local/" }, { name: "Barometer", href: "/by-elections/barometer/" }]}
 >
   <section class="page-hero">
@@ -98,6 +102,10 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
       </>
     )}
   </section>
+
+  <PeriodChanges periods={doc.periods} startingShare={doc.starting_share} minContests={min} recordAsAt={periodList.as_at} />
+
+  <PollsAgainstResults doc={against} />
 
   <section class="section">
     <h2>When a party new to the by-election record stands</h2>

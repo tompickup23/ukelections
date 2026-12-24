@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Writes data/transparency/byelection-barometer.json: the monthly by-election
- * barometer shown at /by-elections/barometer/.
+ * Writes data/transparency/byelection-barometer.json (the monthly by-election
+ * barometer and its figure for each tally starting point) and
+ * data/transparency/polls-against-byelections.json (change at by-elections
+ * beside change in the polls), both shown at /by-elections/barometer/.
  *
  * Descriptive only. It reads the swing corpus the local by-election model
  * already builds and summarises it by month under the rules written at the top
@@ -13,14 +15,17 @@
  *
  *   node scripts/build-byelection-barometer.mjs
  */
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { buildSwingCorpus } from "./lib/local-byelection-model.mjs";
 import { loadHistory, buildPriorIndex, loadPagePriors, corpusPriorFinder } from "./build-local-byelections.mjs";
-import { buildBarometer, fieldOf, MIN_CONTESTS, PRESENT, STARTING_SHARE, WINDOW_FROM } from "./lib/byelection-barometer.mjs";
+import { buildBarometer, buildPeriodSummaries, fieldOf, MIN_CONTESTS, PRESENT, STARTING_SHARE, WINDOW_FROM } from "./lib/byelection-barometer.mjs";
+import { buildPollsAgainst, loadPolls } from "./lib/polls-against-byelections.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "data/transparency/byelection-barometer.json");
+const POLLS_OUT = path.join(ROOT, "data/transparency/polls-against-byelections.json");
+const readJson = (file) => JSON.parse(readFileSync(path.join(ROOT, file), "utf8"));
 
 function main() {
   if (!existsSync(path.join(ROOT, "data/history/dc-historic-results.json"))) {
@@ -53,8 +58,22 @@ function main() {
     starting_share: STARTING_SHARE,
     min_contests: MIN_CONTESTS,
     ...barometer,
+    periods: buildPeriodSummaries(corpus, readJson("data/tally/periods.json").periods),
   };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
+  const { polls, ukRows } = loadPolls(readJson);
+  const against = {
+    generated_by: "scripts/build-byelection-barometer.mjs",
+    generated_at: out.generated_at,
+    method:
+      "For each council by-election paired with the ward's previous ordinary result, the change in each party's share, beside the change in the unweighted 14 day mean of Great Britain Westminster polls between the same two dates. Changes and counts only.",
+    poll_source:
+      "Great Britain Westminster polls, each row naming its pollster, parsed from Wikipedia's opinion polling tables (CC BY-SA 4.0); United Kingdom samples left out.",
+    uk_sample_rows_left_out: ukRows,
+    ...buildPollsAgainst(corpus, polls),
+  };
+  writeFileSync(POLLS_OUT, JSON.stringify(against, null, 2) + "\n");
+  console.log(`polls against by-elections: ${against.by_elections.compared} of ${against.by_elections.paired} compared; polls to ${against.polls.last}`);
   console.log(`barometer: ${out.contests_in_window} contests ${out.window_from} to ${out.latest_contest_date}; lines for ${out.parties_shown.join(", ")}`);
   for (const p of out.parties_not_shown) console.log(`  no line: ${p.party} (${p.reason})`);
   for (const e of out.entrants) console.log(`  entrant ${e.party}: first ${e.first_seen}, stood ${e.by_elections_stood}, qualifies ${e.qualifies}`);

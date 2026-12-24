@@ -1,0 +1,286 @@
+---
+/**
+ * PollsAgainstResults.astro: change at council by-elections beside the change
+ * in Great Britain polls over the same dates. One small chart per party on a
+ * shared scale, server rendered, with table twins. No share level appears, and
+ * the block makes no judgement about either series.
+ */
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+import { pollsAgainstSummary } from "../../scripts/lib/polls-against-byelections.mjs";
+import { monthName } from "../../scripts/lib/byelection-barometer.mjs";
+
+interface Props { doc: any }
+const { doc } = Astro.props;
+
+const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const pts = (v: number | null) => (v === null ? "" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`);
+const months: any[] = doc.months;
+const rows: any[] = doc.table;
+const min = doc.min_contests;
+const summary = pollsAgainstSummary(doc);
+const why: Record<string, string> = {
+  no_paired_contest: "No paired by-election in which it stood both times.",
+  polls_do_not_all_report: "Great Britain polls do not all report it, so there is no poll average to set beside its contests.",
+  too_few_contests: `Fewer than ${min} paired by-elections.`,
+};
+const reason = (r: any) => `${why[r.blank_because]}${r.party === "SNP" ? " Scottish contests have no vote counts in our source." : ""}`;
+const charted = rows.filter((r) => months.some((m) => m.parties[r.party].by_election_median !== null));
+
+// One scale for every panel, so the panels can be compared by eye.
+const values = months.flatMap((m) => charted.flatMap((r) => [m.parties[r.party].by_election_median, m.parties[r.party].polls_median])).filter((v): v is number => v !== null);
+const STEP = 10;
+const yMin = Math.floor(Math.min(0, ...values) / STEP) * STEP;
+const yMax = Math.ceil(Math.max(0, ...values) / STEP) * STEP;
+const yTicks: number[] = [];
+for (let v = yMin; v <= yMax; v += STEP) yTicks.push(v);
+
+const W = 300;
+const H = 180;
+const M = { top: 8, right: 6, bottom: 20, left: 30 };
+const band = (W - M.left - M.right) / Math.max(1, months.length);
+const xAt = (i: number) => M.left + band * (i + 0.5);
+const yAt = (v: number) => M.top + ((yMax - v) / (yMax - yMin || 1)) * (H - M.top - M.bottom);
+const yearTicks = months.map((m, i) => ({ m: m.month, i })).filter((t) => t.m.endsWith("-01"));
+
+function runs(party: string, key: "by_election_median" | "polls_median") {
+  const out: Array<Array<[number, number]>> = [];
+  let cur: Array<[number, number]> = [];
+  months.forEach((m, i) => {
+    const v = m.parties[party][key];
+    if (v === null) { if (cur.length) out.push(cur); cur = []; }
+    else cur.push([xAt(i), yAt(v)]);
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+const line = (run: Array<[number, number]>) => run.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+const by = doc.by_elections;
+---
+<section class="section" id="polls" aria-labelledby="polls-heading">
+  <h2 id="polls-heading">Change at by-elections beside change in the polls</h2>
+  <p>{summary}</p>
+  <p>
+    The two measure different things. National polls ask a sample of adults across Great Britain how they would vote at
+    a general election. A council by-election is a vote in one ward, with a different and usually much smaller turnout,
+    only some parties standing and local candidates. For each contest, the change in a party's share since the ward's
+    previous ordinary election is set beside the change in the polls between those same two dates.
+  </p>
+  <ul>
+    <li>This compares change with change. It never compares a by-election share with a poll share.</li>
+    <li>By-elections happen where seats fall vacant. These wards are not a sample of the country.</li>
+    <li>A party counts only where it stood both times. The number of contests is shown for every party.</li>
+    <li>The earlier result in each ward was a council election. The polls ask about a general election.</li>
+    <li>Scottish contests have no vote counts in our source and are not included.</li>
+    <li>Polls to {longDate(doc.polls.last)}. By-elections to {longDate(by.last)}.</li>
+  </ul>
+
+  <p class="key">
+    <span><svg viewBox="0 0 22 10" width="22" height="10" aria-hidden="true"><line x1="1" x2="21" y1="5" y2="5" class="by" /><circle cx="11" cy="5" r="3" class="by-dot" /></svg> By-elections (party colour)</span>
+    <span><svg viewBox="0 0 22 10" width="22" height="10" aria-hidden="true"><line x1="1" x2="21" y1="5" y2="5" class="poll" /></svg> Polls, same dates (dashed)</span>
+  </p>
+  <div class="panels">
+    {rows.map((r) => {
+      const has = charted.includes(r);
+      const label = `${shortPartyLabel(r.party)}: median change in points by month of by-election, at by-elections and in the polls over the same dates, ${monthName(months[0].month)} to ${monthName(months.at(-1).month)}.`;
+      return (
+        <figure class="panel" style={`--party:${partyColour(r.party)}`}>
+          <figcaption><strong>{shortPartyLabel(r.party)}</strong> <span class="muted">({r.contests} contests compared)</span></figcaption>
+          {has ? (
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+              <title>{label}</title>
+              {yTicks.map((v) => (
+                <g>
+                  <line x1={M.left} x2={W - M.right} y1={yAt(v)} y2={yAt(v)} class={v === 0 ? "zero" : "grid"} />
+                  <text x={M.left - 5} y={yAt(v) + 4} text-anchor="end" class="axis">{v > 0 ? `+${v}` : v}</text>
+                </g>
+              ))}
+              {yearTicks.map((t) => <text x={xAt(t.i)} y={H - 5} text-anchor="middle" class="axis">{`Jan ${t.m.slice(2, 4)}`}</text>)}
+              {runs(r.party, "polls_median").map((run) => (
+                run.length > 1 ? <polyline points={line(run)} class="poll" /> : <path d={`M${run[0][0] - 3},${run[0][1]}h6`} class="poll solid" />
+              ))}
+              {runs(r.party, "by_election_median").map((run) => run.length > 1 && <polyline points={line(run)} class="by" />)}
+              {months.map((m, i) => {
+                const c = m.parties[r.party];
+                return c.by_election_median === null ? null : (
+                  <circle cx={xAt(i)} cy={yAt(c.by_election_median)} r="2.6" class="by-dot">
+                    <title>{`${monthName(m.month)}: by-elections ${pts(c.by_election_median)}, polls ${pts(c.polls_median)} points (${c.contests} contests)`}</title>
+                  </circle>
+                );
+              })}
+            </svg>
+          ) : (
+            <p class="muted">{r.blank_because ? reason(r) : `No single month has ${min} or more contests.`}</p>
+          )}
+        </figure>
+      );
+    })}
+  </div>
+  <p class="caption">
+    Each point is the median over that month's paired by-elections, in percentage points; all panels share one scale.
+    A month with fewer than {min} contests for a party is left blank. Each contest is compared over its own pair of
+    dates, so a line is not one series moving through time and says nothing about which moves first. Plain points are
+    used here, not the {" "}25% starting share of the figures above.
+  </p>
+
+  <h3>Every contest taken together, {longDate(doc.counts_from)} to {longDate(by.last)}</h3>
+  <div class="table-scroll" role="region" aria-label="Change at by-elections and in the polls, all compared contests" tabindex="0">
+    <table class="seat-table polls-table">
+      <thead>
+        <tr>
+          <th scope="col">Party</th>
+          <th scope="col">Contests compared</th>
+          <th scope="col">By-elections: mean</th>
+          <th scope="col">By-elections: median</th>
+          <th scope="col">Polls: mean</th>
+          <th scope="col">Polls: median</th>
+          <th scope="col">Difference: mean (middle half)</th>
+          <th scope="col">Months with by-election median above poll median</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{shortPartyLabel(r.party)}</th>
+            <td class="num">{r.contests}</td>
+            {r.blank_because === null ? (
+              <>
+                <td class="num">{pts(r.by_election_mean)}</td>
+                <td class="num">{pts(r.by_election_median)}</td>
+                <td class="num">{pts(r.polls_mean)}</td>
+                <td class="num">{pts(r.polls_median)}</td>
+                <td class="num">{pts(r.difference_mean)} ({pts(r.difference_lower_quartile)} to {pts(r.difference_upper_quartile)})</td>
+                <td class="num">{r.months_above_polls} of {r.months_compared}</td>
+              </>
+            ) : (
+              <td colspan="6">{reason(r)}</td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    Points. "Difference" is the by-election change less the poll change, worked out contest by contest. "Months" counts
+    only months with {min} or more contests for the party.
+  </p>
+
+  <details class="more">
+    <summary>The monthly figures behind the charts</summary>
+    <p>Median change in points at by-elections, then in the polls over the same dates, with contests in brackets. Blank below {min}.</p>
+    <div class="table-scroll" role="region" aria-label="Monthly change at by-elections and in the polls" tabindex="0">
+      <table class="seat-table polls-table">
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            {charted.map((r) => <th scope="col">{shortPartyLabel(r.party)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {[...months].reverse().map((m) => (
+            <tr>
+              <th scope="row">{monthName(m.month)}</th>
+              {charted.map((r) => {
+                const c = m.parties[r.party];
+                return (
+                  <td class="num">
+                    {c.by_election_median === null ? "" : `${pts(c.by_election_median)}, polls ${pts(c.polls_median)} `}<span class="muted">({c.contests})</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="caption">
+    <strong>Polls:</strong> {doc.polls.count.toLocaleString("en-GB")} Great Britain Westminster polls with fieldwork ending
+    {" "}{longDate(doc.polls.first)} to {longDate(doc.polls.last)}, from <a href="/polling/">the polling record</a> and
+    Wikipedia's opinion polling tables (CC BY-SA 4.0), each naming its pollster; United Kingdom samples are left out.
+    The average is the unweighted mean of polls ending in the {doc.window_days} days to a date, at least {doc.min_polls} of them.
+    <strong> By-elections:</strong> {by.compared} of {by.paired} paired council by-elections from {longDate(doc.counts_from)},
+    compared to {longDate(by.last)}, from Democracy Club and councils' declarations where checked.
+    Left out: {by.left_out.after_last_poll} held after the last poll,
+    {" "}{by.left_out.too_few_polls_at_the_by_election + by.left_out.too_few_polls_at_the_previous_election} with fewer than
+    {" "}{doc.min_polls} polls in a window.
+    Data: <a href="https://github.com/tompickup23/ukelections/blob/main/data/transparency/polls-against-byelections.json">polls-against-byelections.json</a>.
+  </p>
+</section>
+
+<style>
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-md);
+  }
+  .panel {
+    margin: 0;
+    min-width: 0;
+    color: var(--ink);
+  }
+  .panel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    font-size: var(--text-small);
+    color: var(--ink);
+    --party: var(--ink);
+  }
+  .grid {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .zero {
+    stroke: var(--ink-soft);
+    stroke-width: 1.2;
+  }
+  .axis {
+    fill: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .by {
+    fill: none;
+    stroke: var(--party);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .by-dot {
+    fill: var(--party);
+    stroke: var(--surface);
+    stroke-width: 0.8;
+  }
+  .poll {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 1.6;
+    stroke-dasharray: 4 3;
+  }
+  .poll.solid {
+    stroke-dasharray: none;
+  }
+  .polls-table td.num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .polls-table th[scope="row"] {
+    text-align: left;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .more {
+    margin-top: var(--space-md);
+  }
+  .more summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>

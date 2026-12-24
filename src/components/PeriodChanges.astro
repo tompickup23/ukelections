@@ -1,0 +1,107 @@
+---
+/**
+ * PeriodChanges.astro: the barometer's figure for each starting point the
+ * by-election tally offers. Every party in one table, alphabetically, with the
+ * number of contests behind each figure.
+ */
+import { shortPartyLabel } from "../lib/siteData";
+import { loadTallyViews } from "../lib/byElectionTally";
+
+interface Props {
+  periods: any[];
+  startingShare: number;
+  minContests: number;
+  recordAsAt: string;
+}
+const { periods, startingShare, minContests, recordAsAt } = Astro.props;
+const parties = Object.keys(periods[0]?.parties ?? {}).sort((a, b) => a.localeCompare(b));
+const start = Math.round(startingShare * 100);
+const tallyPages = new Map(loadTallyViews().map((v) => [v.id, v.path]));
+const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const pts = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+const latest = periods.map((p) => p.last_contest_date).filter(Boolean).sort().at(-1);
+---
+<section class="section" id="by-starting-point" aria-labelledby="by-starting-point-heading">
+  <h2 id="by-starting-point-heading">Change in share by starting point</h2>
+  <p>
+    The same starting points as the count of seats won. Each figure is the median change over every paired contest
+    in the period, shown in points for a party starting on {start}%, with the number of contests in brackets.
+    A blank cell had fewer than {minContests}.
+  </p>
+  <div class="table-scroll" role="region" aria-label="Change in share by starting point" tabindex="0">
+    <table class="seat-table period-table">
+      <thead>
+        <tr>
+          <th scope="col">Starting point</th>
+          <th scope="col">Paired contests</th>
+          {parties.map((p) => <th scope="col">{shortPartyLabel(p)}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {periods.map((period) => (
+          <tr id={period.id}>
+            <th scope="row">
+              {tallyPages.has(period.id) ? <a href={tallyPages.get(period.id)}>{period.label}</a> : period.label}
+            </th>
+            <td class="num">{period.paired_contests}</td>
+            {parties.map((p) => {
+              const c = period.parties[p];
+              return <td class="num">{c.median_points_at_start === null ? "" : `${pts(c.median_points_at_start)} `}<span class="muted">({c.contests})</span></td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    Each starting point is counted from the day after its date, so these figures leave out by-elections held on the day
+    itself, which the monthly figures include. "Change since last time" compares each ward with its own previous
+    ordinary result, which is often from before the starting point. Latest paired contest {longDate(latest)}; record as at
+    {" "}{longDate(recordAsAt)}. Source: Democracy Club candidate and result records, councils' own declarations where
+    checked, and previous ordinary results from Democracy Club and the Local Elections Archive Project. Each starting
+    point links to the seats each party has won since then.
+  </p>
+  <details class="more">
+    <summary>Contests where a party stood this time but not last time, and the reverse</summary>
+    <div class="table-scroll" role="region" aria-label="Parties new to or absent from paired contests" tabindex="0">
+      <table class="seat-table period-table">
+        <thead>
+          <tr>
+            <th scope="col">Starting point</th>
+            {parties.map((p) => <th scope="col">{shortPartyLabel(p)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {periods.map((period) => (
+            <tr>
+              <th scope="row">{period.label}</th>
+              {parties.map((p) => <td class="num">{period.parties[p].new_since_last_time} / {period.parties[p].stood_last_time_only}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Each cell is "stood this time only / stood last time only", counting 2% or more of the vote as standing. Neither kind of contest is in that party's change figure.</p>
+  </details>
+</section>
+
+<style>
+  .period-table th[scope="row"] {
+    text-align: left;
+    min-width: 9rem;
+  }
+  .period-table td.num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .more {
+    margin-top: var(--space-md);
+  }
+  .more summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
