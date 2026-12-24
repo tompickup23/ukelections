@@ -491,6 +491,8 @@ export interface SeatFlows {
   contests: number; seats: number; of: number;
   from: string; to: string;
   held: number; changed: number;
+  /** Seats that changed hands where two parties lost and two gained in one contest, so `flows` cannot pair them. */
+  unpaired: number;
   rows: ChangeRow[];
   flows: Array<{ from: string; to: string; seats: number; fromName: string; toName: string }>;
   /** Contests polled since the record of holders began whose holder is not established. */
@@ -506,7 +508,6 @@ export function seatFlows(view: TallyView, data: TallyData = loadTallyData()): S
   if (!holdersFrom) return null;
   const c = seatChanges(view.list);
   if (!c.contests) return null;
-  if (c.unpaired) throw new Error(`${view.id}: ${c.unpaired} seats changed hands in a contest where no source pairs the parties`);
   const open = view.list.filter((x) => !x.defending && x.date >= holdersFrom);
   const before = view.list.filter((x) => !x.defending && x.date < holdersFrom).length;
   const flows = c.flows.map((f: any) => ({ ...f, fromName: tallyPartyName(f.from), toName: tallyPartyName(f.to) }));
@@ -524,7 +525,7 @@ export function seatFlows(view: TallyView, data: TallyData = loadTallyData()): S
   }
   return {
     contests: c.contests, seats: c.seats, of: view.contests, from: view.from > holdersFrom ? view.from : holdersFrom, to: view.to,
-    held: c.held, changed: c.changed,
+    held: c.held, changed: c.changed, unpaired: c.unpaired,
     rows: c.parties.map((r: any) => ({ ...r, name: tallyPartyName(r.party) })),
     flows, open, before, coverage, summary,
   };
@@ -548,15 +549,18 @@ export function listedContests(view: TallyView): { shown: TallyContest[]; years:
   return { shown, years: [...years].map(([year, contests]) => ({ year, contests })) };
 }
 
-/** "Held" or "gained from Labour", or null where the party defending is not on record or the contest is for several seats of more than one party. */
+/** "Held" or "gained from Labour", or null where the party defending is not on record or some seats were held and some changed hands. */
 export function seatOutcome(c: TallyContest): string | null {
   if (!c.defending || !c.winners.length) return null;
-  const { changed, held, flows } = seatChanges([c]);
+  const { changed, held } = seatChanges([c]);
   if (!changed) return held === 1 ? "held" : `all ${held} held`;
-  if (held || flows.length !== 1) return null;
-  const from = c.defending.seats[0];
-  if (from.party === "Independent") return `gained from ${c.seats === 1 ? "an independent" : "independents"}`;
-  return `gained from ${from.party === "Other" ? from.label : partyProse(from.party)}`;
+  if (held) return null;
+  const seats = c.defending.seats;
+  const names = seats.map((s) => {
+    if (s.party === "Independent") return seats.filter((x) => x.party === "Independent").length === 1 ? "an independent" : "independents";
+    return s.party === "Other" ? s.label : partyProse(s.party);
+  });
+  return `gained from ${listAnd([...new Set(names)])}`;
 }
 
 /** Every contest the record holds in one year, newest first, for the year pages. */

@@ -303,12 +303,14 @@ describe("seats changing hands", () => {
         expect(r.held + r.lost).toBe(r.defended);
         expect(r.held + r.gained).toBe(r.won);
         const sum = (key: "from" | "to") => f.flows.filter((x) => x[key] === r.party).reduce((n, x) => n + x.seats, 0);
-        expect([sum("from"), sum("to")], `${view.id} ${r.party}`).toEqual([r.lost, r.gained]);
+        // A contest nobody can pair is outside the grid, so its seats are added back here.
+        const loose = seatChanges(view.list.filter((c) => seatChanges([c]).unpaired)).parties.find((x) => x.party === r.party);
+        expect([sum("from") + (loose?.lost ?? 0), sum("to") + (loose?.gained ?? 0)], `${view.id} ${r.party}`).toEqual([r.lost, r.gained]);
       }
       const total = (key: "defended" | "won" | "gained" | "lost" | "net") => f.rows.reduce((n, r) => n + r[key], 0);
       expect([total("defended"), total("won"), total("net")]).toEqual([f.seats, f.seats, 0]);
       expect(f.held + f.changed).toBe(f.seats);
-      expect(f.flows.reduce((n, x) => n + x.seats, 0)).toBe(f.changed);
+      expect(f.flows.reduce((n, x) => n + x.seats, 0) + f.unpaired).toBe(f.changed);
       // Every contest is counted, before the record of holders, or named as open.
       expect(f.contests + f.before + f.open.length).toBe(view.contests);
       expect(f.coverage).toContain(`${f.contests} of the ${view.contests} contests`);
@@ -341,6 +343,8 @@ describe("seats changing hands", () => {
     }
     const seats = known.reduce((n, c) => n + c.seats, 0);
     expect([f.contests, f.seats, f.held, f.changed, f.of]).toEqual([known.length, seats, held, seats - held, view.list.length]);
+    // Every seat that changed hands is in the grid or counted as one nobody can pair.
+    expect(f.flows.reduce((n, x) => n + x.seats, 0) + f.unpaired).toBe(f.changed);
     expect(known.length).toBeGreaterThan(165);
     for (const x of f.flows.slice(0, 5)) expect(x.seats, `${x.from} to ${x.to}`).toBeGreaterThanOrEqual(pairs.get(`${x.from}>${x.to}`) ?? 0);
     expect(f.open.map((c) => c.ballot_paper_id).sort()).toEqual(view.list.filter((c) => c.date >= atResearch.holdersFrom! && !c.defending).map((c) => c.ballot_paper_id).sort());
@@ -373,11 +377,15 @@ describe("seats changing hands", () => {
   });
 
   it("says what happened to a seat only where the holder is known", () => {
-    for (const c of real.contests) expect(Boolean(seatOutcome(c)), c.ballot_paper_id).toBe(Boolean(c.defending));
+    for (const c of real.contests) {
+      const { held, changed } = seatChanges([c]);
+      expect(Boolean(seatOutcome(c)), c.ballot_paper_id).toBe(Boolean(c.defending) && !(held && changed));
+    }
     const of = (id: string) => seatOutcome(real.contests.find((c) => c.ballot_paper_id === id)!);
     const three = Array(3).fill({ party: "Reform UK", label: "Reform UK" });
     expect(seatOutcome({ ...real.contests[0], seats: 3, winners: three, defending: { seats: three, provenance: "council_record", sources: [] } })).toBe("all 3 held");
     expect(of("local.staffordshire.brewood.by.2026-12-17")).toBe("gained from an independent");
+    expect(of("local.edinburgh.colintonfairmilehead.by.2025-01-23")).toBe("gained from the SNP and the Liberal Democrats");
   });
 });
 
