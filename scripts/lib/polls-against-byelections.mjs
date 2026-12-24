@@ -24,18 +24,33 @@ export const MIN_SHOWN = 5;
 export const AFTER = "2024-07-04";
 export const PARTIES_SHOWN = [...SHOWN_LANES].sort((a, b) => a.localeCompare(b));
 
-/** The poll files, oldest first. Each row in them names its pollster. */
+/** The fixed poll files, oldest first. Each row in them names its pollster. */
 export const POLL_FILES = [
   "data/polling/wikipedia/westminster-2019-12-13-to-2024-07-03.json",
   "research/ward-model-2026-11/bridge_level_polls_2024-07-05_to_2025-04-14.json",
   "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25-v2.json",
 ];
-export const LEDGER_FILE = "data/polling/timeseries.json";
-const LEDGER_AFTER = "2026-04-25";
+/**
+ * The site's polling record from 26 April 2026 to the join date, held as it was
+ * first published. It did not note sample areas, so it is read whole; the rows
+ * since found to be United Kingdom samples are marked, not removed.
+ */
+export const LEDGER_FILE = "data/polling/polls-against/ledger-2026-04-26-to-2026-11-06.json";
+/** Fieldwork ending on or before this date comes from the files above. */
+export const JOIN_DATE = "2026-11-06";
+/** Later polls, rewritten by each polling refresh (scripts/lib/polls-after-join.mjs). */
+export const AFTER_JOIN_FILE = "data/polling/polls-against/polls-after-2026-11-06.json";
+/** A later-file row this close to the join, matching an earlier one, is that poll re-dated. */
+const REDATE_DAYS = 3;
+
+// A blank share is absent in one source and 0 in another.
+const sameShares = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])]
+  .filter((party) => party !== "Other")
+  .every((party) => (a[party] || 0) === (b[party] || 0));
 
 /**
  * @param {(file: string) => {polls: any[]}} read
- * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number}}
+ * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number, ledger: {from: string|null, ukRowsKept: number}}}
  */
 export function loadPolls(read) {
   const polls = [];
@@ -47,11 +62,25 @@ export function loadPolls(read) {
       polls.push({ date: p.fieldwork_end, pollster: p.pollster, shares: p.shares });
     }
   }
-  for (const p of read(LEDGER_FILE).polls) {
-    if (p.date > LEDGER_AFTER) polls.push({ date: p.date, pollster: p.pollster, shares: p.shares });
+  const held = read(LEDGER_FILE).polls;
+  for (const p of held) polls.push({ date: p.date, pollster: p.pollster, shares: p.shares });
+  const later = [];
+  for (const p of read(AFTER_JOIN_FILE).polls) {
+    if (p.fieldwork_end <= JOIN_DATE) continue;
+    if (p.area === "UK") { ukRows += 1; continue; }
+    const row = { date: p.fieldwork_end, pollster: p.pollster, shares: p.shares };
+    const sameAs = (q) => q.pollster === row.pollster && sameShares(q.shares, row.shares);
+    const redated = held.some((q) => sameAs(q) && q.date >= addDays(row.date, -REDATE_DAYS));
+    if (redated || later.some((q) => q.date === row.date && sameAs(q))) continue;
+    later.push(row);
   }
+  polls.push(...later);
   polls.sort((a, b) => a.date.localeCompare(b.date));
-  return { polls, ukRows };
+  const ledger = {
+    from: held.map((p) => p.date).sort()[0] ?? null,
+    ukRowsKept: held.filter((p) => p.area === "UK").length,
+  };
+  return { polls, ukRows, ledger };
 }
 
 const addDays = (iso, n) => {

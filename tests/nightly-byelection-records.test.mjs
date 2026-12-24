@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { PERIODS_FILE, loadInputs } from "../scripts/build-byelection-tally.mjs";
 import { nightlyTally, tallyProblems } from "../scripts/nightly-byelection-tally.mjs";
-import { BAROMETER_FILE, barometerProblems, refreshBarometer } from "../scripts/nightly-byelection-barometer.mjs";
+import { BAROMETER_FILE, barometerProblems, pollsAgainstProblems, refreshBarometer } from "../scripts/nightly-byelection-barometer.mjs";
 import { tallyData, tallyViews } from "../src/lib/byElectionTally";
 
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
@@ -158,5 +158,48 @@ describe("the nightly barometer", () => {
     expect(said).toMatch(/latest contest would move back/);
     expect(said).toContain(`${last.month} would fall`);
     expect(said).toContain(`${doc.parties_shown[0]} would lose its line`);
+  });
+
+  it("takes a comparison with the polls that has grown, and refuses one that has lost data", () => {
+    const committed = read(POLLS);
+    const edit = (change) => {
+      const next = structuredClone(committed);
+      change(next);
+      return next;
+    };
+    const fuller = edit((d) => {
+      d.generated_at = "2090-01-05";
+      d.polls.count += 3;
+      d.polls.last = "2090-01-04";
+      d.by_elections.compared += 1;
+      d.table[0].contests += 1;
+    });
+    const shorter = edit((d) => {
+      d.polls.last = "2026-01-01";
+      d.polls.count -= 1;
+      d.by_elections.compared -= 1;
+    });
+    expect(pollsAgainstProblems(committed, committed)).toEqual([]);
+    expect(pollsAgainstProblems(committed, fuller)).toEqual([]);
+    const said = pollsAgainstProblems(committed, shorter).join("\n");
+    expect(said).toMatch(/last poll would move back/);
+    expect(said).toMatch(/polls read would fall/);
+    expect(said).toMatch(/contests compared would fall/);
+
+    const a = site();
+    const file = path.join(a.root, POLLS);
+    writeFileSync(file, JSON.stringify(committed, null, 2));
+    const night = (polls) => refreshBarometer({ root: a.root, build: () => {
+      writeFileSync(a.file, JSON.stringify(grown, null, 2));
+      writeFileSync(file, JSON.stringify(polls, null, 2));
+    } });
+    const now = () => JSON.parse(readFileSync(file, "utf8"));
+    expect(night(fuller)).toEqual([]);
+    expect(now()).toEqual(fuller);
+    writeFileSync(file, JSON.stringify(committed, null, 2));
+    expect(night(shorter).join()).toMatch(/comparison with the polls: /);
+    expect(now()).toEqual(committed);
+    // The barometer itself is judged on its own.
+    expect(a.now()).toEqual(grown);
   });
 });

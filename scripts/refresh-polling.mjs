@@ -31,6 +31,7 @@ import {
 } from "./lib/polling-reconciliation.mjs";
 import { buildVerificationLedger } from "./lib/polling-verification.mjs";
 import { repairYearTypos } from "./lib/poll-date-sequence.mjs";
+import { writePollsAfterJoin } from "./lib/polls-after-join.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OVERRIDE = path.join(ROOT, "data/polling/override.json");
@@ -614,6 +615,14 @@ async function main() {
         };
         writeFileSync(path.join(ROOT, "data/polling/timeseries.json"), JSON.stringify(series, null, 2));
         process.stdout.write(`✓ ${spec.label}: wrote timeseries.json (${polls.length} polls, ${series.uke_average.length} average points)\n`);
+        // The by-election comparison's polls after its join date. A failure here
+        // keeps the file already held and never stops the polling refresh.
+        try {
+          const added = writePollsAfterJoin({ root: ROOT, wikitext: wt, page: spec.page, today: now.slice(0, 10), sha256: sha });
+          process.stdout.write(`✓ ${spec.label}: wrote ${added.length} polls for the by-election comparison\n`);
+        } catch (error) {
+          process.stdout.write(`! Polls for the by-election comparison not updated: ${error.message}\n`);
+        }
       }
       process.stdout.write(`✓ ${spec.label}: averaged ${avg.polls_used} polls from ${avg.fieldwork_window.earliest} to ${avg.fieldwork_window.latest} (${refreshMethod})\n`);
       for (const [p, v] of Object.entries(avg.shares)) {

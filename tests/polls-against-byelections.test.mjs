@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { afterAll, describe, expect, it } from "vitest";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import {
-  MIN_POLLS, PARTIES_SHOWN, buildPollsAgainst, loadPolls, makeAverage, pollsAgainstSummary,
+  AFTER_JOIN_FILE, JOIN_DATE, LEDGER_FILE, MIN_POLLS, PARTIES_SHOWN, buildPollsAgainst, loadPolls, makeAverage, pollsAgainstSummary,
 } from "../scripts/lib/polls-against-byelections.mjs";
+import { writePollsAfterJoin } from "../scripts/lib/polls-after-join.mjs";
 import { buildPeriodSummaries, SHOWN_LANES } from "../scripts/lib/byelection-barometer.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
@@ -68,10 +71,36 @@ describe("the method", () => {
     expect(avg.shares["Plaid Cymru"]).toBeUndefined();
   });
 
-  it("leaves out United Kingdom samples", () => {
-    const files = loadPolls((f) => ({ polls: f.endsWith("timeseries.json") ? [] : [{ fieldwork_end: "2025-01-01", area: "UK", shares: {} }] }));
-    expect(files.polls).toEqual([]);
-    expect(files.ukRows).toBe(3);
+  const sources = ({ fixed = [], ledger = [], later = [] }) => (f) => ({
+    polls: f === LEDGER_FILE ? ledger : f === AFTER_JOIN_FILE ? later : fixed,
+  });
+  const shares = { Labour: 0.2, "Reform UK": 0.25, "Plaid Cymru": 0 };
+  const late = (fieldwork_end, extra = {}) => ({ fieldwork_end, pollster: "A", area: "GB", shares, ...extra });
+
+  it("leaves out United Kingdom samples, except in the ledger held as first published", () => {
+    const out = loadPolls(sources({
+      fixed: [{ fieldwork_end: "2025-01-01", area: "UK", shares: {} }],
+      ledger: [{ date: "2026-05-01", pollster: "A", area: "UK", shares }],
+      later: [late("2026-12-01", { area: "UK" })],
+    }));
+    expect(out.polls.map((p) => p.date)).toEqual(["2026-05-01"]);
+    expect(out.ukRows).toBe(4);
+    expect(out.ledger).toEqual({ from: "2026-05-01", ukRowsKept: 1 });
+  });
+
+  it("reads the later file only after the join date and counts each poll once", () => {
+    const out = loadPolls(sources({
+      ledger: [{ date: "2026-11-05", pollster: "A", area: "GB", shares }],
+      later: [
+        late(JOIN_DATE),
+        // The same poll, re-dated past the join on the source page. A blank and a 0 are the same share.
+        late("2026-11-07", { shares: { Labour: 0.2, "Reform UK": 0.25 } }),
+        late("2026-11-12"),
+        late("2026-11-12"),
+        late("2026-11-19"),
+      ],
+    }));
+    expect(out.polls.map((p) => p.date)).toEqual(["2026-11-05", "2026-11-12", "2026-11-19"]);
   });
 
   it("mentions a mean and median that differ in sign", () => {
@@ -124,5 +153,56 @@ describe("period figures on the barometer", () => {
       expect(Object.keys(p.parties)).toEqual(SHOWN_LANES);
       for (const c of Object.values(p.parties)) expect(c.contests >= bar.min_contests).toBe(c.median_points_at_start !== null);
     }
+  });
+});
+
+describe("figures to the join date", () => {
+  // The committed comparison as it stood with polls to 6 November 2026, and
+  // the paired contests of 24 December 2026 it was built from.
+  const before = read("tests/fixtures/polls-against-byelections-at-2026-11-06.json");
+  const held = read("tests/fixtures/polls-against-byelections-contests.json")
+    .contests.map(([date, prior_date, from, to]) => ({ date, prior_date, from, to }));
+  const real = loadPolls(read).polls;
+  const same = (now, keys) => {
+    for (const key of keys) expect(JSON.stringify(now[key], null, 2), key).toBe(JSON.stringify(before[key], null, 2));
+  };
+
+  it("rebuilds the whole committed file byte for byte from polls to that date", () => {
+    const out = buildPollsAgainst(held, real.filter((p) => p.date <= JOIN_DATE));
+    same(out, Object.keys(out));
+  });
+
+  it("does not move an earlier figure when the later polls are read too", () => {
+    const out = buildPollsAgainst(held.filter((c) => c.date <= JOIN_DATE), real);
+    same(out, ["table"]);
+    const { paired, left_out, ...rest } = out.by_elections;
+    for (const [key, value] of Object.entries(rest)) expect(value, key).toEqual(before.by_elections[key]);
+    for (const month of before.months) {
+      expect(JSON.stringify(out.months.find((m) => m.month === month.month))).toBe(JSON.stringify(month));
+    }
+  });
+});
+
+describe("the polls refresh after the join date", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "polls-after-join-"));
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  const table = (rows) => [
+    "=== 2027 ===", '{| class="wikitable"',
+    "! Dates conducted", "! Pollster", "! Client", '! style="x"| Area', "! Sample size",
+    "! [[Labour Party (UK)|Lab]]", "! [[Reform UK|Ref]]",
+    ...rows.flatMap(([day, month, year, area]) => ["|-", `| {{opdrts|${day}|${day}|${month}|${year}}}`, "| A", "| B", `| ${area}`, "| 1,000", "| 20%", "| 25%"]),
+    "|}",
+  ].join("\n");
+  const write = (rows) => writePollsAfterJoin({ root, wikitext: table(rows), page: "p", today: "2027-02-01", sha256: "x" });
+  const held = () => JSON.parse(readFileSync(path.join(root, AFTER_JOIN_FILE), "utf8")).polls.map((p) => [p.fieldwork_end, p.area]);
+
+  it("records each poll's area and keeps the held file when the page gives less", () => {
+    write([[5, "Jan", 2027, "GB"], [6, "Jan", 2027, "UK"]]);
+    expect(held()).toEqual([["2027-01-05", "GB"], ["2027-01-06", "UK"]]);
+    expect(() => write([[5, "Jan", 2027, "GB"]])).toThrow(/move back/);
+    expect(() => write([])).toThrow(/no polls/);
+    // A page that stops giving areas would let United Kingdom samples through.
+    expect(() => writePollsAfterJoin({ root, wikitext: table([[9, "Jan", 2027, "GB"]]).replace('! style="x"| Area\n', "").replace("| GB\n", ""), page: "p", today: "2027-02-01", sha256: "x" })).toThrow(/no sample area/);
+    expect(held()).toHaveLength(2);
   });
 });
