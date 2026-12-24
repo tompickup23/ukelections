@@ -139,6 +139,15 @@ describe("gains and losses", () => {
 });
 
 describe("the committed record", () => {
+  it("gives every contest left out of the votes exactly one reason, on every page", () => {
+    for (const view of tallyViews()) {
+      const votes = votesCast(view)!;
+      expect(votes.leftOut, view.period.id).not.toMatch(/-\d/);
+      const said = [...votes.leftOut.matchAll(/([\d,]+) contests?/g)].map((m) => Number(m[1].replace(",", "")));
+      expect(said.reduce((a, b) => a + b, 0), view.period.id).toBe(view.contests - votes.counted);
+    }
+  });
+
   it("gives every party with enough contests its own row, and pools only the rest", () => {
     const stood = new Map<string, number>();
     for (const c of real.contests) for (const l of new Set(c.parties_standing.filter((p) => p.party === "Other").map((p) => p.label))) stood.set(l, (stood.get(l) || 0) + 1);

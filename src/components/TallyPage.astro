@@ -131,7 +131,7 @@ const next = [
 
   <section class="tally-block" aria-labelledby="contests">
     <h2 id="contests">{listed.years.length ? "The latest contests" : "Every contest"}</h2>
-    <p>{listed.years.length ? `The latest ${count(listed.shown.length, "contest")} of ${view.contests}` : `All ${count(view.contests, "contest")}`}, newest first. Each links to its result page here, or to the source of the result where we have no page.</p>
+    <p>{listed.years.length ? `The latest ${count(listed.shown.length, "contest")} of ${view.contests.toLocaleString("en-GB")}` : `All ${count(view.contests, "contest")}`}, newest first. Each links to its result page here, or to the source of the result where we have no page.</p>
     <TallyContests contests={listed.shown} />
     {listed.years.length > 0 && (
       <p>Every contest, by year: {listed.years.map((y, i) => <>{i > 0 && ", "}<a href={`/by-elections/archive/${y.year}/#contests`}>{y.year}</a>{` (${y.contests} in this count)`}</>)}.</p>

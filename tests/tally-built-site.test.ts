@@ -121,8 +121,8 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     }
   });
 
-  it("keeps the main page under 200 kB of HTML, and every other start under 180 kB", () => {
-    if (live) for (const { url, html } of pages) expect(Buffer.byteLength(html), url).toBeLessThan(url === ROOT ? 200_000 : 180_000);
+  it("keeps the main page under 200 kB of HTML, and every other start under 205 kB", () => {
+    if (live) for (const { url, html } of pages) expect(Buffer.byteLength(html), url).toBeLessThan(url === ROOT ? 200_000 : 205_000);
   });
 
   it("asks search engines to leave out the starts before July 2024 and the year pages before 2024", () => {

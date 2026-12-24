@@ -401,7 +401,8 @@ function leftOutOfShares(view: TallyView): string {
   const out = view.list.filter((c) => typeof c.winning_share !== "number");
   const stv = out.filter((c) => c.voting_system === "STV");
   const several = out.filter((c) => c.voting_system !== "STV" && c.seats > 1);
-  const disputed = out.filter((c) => c.left_out?.shares === COUNTS_DIFFER);
+  // Each contest is given one reason, or the last line would come out short.
+  const disputed = out.filter((c) => c.voting_system !== "STV" && c.seats === 1 && c.left_out?.shares === COUNTS_DIFFER);
   const other = out.length - stv.length - several.length - disputed.length;
   const reasons = [
     stv.length && `${count(stv.length, "contest")} under the single transferable vote${stv.every((c) => c.nation === "Scotland") ? " (all in Scotland)" : ""}`,
