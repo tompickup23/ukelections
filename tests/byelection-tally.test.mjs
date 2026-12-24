@@ -19,7 +19,6 @@ const contestFiles = readdirSync("data/contests/local-byelections")
   .filter((f) => /-\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => read(`data/contests/local-byelections/${f}`));
 
 const HUTTON = "local.redcar-and-cleveland.hutton.by.2026-12-10";
-const NETHERTON = "local.sefton.netherton-north.by.2026-12-10";
 
 const REG = { council_name: "A", ward_name: "B", division_type: "DIW", territory: "ENG", voting_system: "FPTP", seats_contested: 1 };
 const cand = (party_name, votes, elected) => ({ party_name, votes, elected });
@@ -113,11 +112,8 @@ describe("the committed record", () => {
     expect(contests.filter((c) => c.date <= "2026-12-23")).toHaveLength(771);
   });
 
-  // Research document of 23 December 2026, section 3.2. Its totals include the
-  // two late results, one seat each for Labour and
-  // the Liberal Democrats, which stay pending until their counts are in.
+  // Research document of 23 December 2026, section 3.2.
   const LANES = ["Conservative", "Green Party", "Independent", "Labour", "Liberal Democrats", "Plaid Cymru", "Reform UK", "Restore Britain", "SNP", "Other"];
-  const LATE = { Labour: 1, "Liberal Democrats": 1 };
   it.each([
     ["since-general-election-2024", 771, 785, [146, 58, 36, 140, 186, 20, 172, 0, 20, 7]],
     ["parliament-2024", 771, 785, [146, 58, 36, 140, 186, 20, 172, 0, 20, 7]],
@@ -129,12 +125,12 @@ describe("the committed record", () => {
   ])("reproduces the research totals for %s", (id, nContests, nSeats, expected) => {
     const period = periods.find((p) => p.id === id);
     const t = tallyPeriod(contests, period, "2026-12-23");
-    const late = t.contests_without_a_winner;
-    expect(late.every((x) => [HUTTON, NETHERTON].includes(x))).toBe(true);
-    expect([0, 2]).toContain(late.length);
+    expect(period.complete).toBe(true);
+    expect(t.contests_without_a_winner).toEqual([]);
+    expect(t.seats_with_a_winner).toBe(nSeats);
     expect([t.contests, t.seats]).toEqual([nContests, nSeats]);
     const seats = Object.fromEntries(t.parties.map((p) => [p.party, p.seats]));
-    expect(LANES.map((l) => seats[l] ?? 0)).toEqual(expected.map((n, i) => n - (late.length ? LATE[LANES[i]] ?? 0 : 0)));
+    expect(LANES.map((l) => seats[l] ?? 0)).toEqual(expected);
   });
 
   it("reproduces won of contested since 4 July 2024", () => {
