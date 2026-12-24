@@ -160,7 +160,7 @@ const dataUrl = "https://github.com/tompickup23/ukelections/blob/main/data/trans
       Sources: council by-election candidates and results from Democracy Club, with {verified} of the {doc.contests_in_window} results
       checked against the returning officer's own declaration, as the record notes for each contest; previous ordinary results from
       Democracy Club and the Local Elections Archive Project. Data: <a href={dataUrl}>byelection-barometer.json</a>, generated
-      on {longDate(doc.generated_at)} by <code>scripts/build-byelection-barometer.mjs</code>.
+      on <span data-discovery-ignore>{longDate(doc.generated_at)}</span> by <code>scripts/build-byelection-barometer.mjs</code>.
     </p>
     <p>
       {mainTally() && <><a href={TALLY_PATH}>Council by-election seats won by party</a> · </>}<a href="/by-elections/this-week/">This week's by-elections</a> · <a href="/by-elections/post-mortem/">How our by-election forecasts did</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a> · <a href="/data-quality/">Accuracy record</a>

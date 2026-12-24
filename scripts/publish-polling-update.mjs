@@ -144,6 +144,17 @@ async function main() {
     ["scripts/scoreboard-log.mjs", "--state=.cache/scoreboard/site-forecasts.json"],
     { onFail: "Continuing; the scoreboard shows the committed ledger tonight." },
   );
+  // Rebuild the count of council by-election wins, then the barometer, from the
+  // contest files and results above. Both scripts refuse to write a record that
+  // has lost anything and leave the committed files in place, so a missing or
+  // old archive on this machine costs freshness and nothing else. The tally
+  // goes first because its periods are an input to by-election summaries.
+  softStep("Rebuild the council by-election tally", "node", ["scripts/nightly-byelection-tally.mjs"], {
+    onFail: "Continuing; the tally shows the committed count tonight.",
+  });
+  softStep("Rebuild the by-election barometer", "node", ["scripts/nightly-byelection-barometer.mjs"], {
+    onFail: "Continuing; the barometer shows the committed months tonight.",
+  });
   // This is a narrowly-scoped publisher. Its gate covers the refreshed
   // aggregate and model-input contract, plus the by-election contest freshness
   // this path now owns because nothing else runs often enough to. The separate
