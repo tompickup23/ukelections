@@ -252,7 +252,7 @@ async function main() {
       election_date: ELECTION_DATE,
       ingested_at: ingestedAt,
       sha256: sha,
-      licence: "CC0 1.0 (Democracy Club raw fields); party metadata sourced from Electoral Commission (OGL).",
+      licence: "Contest and result data from Democracy Club, which must be credited wherever it is used. Its candidates site states CC BY 4.0 and its Who Can I Vote For site states CC BY-SA; which applies is not yet confirmed. Party metadata from the Electoral Commission (OGL).",
     },
     coverage: {
       target_ballots: targetBallots.size,

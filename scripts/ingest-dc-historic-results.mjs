@@ -224,7 +224,7 @@ async function main2027() {
     source_url: API,
     retrieved_at: retrievedAt,
     sha256: sha,
-    licence: "Democracy Club election data is published under CC0 1.0 for raw fields; party metadata sourced from Electoral Commission (OGL).",
+    licence: "Contest and result data from Democracy Club, which must be credited wherever it is used. Its candidates site states CC BY 4.0 and its Who Can I Vote For site states CC BY-SA; which applies is not yet confirmed. Party metadata from the Electoral Commission (OGL).",
     quality_status: "imported_quarantined",
     review_notes: "Every local result, any year, for the councils in data/identity/councils-2027.json (councils and not_verified, Scotland excluded). Not read by the nightly models.",
   };
@@ -369,7 +369,7 @@ async function main() {
       source_url: API,
       retrieved_at: new Date().toISOString(),
       sha256: sha,
-      licence: "Democracy Club election data is published under CC0 1.0 for raw fields; party metadata sourced from Electoral Commission (OGL).",
+      licence: "Contest and result data from Democracy Club, which must be credited wherever it is used. Its candidates site states CC BY 4.0 and its Who Can I Vote For site states CC BY-SA; which applies is not yet confirmed. Party metadata from the Electoral Commission (OGL).",
       quality_status: "imported_quarantined",
       review_notes: "Bulk fetch of all DC results, filtered to May 2026 scope councils + national tiers, plus the by-election sidecar written by scripts/refresh-byelections.mjs. Per-result `source` is the official declaration PDF for DC rows and the DC ballot page for sidecar rows.",
     },

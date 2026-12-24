@@ -126,7 +126,7 @@ function main() {
     reorganisation_source: HCWS432,
     method: "due_by_cycle means Democracy Club's ordinary results since 2016 put a poll in 2027 by the council's own cycle (whole council last elected 2023, or seats filled in 2023 by a council electing in parts) AND Open Council Data lists the council for May 2027. not_due_by_cycle means both say no. Anything else is sources_disagree.",
     sources: [
-      "Democracy Club Candidates API, results endpoint (CC0), via data/identity/councils-2027-baselines.json",
+      "Democracy Club Candidates API, results endpoint (credit Democracy Club), via data/identity/councils-2027-baselines.json",
       "Open Council Data UK, May 2027 elections table, http://opencouncildata.co.uk/elections.php, retrieved 2026-10-24 (listing only, CC BY-SA 4.0)",
     ],
     totals: { councils: rows.length, due_by_cycle: count("due_by_cycle"), not_due_by_cycle: count("not_due_by_cycle"), sources_disagree: count("sources_disagree") },

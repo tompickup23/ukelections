@@ -137,7 +137,7 @@ source and added two ballots out of 17,772, so it is not used.
 
 | source | what it gives | licence or terms |
 |---|---|---|
-| Democracy Club results (the `dc-historic-results.json` bundle, the by-election sidecar, the May 2026 results file) | candidates, votes and elected flags | CC0 1.0 for raw fields; party metadata from the Electoral Commission under the Open Government Licence |
+| Democracy Club results (the `dc-historic-results.json` bundle, the by-election sidecar, the May 2026 results file) | candidates, votes and elected flags | Credit to Democracy Club required; its own sites state CC BY 4.0 and CC BY-SA and which applies is not yet confirmed. Party metadata from the Electoral Commission under the Open Government Licence |
 | `data/results/local-byelections.json` | previous party per by-election | facts as published by ALDC and the per-date roundups it cites, each listed per polling day |
 | English Wikipedia | the vacating councillor or the defending party, for the entries in `hand-recorded.json` | CC BY-SA 4.0; robots.txt permits the pages read |
 
