@@ -17,6 +17,8 @@ beforeAll(() => {
   dir = mkdtempSync(path.join(tmpdir(), "uke-refresh-"));
   cpSync(path.join(ROOT, "scripts/refresh-polling.mjs"), path.join(dir, "scripts/refresh-polling.mjs"));
   cpSync(path.join(ROOT, "scripts/lib"), path.join(dir, "scripts/lib"), { recursive: true });
+  // polls-after-join.mjs, which the refresh imports, reads this extractor.
+  cpSync(path.join(ROOT, "scripts/extract-wikipedia-polls.mjs"), path.join(dir, "scripts/extract-wikipedia-polls.mjs"));
   cpSync(path.join(ROOT, "package.json"), path.join(dir, "package.json"));
   mkdirSync(path.join(dir, "data/polling"), { recursive: true });
   const run = spawnSync(process.execPath, [
