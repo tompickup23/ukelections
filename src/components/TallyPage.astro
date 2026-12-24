@@ -8,9 +8,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ChartFooter from "./ChartFooter.astro";
 import ExploreNext from "./ExploreNext.astro";
 import LeaderByStart from "./LeaderByStart.astro";
-import RunningTotalChart from "./RunningTotalChart.astro";
 import SeatFlows from "./SeatFlows.astro";
 import TallyContests from "./TallyContests.astro";
+import TallyOverTime from "./TallyOverTime.astro";
 import TallyPresets from "./TallyPresets.astro";
 import TallyTable from "./TallyTable.astro";
 import VotesTable from "./VotesTable.astro";
@@ -18,12 +18,14 @@ import WinningShareChart from "./WinningShareChart.astro";
 import {
   OWN_ROW_CONTESTS, TALLY_PATH, TALLY_SOURCE, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
 } from "../lib/byElectionTally";
+import { loadTallySeries } from "../lib/tallyOverTimeData";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
 
 interface Props { view: TallyView }
 const { view } = Astro.props;
 const views = loadTallyViews();
 const main = mainTally();
+const series = loadTallySeries();
 const waiting = view.period.end_date ? 0 : pollsSince(view.asAt);
 const types = byCouncilType(view);
 const flows = seatFlows(view);
@@ -56,14 +58,22 @@ const next = [
     <p class="eyebrow" data-discovery-ignore>Council by-elections · as at {prettyElectionDate(view.asAt)}{waiting > 0 && ` · ${count(waiting, "later contest")} not in yet`}</p>
     <h1>{view.h1}</h1>
     <p class="lede">{view.sentence}</p>
-    <TallyPresets views={views} current={view.id} />
+    {!series && <TallyPresets views={views} current={view.id} />}
     <nav class="on-page" aria-label="On this page">
+      {series && <a href="#over-time">Over time</a>}
       <a href="#seats">Seats won</a>
       {votes && <a href="#votes">Votes cast</a>}
       {flows && <a href="#changes">Seats changing hands</a>}
       <a href="#contests">Contests</a>
     </nav>
   </section>
+
+  {series && (
+    <section class="over-time" aria-labelledby="over-time">
+      <h2 id="over-time">Results over time, from the day you choose</h2>
+      <TallyOverTime view={view} views={views} series={series} />
+    </section>
+  )}
 
   <div class:list={["tally-grid", { "with-strip": view.main }]}>
     <section aria-labelledby="seats">
@@ -112,13 +122,6 @@ const next = [
       </div>
     )}
   </div>
-
-  {view.main && (
-    <section class="tally-block" aria-labelledby="running-total">
-      <h2 id="running-total">Running total</h2>
-      <RunningTotalChart view={view} />
-    </section>
-  )}
 
   {flows && (
     <section class="tally-block" aria-labelledby="changes">
@@ -174,6 +177,8 @@ const next = [
   .compact-hero h1 { font-size: var(--text-h1); }
   .compact-hero .lede { font-size: var(--text-h3); margin-block: var(--space-md) var(--space-lg); color: var(--ink); }
   h2 { font-family: var(--font-display); font-size: var(--text-h2); margin: 0; }
+  .over-time { margin-bottom: var(--space-2xl); }
+  .over-time h2 { margin-bottom: var(--space-md); }
   .tally-grid { display: grid; gap: var(--space-2xl); }
   .tally-grid > section, .side { min-width: 0; }
   @media (min-width: 64rem) { .with-strip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }

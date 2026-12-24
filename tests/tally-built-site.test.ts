@@ -81,17 +81,29 @@ describe.skipIf(!built)("tally pages in the built site", () => {
     }
   });
 
-  it("shows votes and changes of hands on every page, and the two yearly charts on the main page only", () => {
+  it("shows the chart over time, votes and changes of hands on every page, and the winning share on the main page only", () => {
     for (const { url, html } of pages) if (live) expect([...html.matchAll(/data-chart="([^"]*)"/g)].map((m) => m[1]).sort(), url)
-      .toEqual(url === ROOT ? ["running-total", "seat-flows", "votes-cast", "winning-share"] : ["seat-flows", "votes-cast"]);
+      .toEqual(url === ROOT ? ["over-time", "seat-flows", "votes-cast", "winning-share"] : ["over-time", "seat-flows", "votes-cast"]);
     if (!live) return;
     const html = pages.find((p) => p.url === ROOT)!.html;
     const table = html.match(/<table[^>]*class="tally-table"[\s\S]*?<\/table>/)![0];
     const seats = [...table.matchAll(/<span class="figure"[^>]*>([\d,]+)<\/span>\s*<span class="track"/g)].map((m) => Number(m[1].replace(",", "")));
     const ends = [...html.matchAll(/data-final="(\d+)"/g)].map((m) => Number(m[1]));
     expect(ends.length).toBeGreaterThan(0);
-    expect(ends).toEqual(seats.filter((n) => n > 0));
-    expect(html).not.toMatch(/<script[^>]*>[^<]*(winning-share|running-total)/);
+    expect(ends).toEqual(seats);
+    expect(html).not.toMatch(/<script[^>]*>[^<]*winning-share/);
+  });
+
+  it("draws the chart over time in the page itself, with its table, and sends shared views to the main page", () => {
+    if (!live) return;
+    for (const { url, html } of pages) {
+      const chart = html.match(/<figure class="tot"[\s\S]*?<\/figure>/)![0];
+      expect(chart, url).toContain(`data-home="${ROOT}"`);
+      expect(chart.match(/class="tot-line"/g)!.length, url).toBe(chart.match(/data-final="/g)!.length);
+      expect(chart, url).toMatch(/data-tot="table"[^>]*><table><caption>[^<]+<\/caption><thead>/);
+      // The source is under the chart in plain sight, not inside the closed table.
+      expect(chart.slice(chart.lastIndexOf("</details>")), url).toContain("Source: ");
+    }
   });
 
   it("keeps every contest reachable: listed on its year's page, which each long count links to", () => {
