@@ -1,0 +1,33 @@
+---
+/**
+ * The line under a table or chart: where the figures come from, the last day
+ * they cover, and the picture where this build made one.
+ */
+import { hasOgCard, ogSlugForPathname } from "../lib/ogEntries";
+import { prettyElectionDate } from "../lib/byElections";
+
+interface Props {
+  source: string;
+  /** Last day the figures cover. A date in the data, never the build date. */
+  updated: string;
+  /** Page path whose share card can be saved. */
+  cardPath?: string;
+}
+const { source, updated, cardPath } = Astro.props;
+const image = cardPath && hasOgCard(cardPath) ? `/og/${ogSlugForPathname(cardPath)}.png` : null;
+---
+
+<div class="chart-footer">
+  <p>Source: {source}. Results to <time datetime={updated}>{prettyElectionDate(updated)}</time>. <slot /></p>
+  {image && (
+    <ul>
+      <li><a href={image} download={`ukelections-${ogSlugForPathname(cardPath!).split("/").at(-1)}.png`}>Save as an image</a></li>
+    </ul>
+  )}
+</div>
+
+<style>
+  .chart-footer { margin-top: var(--space-sm); color: var(--ink-soft); font-size: var(--text-small); }
+  p { margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+</style>

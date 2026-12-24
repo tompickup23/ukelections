@@ -472,6 +472,36 @@ export function pollingDaySummary(day: any): string[] {
 }
 
 /* ------------------------------------------------------------------ */
+/* Council by-election tally                                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The answer sentence of the by-election tally, from the rows of its table
+ * (tallyView in byElectionTally.ts). The same shape for every starting point:
+ * the four parties with most seats, and any level with the fourth. Independents
+ * and the pooled small parties are in the table but are not a party, so they are
+ * not named here. Parties level at the top are said to be level, never one
+ * ahead of the other. Below the minimum number of contests no party is named.
+ */
+export function tallySentence(t: {
+  span: string; contests: number; seats: number; ranked: boolean; rows: Array<{ party: string; seats: number }>;
+}): string {
+  const n = (x: number) => x.toLocaleString("en-GB");
+  const opening = `${t.span}, ${n(t.contests)} council ${t.contests === 1 ? "by-election" : "by-elections"} filled ${n(t.seats)} ${t.seats === 1 ? "seat" : "seats"}.`;
+  if (!t.ranked) return `${opening} That is too few to compare parties, so they are listed in alphabetical order.`;
+  const parties = t.rows.filter((r) => r.seats > 0 && r.party !== "Independent" && r.party !== "Other");
+  const fourth = parties[Math.min(3, parties.length - 1)]?.seats ?? 0;
+  const groups = new Map<number, string[]>();
+  for (const r of parties.filter((x) => x.seats >= fourth)) groups.set(r.seats, [...(groups.get(r.seats) || []), partyProse(r.party)]);
+  const said = [...groups].map(([seats, names], i) => {
+    const who = listAnd(names);
+    if (i === 0) return names.length > 1 ? `${who} are level on ${n(seats)} each` : `${who} won ${n(seats)}`;
+    return `${who} ${i === 1 && [...groups.values()][0].length > 1 ? "won " : ""}${n(seats)}${names.length > 1 ? " each" : ""}`;
+  });
+  return said.length ? `${opening} ${cap(listAnd(said))}.` : opening;
+}
+
+/* ------------------------------------------------------------------ */
 /* Forecast record                                                     */
 /* ------------------------------------------------------------------ */
 

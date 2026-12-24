@@ -16,6 +16,7 @@ import { councilAreaNoun } from "../../../lib/councilAreaNoun";
 import { partyColour } from "../../../lib/predictions";
 import { resultWinnerLabel, shortPartyLabel } from "../../../lib/siteData";
 import { externalHref } from "../../../lib/seo";
+import { daysInTally, loadTallyViews } from "../../../lib/byElectionTally";
 
 export function getStaticPaths() {
   const days = loadPollingDays();
@@ -33,6 +34,8 @@ const summary = pollingDaySummary(day);
 const longDate = prettyElectionDate(day.date);
 const weekday = new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
 const n = day.contests.length;
+const inTally = daysInTally(day.date, day.date);
+const tallies = inTally ? loadTallyViews().filter((v) => v.indexed && day.date >= v.from && day.date <= v.to) : [];
 const polled = day.phase !== "upcoming";
 const pct1 = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -101,6 +104,14 @@ const statusLine = day.phase === "declared"
       <h2 id="summary-h">Parties standing</h2>
       <PartyBars rows={standingRows} />
       <p class="note">How many of the day's {n} contest{n === 1 ? "" : "s"} each party has a candidate in, from the published candidate lists. Independents and local parties are grouped as the contest pages group them.</p>
+    </section>
+  )}
+
+  {inTally && (
+    <section class="day-tally" aria-labelledby="tally-h">
+      <h2 id="tally-h">What this day added to the tally</h2>
+      <p>{inTally.join(" ")}</p>
+      <p class="links">See wins by party {tallies.map((v, i) => <>{i > 0 && " or "}<a href={v.path}>{v.main ? "since the 2024 general election" : v.crumb.replace("Since", "since")}</a></>)}.</p>
     </section>
   )}
 

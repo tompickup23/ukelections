@@ -1,4 +1,5 @@
 ---
+import { loadTallyViews } from "../../../lib/byElectionTally";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { partyColour } from "../../../lib/predictions";
 import { shortPartyLabel } from "../../../lib/siteData";
@@ -34,6 +35,7 @@ const regionList = Object.entries(regional)
 
 const fits = indicators.multiple_regression.council_fits as Array<any>;
 const fitsSortedResidual = [...fits].sort((a, b) => b.residual_pp - a.residual_pp);
+const since = loadTallyViews().find((v) => v.id === "since-may-2025") ?? null;
 ---
 
 <BaseLayout
@@ -59,6 +61,7 @@ const fitsSortedResidual = [...fits].sort((a, b) => b.residual_pp - a.residual_p
       East Yorkshire CA, North Tyneside Mayor, West of England) · Includes 11 unitaries
       and 14 county councils.
     </p>
+    {since && <p>By-elections held after that day are counted in <a href={since.path}>council by-election wins by party since May 2025</a>.</p>}
   </section>
 
   <section class="section">

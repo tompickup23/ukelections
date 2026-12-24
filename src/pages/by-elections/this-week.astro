@@ -9,6 +9,7 @@ import ForecastRecordStrip from "../../components/ForecastRecordStrip.astro";
 import { councilByElectionWeek, isDeclared, loadLocalContests } from "../../lib/byElections";
 import { partyColour } from "../../lib/predictions";
 import { shortPartyLabel } from "../../lib/siteData";
+import { TALLY_PATH, daysInTally, mainTally } from "../../lib/byElectionTally";
 
 const week = councilByElectionWeek(loadLocalContests());
 const dayMonth = (iso: string) =>
@@ -23,6 +24,8 @@ const councilSource = (url: string | undefined) => {
     return false;
   }
 };
+const heldDays = week.held.map((c) => c.contest.polling_day as string);
+const inTally = heldDays.length ? daysInTally(heldDays[0], heldDays.at(-1)!) : null;
 const declared = week.held.filter(isDeclared).length;
 // A "too close to call" forecast named nobody, so it is not counted as a call either way.
 const graded = week.held.filter((c) => c.forecast && !c.forecast.too_close_to_call && typeof c.result?.grading?.call_correct === "boolean" && c.result.grading.graded_against === "forecast_as_published");
@@ -103,6 +106,13 @@ const right = graded.filter((c) => c.result.grading.call_correct).length;
         The source column says where each result comes from: the council's own declaration where we have read
         it, Democracy Club otherwise. A contest reads "Result awaited" until one of them publishes every count.
       </p>
+    </section>
+  )}
+
+  {mainTally() && (
+    <section class="card" id="tally">
+      <h2>What the week added to the tally</h2>
+      <p>{inTally ? inTally.join(" ") : "Nothing to add: the tally holds no contest from these seven days yet."} See <a href={TALLY_PATH}>council by-election wins by party</a> and change the start date.</p>
     </section>
   )}
 

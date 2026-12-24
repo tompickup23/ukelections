@@ -6,6 +6,7 @@ import PartyBars from "../../../../components/PartyBars.astro";
 import ExploreNext from "../../../../components/ExploreNext.astro";
 import SisterSiteLinks from "../../../../components/SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "../../../../components/PlaceLinks.astro";
+import { tallyLinkGroup } from "../../../../lib/byElectionTally";
 import { neighbouringSeats, councilsForSeat, contestsForSeat } from "../../../../lib/seatGeography";
 import { loadLocalContests, prettyElectionDate } from "../../../../lib/byElections";
 import { constituencySisterLinks } from "../../../../lib/sisterLinks";
@@ -193,6 +194,8 @@ const placeGroups: PlaceLinkGroup[] = [
       ? "Wards and divisions wholly or partly inside the seat, from ONS boundaries. Where a ward's boundary is not on file, any contest in the councils listed here is shown."
       : "Wards and divisions wholly or partly inside the seat, from ONS boundaries.",
   },
+  // The count covers Great Britain, so a Northern Ireland seat does not carry it.
+  ...(seatCouncils.length ? [tallyLinkGroup()] : []),
 ];
 const votes2027 = seatCouncils.some((council) => council.nextYear === 2027);
 const ge2024Majority = record.ge2024?.majority;

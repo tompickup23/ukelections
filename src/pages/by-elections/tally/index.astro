@@ -1,0 +1,35 @@
+---
+/**
+ * The count since the general election of 4 July 2024. While a contest in that
+ * record has no winner the count is not printed: the page says which contests
+ * it is waiting for, asks not to be indexed, and nothing else links to it.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TallyPage from "../../../components/TallyPage.astro";
+import TallyPresets from "../../../components/TallyPresets.astro";
+import { TALLY_PATH, loadTallyData, loadTallyViews, mainTally } from "../../../lib/byElectionTally";
+import { prettyElectionDate } from "../../../lib/byElections";
+
+const main = mainTally();
+const data = loadTallyData();
+const waiting = data.contests.filter((c) => !c.winners.length);
+const others = loadTallyViews();
+---
+
+{main ? <TallyPage view={main} /> : (
+  <BaseLayout
+    title="Council by-election wins by party: results awaited"
+    description="The count of council by-election seats won by party since the 2024 general election is waiting for results and is not shown until every winner is in."
+    noIndex
+    breadcrumbs={[{ name: "By-elections", href: "/by-elections/" }, { name: "Wins by party", href: TALLY_PATH }]}
+  >
+    <section class="page-hero">
+      <p class="eyebrow">Council by-elections</p>
+      <h1>Wins by party: waiting for results</h1>
+      <p class="lede">We print this count only when every contest in it has a winner on record. It is not complete yet, so no total is shown.</p>
+      {waiting.length > 0 && <p>Still to come: {waiting.map((c) => `${c.ward}, ${c.council} (polled ${prettyElectionDate(c.date)})`).join("; ")}.</p>}
+      {others.length > 0 && <TallyPresets views={others} />}
+      <p><a href="/by-elections/local/">See the latest council by-election results</a>.</p>
+    </section>
+  </BaseLayout>
+)}

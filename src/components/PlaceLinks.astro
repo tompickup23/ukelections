@@ -20,6 +20,8 @@ export interface PlaceLinkGroup {
   heading: string;
   links: PlaceLink[];
   caption?: string;
+  /** The same links on every page of this kind: not a change to the page, so it does not re-date it. */
+  standing?: boolean;
 }
 
 interface Props {
@@ -40,7 +42,7 @@ const shown = groups.filter((group) => group.links.length > 0);
     </div>
     <div class="place-link-groups">
       {shown.map((group) => (
-        <div class="place-link-group">
+        <div class="place-link-group" data-discovery-ignore={group.standing ? "" : undefined}>
           <h3>{group.heading}</h3>
           <ul>
             {group.links.map((link) => (

@@ -2,6 +2,10 @@
 import CouncilResultsTable from "../../components/CouncilResultsTable.astro";
 import CouncilRoundup from "../../components/CouncilRoundup.astro";
 import ForecastRecordStrip from "../../components/ForecastRecordStrip.astro";
+import ChartFooter from "../../components/ChartFooter.astro";
+import TallyPresets from "../../components/TallyPresets.astro";
+import TallyTable from "../../components/TallyTable.astro";
+import { TALLY_PATH, TALLY_SOURCE, loadTallyViews, mainTally } from "../../lib/byElectionTally";
 import { loadLocalHub, partyScorecard } from "../../lib/byElections";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { partyColour } from "../../lib/predictions";
@@ -86,6 +90,11 @@ const localDates: Array<{ date: string; sources: Array<{ label: string; url: str
 const localAll: LocalContest[] = localDates.flatMap((d) => d.contests);
 const { contests: councilContests, latest, nextDay, updatedAt } = loadLocalHub();
 const partyRows = partyScorecard(localAll);
+// Null until every contest since 4 July 2024 has a winner on record.
+const tally = mainTally();
+const tallyViews = loadTallyViews();
+const withGains = tallyViews.filter((v) => v.changes).sort((a, b) => a.from.localeCompare(b.from))[0];
+const thisYear = localData.window.to.slice(0, 4);
 function prettyDate(iso: string): string {
   return iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
 }
@@ -143,7 +152,19 @@ const leaderboard: Lead[] = [
     </p>
   </section>
 
-  <nav aria-label="By-election sections" class="journey-shortcuts"><a href="/by-elections/local/">Council results and upcoming polls</a> · <a href="#parliamentary">Parliamentary results</a> · <a href="#latest-results">Latest council results</a> · <a href="/by-elections/archive/">Results by year</a></nav>
+  {tally && (
+    <section class="section tally-lead" id="wins-by-party" aria-labelledby="tally-h">
+      <h2 id="tally-h">Council by-election wins by party</h2>
+      <p>{tally.sentence}</p>
+      <TallyPresets views={tallyViews} />
+      <TallyTable rows={tally.rows} limit={5} caption={`Council by-elections in Great Britain, ${prettyDate(tally.from)} to ${prettyDate(tally.to)}. A win is one seat filled.`} />
+      <ChartFooter source={TALLY_SOURCE} updated={tally.to}>
+        <a href={TALLY_PATH}>See all {tally.rows.length} rows, every contest and how the start date changes the answer</a>.
+      </ChartFooter>
+    </section>
+  )}
+
+  <nav aria-label="By-election sections" class="journey-shortcuts">{tally && <><a href={TALLY_PATH}>Wins by party</a> · </>}<a href="/by-elections/this-week/">This week</a> · <a href="/by-elections/local/">Council results and upcoming polls</a> · <a href="#parliamentary">Parliamentary results</a> · <a href="/by-elections/barometer/">Change in vote share</a> · <a href="/by-elections/archive/">Results by year</a></nav>
   <section class="section" id="latest-results">
     <h2>Latest council by-election results</h2>
     <p class="caption" data-discovery-ignore>{updatedAt ? `Council data last updated ${prettyDate(updatedAt)}.` : "Council data update date not supplied."}</p>
@@ -205,12 +226,16 @@ const leaderboard: Lead[] = [
     <div class="section-head"><p class="eyebrow">Council by-elections · {prettyDate(localData.window.from)} to {prettyDate(localData.window.to)}</p><h2>Historical weekly council roundup</h2></div>
     <p><a href="/by-elections/local/">Browse council by-elections by council or polling date</a>, including candidates, results and saved forecasts. <a href="/by-elections/archive/">Explore the results archive</a>.</p>
     <CouncilRoundup dates={localDates} contests={councilContests} />
+    {tally ? (
+      <p>For seats won, gained and lost by party, see <a href={TALLY_PATH}>the count since the 2024 general election</a>{withGains && <> or <a href={withGains.path}>the count {withGains.crumb.replace("Since", "since")}, with gains and losses</a></>}. All {thisYear} contests are in <a href={`/by-elections/archive/${thisYear}/`}>results by year</a>.</p>
+    ) : (<>
     <h2>Gains, holds and losses by party</h2>
     <p>{localAll.length} contests in this roundup. Parties are listed alphabetically; gains and losses compare the winner with the previous holder recorded in the sources. Independent labels may cover different people and groups.</p>
     <div class="table-scroll" role="region" aria-label="All-party council by-election scorecard" tabindex="0">
       <table class="seat-table"><thead><tr><th>Party</th><th>Wins</th><th>Gains</th><th>Holds</th><th>Losses</th><th>Net change</th></tr></thead>
       <tbody>{partyRows.map(r => <tr><td><span class="party-pill" style={`background:${partyColour(r.party)}`}></span>{r.party}</td><td>{r.wins}</td><td>{r.gains}</td><td>{r.holds}</td><td>{r.losses}</td><td>{r.net > 0 ? "+" : ""}{r.net}</td></tr>)}</tbody></table>
     </div>
+    </>)}
     {localData.pending_note && <p class="caption">{localData.pending_note}</p>}
     <p class="caption">{localData.method_note}</p>
   </section>

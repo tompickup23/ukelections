@@ -30,6 +30,7 @@ import {
 } from "../lib/siteData";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
+import { tallyLinkGroup } from "../lib/byElectionTally";
 import { seatsForCouncil, contestsForCouncils } from "../lib/seatGeography";
 import { loadLocalContests, prettyElectionDate } from "../lib/byElections";
 import { councilSisterLinks } from "../lib/sisterLinks";
@@ -77,6 +78,7 @@ const placeGroups: PlaceLinkGroup[] = [
     })),
     caption: "Worked out from ONS boundaries by land area, with the party ahead in the current general election forecast.",
   },
+  tallyLinkGroup(),
 ];
 
 const summaryEntry = summary.councils.find((c: any) => c.council_slug === council);
@@ -430,7 +432,7 @@ const breadcrumbs: Crumb[] = [
     </div>
   )}
 
-  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${councilName}` : `Constituencies in ${councilName}`} groups={placeGroups} />
+  <PlaceLinks title={placeGroups[0].links.length ? `By-elections and constituencies in ${councilName}` : placeGroups[1].links.length ? `Constituencies in ${councilName}` : "Council by-elections"} groups={placeGroups} />
 
   <SisterSiteLinks links={sisterSiteLinks} placeName={councilName} />
 
