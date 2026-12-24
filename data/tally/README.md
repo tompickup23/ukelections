@@ -201,6 +201,21 @@ A tally page lists all its contests up to 200, and above that the latest 100 by
 whole polling days. Every contest is on its year page,
 `/by-elections/archive/<year>/`. A test on the built site checks each one.
 
+## The chart over time
+
+`src/components/TallyOverTime.astro` draws one chart on every tally page. The
+build draws the page's own period; the script then lets the reader change the
+start, the end, the measure and the parties. Both run `src/lib/tallyOverTime.ts`,
+which counts each polling day with `tallyPeriod()` and `seatChanges()` and adds
+the days up, so there is one count. The page carries a compact series made from
+this record at build time (`src/lib/tallyOverTimeData.ts`): the date, the parties
+standing, the winners and, where known, the previous holders. It begins at the
+earliest open-ended period that is complete, so a longer record shows itself.
+
+A new measure is one entry in `MEASURES`. A shared view is a fragment
+(`#from=...&to=...&show=...&hide=...`) on the main tally page, so it makes no
+new address to index. May election days are the first Thursday in May.
+
 ## Counting
 
 Use `tallyPeriod(contests, period, asAt)` from `scripts/lib/byelection-tally.mjs`.

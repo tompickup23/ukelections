@@ -209,10 +209,10 @@ describe("menu and page source", () => {
     expect(items.find((i) => i.href === "/by-elections/")!.desc).toMatch(/wins by party/i);
   });
 
-  it("uses no script and no literal colour in the tally components", () => {
-    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter", "SeatFlows", "VotesTable", "TallyContests"]) {
+  it("uses no literal colour in the tally components, and script only in the chart over time", () => {
+    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter", "SeatFlows", "VotesTable", "TallyContests", "TallyOverTime"]) {
       const s = readFileSync(path.join("src/components", `${file}.astro`), "utf8");
-      expect(s, file).not.toMatch(/<script/);
+      if (file !== "TallyOverTime") expect(s, file).not.toMatch(/<script/);
       expect(s, file).not.toMatch(/#[0-9a-f]{3,8}\b(?=[;\s"])/i);
       expect(s, file).not.toMatch(/[\u2013\u2014]/);
     }
