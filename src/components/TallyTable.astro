@@ -37,13 +37,13 @@ const signed = (x: number) => (x > 0 ? `+${n(x)}` : x < 0 ? `−${n(-x)}` : "0")
   <tbody>
     {shown.map((r) => (
       <tr>
-        <th scope="row"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span>{r.name}</th>
+        <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span><span>{r.name}</span></span></th>
         <td class="seats">
           <span class="figure">{n(r.seats)}</span>
           <span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * r.seats) / top).toFixed(1)}%;background:${partyColour(r.party)}`}></span></span>
         </td>
         <td class="figure">{n(r.contestsWon)} <span class="of">of {n(r.contestsStood)}</span></td>
-        {changes && <td><span class="figure">{signed(r.net!)}</span> <span class="of">gained {n(r.gained!)}, lost {n(r.lost!)}</span></td>}
+        {changes && <td><span class="figure">{signed(r.net!)}</span> <span class="of">gained {n(r.gained!)},</span> <span class="of">lost {n(r.lost!)}</span></td>}
       </tr>
     ))}
   </tbody>
@@ -56,7 +56,8 @@ const signed = (x: number) => (x > 0 ? `+${n(x)}` : x < 0 ? `−${n(-x)}` : "0")
   th:first-child { padding-left: 0; }
   thead th { color: var(--muted); font-size: var(--text-small); font-weight: 600; vertical-align: bottom; }
   tbody th { color: var(--ink); font-weight: 600; }
-  .party-pill { border: 1px solid var(--border); }
+  .name { display: flex; align-items: baseline; }
+  .party-pill { border: 1px solid var(--border); flex: none; }
   .seats { width: 38%; }
   .figure { font-variant-numeric: tabular-nums; font-weight: 600; }
   .seats .figure { display: block; }

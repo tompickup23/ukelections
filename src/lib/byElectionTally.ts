@@ -237,9 +237,11 @@ function rowsFor(count: any, list: TallyContest[], holders: Holders | null) {
   return { ranked, rows, known: ch?.known ?? 0 };
 }
 
-const csvCell = (value: unknown) => {
-  const text = String(value ?? "");
-  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+/** Ward and party names come from outside, so text a spreadsheet would run as a formula is quoted off. Numbers are left alone. */
+export const csvCell = (value: unknown) => {
+  const raw = String(value ?? "");
+  const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 const csvText = (rows: unknown[][]) => `${rows.map((r) => r.map(csvCell).join(",")).join("\n")}\n`;
 

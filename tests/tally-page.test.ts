@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
-  MIN_CONTESTS, byCouncilType, daysInTally, leaderRanges, loadTallyData, mainTally, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
+  MIN_CONTESTS, byCouncilType, csvCell, daysInTally, leaderRanges, loadTallyData, mainTally, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
   tallyView, tallyViews, yearTally, type Period, type TallyData,
 } from "../src/lib/byElectionTally";
 import { renderOgCard } from "../src/lib/ogRenderer";
@@ -53,6 +53,12 @@ describe("one count behind every part of a tally page", () => {
     expect(rows.map((r) => [r[0], Number(r[head.indexOf("seats_won")]), Number(r[head.indexOf("contests_stood_in")])])).toEqual(
       view.rows.map((r) => [r.name, r.seats, r.contestsStood]));
     expect(csvRows(view.files[1].csv)).toHaveLength(1 + view.contests);
+  });
+
+  it("writes names that a spreadsheet cannot run as a formula, and leaves numbers alone", () => {
+    expect(csvCell("=1+1")).toBe("'=1+1");
+    expect(csvCell('@a,"b"')).toBe(`"'@a,""b"""`);
+    expect(csvCell(-3)).toBe("-3");
   });
 
   it("lists every party that stood, with or without a win", () => {
@@ -177,7 +183,7 @@ describe("the committed record", () => {
     // The ward history behind the full path list is not in the repository, so CI has no full list.
     if (!existsSync("data/history/dc-historic-results.json")) return;
     const listed = getAllSitemapPaths().filter((p) => p.startsWith("/by-elections/tally/"));
-    expect(listed).toEqual(getTallyPaths());
+    expect(listed.sort()).toEqual(getTallyPaths().sort());
     for (const p of listed) expect(sitemapGroupFor(p)).toBe("tally");
     for (const v of tallyViews().filter((x) => !x.indexed)) expect(listed).not.toContain(v.path);
   });

@@ -9,7 +9,7 @@ import ForecastRecordStrip from "../../components/ForecastRecordStrip.astro";
 import { councilByElectionWeek, isDeclared, loadLocalContests } from "../../lib/byElections";
 import { partyColour } from "../../lib/predictions";
 import { shortPartyLabel } from "../../lib/siteData";
-import { TALLY_PATH, daysInTally } from "../../lib/byElectionTally";
+import { TALLY_PATH, daysInTally, mainTally } from "../../lib/byElectionTally";
 
 const week = councilByElectionWeek(loadLocalContests());
 const dayMonth = (iso: string) =>
@@ -109,10 +109,10 @@ const right = graded.filter((c) => c.result.grading.call_correct).length;
     </section>
   )}
 
-  {inTally && (
+  {mainTally() && (
     <section class="card" id="tally">
       <h2>What the week added to the tally</h2>
-      <p>{inTally.join(" ")} See <a href={TALLY_PATH}>council by-election wins by party</a> and change the start date.</p>
+      <p>{inTally ? inTally.join(" ") : "Nothing to add: the tally holds no contest from these seven days yet."} See <a href={TALLY_PATH}>council by-election wins by party</a> and change the start date.</p>
     </section>
   )}
 

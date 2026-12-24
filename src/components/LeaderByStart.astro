@@ -1,7 +1,7 @@
 ---
 /**
  * "It depends when you start": which party has most seats for every day the
- * count could begin on. A block for each unbroken run of days, in date order,
+ * count could begin on. A bar for each unbroken run of days, in date order,
  * with the party in words. Parties level are named together, never ranked.
  */
 import { MIN_CONTESTS, leaderStrip } from "../lib/byElectionTally";
@@ -11,27 +11,28 @@ import { partyColour } from "../lib/predictions";
 interface Props { asAt: string }
 const { asAt } = Astro.props;
 const { ranges, stops } = leaderStrip();
+const longest = Math.max(1, ...ranges.map((r) => r.days));
 const listAnd = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
 ---
 
 <ol class="leader-strip">
   {ranges.map((r) => (
-    <li style={`--days:${r.days}`}>
-      <span class="colours" aria-hidden="true">{r.parties.map((p) => <span style={`background:${partyColour(p)}`}></span>)}</span>
+    <li>
+      <span class="colours" aria-hidden="true" style={`width:${((100 * r.days) / longest).toFixed(1)}%`}>{r.parties.map((p) => <span style={`background:${partyColour(p)}`}></span>)}</span>
       <strong>{r.parties.length > 1 ? `${listAnd(r.parties)} level` : r.parties[0]}</strong>
       <span class="dates">{r.from === r.to ? `Start on ${prettyElectionDate(r.from)}` : `Start on any day from ${prettyElectionDate(r.from)} to ${prettyElectionDate(r.to)}`}</span>
     </li>
   ))}
 </ol>
 <p class="caption">
-  Each block is a run of possible first days. The party named has won the most council by-election seats from that day to {prettyElectionDate(asAt)}.
+  Each bar is a run of possible first days, longer for more days. The party named has won the most council by-election seats from that day to {prettyElectionDate(asAt)}.
   {stops && ` Starts from ${prettyElectionDate(stops)} leave fewer than ${MIN_CONTESTS} contests to count, so none is shown.`}
 </p>
 
 <style>
   .leader-strip { display: grid; gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
   li { display: grid; gap: var(--space-2xs); align-content: start; }
-  .colours { display: flex; height: var(--space-md); border: 1px solid var(--border); }
+  .colours { display: flex; min-width: var(--space-md); height: var(--space-md); border: 1px solid var(--border); }
   .colours span { flex: 1; }
   .dates { color: var(--ink-soft); font-size: var(--text-small); }
 </style>
