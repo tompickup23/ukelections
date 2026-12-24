@@ -13,7 +13,7 @@ import TallyPresets from "./TallyPresets.astro";
 import TallyTable from "./TallyTable.astro";
 import WinningShareChart from "./WinningShareChart.astro";
 import {
-  TALLY_PATH, TALLY_SOURCE, byCouncilType, contestPages, count, loadTallyViews, mainTally, pollsSince, tallyDataset, tallyPartyName, type TallyView,
+  OWN_ROW_CONTESTS, TALLY_PATH, TALLY_SOURCE, byCouncilType, contestPages, count, loadTallyViews, mainTally, pollsSince, tallyPartyName, type TallyView,
 } from "../lib/byElectionTally";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
 import { partyColour } from "../lib/predictions";
@@ -66,7 +66,6 @@ const next = [
     { name: "Wins by party", href: TALLY_PATH },
     ...(view.main ? [] : [{ name: view.crumb, href: view.path }]),
   ]}
-  structuredData={view.main ? [tallyDataset(view)] : []}
 >
   <section class="page-hero compact-hero">
     <p class="eyebrow" data-discovery-ignore>Council by-elections · as at {prettyElectionDate(view.asAt)}{waiting > 0 && ` · ${count(waiting, "later contest")} not in yet`}</p>
@@ -84,7 +83,7 @@ const next = [
           Gained and lost compare the winner with the party the member sat for when the seat fell vacant. That is on our record for {view.changes.known} of the {view.contests} contests; the rest count as seats won only.
         </p>
       )}
-      <ChartFooter source={TALLY_SOURCE} updated={view.to} files={view.files} cardPath={view.path}>
+      <ChartFooter source={TALLY_SOURCE} updated={view.to} cardPath={view.path}>
         <a href="#how">How this is counted</a>.
       </ChartFooter>
       <details class="types" id="by-council-type">
@@ -159,6 +158,7 @@ const next = [
       <li><strong>Which councils.</strong> Principal councils in Great Britain. The City of London is left out because almost all its polls are fought without parties. Northern Ireland fills council vacancies without a poll. Parish, mayoral, parliamentary and devolved contests are not counted.</li>
       <li><strong>Scotland.</strong> By-elections there use the single transferable vote. The seat goes to the elected candidate's party.</li>
       <li><strong>Independents are not a party.</strong> Their row holds every candidate standing as an independent and local groups with the word in their name.</li>
+      <li><strong>Smaller parties.</strong> A party that has stood in {OWN_ROW_CONTESTS} or more contests since July 2024 has its own row, whether or not it has won. The rest, with local groups, share one row and are named below.</li>
       <li><strong>Not a sample and not a forecast.</strong> By-elections happen where a seat falls vacant. Parties do not stand everywhere and do not defend equal numbers. Turnout is lower than in May.</li>
       {!view.changes && withGains && <li><strong>Gains and losses</strong> are counted from {prettyElectionDate(withGains.changes!.from)}, when our record of previous holders begins. See <a href={withGains.path}>the count {withGains.crumb.charAt(0).toLowerCase() + withGains.crumb.slice(1)}</a>.</li>}
       <li><strong>The starting date</strong> is from {view.period.source.publisher}, <a href={view.period.source.url} rel="noopener">{view.period.source.title}</a>, read on {prettyElectionDate(view.period.source.accessed_at)}.</li>
@@ -175,7 +175,7 @@ const next = [
         ))}
       </details>
     )}
-    <p>{main && !view.main && <><a href={TALLY_PATH}>The count since the 2024 general election</a> shows how the answer moves with the start date. </>}The whole record can be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, crediting UK Elections and Democracy Club. See <a href="/downloads/">all downloads</a>.</p>
+    {main && !view.main && <p><a href={TALLY_PATH}>The count since the 2024 general election</a> shows how the answer moves with the start date.</p>}
   </section>
 
   <ExploreNext links={next} title="More on by-elections" />
