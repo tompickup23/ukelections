@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-import { planDiscovery, readDiscoveryState, finishDiscovery, stampDiscoveryDates } from "./lib/discovery-manifest.mjs";
-import { submitIndexNow } from "./indexnow-submit.mjs";
 /**
  * Publish the dynamic Westminster polling update without running unrelated
  * static-source jobs. The full nightly refresh still exists for scheduled
@@ -17,6 +15,9 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+// Node built-ins only above the install step: anything that loads a package is
+// imported inside main(), once the packages are the ones on main.
+import { installPackages } from "./lib/publisher-packages.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const noDeploy = process.argv.includes("--no-deploy");
@@ -107,6 +108,12 @@ function deploy() {
 }
 
 async function main() {
+  // First, so every later step runs on the versions in package-lock.json. A soft
+  // step: if the install fails it warns and leaves the previous packages.
+  process.stdout.write(`\n=== [${new Date().toISOString()}] Install packages if package-lock.json changed ===\n`);
+  installPackages({ root: ROOT });
+  const { planDiscovery, readDiscoveryState, finishDiscovery, stampDiscoveryDates } = await import("./lib/discovery-manifest.mjs");
+  const { submitIndexNow } = await import("./indexnow-submit.mjs");
   step("Refresh source-linked Westminster polling and GE outputs", "node", ["scripts/ge-refresh.mjs"]);
   if (!existsSync(join(ROOT, "data/polling/current-polls.json"))) {
     throw new Error("Current poll-record audit was not written; refusing to publish an update without a run manifest");
