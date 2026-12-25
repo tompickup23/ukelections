@@ -2,7 +2,7 @@
  "_readme": "The party each council seat was held for when it fell vacant, one entry for each by-election and one party for each seat. Read by scripts/build-byelection-tally.mjs. Rules, tiers and fields: data/tally/README.md. The former member's name is kept so an entry can be checked. It is never printed on a tally page.",
  "_credit": "Change dates and parties include data from Open Council Data UK (opencouncildata.co.uk), Attribution ShareAlike licence. Council pages were read as the Internet Archive holds them. The archive_check readings are from the Local Elections Archive Project (andrewteale.me.uk) by Andrew Teale, CC BY-SA 3.0.",
  "covers_from": "2024-07-05",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "contests": {
   "local.argyll-and-bute.kintyre-and-the-islands.by.2024-07-18": {
    "seats": [
@@ -24448,16 +24448,56 @@
    }
   },
   "local.solihull.castle-bromwich.by.2026-11-26": {
-   "seats": null,
-   "not_established": "The sources differ on one of the three seats. Open Council Data has two members as Independent and one as Reform UK. LocalCouncils.co.uk says all three had left Reform UK. The council has removed the three members' pages, the Internet Archive holds no list from after they were elected, and neither the council minutes of 19 October 2026 nor the papers of 8 December 2026 say which group the third member was in.",
-   "sources_differ": true,
-   "tried": [
-    "https://opencouncildata.co.uk/changes.php?y=2026",
-    "https://www.localcouncils.co.uk/2026/10/leicestershire-labour-gain/",
-    "https://democracy.solihull.gov.uk/documents/s138726/Minutes%2019102026%20Council.pdf",
-    "https://democracy.solihull.gov.uk/documents/s138769/Membership%20of%20Political%20Groups.pdf",
-    "https://democracy.solihull.gov.uk/documents/s138814/Returning%20Officers%20Report.pdf"
-   ]
+   "seats": [
+    {
+     "party": "Independent",
+     "member": "Alan Feeney",
+     "vacancy_logged": "2026-10-16",
+     "reason": "resignation",
+     "elected_as": "Reform UK"
+    },
+    {
+     "party": "Independent",
+     "member": "Chris Whelan",
+     "vacancy_logged": "2026-10-15",
+     "reason": "resignation",
+     "elected_as": "Reform UK"
+    },
+    {
+     "party": "Reform UK",
+     "member": "Jamie Campbell",
+     "vacancy_logged": "2026-10-16",
+     "reason": "resignation"
+    }
+   ],
+   "provenance": "two_published_sources",
+   "sources": [
+    {
+     "kind": "published",
+     "label": "Open Council Data UK, councillor changes log, entries of 13 to 16 October 2026",
+     "url": "https://opencouncildata.co.uk/changes.php?y=2026",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "kind": "published",
+     "label": "ITV News Central, 15 October 2026",
+     "url": "https://www.itv.com/news/central/2026-10-15/fallout-after-itv-exposes-racist-and-sexually-explicit-remarks",
+     "accessed_at": "2026-12-25"
+    },
+    {
+     "kind": "published",
+     "label": "ITV News Central, 16 October 2026",
+     "url": "https://www.itv.com/news/central/2026-10-16/councillors-resign-after-itv-exposes-racist-and-sexually-explicit-remarks",
+     "accessed_at": "2026-12-25"
+    },
+    {
+     "kind": "published",
+     "label": "Birmingham Now, report on two members leaving the Reform UK group",
+     "url": "https://www.birmingham-now.co.uk/news/26634050.two-others-solihull-councillors-leave-reform-group/",
+     "accessed_at": "2026-12-25"
+    }
+   ],
+   "note": "Two members left Reform UK on 13 October 2026 and said they would sit as independents. ITV reported on 15 October that the third remained a Reform UK councillor; he resigned from the council on 16 October, and Open Council Data logs that seat from Reform UK to vacant. LocalCouncils.co.uk says all three had left the party. We found no report that the third sat as an independent. Until 25 December 2026 this entry said the holders were not established."
   },
   "local.gosport.hardway.by.2026-12-03": {
    "seats": [

@@ -9,25 +9,25 @@
     "may_2026_results": "data/results/may-2026/local-and-mayor.merged.json",
     "council_control": "data/results/may-2026/council-control.json",
     "dc_history_bundle": {
-      "snapshot_id": "dc-historic-results-5b431020aea0",
-      "retrieved_at": "2026-04-25T16:09:17.456Z",
+      "snapshot_id": "dc-historic-results-26d3609bb801",
+      "retrieved_at": "2026-09-09T03:45:20.054Z",
       "licence": "Democracy Club election data is published under CC0 1.0 for raw fields; party metadata sourced from Electoral Commission (OGL)."
     },
-    "contests_with_elected_flags": 20844
+    "contests_with_elected_flags": 20923
   },
   "counts": {
     "by_elections": {
-      "records": 186,
-      "determined": 181,
+      "records": 189,
+      "determined": 185,
       "determined_by_tier": {
-        "two_published_sources": 85,
+        "two_published_sources": 86,
         "hand_verified_two_sources": 67,
         "council_record": 28,
-        "derived": 1
+        "derived": 4
       },
       "unresolved_by_reason": {
         "two_or_more_parties_in_ward": 2,
-        "named_sources_differ": 2,
+        "named_sources_differ": 1,
         "no_election_in_window": 1
       }
     },
@@ -1513,6 +1513,31 @@
       "note": null,
       "held_data_check": "not_determined"
     },
+    "local.dorset.bridport.by.2027-01-21": {
+      "kind": "by_election",
+      "council": "Dorset Council",
+      "ward": "Bridport",
+      "polling_day": "2027-01-21",
+      "seats_contested": 1,
+      "ward_seats": 3,
+      "confidence": "determined",
+      "holders": [
+        "Liberal Democrats"
+      ],
+      "basis": "every_sitting_councillor_one_party",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.dorset.bridport.2024-05-02 (dc-historic-results.json)",
+          "url": "https://www.dorsetcouncil.gov.uk/w/dorset-council-all-wards-elections-on-2-may-2024?redirect=%2Fcouncillors-committees-elections%2Felections-and-voting%2Felection-results%2Fresults-of-elections-referenda-and-polls"
+        },
+        {
+          "label": "Result local.dorset.bridport.by.2026-05-21 (data/history/byelection-appends.json)",
+          "url": "https://candidates.democracyclub.org.uk/elections/local.dorset.bridport.by.2026-05-21/"
+        }
+      ],
+      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
+    },
     "local.dorset.st-leonards-st-ives.by.2026-07-02": {
       "kind": "by_election",
       "council": "Dorset Council",
@@ -2340,6 +2365,27 @@
       ],
       "note": null,
       "held_data_check": "agrees"
+    },
+    "local.hackney.hackney-wick.by.2027-01-21": {
+      "kind": "by_election",
+      "council": "London Borough of Hackney",
+      "ward": "Hackney Wick",
+      "polling_day": "2027-01-21",
+      "seats_contested": 1,
+      "ward_seats": 3,
+      "confidence": "determined",
+      "holders": [
+        "Green Party"
+      ],
+      "basis": "every_sitting_councillor_one_party",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.hackney.hackney-wick.2026-05-07 (data/results/may-2026/local-and-mayor.merged.json)",
+          "url": "https://www.hackney.gov.uk/council-and-elections/elections-and-voting/election-results/local-election-results"
+        }
+      ],
+      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
     },
     "local.halton.beechwood-heath.by.2026-10-29": {
       "kind": "by_election",
@@ -4732,18 +4778,44 @@
       "polling_day": "2026-11-26",
       "seats_contested": 3,
       "ward_seats": 3,
-      "confidence": "unresolved",
-      "holders": null,
-      "reason": "named_sources_differ",
-      "detail": "The sources differ on one of the three seats. Open Council Data has two members as Independent and one as Reform UK. LocalCouncils.co.uk says all three had left Reform UK. The council has removed the three members' pages, the Internet Archive holds no list from after they were elected, and neither the council minutes of 19 October 2026 nor the papers of 8 December 2026 say which group the third member was in",
+      "confidence": "determined",
+      "holders": [
+        "Independent",
+        "Independent",
+        "Reform UK"
+      ],
+      "elected_as": "Reform UK",
+      "basis": "party_named_by_two_published_sources",
       "review_status": "two_published_sources",
       "source": [
         {
           "label": "data/contests/local-byelection-holder-records.json",
           "url": null
+        },
+        {
+          "label": "Open Council Data UK, councillor changes log, entries of 13 to 16 October 2026",
+          "url": "https://opencouncildata.co.uk/changes.php?y=2026",
+          "accessed_at": "2026-12-24"
+        },
+        {
+          "label": "ITV News Central, 15 October 2026",
+          "url": "https://www.itv.com/news/central/2026-10-15/fallout-after-itv-exposes-racist-and-sexually-explicit-remarks",
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "label": "ITV News Central, 16 October 2026",
+          "url": "https://www.itv.com/news/central/2026-10-16/councillors-resign-after-itv-exposes-racist-and-sexually-explicit-remarks",
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "label": "Birmingham Now, report on two members leaving the Reform UK group",
+          "url": "https://www.birmingham-now.co.uk/news/26634050.two-others-solihull-councillors-leave-reform-group/",
+          "accessed_at": "2026-12-25"
         }
       ],
-      "held_data_check": "not_compared"
+      "note": null,
+      "disagreement": "Kept the party at the vacancy. Held election data gives Reform UK (every_sitting_councillor_one_party).",
+      "held_data_check": "differs"
     },
     "local.somerset.frome-west.by.2026-09-03": {
       "kind": "by_election",
@@ -6115,6 +6187,27 @@
       ],
       "note": null,
       "held_data_check": "not_determined"
+    },
+    "local.worcester.st-peters-parish.by.2027-01-21": {
+      "kind": "by_election",
+      "council": "Worcester",
+      "ward": "St Peter's Parish",
+      "polling_day": "2027-01-21",
+      "seats_contested": 1,
+      "ward_seats": 2,
+      "confidence": "determined",
+      "holders": [
+        "Green Party"
+      ],
+      "basis": "every_sitting_councillor_one_party",
+      "review_status": "derived",
+      "source": [
+        {
+          "label": "Result local.worcester.st-peters-parish.2024-05-02 (dc-historic-results.json)",
+          "url": "Taken from Declaration of result of poll, as posted to Twitter: https://twitter.com/myworcester/status/1786436778653630918/photo/1"
+        }
+      ],
+      "note": "Party as last elected. A change of party since then is not checked unless a source is named."
     },
     "local.wrexham.acton-and-maesydre.by.2026-06-18": {
       "kind": "by_election",

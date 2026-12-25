@@ -71,6 +71,19 @@ describe("polling days", () => {
     expect(contestOutcome({ contest: {}, result: null })).toMatchObject({ winner: null });
   });
 
+  it("counts seats, not contests, where different parties held them", () => {
+    const castle = days.find((d) => d.date === "2026-11-26")!.contests.find((d) => d.slug === "solihull-castle-bromwich-2026-11-26");
+    const outcome = contestOutcome(castle);
+    expect(outcome).toMatchObject({ winner: "Reform UK", previous: null, kind: "gain", changed: 2, label: "Reform UK gained 2, held 1" });
+    expect(dayTally([outcome])).toEqual([
+      { party: "Reform UK", won: 3, net: 2 },
+      { party: "Independent", won: 0, net: -2 },
+    ]);
+    // Holders for some of the seats only say nothing about the change.
+    const part = { ...castle, previous_holder: { established: true, party: null, seats: ["Independent", "Reform UK"] } };
+    expect(contestOutcome(part)).toMatchObject({ kind: null, label: null });
+  });
+
   it("tallies seats won, with net change that sums to zero", () => {
     const tally = dayTally([
       { winner: "Labour", previous: "Reform UK", kind: "gain", label: "" },

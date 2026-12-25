@@ -71,6 +71,7 @@ describe("by-election rule: one seat or one party, never a guess", () => {
     expect(partyLabel("Residents for Uttlesford")).toBe("Residents for Uttlesford");
     expect(partyLabel("Independent")).toBe("Independent");
     expect(parsePrevious("Labour x2")).toEqual(["Labour", "Labour"]);
+    expect(parsePrevious("Independent x2, Reform UK")).toEqual(["Independent", "Independent", "Reform UK"]);
   });
 });
 
