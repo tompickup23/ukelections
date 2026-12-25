@@ -1,14 +1,46 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { controlFromCounts, normName, CONFLICT_SLUGS } from "../scripts/build-councils-2027.mjs";
+import { controlFromCounts, normName, parseOcdHtml, yearReadAt, CONFLICT_SLUGS } from "../scripts/build-councils-2027.mjs";
 
 const data = JSON.parse(readFileSync("data/identity/councils-2027.json", "utf8"));
+const calendar = JSON.parse(readFileSync("data/identity/council-next-elections.json", "utf8")).councils;
+const provenance = JSON.parse(readFileSync("data/identity/council-next-elections-provenance.json", "utf8"));
 
 describe("councils voting on 6 May 2027", () => {
-  it("lists only councils whose 2027 election is verified", () => {
-    const cal = JSON.parse(readFileSync("data/identity/council-next-elections.json", "utf8")).councils;
-    for (const c of data.councils) expect(cal[c.slug], c.slug).toMatchObject({ status: "verified", next_year: 2027 });
+  // Both directions: the hub once lagged the calendar by 17 councils because
+  // only "listed means verified" was tested. If this fails, rebuild the list
+  // (see scripts/build-councils-2027.mjs).
+  it("lists exactly the councils whose 2027 election is verified", () => {
+    const verified = Object.keys(calendar).filter((s) => calendar[s].status === "verified" && calendar[s].next_year === 2027);
+    expect(data.councils.map((c) => c.slug).sort()).toEqual(verified.sort());
     expect(data.totals.councils_verified).toBe(data.councils.length);
+    for (const n of ["E", "S", "W"]) expect(data.totals.by_nation[n]).toBe(data.councils.filter((c) => c.nation === n).length);
+  });
+
+  it("names exactly the English councils the calendar leaves unverified", () => {
+    const unverified = Object.keys(calendar).filter((s) => calendar[s].nation === "E" && calendar[s].status === "unverified");
+    expect(data.not_verified.map((c) => c.slug).sort()).toEqual(unverified.sort());
+    expect(data.totals.english_councils_not_verified).toBe(data.not_verified.length);
+  });
+
+  it("carries the calendar's source and the day each source was read", () => {
+    for (const c of data.councils) {
+      const cal = calendar[c.slug];
+      expect(c.year_source, c.slug).toEqual({ label: cal.source_label, url: cal.source_url, quote: cal.quote, read_at: yearReadAt(c.slug, cal, provenance) });
+      expect(c.year_source.read_at, c.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(c.checked_at, c.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    const dates = data.councils.flatMap((c) => [c.year_source.read_at, c.checked_at]).sort();
+    expect([data.checked_from, data.checked_at]).toEqual([dates[0], dates.at(-1)]);
+  });
+
+  it("reads Open Council Data's table, which closes rows it never opens", () => {
+    const row = (name, model) => `<td class="a"><a href="council.php?c=1">${name}</a></td><td>${model}</td><td>Thirds</td><td>13</td><td>39</td><td>LAB</td><td>A note.<br>More.</td>`;
+    const html = `<table><thead><tr><th>Council</th></tr></thead><tbody><tr>${row("Westmorland &amp; Furness", "Unitary")}</tr>${row("Belfast", "Northern Ireland")}</tr></tbody></table>`;
+    expect(parseOcdHtml(html)).toEqual([
+      { council: "Westmorland & Furness", model: "Unitary", cycle: "Thirds", seats_ending_2027: "13", total_seats: "39" },
+      { council: "Belfast", model: "Northern Ireland", cycle: "Thirds", seats_ending_2027: "13", total_seats: "39" },
+    ]);
   });
 
   it("gives every published value a source, and a note for every blank", () => {
