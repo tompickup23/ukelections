@@ -148,8 +148,7 @@ const fetchedLabel = fetchedAt ? dayLabel(fetchedAt.slice(0, 10)) : null;
         </p>
       )}
       <p class="vt-source">
-        Dates: {sourceUrl ? <a href={sourceUrl} rel="noopener">Democracy Club, EveryElection</a> : "Democracy Club, EveryElection"}
-        {fetchedLabel && <>, read on {fetchedLabel}</>}. Rules differ in Northern Ireland, which this page does not cover.
+        Dates: {sourceUrl ? <a href={sourceUrl} rel="noopener">Democracy Club, EveryElection</a> : "Democracy Club, EveryElection"}{fetchedLabel && <>, read on {fetchedLabel}</>}. Rules differ in Northern Ireland, which this page does not cover.
         Your choice of lane stays on this page and is not stored or sent.
       </p>
     </div>
