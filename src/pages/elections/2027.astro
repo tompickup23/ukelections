@@ -22,13 +22,19 @@ const otherUnverified = data.not_verified.filter((c: any) => !c.conflict);
 const n = (x: number) => x.toLocaleString("en-GB");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function electionLabel(le: any): string {
+function dateLabel(le: any): string {
   if (!le?.date) return "";
   const m = String(le.date).match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
   if (!m) return String(le.date);
   if (m[3]) return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
   if (m[2]) return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
   return m[1];
+}
+// The listed values were not all read on one day, so say from when to when.
+function checkedDates(from: string, to: string): string {
+  const [a, b] = [dateLabel({ date: from }), dateLabel({ date: to })];
+  if (from === to) return b;
+  return `${from.slice(0, 4) === to.slice(0, 4) ? a.replace(/ \d{4}$/, "") : a} to ${b}`;
 }
 function controlLabel(c: any): string {
   if (!c?.label) return "";
@@ -48,7 +54,7 @@ const sources = (c: any) =>
   breadcrumbs={[{ name: "Next elections", href: "/elections/" }, { name: "Local elections 2027", href: "/elections/2027/" }]}
 >
   <section class="page-hero">
-    <p class="eyebrow">Thursday 6 May 2027 · Sources checked {longDate(data.checked_at)}</p>
+    <p class="eyebrow">Thursday 6 May 2027 · Sources checked {checkedDates(data.checked_from, data.checked_at)}</p>
     <h1>Local elections 2027: who votes on 6 May?</h1>
     <p class="lede">
       We have verified <strong>{councils.length} councils</strong> voting that day: {councils.filter(c => c.nation === "E").length} in England,
@@ -93,7 +99,7 @@ const sources = (c: any) =>
       </li>
       {ocd && (
         <li>
-          <strong>Open Council Data</strong> lists {ocd.totals.councils} councils and {n(ocd.totals.seats_ending_2027)} seats ending in
+          <strong>Open Council Data</strong> lists {ocd.totals.councils} councils in Great Britain and {n(ocd.totals.seats_ending_2027)} seats ending in
           2027 (<a href="http://opencouncildata.co.uk/elections.php">May 2027 elections</a>, Open Council Data UK, CC BY-SA 4.0,
           retrieved {longDate(ocd.retrieved)}). We use it only to check our list, never as a source for a council's figures.
         </li>
@@ -122,7 +128,7 @@ const sources = (c: any) =>
                   <td>{c.cycle || ""}</td>
                   <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted"> of {c.total_seats.value}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
                   <td title={c.control?.basis || c.control?.note || ""}>{controlLabel(c.control) || <span class="muted">Not sourced</span>}</td>
-                  <td>{electionLabel(c.last_election) || <span class="muted">Not sourced</span>}</td>
+                  <td>{dateLabel(c.last_election) || <span class="muted">Not sourced</span>}</td>
                   <td class="source-links">{sources(c).map(([k, s], i) => <>{i > 0 ? " · " : ""}<a href={s.url} title={s.label}>{k}</a></>)}</td>
                 </tr>
               ))}

@@ -4,7 +4,7 @@
  * "not verified" in councils-2027.json, set out whether its own electoral cycle
  * puts an ordinary poll on 6 May 2027, and on what evidence.
  *
- * Why this is a separate file. Most of the 65 were left unverified because
+ * Why this is a separate file. Most of them were left unverified because
  * reorganisation made 2027 uncertain: shadow elections, postponements, council
  * pages written before the government changed course. HCWS432 (29 October
  * 2026) settles that for every reorganisation area except Surrey: elections
@@ -95,6 +95,10 @@ function main() {
   const base = new Map(readJson("data/identity/councils-2027-baselines.json").councils.map((c) => [c.slug, c]));
   const ocdNames = new Set((c27.reconciliation?.open_council_data?.listed_by_ocd_not_verified_by_us || []).map(normName));
 
+  // The calendar dropped the cycle for councils it could not verify on
+  // 3 December 2026. Keep the one last recorded: the ward build reads it here.
+  const previous = new Map(readJson(OUT).councils.map((c) => [c.slug, c.stored_cycle]));
+
   const rows = c27.not_verified.map((nv) => {
     const b = base.get(nv.slug);
     const cyc = classifyCycle(b?.dc_ordinary_polls || []);
@@ -105,7 +109,7 @@ function main() {
     return {
       slug: nv.slug,
       name: nv.name,
-      stored_cycle: nv.cycle || null,
+      stored_cycle: nv.cycle || previous.get(nv.slug) || null,
       dc_cycle: cyc,
       listed_by_ocd_for_2027: ocd,
       status_2027: !agree ? "sources_disagree" : cyc.due_2027 ? "due_by_cycle" : "not_due_by_cycle",
@@ -127,7 +131,7 @@ function main() {
     method: "due_by_cycle means Democracy Club's ordinary results since 2016 put a poll in 2027 by the council's own cycle (whole council last elected 2023, or seats filled in 2023 by a council electing in parts) AND Open Council Data lists the council for May 2027. not_due_by_cycle means both say no. Anything else is sources_disagree.",
     sources: [
       "Democracy Club Candidates API, results endpoint (credit Democracy Club), via data/identity/councils-2027-baselines.json",
-      "Open Council Data UK, May 2027 elections table, http://opencouncildata.co.uk/elections.php, retrieved 2026-10-24 (listing only, CC BY-SA 4.0)",
+      `Open Council Data UK, May 2027 elections table, http://opencouncildata.co.uk/elections.php, retrieved ${c27.reconciliation?.open_council_data?.retrieved} (listing only, CC BY-SA 4.0)`,
     ],
     totals: { councils: rows.length, due_by_cycle: count("due_by_cycle"), not_due_by_cycle: count("not_due_by_cycle"), sources_disagree: count("sources_disagree") },
     councils: rows,
