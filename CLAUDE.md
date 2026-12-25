@@ -32,6 +32,19 @@ previous run cannot block the next one. Run it locally with
 `npm run publish:polling -- --no-deploy` to exercise every gate except the
 production swap.
 
+**The first step installs packages when the lockfile changes (25 Dec 2026).**
+The checkout reset every night but nothing installed, so the server kept old
+packages, security updates included. `scripts/lib/publisher-packages.mjs` runs
+`npm ci` in `.cache/deps/next` when `package-lock.json` differs from the hash
+stamped in `node_modules`, checks the result against the lockfile (npm exits 0
+when an optional native binary fails to download), then swaps the folders and
+keeps the old one in `.cache/deps/previous/`. A failed install logs
+`! Packages:` and publishes with the previous packages. A dependency update that
+installs but breaks the build still stops the publication: revert it on main and
+the next run reinstalls. The publisher's `node_modules` began as a link to
+`/root/ukelections/node_modules`; its first install replaces the link with its
+own folder, so the two checkouts no longer share packages.
+
 **The scoreboard logger is a second soft step, straight after the contest
 refresh (Nov 2026).** `scripts/scoreboard-log.mjs --state=.cache/scoreboard/site-forecasts.json`
 records each upcoming council by-election's forecast in
@@ -84,6 +97,7 @@ by the next morning regardless. Use it when something must be live today:
 ```bash
 ssh vps-main
 cd /root/ukelections && git pull --ff-only --autostash && git log --oneline -1   # see the pull-fights-output note under Deployment
+npm ci                                                                          # the nightly installs only its own checkout
 npm test --silent
 rm -rf dist .astro node_modules/.vite && npm run build                          # ~5 min, 3,820 pages
 rm -rf /tmp/uke-deploy-x && cp -a dist /tmp/uke-deploy-x                        # never deploy the shared dist
