@@ -84,8 +84,19 @@ describe("polling days", () => {
     ]);
     for (const day of days) {
       expect(day.tally.reduce((n, t) => n + t.net, 0), day.date).toBe(0);
-      expect(day.tally.reduce((n, t) => n + t.won, 0), day.date).toBe(day.declared);
+      const seats = day.contests.filter((d) => day.outcomes.get(d.slug)?.winner).reduce((n, d) => n + (Number(d.result?.seats_contested) || 1), 0);
+      expect(day.tally.reduce((n, t) => n + t.won, 0), day.date).toBe(seats);
     }
+  });
+
+  it("counts every seat where a contest filled more than one", () => {
+    const split = { winner: "Labour", kind: "gain" as const, previous: "Conservative", label: "", seats: [{ party: "Labour", seats: 2 }, { party: "Conservative", seats: 1 }] };
+    expect(dayTally([split])).toEqual([
+      { party: "Labour", won: 2, net: 2 },
+      { party: "Conservative", won: 1, net: -2 },
+    ]);
+    expect(days.find((d) => d.date === "2026-11-26")!.tally.filter((t) => t.won).map((t) => [t.party, t.won]))
+      .toEqual([["Reform UK", 5], ["Labour", 2], ["Conservative", 1]]);
   });
 });
 

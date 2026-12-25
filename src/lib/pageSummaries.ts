@@ -15,6 +15,7 @@
  * points to the step list under "How this forecast was built", which states
  * them exactly.
  */
+import { winnerVotes } from "./byElections";
 import { resultWinnerLabel, shortPartyLabel } from "./siteData";
 import { formatPct } from "./predictions";
 import { tallySentence as sentenceFor, type TallySentenceInput } from "./tallySentence";
@@ -269,9 +270,10 @@ export function byElectionResultSummary(d: any, areaNoun: string = "ward"): stri
     // The winner's own votes, not the party total: two independents pool under
     // one label, so Bryn (Conwy, 19 November 2026) read "50.5% of the vote"
     // for a winner who took 37.3%.
+    const own = winnerVotes(d);
     const share =
-      Number.isFinite(result.winner_votes) && result.total_votes
-        ? result.winner_votes / result.total_votes
+      own !== null && result.total_votes
+        ? own / result.total_votes
         : named
           ? undefined
           : result.shares?.[result.winner_party];
@@ -289,7 +291,7 @@ export function byElectionResultSummary(d: any, areaNoun: string = "ward"): stri
         .map((party: string) => {
           const before = prior.shares[party] || 0;
           const now = result.shares?.[party] || 0;
-          if (before === 0) return `${partyProse(party)} had no candidate then`;
+          if (before === 0) return party === "Independent" ? "no independent stood then" : `${partyProse(party)} had no candidate then`;
           const delta = now - before;
           return `the ${partyAdjective(party)} share ${delta >= 0 ? "rose" : "fell"} ${pts1(delta)} ${pointWord(delta)}`;
         });

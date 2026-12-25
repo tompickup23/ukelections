@@ -160,14 +160,13 @@ contests in the whole record, and `/by-elections/tally/party/`, every ballot nam
 A to Z. All are made by `src/lib/tallyParties.ts` from the contests above.
 Independents and "Other parties and local groups" are not parties and have no
 page. The list and the pages for parties with 20 or more contests since 5 July
-2024 are offered to search engines, as many as the 16 page limit leaves room
-for, most contests first.
+2024 are offered to search engines.
 
 ## Which pages search engines are offered
 
-Three tally pages, the year pages for 2024, 2025 and 2026, the party list and
-nine party pages: the 16 allowed. A further indexed year page takes the place of
-the party page with fewest contests since July 2024. The 15 earlier starting points are `noindex, follow`, because each is
+Three tally pages, the party list, each party page with 20 or more contests
+since 5 July 2024, and each year page from 2024 once it lists 20 contests. The
+rule is the same for every party and no page displaces another. The 15 earlier starting points are `noindex, follow`, because each is
 largely the same list with more on the end. The year pages for 2016 to 2023 are
 `noindex, follow` and out of the sitemap until the first batch is indexed; then
 change `isIndexedYear()` in `src/lib/byElections.ts`.

@@ -91,6 +91,16 @@ export function partyScorecard(rows: any[]) {
     return { party, wins: won.length, holds, gains, losses, net: gains - losses };
   });
 }
+/**
+ * The winner's own votes in a single-seat contest. Older files hold them only
+ * on the candidate, and the party share there adds independents together.
+ */
+export function winnerVotes(d: any): number | null {
+  const r = d?.result;
+  if (Number.isFinite(r?.winner_votes)) return r.winner_votes;
+  const elected = (d?.field?.candidates ?? []).filter((c: any) => c.elected);
+  return (Number(r?.seats_contested) || 1) === 1 && elected.length === 1 && Number.isFinite(elected[0].votes) ? elected[0].votes : null;
+}
 /** Polling days in the council by-election tally, which reaches back further than the contest files. */
 let _tallyDays: string[] | null = null;
 const tallyDays = () => (_tallyDays ??= ["council-byelections", "council-byelections-2016-2024"]
@@ -100,11 +110,16 @@ export function archiveYears(today = new Date().toISOString().slice(0, 10)) {
   return [...new Set([...loadParliamentContests(), ...loadLocalContests()].map(d => d.contest.polling_day)
     .concat(roundup.dates.map((d: any) => d.date), tallyDays()).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
 }
+/** A year page is offered to search engines once it lists this many council by-elections. */
+export const YEAR_INDEX_CONTESTS = 20;
 /**
- * Year pages offered to search engines. Those before 2024 can be read and are
- * linked, and wait their turn: see "Which pages are indexed" in data/tally/README.md.
+ * Year pages offered to search engines: 2024 onwards, from YEAR_INDEX_CONTESTS
+ * contests, so a new year waits until it has something to read. Those before
+ * 2024 are linked and wait their turn: see "Which pages search engines are
+ * offered" in data/tally/README.md.
  */
-export const isIndexedYear = (year: string) => year >= "2024";
+export const isIndexedYear = (year: string, days: string[] = tallyDays()) =>
+  year >= "2024" && days.filter((d) => d.startsWith(year)).length >= YEAR_INDEX_CONTESTS;
 const shiftDay = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

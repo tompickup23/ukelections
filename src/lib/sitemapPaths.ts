@@ -128,7 +128,7 @@ export function getAllSitemapPaths(): string[] {
     ...getTallyPartyPaths(),
     "/by-elections/archive/",
     "/by-elections/this-week/",
-    ...archiveYears().filter(isIndexedYear).map(year => `/by-elections/archive/${year}/`),
+    ...archiveYears().filter((year) => isIndexedYear(year)).map(year => `/by-elections/archive/${year}/`),
   ]);
   return [...paths].sort((a, b) => a.localeCompare(b));
 }

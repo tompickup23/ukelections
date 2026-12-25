@@ -9,7 +9,7 @@
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PartyBars from "../../../components/PartyBars.astro";
-import { isDeclared, prettyElectionDate, archiveYears } from "../../../lib/byElections";
+import { isDeclared, prettyElectionDate, archiveYears, winnerVotes } from "../../../lib/byElections";
 import { loadPollingDays, pollingDayDescription, pollingDayTitle, type PollingDay } from "../../../lib/byElectionDays";
 import { pollingDaySummary } from "../../../lib/pageSummaries";
 import { councilAreaNoun } from "../../../lib/councilAreaNoun";
@@ -95,7 +95,7 @@ const statusLine = day.phase === "declared"
       <p class="note">
         Across the {day.declared === n ? `${n} contest${n === 1 ? "" : "s"}` : `${day.declared} declared contest${day.declared === 1 ? "" : "s"} of ${n}`}.
         {day.changeKnown
-          ? ` Net change counts the ${day.changeKnown} where the previous holder is recorded${day.changeKnown < day.declared ? `; the other ${day.declared - day.changeKnown} count as seats won only` : ""}.`
+          ? ` Net change counts the ${day.changeKnown} where the previous holder is recorded${day.changeKnown < day.declared ? `; ${day.declared - day.changeKnown === 1 ? "the other counts" : `the other ${day.declared - day.changeKnown} count`} as seats won only` : ""}.`
           : " No previous holder is recorded for these contests, so no net change is shown."}
       </p>
     </section>
@@ -125,6 +125,7 @@ const statusLine = day.phase === "declared"
         const dec = !result && d.declaration?.declared ? d.declaration : null;
         const outcome = day.outcomes.get(d.slug);
         const f = d.forecast;
+        const ownVotes = winnerVotes(d);
         const source = externalHref(result?.source ?? dec?.source);
         const winnerLabel = result ? resultWinnerLabel(result) : dec ? shortPartyLabel(dec.winner_party) : null;
         const winnerParty = result?.winner_party ?? dec?.winner_party ?? null;
@@ -144,8 +145,8 @@ const statusLine = day.phase === "declared"
                 </p>
                 {result && <PartyBars rows={shareRows(result.shares)} />}
                 <p class="facts">
-                  {result && Number.isFinite(result.winner_votes) && result.total_votes
-                    ? `Winner ${pct1(result.winner_votes / result.total_votes)}. `
+                  {result && ownVotes !== null && result.total_votes
+                    ? `Winner ${pct1(ownVotes / result.total_votes)}. `
                     : ""}
                   {result && result.majority_votes != null ? `Majority ${result.majority_votes.toLocaleString("en-GB")}. ` : ""}
                   {result && (result.seats_contested ?? 1) > 1 && result.last_seat_margin_votes != null ? `${result.seats_contested} seats filled; last seat won by ${result.last_seat_margin_votes.toLocaleString("en-GB")}. ` : ""}

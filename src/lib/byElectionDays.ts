@@ -20,6 +20,8 @@ export interface ContestOutcome {
   kind: "hold" | "gain" | null;
   /** "Labour hold", "Reform UK gain from Labour", or null when unknown. */
   label: string | null;
+  /** Seats each party won, where the contest filled more than one. */
+  seats?: Array<{ party: string; seats: number }>;
 }
 
 export interface PartyTally {
@@ -60,6 +62,9 @@ export function contestOutcome(d: any): ContestOutcome {
   const dec = d?.declaration?.declared ? d.declaration : null;
   const winner: string | null = result?.winner_party ?? dec?.winner_party ?? null;
   if (!winner) return { winner: null, previous: null, kind: null, label: null };
+  const won = new Map<string, number>();
+  if (Number(result?.seats_contested) > 1) for (const w of result.winners ?? []) won.set(w.party, (won.get(w.party) ?? 0) + 1);
+  const seats = won.size ? { seats: [...won].map(([party, n]) => ({ party, seats: n })) } : {};
   const known = new Set(Object.keys(result?.shares || {}));
   let previous: string | null = null;
   const outcome: string | null = typeof result?.outcome === "string" ? result.outcome : null;
@@ -67,12 +72,12 @@ export function contestOutcome(d: any): ContestOutcome {
   if (outcome && /\shold$/.test(outcome)) previous = winner;
   else if (gain) previous = known.has(gain[2]) ? gain[2] : "Other";
   else if (d?.previous_holder?.established && d.previous_holder.party) previous = d.previous_holder.party;
-  if (!previous) return { winner, previous: null, kind: null, label: null };
+  if (!previous) return { winner, previous: null, kind: null, label: null, ...seats };
   const kind = previous === winner ? "hold" : "gain";
   const label = outcome ?? (kind === "hold"
     ? `${shortPartyLabel(winner)} hold`
     : `${shortPartyLabel(winner)} gain from ${shortPartyLabel(previous)}`);
-  return { winner, previous, kind, label };
+  return { winner, previous, kind, label, ...seats };
 }
 
 /** Seats won and net change by party, most seats first, then alphabetical. */
@@ -84,10 +89,12 @@ export function dayTally(outcomes: ContestOutcome[]): PartyTally[] {
   };
   for (const o of outcomes) {
     if (!o.winner) continue;
-    row(o.winner).won += 1;
-    if (o.kind === "gain" && o.previous) {
-      row(o.winner).net += 1;
-      row(o.previous).net -= 1;
+    for (const { party, seats } of o.seats ?? [{ party: o.winner, seats: 1 }]) {
+      row(party).won += seats;
+      if (o.kind && o.previous && party !== o.previous) {
+        row(party).net += seats;
+        row(o.previous).net -= seats;
+      }
     }
   }
   return [...rows.values()].sort((a, b) => b.won - a.won || b.net - a.net || a.party.localeCompare(b.party, "en-GB"));

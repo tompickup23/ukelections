@@ -13,16 +13,14 @@ import {
   type TallyContest, type TallyData, type TallyView,
 } from "./byElectionTally";
 import { councilIdentity } from "./councilByElections";
-import { archiveYears, isIndexedYear, prettyElectionDate } from "./byElections";
+import { prettyElectionDate } from "./byElections";
 import type { OgEntry } from "./ogEntries";
 import { partyHolderCoverage, partyTallyDescription, partyTallySentence, partyTallyTitle, partyTitleName } from "./pageSummaries";
 import { partySlug } from "./partySlug";
 import { partyColour } from "./predictions";
 
 export const PARTY_INDEX_PATH = `${TALLY_PATH}party/`;
-/** The limit on indexed tally and year pages together (the tally research paper, section 7.5). */
-export const INDEXED_LIMIT = 16;
-/** Indexed party pages are chosen by contests stood in from the 2024 general election, the day after it. */
+/** A party page is indexed from OWN_ROW_CONTESTS contests since this date, the day after the 2024 general election. */
 export const INDEX_FROM = "2024-07-05";
 /** A list of latest contests is this long, and longer lists are on the year pages. */
 export const LATEST_WON = 20;
@@ -106,12 +104,8 @@ export function tallyParties(data: TallyData = loadTallyData(), views: TallyView
   }
   const keys = [...stood].filter(([key, list]) => !NOT_PARTIES.has(key) && list.length >= OWN_ROW_CONTESTS).map(([key]) => key).sort((a, b) => a.localeCompare(b, "en-GB"));
 
-  // What is left of the limit after the tally pages, the year pages and the list of parties.
-  const others = views.filter((v) => v.indexed).length + archiveYears().filter(isIndexedYear).length + 1;
-  const recent = (key: string) => stood.get(key)!.filter((c) => c.date >= INDEX_FROM).length;
-  const indexed = new Set(keys.filter((k) => recent(k) >= OWN_ROW_CONTESTS)
-    .sort((a, b) => recent(b) - recent(a) || byText(a, b))
-    .slice(0, Math.max(0, INDEXED_LIMIT - others)));
+  // The same rule for every party, so no page's place depends on another's.
+  const indexed = new Set(keys.filter((k) => stood.get(k)!.filter((c) => c.date >= INDEX_FROM).length >= OWN_ROW_CONTESTS));
 
   return keys.map((key): TallyParty => {
     const list = [...stood.get(key)!].sort((a, b) => byText(b.date, a.date) || byText(a.council, b.council) || byText(a.ward, b.ward));
