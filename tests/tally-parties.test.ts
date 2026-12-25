@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tallyPeriod } from "../scripts/lib/byelection-tally.mjs";
 import { OWN_ROW_CONTESTS, loadTallyData, loadTallyViews, mainTally } from "../src/lib/byElectionTally";
-import { archiveYears, isIndexedYear } from "../src/lib/byElections";
+import { YEAR_INDEX_CONTESTS, isIndexedYear } from "../src/lib/byElections";
 import {
-  INDEXED_LIMIT, INDEX_FROM, PARTY_INDEX_PATH, getTallyPartyPaths, partyPagePath, smallerNames, tallyParties,
+  INDEX_FROM, PARTY_INDEX_PATH, getTallyPartyPaths, partyPagePath, smallerNames, tallyParties,
 } from "../src/lib/tallyParties";
 import { CONTINUING_COUNTIES, FORMER_COUNTIES, councilIdentity } from "../src/lib/councilByElections";
 import { partySlug } from "../src/lib/partySlug";
@@ -76,16 +76,18 @@ describe.skipIf(!live)("party pages of the by-election tally", () => {
     }
   });
 
-  it("indexes no more than the limit allows, choosing by contests since the last general election", () => {
-    const years = archiveYears().filter(isIndexedYear).length;
-    const views = loadTallyViews().filter((v) => v.indexed).length;
-    const indexed = parties.filter((p) => p.indexed);
-    expect(views + years + 1 + indexed.length).toBeLessThanOrEqual(INDEXED_LIMIT);
+  it("indexes every party on the same rule, whatever else is indexed", () => {
     const since = (key: string) => record.filter((c) => c.date >= INDEX_FROM && c.parties_standing.some((x) => x.party === key)).length;
-    const least = Math.min(...indexed.map((p) => since(p.key)));
-    expect(least).toBeGreaterThanOrEqual(OWN_ROW_CONTESTS);
-    for (const p of parties.filter((x) => !x.indexed)) expect(since(p.key), p.key).toBeLessThanOrEqual(least);
-    expect(getTallyPartyPaths()).toEqual([PARTY_INDEX_PATH, ...indexed.map((p) => p.path)]);
+    for (const p of parties) expect(p.indexed, p.key).toBe(since(p.key) >= OWN_ROW_CONTESTS);
+    expect(getTallyPartyPaths()).toEqual([PARTY_INDEX_PATH, ...parties.filter((p) => p.indexed).map((p) => p.path)]);
+  });
+
+  it("holds a new year page back until it lists enough contests", () => {
+    const days = (year: string, n: number) => Array.from({ length: n }, () => `${year}-01-07`);
+    expect(isIndexedYear("2027", days("2027", 1))).toBe(false);
+    expect(isIndexedYear("2027", days("2027", YEAR_INDEX_CONTESTS))).toBe(true);
+    expect(isIndexedYear("2023", days("2023", 100))).toBe(false);
+    for (const y of ["2024", "2025", "2026"]) expect(isIndexedYear(y), y).toBe(true);
   });
 
   it("writes plain text with no dash, no person's name and no loaded word", () => {
