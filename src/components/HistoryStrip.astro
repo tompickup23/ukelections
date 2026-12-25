@@ -92,10 +92,12 @@ const stripAlt = `${placeName}, oldest to newest: ` + shown
               {c.byElection && <span class="hs-tag">By-election</span>}
             </span>
             <span class="hs-detail">
-              {c.seats > 1
-                ? `${c.seats} seats filled`
-                : [c.topShare != null ? `${pct(c.topShare)} of the vote` : null, c.majorityVotes != null ? `majority ${c.majorityVotes.toLocaleString("en-GB")}` : null].filter(Boolean).join(", ")}
-              {c.turnoutPct != null && `, turnout ${Math.round(c.turnoutPct * 100)}%`}
+              {[
+                ...(c.seats > 1
+                  ? [`${c.seats} seats filled`]
+                  : [c.topShare != null ? `${pct(c.topShare)} of the vote` : null, c.majorityVotes != null ? `majority ${c.majorityVotes.toLocaleString("en-GB")}` : null]),
+                c.turnoutPct != null ? `turnout ${Math.round(c.turnoutPct * 100)}%` : null,
+              ].filter(Boolean).join(", ")}
               {externalHref(c.source) && <>{" "}<a href={externalHref(c.source)} rel="nofollow noopener">source</a></>}
             </span>
           </li>

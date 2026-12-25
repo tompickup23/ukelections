@@ -7,6 +7,9 @@ const FONT_FILE = /\.(woff2?|ttf|otf|eot)(\?.*)?$/i;
 
 export default defineConfig({
   site: "https://ukelections.co.uk",
+  // Astro 7 defaults to "jsx", which drops the line break between a word and the
+  // tag after it, so words run together. true keeps HTML's own spacing rules.
+  compressHTML: true,
   integrations: [pagefind(), {
     name: "validate-built-sitemaps",
     hooks: {
