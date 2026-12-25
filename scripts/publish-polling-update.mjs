@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 // imported inside main(), once the packages are the ones on main.
 import { installPackages } from "./lib/publisher-packages.mjs";
 
-const ROOT =resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const noDeploy = process.argv.includes("--no-deploy");
 
 function step(label, command, args, options = {}) {
