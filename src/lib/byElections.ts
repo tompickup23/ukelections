@@ -80,22 +80,56 @@ export function roundupHref(date: string, row: any, contests: any[]) {
     placeKey(d.contest.council_name) === placeKey(row.council) && placeKey(d.contest.ward_name) === placeKey(row.ward));
   return matches.length === 1 ? `/by-elections/local/${matches[0].slug}/` : null;
 }
-/** Every party represented, with changes measured within the stated coverage window. */
-export function partyScorecard(rows: any[]) {
+/**
+ * One previous party for a contest: "Labour x2" is Labour, and where the seats
+ * were held by different parties it is the one that lost a seat to the winner.
+ */
+function previousParty(row: any): string | null {
+  if (!row.previous || !/ x\d+/.test(row.previous)) return row.previous || null;
+  const held: string[] = row.previous.split(/,\s*/).map((p: string) => p.replace(/ x\d+$/, ""));
+  return held.find((p) => p !== row.winner) ?? held[0];
+}
+/** Every party represented, with changes measured within the stated coverage window. A gain needs a recorded previous holder. */
+export function partyScorecard(contests: any[]) {
+  const rows = contests.map((c) => ({ winner: c.winner, previous: previousParty(c) }));
   const parties = [...new Set(rows.flatMap(c => [c.winner, c.previous]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en-GB"));
   return parties.map(party => {
     const won = rows.filter(c => c.winner === party);
     const holds = won.filter(c => c.previous === party).length;
-    const gains = won.length - holds;
+    const gains = won.filter(c => c.previous && c.previous !== party).length;
     const losses = rows.filter(c => c.previous === party && c.winner !== party).length;
     return { party, wins: won.length, holds, gains, losses, net: gains - losses };
   });
 }
+/**
+ * The winner's own votes in a single-seat contest. Older files hold them only
+ * on the candidate, and the party share there adds independents together.
+ */
+export function winnerVotes(d: any): number | null {
+  const r = d?.result;
+  if (Number.isFinite(r?.winner_votes)) return r.winner_votes;
+  const elected = (d?.field?.candidates ?? []).filter((c: any) => c.elected);
+  return (Number(r?.seats_contested) || 1) === 1 && elected.length === 1 && Number.isFinite(elected[0].votes) ? elected[0].votes : null;
+}
+/** Polling days in the council by-election tally, which reaches back further than the contest files. */
+let _tallyDays: string[] | null = null;
+const tallyDays = () => (_tallyDays ??= ["council-byelections", "council-byelections-2016-2024"]
+  .flatMap((f) => JSON.parse(readFileSync(`data/tally/${f}.json`, "utf8")).contests.map((c: any) => c.date) as string[]));
 export function archiveYears(today = new Date().toISOString().slice(0, 10)) {
   const roundup = JSON.parse(readFileSync("data/results/local-byelections.json", "utf8"));
   return [...new Set([...loadParliamentContests(), ...loadLocalContests()].map(d => d.contest.polling_day)
-    .concat(roundup.dates.map((d: any) => d.date)).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
+    .concat(roundup.dates.map((d: any) => d.date), tallyDays()).filter((d: string) => d && d < today).map((d: string) => d.slice(0,4)))].sort().reverse() as string[];
 }
+/** A year page is offered to search engines once it lists this many council by-elections. */
+export const YEAR_INDEX_CONTESTS = 20;
+/**
+ * Year pages offered to search engines: 2024 onwards, from YEAR_INDEX_CONTESTS
+ * contests, so a new year waits until it has something to read. Those before
+ * 2024 are linked and wait their turn: see "Which pages search engines are
+ * offered" in data/tally/README.md.
+ */
+export const isIndexedYear = (year: string, days: string[] = tallyDays()) =>
+  year >= "2024" && days.filter((d) => d.startsWith(year)).length >= YEAR_INDEX_CONTESTS;
 const shiftDay = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

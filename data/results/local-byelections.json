@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T12:00:00Z",
-  "label": "Local council by-elections, 19 June to 10 December 2026",
+  "generated_at": "2026-12-23T12:00:00Z",
+  "label": "Local council by-elections, 19 June to 17 December 2026",
   "window": {
     "from": "2026-06-19",
-    "to": "2026-12-10"
+    "to": "2026-12-17"
   },
-  "method_note": "Winner and previous-holder parties as published by ALDC and the aggregated per-date roundups, cross-checked where both cover a contest. From 23 July 2026 every contest is also reconciled against the Democracy Club ballots record, which is where the site's model reads by-election results from. Where the two disagree the returning officer's own turnout arithmetic decides, and the note says so. Vote shares are the winner's share of valid votes; per-candidate counts are on each returning officer's page.",
+  "method_note": "Winners as published by ALDC and the aggregated per-date roundups, cross-checked where both cover a contest. The previous holder is the party the member sat for when the seat fell vacant, from the record of holders behind each contest page. From 23 July 2026 every contest is also reconciled against the Democracy Club ballots record, which is where the site's model reads by-election results from. Where the two disagree the returning officer's own turnout arithmetic decides, and the note says so. Vote shares are the winner's share of valid votes; per-candidate counts are on each returning officer's page.",
   "dates": [
     {
       "date": "2026-06-25",
@@ -32,23 +32,58 @@
           "ward": "Rhyl South",
           "council": "Denbighshire",
           "winner": "Reform UK",
-          "previous": "Labour",
+          "previous": "Independent",
           "share_pct": 38.6,
-          "note": "Reform 38.6%, Conservatives 21.7%, Plaid 20.8%, Labour 17.0% on 25.89% turnout. The 44.3% published here until 28 August 2026 was wrong: 297 of 770 valid votes is 38.6%, the Rhyl Journal reported the same 39%, and 770 votes on an electorate of 2,974 is exactly the declared turnout."
+          "note": "Reform 38.6%, Conservatives 21.7%, Plaid 20.8%, Labour 17.0% on 25.89% turnout. The 44.3% published here until 28 August 2026 was wrong: 297 of 770 valid votes is 38.6%, the Rhyl Journal reported the same 39%, and 770 votes on an electorate of 2,974 is exactly the declared turnout. The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Wilnecote",
           "council": "Tamworth",
           "winner": "Reform UK",
           "previous": "Conservative",
-          "share_pct": 46.4
+          "share_pct": 46.4,
+          "late_ordinary_poll": {
+            "ordinary_date": "2026-05-07",
+            "reason": "An ordinary May 2026 poll held late after a candidate died, not a by-election.",
+            "sources": [
+              {
+                "label": "Tamworth Borough Council, Notice of Cancelled Election, Wilnecote Ward, 20 April 2026",
+                "url": "https://www.tamworth.gov.uk/sites/default/files/councillors_docs/04-Notice-Of-Countermanded-Election-Wilnecote-Ward-Xpress.pdf"
+              },
+              {
+                "label": "Democracy Club, Every Election",
+                "url": "https://elections.democracyclub.org.uk/elections/local.tamworth.wilnecote.2026-06-25/"
+              }
+            ],
+            "accessed_at": "2026-12-24"
+          }
         },
         {
           "ward": "St Helens Town Centre (2 seats)",
           "council": "St Helens",
           "winner": "Reform UK / Labour",
           "previous": "Labour x2",
-          "note": "One Reform gain, one Labour hold"
+          "note": "One Reform gain, one Labour hold",
+          "late_ordinary_poll": {
+            "ordinary_date": "2026-05-07",
+            "reason": "An ordinary May 2026 poll for two seats held late after a candidate died, not a by-election.",
+            "sources": [
+              {
+                "label": "St Helens Borough Council, St Helens Town Centre local election date declared, May 2026",
+                "url": "http://news.sthelens.gov.uk/StHelensTownCentreLocalElection2026"
+              },
+              {
+                "label": "Democracy Club, Every Election",
+                "url": "https://elections.democracyclub.org.uk/elections/local.st-helens.st-helens-town-centre.2026-06-25/"
+              }
+            ],
+            "accessed_at": "2026-12-24"
+          }
         },
         {
           "ward": "Haydock",
@@ -91,7 +126,13 @@
           "ward": "Goldsmid",
           "council": "Brighton and Hove",
           "winner": "Green Party",
-          "previous": "Labour"
+          "previous": "Independent",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          },
+          "note": "The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026."
         },
         {
           "ward": "Llanrhaeadr-yng-Nghinmeirch",
@@ -151,7 +192,13 @@
           "ward": "Dowlais and Pant",
           "council": "Merthyr Tydfil",
           "winner": "Labour",
-          "previous": "Independent"
+          "previous": "Reform UK",
+          "previous_corrected": {
+            "from": "Independent",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          },
+          "note": "The outgoing member was elected as an independent and sat for Reform UK when the seat fell vacant. This row gave Independent as the previous party until 24 December 2026."
         },
         {
           "ward": "Treorchy",
@@ -191,17 +238,27 @@
           "ward": "Llantarnam",
           "council": "Torfaen",
           "winner": "Reform UK",
-          "previous": "Independent",
+          "previous": "Reform UK",
           "share_pct": 42.7,
-          "note": "Outgoing councillor had defected to Reform, so in practice a Reform defence"
+          "note": "The outgoing member was elected as an independent and sat for Reform UK when the seat fell vacant. This row gave Independent as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Independent",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Llanyre and Nantmel",
           "council": "Powys",
           "winner": "Reform UK",
-          "previous": "Independent",
+          "previous": "Reform UK",
           "share_pct": 41.6,
-          "note": "Turnout 49.6%"
+          "note": "Turnout 49.6%. The outgoing member was elected as an independent and sat for Reform UK when the seat fell vacant. This row gave Independent as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Independent",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Lutterworth East",
@@ -215,9 +272,14 @@
           "ward": "Yscir with Honddu Isaf and Llandew",
           "council": "Powys",
           "winner": "Liberal Democrats",
-          "previous": "Conservative",
+          "previous": "Reform UK",
           "share_pct": 39.6,
-          "note": "Reform 34.5%"
+          "note": "Reform 34.5%. The outgoing member was elected as a Conservative and sat for Reform UK when the seat fell vacant. This row gave Conservative as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Conservative",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Glantwymyn",
@@ -230,8 +292,13 @@
           "ward": "Peterhead South and Cruden",
           "council": "Aberdeenshire",
           "winner": "SNP",
-          "previous": "Conservative",
-          "note": "Reform 22.9% on first preferences, second"
+          "previous": "Independent",
+          "note": "Reform 22.9% on first preferences, second. The outgoing member was elected as a Conservative and sat as an independent when the seat fell vacant. This row gave Conservative as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Conservative",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "St Michaels",
@@ -259,14 +326,20 @@
           "winner": "Labour",
           "previous": "Labour",
           "share_pct": 42.9,
-          "note": "Reform 41.4%, 1.5pp short"
+          "note": "Reform 41.4%"
         },
         {
           "ward": "Horwich North",
           "council": "Bolton",
           "winner": "Horwich and Blackrod First",
-          "previous": "Horwich and Blackrod First",
-          "share_pct": 50
+          "previous": "Independent",
+          "share_pct": 50,
+          "previous_corrected": {
+            "from": "Horwich and Blackrod First",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          },
+          "note": "The outgoing member was elected for Horwich and Blackrod First and sat with the Communities First group when the seat fell vacant. This row gave Horwich and Blackrod First as the previous party until 24 December 2026."
         },
         {
           "ward": "Weaver and Cuddington",
@@ -321,7 +394,7 @@
           "winner": "Reform UK",
           "previous": "Labour",
           "share_pct": 35.2,
-          "note": "First preferences; elected at stage 4 of the STV count. A notable Scottish gain"
+          "note": "First preferences; elected at stage 4 of the STV count.."
         },
         {
           "ward": "Connah's Quay Central",
@@ -347,8 +420,14 @@
           "ward": "Streatham St Leonard's",
           "council": "Lambeth",
           "winner": "Liberal Democrats",
-          "previous": "Green Party",
-          "note": "Won from third place"
+          "previous": null,
+          "note": "Won from third place. The outgoing member was elected for the Green Party in May 2026. Published sources disagree about whether the member was still a Green Party councillor when the seat fell vacant. This row gave Green Party as the previous party until 24 December 2026.",
+          "previous_not_established": "The outgoing member was elected for the Green Party in May 2026. Published sources disagree about whether the member was still a Green Party councillor when the seat fell vacant.",
+          "previous_corrected": {
+            "from": "Green Party",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Clapham Park",
@@ -402,7 +481,7 @@
           "council": "Flintshire",
           "winner": "Liberal Democrats",
           "previous": "Liberal Democrats",
-          "note": "Labour fifth on 7.3%"
+          "note": "Reform 31.7%, Plaid Cymru 12.4%, Labour 7.3%, Conservative 7.3%, Green 1.5%."
         },
         {
           "ward": "Suffield Park",
@@ -436,7 +515,7 @@
           "winner": "Conservative",
           "previous": "Reform UK",
           "share_pct": 34.5,
-          "note": "Reform fell to third on 19.9%; Green 32.7%. A Reform loss from its May 2025 county sweep."
+          "note": "Green 32.7%, Reform 19.9%."
         },
         {
           "ward": "Ramsey & Bury",
@@ -449,15 +528,25 @@
           "ward": "Fletton & Woodston",
           "council": "Peterborough",
           "winner": "Green Party",
-          "previous": "Labour",
-          "note": "Green gain from Labour."
+          "previous": "Independent",
+          "note": "The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Dereham Toftwood",
           "council": "Breckland",
           "winner": "Conservative",
-          "previous": "Labour",
-          "note": "Conservative gain from Labour."
+          "previous": "Independent",
+          "note": "The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Kidlington West",
@@ -512,7 +601,7 @@
           "winner": "Conservative",
           "previous": "Conservative",
           "share_pct": 35.2,
-          "note": "A three-way finish: Liberal Democrat 29.5%, Reform 28.7%."
+          "note": "Liberal Democrat 29.5%, Reform 28.7%."
         },
         {
           "ward": "Cuxton, Halling and Riverside",
@@ -544,7 +633,7 @@
           "winner": "Labour",
           "previous": "Reform UK",
           "share_pct": 37,
-          "note": "Reform 27.0%, down 7.8 points on May. Labour's first gains from Reform in this cycle came on the same night, in the same borough, on seats Reform vacated itself."
+          "note": "Reform 27.0%, down 7.8 points on May."
         }
       ]
     },
@@ -579,7 +668,7 @@
           "winner": "Conservative",
           "previous": "Residents for Uttlesford",
           "share_pct": 50.5,
-          "note": "Reform second on 27.9%; the local residents group that held the seat fell to 9.9%."
+          "note": "Reform 27.9%, Residents for Uttlesford 9.9%."
         },
         {
           "ward": "Rumworth",
@@ -587,7 +676,7 @@
           "winner": "Independent",
           "previous": "Labour",
           "share_pct": 42.3,
-          "note": "Labour 30.6%, Reform fifth of seven on 8.1%."
+          "note": "Labour 30.6%, Green 15.0%, Reform 8.1%."
         },
         {
           "ward": "Long Sutton",
@@ -603,7 +692,7 @@
           "winner": "Plaid Cymru",
           "previous": "Plaid Cymru",
           "share_pct": 48.5,
-          "note": "Reform second on 39.3% in a seat with no Labour candidate."
+          "note": "Reform second on 39.3%."
         }
       ]
     },
@@ -642,7 +731,7 @@
           "winner": "Reform UK",
           "previous": "Conservative",
           "share_pct": 35.1,
-          "note": "Liberal Democrat 32.3%, Conservative 25.9%. Two Conservative seats in the same borough on the same night."
+          "note": "Liberal Democrat 32.3%, Conservative 25.9%."
         },
         {
           "ward": "Hooley, Merstham and Netherne",
@@ -658,7 +747,7 @@
           "winner": "Reform UK",
           "previous": "Reform UK",
           "share_pct": 35.3,
-          "note": "Labour 19.9%, Green 17.5%. A Reform defence held on a shrinking share."
+          "note": "Labour 19.9%, Green 17.5%."
         }
       ]
     },
@@ -681,15 +770,20 @@
           "winner": "Liberal Democrats",
           "previous": "Reform UK",
           "share_pct": 43.9,
-          "note": "Reform 27.0%. Reform swept all three Almondbury seats in May; the Liberal Democrat who lost hers then took this one back three months later."
+          "note": "Reform 27.0%. Reform won all three Almondbury seats in May."
         },
         {
           "ward": "Honiton St Michael's",
           "council": "East Devon",
           "winner": "Liberal Democrats",
-          "previous": "Labour",
+          "previous": "Independent",
           "share_pct": 45.4,
-          "note": "Reform second on 24.9%, Labour sixth of six on 3.4%."
+          "note": "Reform second on 24.9%, Labour 3.4%. The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         }
       ]
     },
@@ -716,7 +810,7 @@
           "winner": "Labour",
           "previous": "Reform UK",
           "share_pct": 51.6,
-          "note": "Reform 23.8%, Restore Britain 6.5% on their first outing here. Labour restores the ward to three Labour members three months after Reform took one of them."
+          "note": "Reform 23.8%, Restore Britain 6.5%. Reform won this seat in May; Labour now holds all three seats in the ward."
         },
         {
           "ward": "St Neots Eynesbury",
@@ -724,7 +818,7 @@
           "winner": "Liberal Democrats",
           "previous": "Reform UK",
           "share_pct": 47.9,
-          "note": "Reform 30.3%. The Liberal Democrats were third here in May and have taken back a seat Reform won three months ago."
+          "note": "Reform 30.3%. The Liberal Democrats were third here in May."
         },
         {
           "ward": "Harraby South",
@@ -738,9 +832,14 @@
           "ward": "Leen Valley",
           "council": "Nottingham",
           "winner": "Labour",
-          "previous": "Labour",
+          "previous": "Independent",
           "share_pct": 30.5,
-          "note": "Won on under a third of the vote in a six-way split. Nottingham People's Alliance second on 23.2% at their first outing, Reform third on 18.2%, Greens fourth on 16.7%."
+          "note": "Nottingham People's Alliance 23.2%, Reform 18.2%, Green 16.7%, Conservative 8.4%, Liberal Democrats 3.0%. The outgoing member was elected for Labour and sat as an independent when the seat fell vacant. This row gave Labour as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Labour",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         }
       ]
     },
@@ -799,7 +898,7 @@
           "winner": "Labour",
           "previous": "Labour",
           "share_pct": 47.5,
-          "note": "Conservatives 43.6%, 127 votes behind. Reform fifth of five on 1.6%. Turnout 39.55% on an electorate of 8,319."
+          "note": "Conservatives 43.6%, 127 votes behind. Green 5.1%, Liberal Democrats 2.3%, Reform 1.6%. Turnout 39.55% on an electorate of 8,319."
         },
         {
           "ward": "Guston, Kingsdown & St Margaret's-at-Cliffe",
@@ -807,7 +906,7 @@
           "winner": "Green Party",
           "previous": "Conservative",
           "share_pct": 28.8,
-          "note": "Won by 34 votes with the right split three ways: Reform 27.5%, Conservatives 17.1%, Restore Britain 10.7%. Turnout 45.08%, up on the 41.33% the ward recorded at its last ordinary election in 2023."
+          "note": "Won by 34 votes. Reform 27.5%, Conservatives 17.1%, Restore Britain 10.7%. Turnout 45.08%, up on the 41.33% the ward recorded at its last ordinary election in 2023."
         }
       ]
     },
@@ -830,7 +929,7 @@
           "winner": "Liberal Democrats",
           "previous": "Liberal Democrats",
           "share_pct": 64,
-          "note": "A Wednesday poll, alone in the week. Conservatives 15.8%, Reform 10.1%, Green 5.8%, Labour 4.3%. The Liberal Democrats held the seat vacated by Holly Simkiss, who stood down in August for personal reasons, but on 64.0% against the 82% the ward gave them in May 2024. Turnout 37.29% on an electorate of 1,853, the smallest ward on this scorecard."
+          "note": "A Wednesday poll, alone in the week. Conservatives 15.8%, Reform 10.1%, Green 5.8%, Labour 4.3%. The Liberal Democrats held the seat vacated by Holly Simkiss, who stood down in August for personal reasons. Their share was 64.0%, against 82% in May 2024. Turnout 37.29% on an electorate of 1,853, the smallest ward on this scorecard."
         }
       ]
     },
@@ -913,7 +1012,7 @@
           "winner": "Green Party",
           "previous": "SNP",
           "share_pct": 27.7,
-          "note": "First preferences: Green 27.7% (1,781), SNP 23.8% (1,531), Labour 22.0% (1,413). Lorenzo Martinico won on transfers, 2,652 to Labour's 2,188, for the Greens' first by-election win in Edinburgh. Vacated by Kate Campbell on election to Holyrood in May. Turnout reported as 22.9%. Under STV the winner's first-preference share is not comparable with a first-past-the-post share elsewhere on this scorecard."
+          "note": "First preferences: Green 27.7% (1,781), SNP 23.8% (1,531), Labour 22.0% (1,413). Lorenzo Martinico won on transfers, 2,652 to Labour's 2,188. Vacated by Kate Campbell on election to Holyrood in May. Turnout reported as 22.9%. Under STV the winner's first-preference share is not comparable with a first-past-the-post share elsewhere on this scorecard."
         }
       ]
     },
@@ -1735,6 +1834,11 @@
           "label": "PollCheck, council by-elections of 19 November 2026 (vote shares)",
           "url": "https://www.pollcheck.co.uk/by-elections/council/2026-11-19/",
           "accessed_at": "2026-11-26"
+        },
+        {
+          "label": "Wikipedia, 2026 Fareham Borough Council election (Portchester Wicor by-election table)",
+          "url": "https://en.wikipedia.org/wiki/2026_Fareham_Borough_Council_election",
+          "accessed_at": "2026-11-26"
         }
       ],
       "contests": [
@@ -1793,6 +1897,14 @@
           "previous": "Liberal Democrats",
           "share_pct": 36,
           "note": "Indie Sunner elected with 489 votes, 179 ahead of the Conservatives (310). Labour gain from Liberal Democrats: the seat was won for Labour in 2024, and the member who resigned had joined the Liberal Democrats in May 2025. Six candidate counts total 1,358 valid votes; four rejected papers reconcile to 1,362 ballot papers issued. Turnout 35.35%."
+        },
+        {
+          "ward": "Portchester Wicor",
+          "council": "Fareham",
+          "winner": "Liberal Democrats",
+          "previous": "Independent",
+          "share_pct": 44.3,
+          "note": "Steve Shaw elected with 980 votes, 362 ahead of Reform UK (618). Liberal Democrat gain from Independent: the outgoing member was elected for the Liberal Democrats and sat as an independent when the seat fell vacant. Five candidate counts total 2,210 valid votes. Fareham's declaration is on a site that refuses automated requests, so the counts are Wikipedia's table of the council's figures, and each share agrees with PollCheck's to one decimal place."
         },
         {
           "ward": "Risca East",
@@ -1868,16 +1980,21 @@
           "ward": "Shard End",
           "council": "Birmingham",
           "winner": "Reform UK",
-          "previous": "Reform UK",
+          "previous": "Independent",
           "share_pct": 34.9,
-          "note": "Sarah Elizabeth Myers elected with 573 votes, 104 ahead of Labour (469). Reform UK hold: the vacating councillor was elected for Reform UK on 7 May 2026. Seven candidate counts total 1,643 valid votes. Birmingham City Council's declaration could not be read by automated means, so the counts are Birmingham Now's report, matched count for count by the ALDC report."
+          "note": "Sarah Elizabeth Myers elected with 573 votes, 104 ahead of Labour (469). Seven candidate counts total 1,643 valid votes. Birmingham City Council's declaration could not be read by automated means, so the counts are Birmingham Now's report, matched count for count by the ALDC report. The outgoing member was elected for Reform UK and sat as an independent when the seat fell vacant. This row gave Reform UK as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Reform UK",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         },
         {
           "ward": "Marlbrook",
           "council": "Bromsgrove",
           "winner": "Reform UK",
           "previous": "Conservative",
-          "share_pct": 34.0,
+          "share_pct": 34,
           "note": "Nik Price elected with 326 votes, one ahead of the Conservatives (325). Reform UK gain from Conservative: the vacating councillor was elected for the Conservatives in May 2023. Five candidate counts total 959 valid votes; three rejected papers make 962 issued. Turnout 40.56%, as printed on the declaration."
         },
         {
@@ -1908,8 +2025,13 @@
           "ward": "Castle Bromwich (3 seats)",
           "council": "Solihull",
           "winner": "Reform UK",
-          "previous": "Reform UK x3",
-          "note": "Mark Evans (1,432), Jacqueline Sheila Howse (1,379) and Garry Taylor (1,310) elected, all Reform UK; the third seat was won by 144 votes over the best-placed Conservative (1,166). Three Reform UK holds: all three vacating councillors were elected for Reform UK in May 2026. 3,553 ballot papers issued of an electorate of 9,406, turnout 37.77%. No single winner's share is shown for a three-seat contest."
+          "previous": "Independent x2, Reform UK",
+          "note": "Mark Evans (1,432), Jacqueline Sheila Howse (1,379) and Garry Taylor (1,310) elected, all Reform UK; the third seat was won by 144 votes over the best-placed Conservative (1,166). 3,553 ballot papers issued of an electorate of 9,406, turnout 37.77%. No single winner's share is shown for a three-seat contest. All three outgoing members were elected for Reform UK in May 2026. Two had left the party to sit as independents before resigning; the third was still a Reform UK councillor on 15 October 2026 and resigned the next day (ITV News Central; Open Council Data UK). This row gave Reform UK x3 as the previous party until 24 December 2026.",
+          "previous_corrected": {
+            "from": "Reform UK x3",
+            "on": "2026-12-24",
+            "record": "data/contests/local-byelection-holder-records.json"
+          }
         }
       ]
     },
@@ -2005,6 +2127,11 @@
       "date": "2026-12-10",
       "sources": [
         {
+          "label": "Dacorum Borough Council, Tring Central declaration of result of poll",
+          "url": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
+          "accessed_at": "2026-12-13"
+        },
+        {
           "label": "Bolton Council, By-election results December 2026",
           "url": "https://www.bolton.gov.uk/news/article/2166/by-election-results-december-2026",
           "accessed_at": "2026-12-13"
@@ -2035,6 +2162,16 @@
           "accessed_at": "2026-12-13"
         },
         {
+          "label": "Redcar and Cleveland Borough Council, Hutton by-election 10 December 2026, on its election results page",
+          "url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "Sefton Council, election results for Netherton North, 10 December 2026",
+          "url": "https://modgov.sefton.gov.uk/mgElectionAreaResults.aspx?ID=416&RPID=295919516",
+          "accessed_at": "2026-12-23"
+        },
+        {
           "label": "ALDC by-election report, 10 December 2026, on Lib Dem Voice",
           "url": "https://www.libdemvoice.org/aldc-byelection-report-10th-december-80924.html",
           "accessed_at": "2026-12-13"
@@ -2053,6 +2190,14 @@
           "previous": "Labour",
           "share_pct": 39.9,
           "note": "David Arthur Wilkinson elected with 1,189 votes, 219 ahead of Reform UK (970). Liberal Democrat gain from Labour, after the death of Labour councillor David Chadwick. Seven candidate counts total 2,981 valid votes. Bolton's results page prints no rejected papers, ballot papers issued, electorate or turnout."
+        },
+        {
+          "ward": "Cross Gates & Whinmoor",
+          "council": "Leeds",
+          "winner": "Labour",
+          "previous": "Independent",
+          "share_pct": 44.3,
+          "note": "Luke Murrow elected with 2,004 votes, 584 ahead of Reform UK (1,420). Labour gain from Independent: the outgoing member was elected for Reform UK and sat as an independent when the seat fell vacant. Nine candidate counts total 4,523 valid votes. Leeds' declaration was not found on 13 December 2026, so the counts are ConservativeHome's report, matched by the ALDC report."
         },
         {
           "ward": "Annandale East and Eskdale",
@@ -2089,14 +2234,24 @@
           "council": "Redcar and Cleveland",
           "winner": "Liberal Democrats",
           "previous": "Liberal Democrats",
-          "note": "Don Thynne (Liberal Democrats) elected. Liberal Democrat hold, after the resignation of Liberal Democrat councillor Graham Jeffery. No share is shown: Redcar and Cleveland had not published the declaration by 13 December 2026, and the two reports of it disagree on the Conservative count (ALDC 639, ConservativeHome 638)."
+          "share_pct": 33.8,
+          "note": "Don Thynne elected with 679 votes, 40 ahead of the Conservatives (639). Liberal Democrat hold, after the resignation of Liberal Democrat councillor Graham Jeffery. Six candidate counts total 2,010 valid votes. The council prints no rejected papers, ballot papers issued, electorate or turnout. Two reports of the count differed by one vote on the Conservative candidate (ALDC 639, ConservativeHome 638); the council's page prints 639."
         },
         {
           "ward": "Netherton North",
           "council": "Sefton",
           "winner": "Labour",
           "previous": "Labour",
-          "note": "Labour elected. Labour hold, after the death of a sitting Labour councillor. No share is shown: Sefton publishes results on a host that refuses automated requests, and the two reports of the count give it by party, which cannot say which of the two independent candidates had 37 votes and which 21."
+          "share_pct": 63.5,
+          "note": "Finvola Mary Dunphy elected with 778 votes, 430 ahead of Reform UK (348). Labour hold, after the death of a sitting Labour councillor. Six candidate counts total 1,226 valid votes, as printed, with one rejected paper. The council prints no electorate, turnout or ballot papers issued. Its page leaves the party column blank for Amber-Page Marilyn Moss (37 votes), who is listed as Independent by Democracy Club."
+        },
+        {
+          "ward": "Tring Central",
+          "council": "Dacorum",
+          "winner": "Liberal Democrats",
+          "previous": "Independent",
+          "share_pct": 50.7,
+          "note": "Christopher Townsend elected with 528 votes, 268 ahead of the Conservatives (260). Liberal Democrat gain from Independent: the outgoing member was elected for the Liberal Democrats and sat as an independent when the seat fell vacant. Four candidate counts total 1,041 valid votes; two rejected papers reconcile to 1,043 ballot papers issued. Turnout 27.19%."
         },
         {
           "ward": "Leigh",
@@ -2107,7 +2262,93 @@
           "note": "Simon Gittus elected with 1,101 votes, 697 ahead of the Conservatives (404). Green hold, after the resignation of Green councillor Stuart Allen. Eight candidate counts total 2,389 valid votes; two rejected papers make 2,391 issued, turnout 32.52%."
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "sources": [
+        {
+          "label": "Rhondda Cynon Taf County Borough Council, Pentre Ward by-election 15 December 2026",
+          "url": "https://www.rctcbc.gov.uk/EN/Council/Votingandelections/Electionresults/2026byelections/PentreWardbyelection15122026.aspx",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "ALDC by-election report, 17 December 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldc-byelection-report-17th-december-80949.html",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "ConservativeHome, council by-election results, 18 December 2026",
+          "url": "https://conservativehome.com/2026/12/18/council-by-election-results-from-this-week-and-forthcoming-contests-62/",
+          "accessed_at": "2026-12-23"
+        }
+      ],
+      "contests": [
+        {
+          "ward": "Pentre",
+          "council": "Rhondda Cynon Taf",
+          "winner": "Labour",
+          "previous": "Labour",
+          "share_pct": 40.2,
+          "note": "James Watts-Rees elected with 401 votes, 60 ahead of Plaid Cymru (341). Labour hold, after the resignation of Labour councillor Georgina Williams. Four candidate counts total 998 valid votes. The council prints turnout of 25.15% but no rejected papers, ballot papers issued or electorate."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "sources": [
+        {
+          "label": "North Hertfordshire District Council, Royston Palace declaration of result of poll",
+          "url": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "South Staffordshire Council, Brewood declaration of result of poll",
+          "url": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "Staffordshire County Council, Independent County Councillor steps down",
+          "url": "https://www.staffordshire.gov.uk/newsroom/2026/independent-county-councillor-steps-down",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "ALDC by-election report, 17 December 2026, on Lib Dem Voice",
+          "url": "https://www.libdemvoice.org/aldc-byelection-report-17th-december-80949.html",
+          "accessed_at": "2026-12-23"
+        },
+        {
+          "label": "ConservativeHome, council by-election results, 18 December 2026",
+          "url": "https://conservativehome.com/2026/12/18/council-by-election-results-from-this-week-and-forthcoming-contests-62/",
+          "accessed_at": "2026-12-23"
+        }
+      ],
+      "contests": [
+        {
+          "ward": "Alport & South West Parishes",
+          "council": "Amber Valley",
+          "winner": "Conservative",
+          "previous": "Conservative",
+          "share_pct": 29.5,
+          "note": "David Glen Coates elected with 431 votes, 79 ahead of the Green Party (352); Reform UK had 349. Conservative hold, after the resignation of Conservative councillor Jane Orton. Seven candidate counts total 1,461 valid votes, turnout 30.8%. The council's results page refuses automated requests, so the counts are the ALDC report, matched count for count by ConservativeHome."
+        },
+        {
+          "ward": "Royston Palace",
+          "council": "North Hertfordshire",
+          "winner": "Liberal Democrats",
+          "previous": "Labour",
+          "share_pct": 31.6,
+          "note": "Alex Prosser-Snelling elected with 361 votes, 108 ahead of Labour (253). Liberal Democrat gain from Labour, after the resignation of Labour councillor Sarah Lucas. Six candidate counts total 1,142 valid votes; one rejected paper makes 1,143 issued of an electorate of 4,210, turnout 27.15%."
+        },
+        {
+          "ward": "Brewood",
+          "council": "Staffordshire CC",
+          "winner": "Conservative",
+          "previous": "Independent",
+          "share_pct": 52.9,
+          "note": "Mark Edward Sutton elected with 1,365 votes, 466 ahead of Reform UK (899). Conservative gain from Independent: Chris Large was elected for Reform UK in May 2025 and sat as an independent when the seat fell vacant, which is why ALDC and ConservativeHome, counting from the party the member was elected for, report a Conservative gain from Reform UK. Four candidate counts total 2,582 valid votes; four rejected papers make 2,586 issued of an electorate of 10,135, turnout 25.52%."
+        }
+      ]
     }
   ],
-  "pending_note": "Every polling day in the window above is on this scorecard. The North East Derbyshire and Charnwood vote counts are published from Democracy Club's ballot records because an accessible returning-officer declaration has not been located; their previous holders are separately checked against council records. The Edinburgh contests of 3 September, Avondale and Stonehouse on 17 September, and Wick and East Caithness and Forth and Endrick on 1 October used single transferable vote, so first-preference figures are not directly comparable with first-past-the-post shares. Includes all four principal-council by-elections of 8 October 2026, checked against the administering councils on 12 October. Midstocket/Rosemount and Mid Argyll also used STV and are shown without an FPTP share or forecast grade. The 13, 15 and 22 October rounds were checked against the declarations on 24 October 2026, and Calverley & Farsley against Leeds' declaration on 2 November. The 29 October round and Hartlebury were checked on 2 November 2026: Bassetlaw, Dudley, Newark and Sherwood and Argyll and Bute published their results; Halton's and Wychavon's could not be read by automated means, so those counts are Democracy Club's reconciled against ALDC, and each note says how. The 5 and 12 November rounds were checked against each council's own published result on 14 November 2026, and Saron against Carmarthenshire's declaration the same day. Bosmere's declaration reports one more ballot paper than it counts, so no turnout is shown; Oldham, North East Lincolnshire and Wigan publish results tables rather than signed declarations, and each note says which totals they give. The 19 November round was checked against each council's own published result on 20 November 2026, and three more contests on 26 November; eight of its nine contests are shown. Bryn's declaration (Conwy) prints no ballot paper or turnout totals, so it was read by hand. Risca East (Caerphilly) and Letchworth North (Hertfordshire) publish declarations that cannot be read by automated means, so their counts are local press reports of the declaration checked against a second, independent source of the shares. Portchester Wicor (Fareham) is left out until its previous holder is established: the member elected for the Liberal Democrats in May 2026 left their group in July. Huntington & Hatherton's declaration is a photograph of the signed form, read by hand. The 26 November round was checked against each council's own published result on 28 November and 2 December 2026, and its previous holders on 10 December 2026 against Democracy Club's record of each seat's last ordinary election, ALDC and Andrew Teale's archive. The 3 December round was checked on 4, 10 and 13 December 2026; Hardway's counts are the ALDC report matched by ConservativeHome, because Gosport's declaration is on a site that refuses automated requests. The 8 and 10 December rounds were checked on 13 December 2026 against each council's own published result where one could be read, and previous holders against the ALDC and ConservativeHome reports. Dorking Rural carries counts from two independent reports. Hutton (Redcar and Cleveland) and Netherton North (Sefton) are shown with winner and previous holder but no share until a declaration is read. Tring Central (Dacorum) is left out until its previous holder is established: ALDC reports that the member elected for the Liberal Democrats in 2023 sat as an independent when the seat fell vacant, and a second source has not been found. Cross Gates & Whinmoor (Leeds) is left out until its previous holder is established: the member elected for Reform UK in May 2026 is reported by East Side Story to have left the party in October and sat with Leeds First Independents before resigning her seat, and a second independent source has not been read. Royton North is recorded by the party its member sat for when the seat fell vacant, as Southey is; that rule also keeps Portchester Wicor, Tring Central and Cross Gates & Whinmoor off the scorecard until it is confirmed."
+  "pending_note": "Every polling day in the window above is on this scorecard. The North East Derbyshire and Charnwood vote counts are published from Democracy Club's ballot records because an accessible returning-officer declaration has not been located; their previous holders are separately checked against council records. The Edinburgh contests of 3 September, Avondale and Stonehouse on 17 September, and Wick and East Caithness and Forth and Endrick on 1 October used single transferable vote, so first-preference figures are not directly comparable with first-past-the-post shares. Includes all four principal-council by-elections of 8 October 2026, checked against the administering councils on 12 October. Midstocket/Rosemount and Mid Argyll also used STV and are shown without an FPTP share or forecast grade. The 13, 15 and 22 October rounds were checked against the declarations on 24 October 2026, and Calverley & Farsley against Leeds' declaration on 2 November. The 29 October round and Hartlebury were checked on 2 November 2026: Bassetlaw, Dudley, Newark and Sherwood and Argyll and Bute published their results; Halton's and Wychavon's could not be read by automated means, so those counts are Democracy Club's reconciled against ALDC, and each note says how. The 5 and 12 November rounds were checked against each council's own published result on 14 November 2026, and Saron against Carmarthenshire's declaration the same day. Bosmere's declaration reports one more ballot paper than it counts, so no turnout is shown; Oldham, North East Lincolnshire and Wigan publish results tables rather than signed declarations, and each note says which totals they give. The 19 November round was checked against each council's own published result on 20 November 2026, and three more contests on 26 November; all nine of its contests are shown. Bryn's declaration (Conwy) prints no ballot paper or turnout totals, so it was read by hand. Risca East (Caerphilly) and Letchworth North (Hertfordshire) publish declarations that cannot be read by automated means, so their counts are local press reports of the declaration checked against a second, independent source of the shares. Huntington & Hatherton's declaration is a photograph of the signed form, read by hand. The 26 November round was checked against each council's own published result on 28 November and 2 December 2026, and its previous holders on 10 December 2026 against Democracy Club's record of each seat's last ordinary election, ALDC and Andrew Teale's archive. The 3 December round was checked on 4, 10 and 13 December 2026; Hardway's counts are the ALDC report matched by ConservativeHome, because Gosport's declaration is on a site that refuses automated requests. The 8 and 10 December rounds were checked on 13 December 2026 against each council's own published result where one could be read, and previous holders against the ALDC and ConservativeHome reports. Dorking Rural carries counts from two independent reports. Hutton (Redcar and Cleveland) and Netherton North (Sefton) were read by hand on 23 December 2026 from each council's own results page, because both sites refuse automated requests. Portchester Wicor, Tring Central and Cross Gates & Whinmoor were added on 25 December 2026, once two published sources had been found for each previous holder. Royton North is recorded by the party its member sat for when the seat fell vacant, as Southey is. The 15 and 17 December rounds were checked on 23 December 2026 against each council's own published result, except Alport & South West Parishes (Amber Valley), whose council page refuses automated requests and whose counts are two reports that agree. Brewood is recorded by the party its member sat for when the seat fell vacant, as Southey and Royton North are."
 }

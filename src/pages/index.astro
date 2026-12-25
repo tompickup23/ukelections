@@ -15,6 +15,7 @@ import {
 } from "../lib/siteData";
 import { PARLIAMENT_REGIONS } from "../lib/parliamentRegions";
 import { councilByElectionWeek, isDeclared, loadLocalContests } from "../lib/byElections";
+import { TALLY_PATH, mainTally } from "../lib/byElectionTally";
 import { partyColour } from "../lib/predictions";
 
 const nextContest = loadHomepageContest();
@@ -27,6 +28,7 @@ const seatTotals = (modelRecord.rivals || []).find((m: any) => m.id === "seat-to
 // The same week the /by-elections/this-week/ page reports: polled in the seven
 // days to the build, and polling in the seven after.
 const week = councilByElectionWeek(loadLocalContests());
+const tally = mainTally();
 const weekDeclared = week.held.filter(isDeclared).length;
 // A "too close to call" forecast named nobody, so it is not counted either way.
 const weekGraded = week.held.filter((c) => c.forecast && !c.forecast.too_close_to_call
@@ -71,7 +73,7 @@ const description = localPollingDay
 ---
 
 <BaseLayout
-  title="UK Elections. Every constituency, every forecast, every backtest"
+  title="UK Elections: by-election results, dates and forecasts"
   description={description}
 >
   <div class="home-hero">
@@ -153,6 +155,11 @@ const description = localPollingDay
             ))}
           </ul>
         </>
+      )}
+      {tally && (
+        <p>
+          Since the general election of 4 July 2024, {tally.contests.toLocaleString("en-GB")} council by-elections have filled {tally.seats.toLocaleString("en-GB")} seats. <a href={TALLY_PATH}>See wins by party</a>.
+        </p>
       )}
       <p><a href="/by-elections/this-week/">Every result and forecast this week →</a></p>
       <p class="caption">Sources: each council's declaration where we have read it, Democracy Club contest records otherwise.</p>

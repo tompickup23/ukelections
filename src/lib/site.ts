@@ -50,7 +50,7 @@ export const NAV_GROUPS: ReadonlyArray<NavGroup> = [
       { href: "/forecasts/general-election/", label: "General Election", desc: "Full 650-seat projection from the latest Westminster polling" },
       { href: "/forecasts/lancashire-unitaries/", label: "Lancashire reorganisation", desc: "Hypothetical council scenarios; reorganisation is under review" },
       { href: "/forecasts/mayoral/", label: "Mayoral projections", desc: "The May 2027 mayoral races under the restored supplementary vote, plus the 2028 roster" },
-      { href: "/by-elections/", label: "By-elections", desc: "Declared results, upcoming contests and the forecast record" },
+      { href: "/by-elections/", label: "By-elections", desc: "Wins by party since a chosen date, results and upcoming contests" },
       { href: "/polling/", label: "Polling", desc: "Westminster vote intention from named pollsters" },
       { href: "/polling/trends/", label: "Polling trends", desc: "Every poll plotted over time, with the UK Elections average and pollster house effects" },
     ],

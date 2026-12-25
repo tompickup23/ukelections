@@ -1,0 +1,45 @@
+---
+// The dated corrections to the Great Britain polling average. Every figure is
+// read from data/polling/corrections.json, a record of the average computed
+// with the old and the new rule from the same source page on the day.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const { corrections } = JSON.parse(readFileSync(resolve(process.cwd(), "data/polling/corrections.json"), "utf8"));
+
+const date = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const pc = (x: number) => `${(x * 100).toFixed(1)}%`;
+
+// Parties alphabetically, "Other" last, and only those whose figure moved at
+// the one decimal place shown.
+function moves(before: Record<string, number>, after: Record<string, number>) {
+  return Object.keys(before)
+    .sort((a, b) => Number(a === "Other") - Number(b === "Other") || a.localeCompare(b))
+    .filter((party) => pc(before[party]) !== pc(after[party]))
+    .map((party) => `${party} ${pc(before[party])} to ${pc(after[party])}`)
+    .join(", ");
+}
+
+function seatMoves(before: Record<string, number>, after: Record<string, number>) {
+  return Object.keys({ ...before, ...after })
+    .sort((a, b) => a.localeCompare(b))
+    .filter((party) => (before[party] || 0) !== (after[party] || 0))
+    .map((party) => `${party} ${before[party] || 0} to ${after[party] || 0}`)
+    .join(", ");
+}
+---
+{corrections.map((c: any) => (
+  <p id={`correction-${c.id}`}>
+    <strong>Correction, {date(c.date)}.</strong> Polls with United Kingdom samples are now left out of the Great Britain
+    average; before this date they were counted. On the day of the change, with fieldwork ending
+    {" "}{date(c.after.fieldwork_window.earliest)} to {date(c.after.fieldwork_window.latest)}, the average went from
+    {" "}{c.before.polls_used} polls to {c.after.polls_used}: {moves(c.before.shares, c.after.shares)}.
+    {c.before.restore_britain && c.after.restore_britain ? ` Restore Britain, among the polls that report it, ${pc(c.before.restore_britain.share_where_reported)} to ${pc(c.after.restore_britain.share_where_reported)}.` : ""}
+    {" "}In the general election projection on the same inputs, {c.seats.winners_changed} of 650 seats changed projected winner
+    ({seatMoves(c.seats.before, c.seats.after)}). Earlier points on the trend line also move, by up to
+    {" "}{(c.series.largest_trend_line_move * 100).toFixed(1)} percentage points; that figure includes polls added the same
+    day which the site had missed. Every row left out is listed in the{" "}
+    <a href="/data/polling/left-out-of-gb-series.json">record of rows left out</a>, and the{" "}
+    <a href="/data/polling/uk-sample-checks.json">checks against pollsters' own tables</a> are published beside it.
+  </p>
+))}

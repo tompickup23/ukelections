@@ -268,7 +268,7 @@ function main() {
           return acc;
         }, {}),
       },
-      licence: "Democracy Club CC0 (results) + ONS OGL (codes/names)",
+      licence: "Democracy Club (results, credit required, licence not yet confirmed) + ONS OGL (codes/names)",
     },
     pcons: records,
   };

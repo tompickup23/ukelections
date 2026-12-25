@@ -183,6 +183,54 @@ export function buildBarometer(corpus, meta = new Map()) {
   };
 }
 
+/**
+ * One figure per party for each starting point the tally offers
+ * (data/tally/periods.json): the same measure as a month (rule 4), over every
+ * contest from the period's first counted day. A period that starts on the day
+ * after an election therefore leaves out that day's by-elections, which the
+ * monthly line includes. Only periods marked complete that start inside the
+ * barometer's own window are summarised (the tally goes back further), and two
+ * periods with the same first and last day are summarised once. The plain mean
+ * and median change in points are kept in the data file beside the published
+ * figure, so a reader can see where they disagree.
+ */
+export function buildPeriodSummaries(corpus, periods) {
+  const seen = new Set();
+  const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  return periods
+    .filter((p) => p.complete === true && p.counts_from >= WINDOW_FROM)
+    .filter((p) => {
+      const key = `${p.counts_from}|${p.end_date ?? ""}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((period) => {
+      const rows = corpus.filter((c) => c.date >= period.counts_from && (!period.end_date || c.date <= period.end_date));
+      const parties = {};
+      for (const party of SHOWN_LANES) {
+        const counted = rows.filter((c) => stoodBoth(c, party));
+        const points = counted.length >= MIN_CONTESTS ? counted.map((c) => 100 * (c.to[party] - c.from[party])) : [];
+        parties[party] = {
+          ...summariseChanges(counted.map((c) => changeFor(c, party))),
+          median_points_change: round(median(points), 1),
+          mean_points_change: round(mean(points), 1),
+          new_since_last_time: rows.filter((c) => (c.from[party] || 0) < PRESENT && (c.to[party] || 0) >= PRESENT).length,
+          stood_last_time_only: rows.filter((c) => (c.from[party] || 0) >= PRESENT && (c.to[party] || 0) < PRESENT).length,
+        };
+      }
+      return {
+        id: period.id,
+        label: period.label,
+        counts_from: period.counts_from,
+        end_date: period.end_date,
+        paired_contests: rows.length,
+        last_contest_date: rows.map((c) => c.date).sort().at(-1) ?? null,
+        parties,
+      };
+    });
+}
+
 /** On the ballot at all: the nomination list where we have it, else 2%. */
 function onBallot(row, party, meta) {
   const field = meta.get(row.ballot_paper_id)?.field;

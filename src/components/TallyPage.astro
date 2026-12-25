@@ -1,0 +1,207 @@
+---
+/**
+ * One tally page. index.astro and [since].astro both render this, so every
+ * starting point has the same parts in the same order: the answer, the start
+ * dates, the table, its source, the limits, every contest and the method.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChartFooter from "./ChartFooter.astro";
+import ExploreNext from "./ExploreNext.astro";
+import LeaderByStart from "./LeaderByStart.astro";
+import SeatFlows from "./SeatFlows.astro";
+import TallyContests from "./TallyContests.astro";
+import TallyOverTime from "./TallyOverTime.astro";
+import TallyPresets from "./TallyPresets.astro";
+import TallyTable from "./TallyTable.astro";
+import VotesTable from "./VotesTable.astro";
+import WinningShareChart from "./WinningShareChart.astro";
+import {
+  OWN_ROW_CONTESTS, TALLY_PATH, tallySource, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
+} from "../lib/byElectionTally";
+import { loadTallySeries } from "../lib/tallyOverTimeData";
+import { PARTY_INDEX_PATH } from "../lib/tallyParties";
+import { archiveYears, prettyElectionDate } from "../lib/byElections";
+
+interface Props { view: TallyView }
+const { view } = Astro.props;
+const views = loadTallyViews();
+const main = mainTally();
+const series = loadTallySeries();
+const waiting = view.period.end_date ? 0 : pollsSince(view.asAt);
+const types = byCouncilType(view);
+const flows = seatFlows(view);
+const votes = votesCast(view);
+const listed = listedContests(view);
+const start = prettyElectionDate(view.period.start_date);
+const from = prettyElectionDate(view.from);
+const to = prettyElectionDate(view.to);
+// The record of who was defending is much shorter than the count, so the heading carries its first day.
+const flowsHeading = flows ? `Seats changing hands${flows.before ? ` since ${prettyElectionDate(flows.from)}` : ""}` : "";
+const grouped = view.rows.filter((r) => r.labels.length > 0);
+const year = archiveYears()[0];
+const next = [
+  { href: "/by-elections/this-week/", label: "This week's by-elections", description: "The last seven days' results and the contests polling next." },
+  { href: PARTY_INDEX_PATH, label: "Results by party", description: "A page for each party that has stood often enough, with its councils and years." },
+  { href: "/by-elections/barometer/", label: "Change in vote share", description: "How each party's share has moved, ward against the same ward." },
+  { href: `/by-elections/archive/${year}/`, label: `Results in ${year}`, description: "The year's council and parliamentary by-elections by date." },
+  { href: "/by-elections/scoreboard/", label: "Forecaster scoreboard", description: "How by-election forecasts have done on the same contests." },
+].map((l) => ({ ...l, trackingId: "tally-next" }));
+---
+
+<BaseLayout
+  title={view.title}
+  description={view.description}
+  noIndex={!view.indexed}
+  breadcrumbs={[
+    { name: "By-elections", href: "/by-elections/" },
+    { name: "Wins by party", href: TALLY_PATH },
+    ...(view.main ? [] : [{ name: view.crumb, href: view.path }]),
+  ]}
+>
+  <section class="page-hero compact-hero">
+    <p class="eyebrow" data-discovery-ignore>Council by-elections · as at {prettyElectionDate(view.asAt)}{waiting > 0 && ` · ${count(waiting, "later contest")} not in yet`}</p>
+    <h1>{view.h1}</h1>
+    <p class="lede">{view.sentence}</p>
+    {!series && <TallyPresets views={views} current={view.id} />}
+    <nav class="on-page" aria-label="On this page">
+      {series && <a href="#over-time">Over time</a>}
+      <a href="#seats">Seats won</a>
+      {votes && <a href="#votes">Votes cast</a>}
+      {flows && <a href="#changes">{flowsHeading}</a>}
+      <a href="#contests">Contests</a>
+    </nav>
+  </section>
+
+  {series && (
+    <section class="over-time" aria-labelledby="over-time">
+      <h2 id="over-time">Results over time, from the day you choose</h2>
+      <TallyOverTime view={view} views={views} series={series} />
+    </section>
+  )}
+
+  <div class:list={["tally-grid", { "with-strip": view.main }]}>
+    <section aria-labelledby="seats">
+      <h2 id="seats">Seats won by party</h2>
+      <TallyTable rows={view.rows} caption={`Council by-elections in Great Britain, ${from} to ${to}. A win is one seat filled.`} />
+      {view.changes && (
+        <p class="caption">
+          Gained and lost compare the winner with the party the member sat for when the seat fell vacant. That is on our record for {view.changes.known} of the {view.contests} contests; the rest count as seats won only.
+        </p>
+      )}
+      <p><a href={PARTY_INDEX_PATH}>Each party's own page, and every other name on a ballot paper</a></p>
+      <ChartFooter source={tallySource(view.from)} updated={view.to} cardPath={view.path}>
+        <a href="#how">How this is counted</a>.
+      </ChartFooter>
+      <details class="types" id="by-council-type">
+        <summary>By nation and council type</summary>
+        <p class="caption">Seats won, with the contests that party stood in beside them.</p>
+        <div class="table-scroll" role="region" aria-label="Seats won by nation and council type" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Party</th>{types.columns.map((t) => <th scope="col">{t.name}{" "}<span>{count(t.contests, "contest")}</span></th>)}</tr></thead>
+            <tbody>
+              {types.rows.map((r) => (
+                <tr><th scope="row">{r.name}</th>{r.cells.map((c) => <td>{c.stood ? <>{c.seats}{" "}<span>stood in {c.stood}</span></> : <span>did not stand</span>}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {votes && (
+        <section class="tally-block" aria-labelledby="votes">
+          <h2 id="votes">Votes cast by party</h2>
+          <VotesTable view={view} />
+        </section>
+      )}
+    </section>
+
+    {view.main && (
+      <div class="side">
+        <section aria-labelledby="start">
+          <h2 id="start">It depends when you start</h2>
+          <LeaderByStart asAt={view.asAt} />
+        </section>
+        <section class="tally-block" aria-labelledby="winning-share">
+          <h2 id="winning-share">The share it takes to win</h2>
+          <WinningShareChart view={view} />
+        </section>
+      </div>
+    )}
+  </div>
+
+  {flows && (
+    <section class="tally-block" aria-labelledby="changes">
+      <h2 id="changes">{flowsHeading}</h2>
+      <SeatFlows view={view} />
+    </section>
+  )}
+
+  <section class="tally-block" aria-labelledby="contests">
+    <h2 id="contests">{listed.years.length ? "The latest contests" : "Every contest"}</h2>
+    <p>{listed.years.length ? `The latest ${count(listed.shown.length, "contest")} of ${view.contests.toLocaleString("en-GB")}` : `All ${count(view.contests, "contest")}`}, newest first. Each links to its result page here, or to the source of the result where we have no page.</p>
+    <TallyContests contests={listed.shown} />
+    {listed.years.length > 0 && (
+      <p>Every contest, by year: {listed.years.map((y, i) => <>{i > 0 && ", "}<a href={`/by-elections/archive/${y.year}/#contests`}>{y.year}</a>{` (${y.contests} in this count)`}</>)}.</p>
+    )}
+  </section>
+
+  <section class="tally-block" aria-labelledby="how">
+    <h2 id="how">How this is counted</h2>
+    <ul class="method">
+      <li><strong>A win is one seat filled at a poll.</strong> A contest for three seats is three wins in one contest, so seats can outnumber contests.</li>
+      {view.period.end_date
+        ? <li><strong>The days.</strong> The count begins the day after {start} and runs to the end of {to}.</li>
+        : <li><strong>"Since" means after the day named.</strong> The count begins on {from}.{view.onTheDay ? ` The ${count(view.onTheDay, "council by-election")} held on ${start} itself ${view.onTheDay === 1 ? "is" : "are"} left out.` : ""}</li>}
+      <li><strong>Which councils.</strong> Principal councils in Great Britain. The City of London is left out because almost all its polls are fought without parties. Northern Ireland fills council vacancies without a poll. Parish, mayoral, parliamentary and devolved contests are not counted.</li>
+      <li><strong>Scotland.</strong> By-elections there use the single transferable vote. The seat goes to the elected candidate's party.</li>
+      <li><strong>Independents are not a party.</strong> Their row holds every candidate standing as an independent and local groups with the word in their name.</li>
+      <li><strong>Smaller parties.</strong> A party that has stood in {OWN_ROW_CONTESTS} or more contests since January 2016 has its own row, whether or not it has won. The rest, with local groups, share one row and are named below.</li>
+      <li><strong>Parties that changed name.</strong> A renamed party keeps one row under its present name: seats fought as the Brexit Party before it became Reform UK are in the Reform UK row. The UK Independence Party is a different party and has its own row.</li>
+      <li><strong>Seats filled without a poll are not wins.</strong> Where only one candidate stood, nobody voted and the seat is not counted. An ordinary May election held late in one ward is not a by-election and is not counted either.</li>
+      <li><strong>Where the record comes from.</strong> Contests from 5 July 2024 are Democracy Club's and councils' own declarations. Those from 1 January 2016 to 4 July 2024 are from Democracy Club's by-elections file and the <a href="https://www.andrewteale.me.uk/leap/" rel="noopener">Local Elections Archive Project</a> compiled by Andrew Teale, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, with every contest checked against a second source.</li>
+      <li><strong>Not a sample and not a forecast.</strong> By-elections happen where a seat falls vacant. Parties do not stand everywhere and do not defend equal numbers. Turnout is lower than in May.</li>
+      {flows && <li><strong>Gains and losses</strong> compare the winner with the party the member sat for when the seat fell vacant, where a published source names it. {flows.coverage} We do not work a holder out from the ward's last election: a ward with several councillors can have several parties, and members change party. Others count from the party the member was elected for, so their gains can differ from ours.</li>}
+      <li><strong>The starting date</strong> is from {view.period.source.publisher}, <a href={view.period.source.url} rel="noopener">{view.period.source.title}</a>, read on {prettyElectionDate(view.period.source.accessed_at)}.</li>
+    </ul>
+    {grouped.length > 0 && (
+      <details>
+        <summary>Every party name on the ballot papers</summary>
+        <p>Where a row above holds more than one ballot name, each is listed here with the seats it won and the contests it stood in.</p>
+        {grouped.map((r) => (
+          <>
+            <p class="group-name"><strong>{r.name}</strong></p>
+            <ul class="labels">{r.labels.map((l) => <li>{l.label}: {count(l.seats, "seat")} from {count(l.contests_stood, "contest")}</li>)}</ul>
+          </>
+        ))}
+      </details>
+    )}
+    {main && !view.main && <p><a href={TALLY_PATH}>The count since the 2024 general election</a> shows how the answer moves with the start date.</p>}
+  </section>
+
+  <ExploreNext links={next} title="More on by-elections" />
+</BaseLayout>
+
+<style>
+  .compact-hero { max-width: none; padding-block: var(--space-xl) var(--space-lg); }
+  .compact-hero h1 { font-size: var(--text-h1); }
+  .compact-hero .lede { font-size: var(--text-h3); margin-block: var(--space-md) var(--space-lg); color: var(--ink); }
+  h2 { font-family: var(--font-display); font-size: var(--text-h2); margin: 0; }
+  .over-time { margin-bottom: var(--space-2xl); }
+  .over-time h2 { margin-bottom: var(--space-md); }
+  .tally-grid { display: grid; gap: var(--space-2xl); }
+  .tally-grid > section, .side { min-width: 0; }
+  @media (min-width: 64rem) { .with-strip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .tally-block { margin-top: var(--space-2xl); }
+  details { border-bottom: 1px solid var(--border); padding-block: var(--space-sm); }
+  summary { cursor: pointer; font-weight: 600; }
+  summary span, .types span { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+  .types { margin-top: var(--space-md); }
+  .types table { border-collapse: collapse; font-size: var(--text-small); }
+  .types th, .types td { padding: var(--space-xs); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .types th span, .types td span { display: block; white-space: nowrap; }
+  .on-page { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); margin-top: var(--space-md); font-size: var(--text-small); }
+  .labels { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
+  .labels { columns: 18rem; font-size: var(--text-small); }
+  .labels li { break-inside: avoid; padding-block: var(--space-2xs); }
+  .group-name { margin: var(--space-md) 0 0; }
+  .method li { margin-block: var(--space-xs); }
+</style>

@@ -1,0 +1,72 @@
+---
+/**
+ * A list of council by-elections by month, newest first: the ward, the day, who
+ * won, and what happened to the seat where the party defending it is on record.
+ * Each links to its result page here, or to the source where we have no page.
+ */
+import { contestPages, count, seatOutcome, type TallyContest } from "../lib/byElectionTally";
+import { prettyElectionDate } from "../lib/byElections";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+import { externalHref } from "../lib/seo";
+
+interface Props {
+  contests: TallyContest[];
+  /** A party page prints this party's share beside each contest that has a full count. */
+  shareFor?: string;
+}
+const { contests, shareFor } = Astro.props;
+const share = (c: TallyContest) => {
+  if (!shareFor || typeof c.winning_share !== "number") return null;
+  const mine = c.parties_standing.filter((p) => p.party === shareFor);
+  return mine.length ? `${((100 * mine.reduce((n, p) => n + p.votes!, 0)) / c.votes!).toFixed(1)}% of the vote` : null;
+};
+const pages = contestPages();
+const months: Array<{ name: string; contests: TallyContest[] }> = [];
+for (const c of contests) {
+  const name = new Date(`${c.date}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  if (months.at(-1)?.name !== name) months.push({ name, contests: [] });
+  months.at(-1)!.contests.push(c);
+}
+const winners = (c: TallyContest) => {
+  const seen = new Map<string, number>();
+  // A small party or local group is named by its ballot label, never as "Other".
+  for (const w of c.winners) {
+    const name = w.party === "Other" ? w.label : w.party;
+    seen.set(name, (seen.get(name) || 0) + 1);
+  }
+  return [...seen].map(([name, n]) => (n > 1 ? `${name}, ${n} seats` : name)).join("; ") || "Result awaited";
+};
+---
+
+{months.map((m, i) => (
+  <details open={i === 0}>
+    <summary>{m.name}{" "}<span>{count(m.contests.length, "contest")}</span></summary>
+    <ul>
+      {m.contests.map((c) => {
+        const href = pages.get(c.ballot_paper_id);
+        const source = externalHref(c.source);
+        const outcome = seatOutcome(c);
+        return (
+          <li data-ballot={c.ballot_paper_id}>
+            <span data-dash-ok={c.ward.includes(" - ") ? "" : undefined}>
+              {href ? <a href={href}>{c.ward}, {c.council}</a> : source ? <a href={source} rel="nofollow noopener">{c.ward}, {c.council}</a> : `${c.ward}, ${c.council}`}
+              <time datetime={c.date}>{prettyElectionDate(c.date)}</time>
+            </span>
+            <span>{c.winners[0] && <i class="party-pill" style={`background:${partyColour(c.winners[0].party)}`}></i>}{winners(c)}{outcome && <small>{outcome}</small>}{share(c) && <small>{`${shortPartyLabel(shareFor!)} ${share(c)}`}</small>}</span>
+          </li>
+        );
+      })}
+    </ul>
+  </details>
+))}
+
+<style>
+  details { border-bottom: 1px solid var(--border); padding-block: var(--space-sm); }
+  summary { cursor: pointer; font-weight: 600; }
+  summary span, time, small { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+  ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-sm); padding-block: var(--space-xs); border-top: 1px solid var(--border); }
+  time, small { display: block; }
+  .party-pill { border: 1px solid var(--border); }
+</style>

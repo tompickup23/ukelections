@@ -158,13 +158,14 @@
       "notes": "Haywards Heath Bentswood and Heath, 10 December 2026. The vacancies page names the by-election; previous results are on the election results page. A town council casual vacancy in Bentswood and Heath East is a separate contest. robots.txt does not disallow either page."
     },
     "redcar-and-cleveland": {
-      "index_url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/upcoming-elections-and-current-vacancies",
-      "notes": "Hutton, 10 December 2026. The page links the notice of election and statement of persons nominated for the Hutton by-election. robots.txt does not disallow the page."
+      "hand_read_only": "www.redcar-cleveland.gov.uk refuses automated requests (recorded 23 December 2026), so nothing there is fetched.",
+      "hand_url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
+      "notes": "Hutton, 10 December 2026. The result is printed on the election results page, which also links the declaration as a PDF; read by a person in a browser on 23 December 2026. Notices of election and statements of persons nominated are linked from https://www.redcar-cleveland.gov.uk/voting-and-elections/upcoming-elections-and-current-vacancies."
     },
     "sefton": {
       "hand_read_only": "modgov.sefton.gov.uk, where Sefton publishes results, answers 403 to automated requests including robots.txt (checked 4 December 2026), so nothing there is fetched.",
       "hand_url": "https://modgov.sefton.gov.uk/mgManageElectionResults.aspx?bcr=1",
-      "notes": "Netherton North, 10 December 2026. The council elections page (www.sefton.gov.uk/your-council/councillors-meetings-decisions/elections-in-sefton/) links to the ModernGov results list. Needs a person to open it."
+      "notes": "Netherton North, 10 December 2026. The council elections page (www.sefton.gov.uk/your-council/councillors-meetings-decisions/elections-in-sefton/) links to the ModernGov results list. Needs a person to open it. The result was read by a person in a browser on 23 December 2026 at https://modgov.sefton.gov.uk/mgElectionAreaResults.aspx?ID=416&RPID=295919516."
     },
     "southend-on-sea": {
       "index_url": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
@@ -175,18 +176,21 @@
     },
     "rhondda-cynon-taf": {
       "index_url": "https://www.rctcbc.gov.uk/EN/Council/Votingandelections/CasualVacanciesandByelections/CasualVacanciesandByelections.aspx",
-      "notes": "Pentre, 15 December 2026. The casual vacancies and by-elections page carries a Pentre Ward by-election section with the statement of persons nominated and notice of poll as PDFs under Relateddocuments/, and says all notices for the by-election will be displayed there. robots.txt disallows only /stellent/ and /mobile/ for all agents. Read on 10 December 2026 with an honest user agent; no bot check."
+      "notes": "Pentre, 15 December 2026. The casual vacancies and by-elections page carries a Pentre Ward by-election section with the statement of persons nominated and notice of poll as PDFs under Relateddocuments/, and says all notices for the by-election will be displayed there. robots.txt disallows only /stellent/ and /mobile/ for all agents. Read on 10 December 2026 with an honest user agent; no bot check. The result itself joined the separate election results page, not the by-elections page (read on 23 December 2026).",
+      "also_check": [
+        "https://www.rctcbc.gov.uk/EN/Council/Votingandelections/Electionresults/Electionresults.aspx"
+      ]
     },
     "amber-valley": {
       "index_url": "https://www.ambervalley.gov.uk/councillors-and-elections/elections/local-elections/by-election-results/",
-      "notes": "Alport & South West Parishes, 17 December 2026. The by-election results page lists earlier declarations as PDFs under /media/ with link text naming the ward and date (Somercotes, 5 June 2025; Codnor, Langley Mill & Aldercar, 20 January 2026). robots.txt disallows /Media/ with a capital M and /elections-area/, not this page. Read on 10 December 2026 with an honest user agent; no bot check."
+      "notes": "Alport & South West Parishes, 17 December 2026. The by-election results page lists earlier declarations as PDFs under /media/ with link text naming the ward and date (Somercotes, 5 June 2025; Codnor, Langley Mill & Aldercar, 20 January 2026). robots.txt disallows /Media/ with a capital M and /elections-area/, not this page. Read on 10 December 2026 with an honest user agent; no bot check. On 23 December 2026 the page answered the script with a bot check, so read it by hand."
     },
     "staffordshire": {
       "index_url": "https://www.sstaffs.gov.uk/our-council/voting-and-elections/brewood-county-division-election",
       "also_check": [
         "https://www.staffordshire.gov.uk/council-and-democracy/elections-and-voting/upcoming-elections-and-results"
       ],
-      "notes": "Brewood, 17 December 2026. South Staffordshire Council runs this county division by-election; Staffordshire County Council's upcoming elections page sends readers to its Brewood page, which carries the notice of election, statement of persons nominated, notice of agents and notice of poll. robots.txt on both sites disallows only Drupal core paths. Read on 10 December 2026 with an honest user agent; no bot check."
+      "notes": "Brewood, 17 December 2026. South Staffordshire Council runs this county division by-election; Staffordshire County Council's upcoming elections page sends readers to its Brewood page, which carries the notice of election, statement of persons nominated, notice of agents and notice of poll. robots.txt on both sites disallows only Drupal core paths. Read on 10 December 2026 with an honest user agent; no bot check. The Brewood declaration is a scan with no text, so it is read by hand."
     },
     "bradford": {
       "index_url": "https://www.bradford.gov.uk/your-council/elections-and-voting/election-results/",
@@ -228,6 +232,15 @@
     },
     "local.pembrokeshire.pembroke-dock-central.by.2026-12-08": {
       "url": "https://www.pembrokeshire.gov.uk/objview.asp?object_id=12556&language="
+    },
+    "local.rhondda-cynon-taf.pentre.by.2026-12-15": {
+      "url": "https://www.rctcbc.gov.uk/EN/Council/Votingandelections/Electionresults/2026byelections/PentreWardbyelection15122026.aspx"
+    },
+    "local.north-hertfordshire.royston-palace.by.2026-12-17": {
+      "url": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf"
+    },
+    "local.staffordshire.brewood.by.2026-12-17": {
+      "url": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf"
     }
   }
 }

@@ -18,6 +18,7 @@ const ROOT = process.cwd();
 const read = (f) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
 const doc = read(SEATS_FILE);
 const handHolders = read("data/contests/local-byelection-holders.json").holders;
+const holderRecords = read("data/contests/local-byelection-holder-records.json").contests;
 const handRecorded = read("data/seats/hand-recorded.json");
 const contestDir = path.join(ROOT, "data/contests/local-byelections");
 const contests = readdirSync(contestDir).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map((f) => JSON.parse(readFileSync(path.join(contestDir, f), "utf8")));
@@ -70,6 +71,7 @@ describe("by-election rule: one seat or one party, never a guess", () => {
     expect(partyLabel("Residents for Uttlesford")).toBe("Residents for Uttlesford");
     expect(partyLabel("Independent")).toBe("Independent");
     expect(parsePrevious("Labour x2")).toEqual(["Labour", "Labour"]);
+    expect(parsePrevious("Independent x2, Reform UK")).toEqual(["Independent", "Independent", "Reform UK"]);
   });
 });
 
@@ -142,7 +144,8 @@ describe("the tracked file", () => {
 
   it("carries every hand-recorded entry as recorded", () => {
     for (const [id, h] of Object.entries(handRecorded.by_elections)) {
-      if (handHolders[id]) continue;
+      // The record the tally counts from outranks a single-source entry.
+      if (handHolders[id] || holderRecords[id]) continue;
       expect(doc.by_elections[id]).toMatchObject({ review_status: "hand_recorded", confidence: h.confidence, holders: h.holders });
     }
   });

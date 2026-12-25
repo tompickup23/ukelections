@@ -1,0 +1,42 @@
+{
+ "spec": "JANUARY_SPEC.md",
+ "engine": "scripts/run-bulk-predictions.mjs at 5e85c84, unchanged; inputs as docs/local-engine-full-run-2026-11.md",
+ "arm": "S3 of docs/local-engine-london-v2-2026-11.md",
+ "run0_sha256": "8bba6d0c7f7265eb02022800a63072c5b34340e08030b1a5351b361480f242d8",
+ "run1_sha256": "1cc0e40745b9b4d80fa2b12039ab5838bce314d2cc6310c825a619304ac5862f",
+ "hash_note": "The engine writes the time of the run into its output, so these hashes differ from the November run's. The checks below are on the forecasts themselves.",
+ "history": "data/history/dc-historic-results.json rebuilt with scripts/rebuild-history-as-at.mjs --as-at=2026-04-25 (Democracy Club fetch of 2026-04-25T16:09:17Z, 21,269 rows)",
+ "run0_against_polling_day_file": {
+  "wards": 2971,
+  "missing": 0,
+  "different_top_party": 0,
+  "max_share_difference": 0
+ },
+ "s3_outside_london": {
+  "wards": 2261,
+  "called": 1272,
+  "by_council_type": {
+   "metropolitan": 409,
+   "no_anchor": 576,
+   "anchored": 287
+  },
+  "named_first": {
+   "Reform UK": 1031,
+   "Labour": 243,
+   "Conservative": 309,
+   "Liberal Democrats": 319,
+   "Green Party": 251,
+   "Others": 108
+  },
+  "won": {
+   "Reform UK": 947,
+   "Labour": 233,
+   "Conservative": 286,
+   "Liberal Democrats": 436,
+   "Green Party": 221,
+   "Others": 138
+  }
+ },
+ "equals_published": "data/transparency/may-2026-london-free-2026-11.json, runs.candidate_london_free",
+ "wards_written": 2261
+}

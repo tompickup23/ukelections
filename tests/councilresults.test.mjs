@@ -46,6 +46,32 @@ describe("council declarations from the October polling round", () => {
     expect(restoreHistoryCandidates(feed.slice(1), row)).toBeNull();
   });
 
+  it("keeps the Sefton citation when the feed spells out a candidate's middle name", () => {
+    const row = read("data/history/byelection-appends.json").results.find(
+      (entry) => entry.ballot_paper_id === "local.sefton.netherton-north.by.2026-12-10",
+    );
+    // Two independents stood, so party alone cannot pair them. The council page
+    // prints "Ian Smith" and Democracy Club "Ian Edward Smith"; without the
+    // feed's spelling every nightly lost the match and the council source.
+    const feed = [
+      ["Finvola Mary Dunphy", "Labour Party", 778],
+      ["David Watson", "Reform UK", 348],
+      ["Amber-Page Marilyn Moss", "Independent", 37],
+      ["Katie Maria Burgess", "Conservative and Unionist Party", 35],
+      ["Ian Edward Smith", "Independent", 21],
+      ["Conor Anthony O'Neill", "Trade Unionist and Socialist Coalition", 7],
+    ].map(([name, party_name, votes]) => ({ name, party_name, votes }));
+    const restored = restoreHistoryCandidates(feed, row);
+    expect(restored.map((candidate) => candidate.votes)).toEqual([778, 348, 37, 35, 21, 7]);
+    expect(restored.every((candidate) => candidate.source === row.source)).toBe(true);
+    expect(new URL(row.source).hostname).toBe("modgov.sefton.gov.uk");
+    // The page keeps the council's spelling.
+    expect(restored[4].name).toBe("Ian Smith");
+    const { candidates } = row;
+    const unfixed = { ...row, candidates: candidates.map(({ ballot_name, ...candidate }) => candidate) };
+    expect(restoreHistoryCandidates(feed, unfixed)).toBeNull();
+  });
+
   it("keeps the hand-verified Hartlebury count when the feed still has Reform UK on 248", () => {
     const hartlebury = read("data/history/byelection-appends.json").results.find(
       (entry) => entry.ballot_paper_id === "local.wychavon.hartlebury.by.2026-10-22",

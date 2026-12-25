@@ -1,0 +1,111 @@
+---
+/**
+ * Seats changing hands: what each party defended, won, gained and lost, and a
+ * grid of who took seats from whom. Only contests whose defending party a
+ * source names, with that number printed first. Parties are in alphabetical
+ * order on both sides of the grid. The table twin lists every change in words.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import { TALLY_SOURCE, count, seatFlows, type TallyView } from "../lib/byElectionTally";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+
+interface Props { view: TallyView }
+const { view } = Astro.props;
+const chart = seatFlows(view);
+const signed = (x: number) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "0");
+const short = (party: string) => (party === "Independent" ? "Ind" : party === "Other" ? "Others" : shortPartyLabel(party));
+const from = chart?.rows.filter((r) => r.defended > 0) ?? [];
+const to = chart?.rows.filter((r) => r.won > 0) ?? [];
+const cell = (a: string, b: string) => chart!.flows.find((f) => f.from === a && f.to === b)?.seats ?? 0;
+const most = Math.max(1, ...(chart?.flows ?? []).map((f) => f.seats));
+/** Strength of the tint, by seats. One neutral ink for every party. */
+const tint = (seats: number) => `background:color-mix(in srgb, var(--ink) ${Math.round(8 + (30 * seats) / most)}%, transparent)`;
+---
+
+{chart && (
+  <figure class="flows" data-chart="seat-flows">
+    <p class="summary" id="seat-flows-summary">{chart.summary}</p>
+    <p class="caption">{chart.coverage}</p>
+    <div class="pair">
+      <div class="table-scroll" role="region" aria-label="Seats defended, won, gained and lost by party" tabindex="0">
+        <table class="changes">
+          <caption>Seats, in the {count(chart.contests, "contest")} counted here</caption>
+          <thead><tr><th scope="col">Party</th><th scope="col">Defended</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Won</th><th scope="col">Net</th></tr></thead>
+          <tbody>
+            {chart.rows.map((r) => (
+              <tr data-party={r.party} data-net={r.net}>
+                <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span><span>{r.name}</span></span></th>
+                <td>{r.defended}</td><td>{r.gained}</td><td>{r.lost}</td><td>{r.won}</td><td><strong>{signed(r.net)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Seats changing hands, from each party to each party" tabindex="0">
+        <table class="grid" aria-describedby="seat-flows-summary">
+          <caption>Read across: seats a party defended, by who won them</caption>
+          <thead><tr><th scope="col">Defended by</th>{to.map((r) => <th scope="col"><abbr title={r.name}>{short(r.party)}</abbr></th>)}</tr></thead>
+          <tbody>
+            {from.map((a) => (
+              <tr>
+                <th scope="row">{short(a.party)}</th>
+                {to.map((b) => {
+                  const seats = cell(a.party, b.party);
+                  return a.party === b.party
+                    ? <td class="held">{a.held}{seats > 0 && ` +${seats}`}</td>
+                    : <td class:list={{ moved: seats > 0 }} style={seats > 0 ? tint(seats) : undefined}>{seats || ""}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="caption">
+      Outlined squares are seats held. A blank square is no seats; a stronger tint is more. Net is seats won less seats defended. A party missing from the grid neither defended nor won a seat in these contests.
+      {chart.rows.some((r) => r.party === "Independent") && " Independents are counted together, so one independent following another reads as a hold."}
+      {chart.unpaired > 0 && ` ${count(chart.unpaired, "seat")} changed hands where two parties lost and two gained in one contest. No source says who took which, so they are in the table of parties and not in the grid.`}
+    </p>
+    <details>
+      <summary>Every change of hands as a list</summary>
+      <table class="twin">
+        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Seats</th></tr></thead>
+        <tbody>{chart.flows.map((f) => <tr><td>{f.fromName}</td><td>{f.toName}</td><td>{f.seats}</td></tr>)}</tbody>
+      </table>
+    </details>
+    <p class="caption">
+      The party defending is the one the member sat for when the seat fell vacant, not the one the ward last elected.
+      {chart.open.length > 0 && ` Not established, and left out: ${chart.open.map((c) => `${c.ward}, ${c.council}`).join("; ")}.`}
+    </p>
+    <ChartFooter source={`results, ${TALLY_SOURCE}; previous holders, council records, Open Council Data UK, LocalCouncils.co.uk and the reports named in our weekly roundup`} updated={view.to}>
+      <a href="/by-elections/#weekly-roundup">The weekly roundup</a>. <a href="#how">How this is counted</a>.
+    </ChartFooter>
+  </figure>
+)}
+
+<style>
+  .flows { margin: var(--space-md) 0 0; }
+  .summary { margin: 0; }
+  .pair { display: grid; gap: var(--space-xl); }
+  .pair > div { min-width: 0; }
+  @media (min-width: 64rem) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  table { border-collapse: collapse; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+  .changes, .grid { width: 100%; }
+  th, td { padding: var(--space-xs) var(--space-2xs); border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, .twin th, .twin td { text-align: left; }
+  .twin th, .twin td { padding-right: var(--space-md); }
+  thead th { color: var(--muted); font-weight: 600; vertical-align: bottom; }
+  tbody th { color: var(--ink); font-weight: 600; }
+  .name { display: flex; align-items: baseline; }
+  .party-pill { border: 1px solid var(--border); flex: none; }
+  .grid td { text-align: center; border: 1px solid var(--border); color: var(--ink); }
+  .grid thead th { text-align: center; }
+  .grid thead th:first-child { text-align: left; }
+  .grid abbr { text-decoration: none; }
+  .grid .moved { font-weight: 600; }
+  .grid .held { box-shadow: inset 0 0 0 2px var(--muted); }
+  .caption { color: var(--ink-soft); font-size: var(--text-small); }
+  summary { cursor: pointer; font-weight: 600; font-size: var(--text-small); }
+</style>

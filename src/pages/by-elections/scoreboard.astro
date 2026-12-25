@@ -1,4 +1,5 @@
 ---
+import { TALLY_PATH, mainTally } from "../../lib/byElectionTally";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScoreBars from "../../components/ScoreBars.astro";
 import { buildDataset, type Crumb } from "../../lib/seo";
@@ -312,6 +313,14 @@ const structuredData = [
       <!--email_off--><a href="mailto:info@ukelections.co.uk">info@ukelections.co.uk</a><!--/email_off--> or use the <a href="/contact/">contact page</a>. We
       fix or remove the entry and note the change in the ledger.
     </p>
+    <p>
+      Correction, 24 December 2026: the "Defending party holds" row used the party a member was last elected for in some contests.
+      It now uses the party the member sat for when the seat fell vacant, as the
+      <a href="/methodology/local-by-elections/">method</a> says, and it covers contests it had left out. On that day the change
+      moved the row on the site's live forecasts from 28 of 60 winners right to 25 of 60. On the site's retrospective forecasts it
+      moved from 40 of 79 to 48 of 87, and on the research model's retrospective forecasts from 51 of 103 to 51 of 106. No
+      forecast was changed. The site's own live figure stayed at 28 of 60: the two had been level, and are now three apart.
+    </p>
   </section>
 
   <section class="section">
@@ -326,6 +335,9 @@ const structuredData = [
       <a href="/by-elections/this-week/">council by-election results and forecasts this week</a>,
       <a href="/by-elections/barometer/">the by-election barometer, each party's median change month by month</a>, and
       <a href="/by-elections/local/">every council by-election</a>.
+      The barometer also sets the <a href="/by-elections/barometer/#polls">change at by-elections beside the change in national polls</a>:
+      it makes no forecast and scores nothing, while this page scores forecasts made before polling day.
+      {mainTally() && <>The results themselves are counted in <a href={TALLY_PATH}>council by-election wins by party</a>.</>}
     </p>
   </section>
 </BaseLayout>

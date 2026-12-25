@@ -1,5 +1,5 @@
 {
-  "_about": "Reader-language copy for the public changelog at /changelog/. Keyed by pull request number. scripts/build-changelog.mjs joins this to the merged pull requests on main and writes changelog.json. Categories: data, results, model, pages, corrections. An entry with omit: true is left out of the public list (dependency bumps, CI and internal tooling) and must say why. A merged pull request with no entry here makes the script fail, so nothing reaches the page in developer language.",
+  "_about": "Reader-language copy for pull requests up to 263, keyed by number. Do not add to this file: write one file per pull request in changelog-copy/ (see CLAUDE.md), so that open pull requests do not conflict.",
   "entries": {
     "38": {
       "category": "model",
@@ -429,6 +429,10 @@
       "category": "pages",
       "summary": "Ward pages with little to show are kept out of search results, and council pages now carry ward results."
     },
+    "164": {
+      "omit": true,
+      "reason": "dependency update"
+    },
     "165": {
       "category": "pages",
       "summary": "Homepage puts the most important information first; dark mode and search fixed."
@@ -504,6 +508,10 @@
     "184": {
       "category": "data",
       "summary": "First list of the English wards voting in May 2027, with each ward's previous result where one exists."
+    },
+    "185": {
+      "category": "model",
+      "summary": "Research: a ward vote share model covering every party, tested on the May 2026 elections and later by-elections; no published forecast changes."
     },
     "186": {
       "category": "model",
@@ -717,6 +725,10 @@
       "category": "pages",
       "summary": "Constituency and council pages now link to the same place on UK Demographics, UK Places, UK Councils and UK Council Tax. Each link is generated from those sites' own published sitemaps, read on 2 December 2026, and is only shown when the page is listed there."
     },
+    "240": {
+      "category": "data",
+      "summary": "The council election calendar has been checked against council and statutory sources. 17 more councils now have a verified year for their next election, eight others have a clearer source, and any council whose date could not be confirmed is shown as unverified instead of being given an assumed year. Surrey County Council's record had carried Surrey Heath's area code; that is corrected."
+    },
     "241": {
       "category": "data",
       "summary": "The result of the Royton North by-election in Oldham on 3 December 2026 is now on the site, read from the council results page: Patrick Maher of Reform UK was elected with 987 votes. Each council by-election polling on 10 December now has a recorded place to find its declaration."
@@ -736,6 +748,86 @@
     "245": {
       "category": "data",
       "summary": "Council by-election results for 3, 8 and 10 December 2026 are now on the site, read from each council's own declaration where one could be read and otherwise from two independent reports that agree count for count. The by-election scorecard now runs to 10 December, and each contest page shows the party that held the seat before, including Royton North."
+    },
+    "246": {
+      "omit": true,
+      "reason": "dependency update"
+    },
+    "247": {
+      "omit": true,
+      "reason": "dependency update"
+    },
+    "248": {
+      "category": "results",
+      "summary": "Council by-election results for 15 and 17 December 2026 are now on the site: Pentre, Royston Palace and Brewood from each council's own published result, and Alport and South West Parishes from two independent reports that agree count for count. The by-election scorecard and the monthly barometer now run to 17 December."
+    },
+    "249": {
+      "omit": true,
+      "reason": "internal tooling: the ward engine takes the election as an input; no published figure changes"
+    },
+    "251": {
+      "category": "corrections",
+      "summary": "The Surrey County Council page was linked to Surrey Heath district, on the council map and in links to sister sites, because the two names begin the same way. The links are removed, and the county no longer counts towards the South East figures on the regional results page."
+    },
+    "252": {
+      "omit": true,
+      "reason": "dependency update"
+    },
+    "250": {
+      "category": "data",
+      "summary": "The links from constituency and council pages to the same place on our sister sites were checked again against those sites' own page lists on 23 December 2026."
+    },
+    "253": {
+      "omit": true,
+      "reason": "dependency update, no change readers see"
+    },
+    "254": {
+      "category": "results",
+      "summary": "The Hutton (Redcar and Cleveland) and Netherton North (Sefton) by-elections of 10 December 2026 now have full results, read by hand from each council's own results page: Don Thynne of the Liberal Democrats was elected in Hutton with 679 votes, and Finvola Mary Dunphy of Labour in Netherton North with 778. The by-election scorecard now shows a vote share for both."
+    },
+    "255": {
+      "category": "pages",
+      "summary": "Constituency pages now list the neighbouring constituencies, the councils that cover the seat and the council by-elections held inside it. Each council by-election page names the Westminster constituency its ward lies in, council pages list their own by-elections and constituencies, and the constituency index lists all 650 seats from A to Z. The links are worked out from Office for National Statistics boundary files. The by-elections page, the election calendar, the 2027 page and each results day now have their own preview image when shared."
+    },
+    "256": {
+      "category": "data",
+      "summary": "A single record of who won each council by-election in Great Britain since the general election of 4 July 2024, ready for a count of seats won by party since a chosen date. It adds 67 Scottish contests decided by the single transferable vote. The method page now credits Democracy Club without naming a licence it has not confirmed."
+    },
+    "257": {
+      "category": "pages",
+      "summary": "A new page counts the council by-election seats each party has won since the general election of 4 July 2024, beside the contests it stood in, with every contest listed. The count can also start from the May 2025 or May 2026 elections, the Makerfield by-election or a change of prime minister, and the page shows how the answer changes with the start date. The by-elections page now opens on this count, and the 2026 results page gives the year's seats by party."
+    },
+    "258": {
+      "category": "pages",
+      "summary": "The page counting council by-election wins by party now has two charts under its table. One shows the winner's average share of the vote in each year, with the number of contests behind it. The other shows how each party's seat total has built up since July 2024, with the May election days marked."
+    },
+    "259": {
+      "category": "data",
+      "summary": "The count of council by-election seats won by party and the by-election barometer are now rebuilt every night. The count runs to the latest polling day with every winner in, and a rebuild that has lost a contest, or changed a winner without a result checked by hand, is not published. The barometer keeps its last published months when the older results it needs are missing."
+    },
+    "260": {
+      "category": "pages",
+      "summary": "The by-election barometer now shows the change in each party's share for each starting point used by the count of seats won. It also sets that change beside the change in national polls over the same dates, party by party, with the number of contests behind every figure. The two measure different things, and the page says how."
+    },
+    "261": {
+      "category": "pages",
+      "summary": "The pages counting council by-election wins by party now show seats changing hands: what each party defended, gained and lost, and who took seats from whom, for the 165 contests since 19 June 2026 where we know which party held the seat. They also show the votes cast for each party and its average share where it stood. The longest pages now list their latest contests only, and new pages for 2024 and 2025 hold the rest."
+    },
+    "262": {
+      "omit": true,
+      "reason": "carries pull requests 258 to 261, each listed on its own"
+    },
+    "263": {
+      "omit": true,
+      "reason": "rebuilds this list, no other change readers see"
+    },
+    "265": {
+      "category": "corrections",
+      "summary": "The by-election barometer's comparison with national polls now runs past 6 November 2026 and updates with the polls. With polls to 23 December 2026 it compares 430 council by-elections, up from 394. It also leaves out 13 United Kingdom sample polls from May to October 2026 that had been counted as Great Britain polls."
+    },
+    "266": {
+      "category": "corrections",
+      "summary": "The polling trends page is set to show every poll since the 2024 general election, where it showed only those from 2026. This also stops the current year's polls dropping out when a new year starts."
     }
   }
 }

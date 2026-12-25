@@ -1,0 +1,1205 @@
+{
+ "_about": "Every difference between the sources that a person settled, for scripts/build-tally-2016-2024.mjs. Keys are Democracy Club ballot ids, or `day council: ward` as the other source prints them.",
+ "council_names": {
+  "Durham": "county-durham",
+  "Eilean Siar": "na-h-eileanan-an-iar",
+  "Sitrling": "stirling",
+  "East Riding": "east-riding-of-yorkshire",
+  "Kingston upon Hull": "kingston-upon-hull",
+  "South Buckinghamshire": "south-bucks",
+  "Rhondda Cynon Taff": "rhondda-cynon-taff"
+ },
+ "archive_codes": {
+  "C": "Conservative and Unionist Party",
+  "Lab": "Labour Party",
+  "LD": "Liberal Democrats",
+  "Grn": "Green Party",
+  "UKIP": "UK Independence Party (UKIP)",
+  "PC": "Plaid Cymru - The Party of Wales",
+  "SNP": "Scottish National Party (SNP)",
+  "Ind": "Independent",
+  "RUK": "Reform UK",
+  "RUK/BFC": "Reform UK",
+  "Brexit": "The Brexit Party",
+  "TUSC": "Trade Unionist and Socialist Coalition",
+  "WEP": "Women's Equality Party",
+  "Yorks1st": "Yorkshire Party",
+  "Yorks": "Yorkshire Party",
+  "APP": "All People's Party",
+  "EDP": "English Democrats",
+  "Pirate": "Pirate Party UK",
+  "LincsInd": "Lincolnshire Independents Lincolnshire First",
+  "BNP": "British National Party",
+  "Farnham": "Farnham Residents",
+  "R4U": "Residents for Uttlesford",
+  "CPA": "Christian Peoples Alliance",
+  "WSuffolk": "West Suffolk Independents",
+  "EDevon": "Independent East Devon Alliance",
+  "LPBP": "People Before Profit",
+  "MK": "Mebyon Kernow - The Party for Cornwall",
+  "NEast": "The North East Party",
+  "HOSRA": "Holland-on-Sea Residents' Association",
+  "RIG": "Richmondshire Independent Group",
+  "OLRG": "Oxted & Limpsfield Residents Group",
+  "Fylde": "Fylde Ratepayers",
+  "Boll1st": "Bollington First",
+  "OWL": "Our West Lancashire",
+  "PHF": "Hartlepool Independents - Putting Hartlepool First",
+  "NHA": "National Health Action Party",
+  "MBI": "Morecambe Bay Independents",
+  "Beverley": "The Beverley Party",
+  "NuTCFP": "Newcastle upon Tyne Community First Party",
+  "MIF": "Mansfield Independents",
+  "SocLab": "Socialist Labour Party",
+  "SDP": "Social Democratic Party",
+  "Comm": "Communist Party",
+  "UThanet": "United Thanet",
+  "JACP": "Justice & Anti-Corruption Party",
+  "PplFirst": "People First",
+  "IOCH": "It's Our County (Herefordshire)",
+  "Seaham": "Seaham Community Party",
+  "Libtn": "Scottish Libertarian Party",
+  "OSAC": "Old Swan Against the Cuts",
+  "Ashfield": "Ashfield Independents",
+  "StNeots": "St. Neots Independent Group",
+  "Swale": "Swale Independents",
+  "SwaleInd": "Swale Independents",
+  "Ashford": "Ashford Independent",
+  "ChchInd": "Christchurch Independents",
+  "ChChInd": "Christchurch Independents",
+  "PheadInd": "Portishead Independents",
+  "KIRG": "Kingston Independent Residents Group",
+  "SHolInd": "South Holland Independents",
+  "Alba": "Alba Party",
+  "BUP": "British Unionist Party",
+  "BUSP": "British Unionist Party",
+  "FdmAll": "For Future's Sake - Freedom Alliance",
+  "IGV": "Independent Green Voice",
+  "IndepSc": "Independence for Scotland Party",
+  "SSP": "Scottish Socialist Party",
+  "ScEcoFed": "Scottish Eco-Federalists",
+  "ScFam": "Scottish Family Party",
+  "Sov": "Sovereignty",
+  "Sovty": "Sovereignty"
+ },
+ "same_contest": {
+  "2016-05-09 Middlesbrough: Coulby Newham": {
+   "ballot": "local.middlesbrough.coulby-newham.by.2016-05-05",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2016-05-09 Wiltshire: Amesbury East": {
+   "ballot": "local.wiltshire.amesbury-east.by.2016-05-05",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2017-05-10 Worcester: Bedwardine": {
+   "ballot": "local.worcester.bedwardine.by.2017-05-04",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2017-09-27 Peterborough: Eye, Thorney and Newborough": {
+   "ballot": "local.peterborough.eye-thorney-newborough.by.2017-09-07",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2017-09-29 Barnsley: Kingstone": {
+   "ballot": "local.barnsley.kingstone.by.2017-09-28",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2017-10-20 Tameside: Droylsden East": {
+   "ballot": "local.tameside.droylsden-east.by.2017-10-26",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2017-11-13 Leicester: Eyres Monsell": {
+   "ballot": "local.leicester.eyres-monsell.by.2017-11-23",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-02-05 Doncaster: Armthorpe": {
+   "ballot": "local.doncaster.armthorpe.by.2018-02-15",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-02-18 Eden: Hartside": {
+   "ballot": "local.eden.hartside.by.2018-02-08",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-03-19 Medway: Rochester West": {
+   "ballot": "local.medway.rochester-west.by.2018-03-08",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-06-18 Basingstoke and Deane: Kempshott": {
+   "ballot": "local.basingstoke-and-deane.kempshott.by.2018-06-21",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-07-02 Lewes: Chailey and Wivelsfield": {
+   "ballot": "local.lewes.chailey-and-wivelsfield.by.2018-07-12",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2018-11-12 Enfield: Bush Hill Park": {
+   "ballot": "local.enfield.bush-hill-park.by.2018-11-22",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-02-09 Buckinghamshire: Totteridge and Bowerdean": {
+   "ballot": "local.buckinghamshire.totteridge-and-bowerdean.by.2019-02-07",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-03-19 Basildon: Vange": {
+   "ballot": "local.basildon.vange.by.2019-03-21",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-05-19 Havering: Cranham": {
+   "ballot": "local.havering.cranham.by.2019-05-09",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-07-18 Cardiff: Cyncoed": {
+   "ballot": "local.cardiff.cyncoed.by.2019-07-16",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-07-19 Richmond upon Thames: East Sheen": {
+   "ballot": "local.richmond-upon-thames.east-sheen.by.2019-07-18",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-10-10 Corby: Weldon and Gretton": {
+   "ballot": "local.corby.weldon-gretton.by.2019-12-12",
+   "why": "Democracy Club and the Elections Centre give this day; the archive project prints another."
+  },
+  "2019-12-12 Kirklees: Dewsbury West": {
+   "ballot": "local.kirklees.dewsbury-east.by.2019-12-12",
+   "why": "The council's result is for Dewsbury East, as Democracy Club has it. The archive project prints the neighbouring ward's name.",
+   "sources": [
+    {
+     "publisher": "Kirklees Council",
+     "title": "Kirklees General and Local Election results, 13 December 2019",
+     "url": "https://kirkleestogether.co.uk/2019/12/13/kirklees-general-and-local-election-results/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2022-09-29 Rhondda Cynon Taf: Ynysybwl": {
+   "ballot": "local.rhondda-cynon-taf.ynysybwl.by.2022-09-29",
+   "why": "One contest under two spellings of the council's name."
+  },
+  "2022-11-17 Rhondda Cynon Taf: Abercynon": {
+   "ballot": "local.rhondda-cynon-taf.abercynon.by.2022-11-17",
+   "why": "One contest under two spellings of the council's name."
+  }
+ },
+ "archive_dates": {
+  "2016-07-31 Hackney: Hackney Central": {
+   "date": "2016-07-21",
+   "why": "The council and the Elections Centre give 21 July 2016; the archive project prints 31 July.",
+   "sources": [
+    {
+     "publisher": "Hackney Council",
+     "title": "Elections results: by-elections results",
+     "url": "https://hackney.gov.uk/council-and-elections/elections-and-voting/election-results/elections-results",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2016-07-29 Wychavon: Droitwich West": {
+   "date": "2016-07-28",
+   "why": "Two reports and the Elections Centre give 28 July 2016; the archive project prints 29 July.",
+   "sources": [
+    {
+     "publisher": "Droitwich Standard",
+     "title": "Droitwich teenager becomes area's youngest ever councillor, 1 August 2016",
+     "url": "https://droitwichstandard.co.uk/?p=37599",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "To be Frank, we're UKIP here",
+     "url": "https://www.localcouncils.co.uk/2016/06/to-be-frank-were-ukip-here/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2017-02-19 Corby: Kingswood and Hazel Leys": {
+   "date": "2017-02-09",
+   "why": "Two reports published on 10 February 2017 and the Elections Centre give 9 February; the archive project prints 19 February.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "All the fun of the Fairford",
+     "url": "https://www.localcouncils.co.uk/2017/02/all-the-fun-of-the-fairford/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LabourList",
+     "title": "Council by-elections: Labour holds seat as Lib Dems and UKIP make gains, 10 February 2017",
+     "url": "https://labourlist.org/2017/02/council-by-elections-labour-holds-seat-as-lib-dems-and-ukip-make-gains/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2016-06-30 Thanet: Newington": {
+   "date": "2016-07-01",
+   "why": "The council's declaration and the Elections Centre give Friday 1 July 2016, and so does a second report. The archive project and one newspaper give Thursday 30 June. The council's date is used.",
+   "sources": [
+    {
+     "publisher": "Thanet District Council",
+     "title": "Declaration of result of poll, Newington, 1 July 2016",
+     "url": "https://www.thanet.gov.uk/wp-content/uploads/2018/03/Declaration-of-results-Newington-District-1-July-2016.pdf",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "So good they named it twice",
+     "url": "https://www.localcouncils.co.uk/2016/07/so-good-they-named-it-twice/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2017-02-16 Wokingham: Emmbrook": {
+   "date": "2017-02-17",
+   "why": "Two reports and the Elections Centre give Friday 17 February 2017; the archive project prints 16 February.",
+   "sources": [
+    {
+     "publisher": "Wokingham.Today",
+     "title": "Emmbrook election results, 17 February 2017",
+     "url": "https://wokingham.today/emmbrook-election-results/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Good byelection week for the Conservatives",
+     "url": "https://www.localcouncils.co.uk/2017/02/good-byelection-week-for-the-conservatives/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "no_poll": {
+  "local.rutland.greetham.by.2016-05-05": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.st-edmundsbury.bardwell.by.2016-11-24": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.richmondshire.reeth-and-arkengarthdale.by.2017-05-18": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.south-oxfordshire.haseley-brook.by.2017-10-19": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.epping-forest.moreton-and-fyfield.by.2018-05-03": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.gwynedd.morfa-nefyn.by.2019-05-23": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.rutland.oakham-south.by.2022-07-14": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": []
+  },
+  "local.cumbria.thursby.by.2019-05-02": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Broads support for the Conservatives",
+     "url": "https://www.localcouncils.co.uk/2019/04/broads-support-for-the-conservatives/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.caerphilly.aber-valley.by.2021-06-17": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": [
+    {
+     "publisher": "Caerphilly Observer",
+     "title": "Aber Valley by-election, 21 May 2021",
+     "url": "https://caerphilly.observer/?p=1001386",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.kings-lynn-and-west-norfolk.gaywood-clock.by.2022-12-01": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": [
+    {
+     "publisher": "Borough Council of King's Lynn and West Norfolk",
+     "title": "By-elections",
+     "url": "https://www.west-norfolk.gov.uk/homepage/163/by-elections",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.isles-of-scilly.bryher.by.2021-06-24": {
+   "why": "One candidate was nominated, so there was no poll and no seat was won at one.",
+   "sources": [
+    {
+     "publisher": "Council of the Isles of Scilly",
+     "title": "Declaration of result for Bryher election, 28 May 2021",
+     "url": "https://scilly.gov.uk/news/declaration-result-bryher-election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "ordinary_poll": {
+  "local.southwark.london-bridge-west-bermondsey.by.2018-06-14": {
+   "why": "The ordinary election of May 2018 for all three of the ward's seats, put off after a candidate died.",
+   "sources": [
+    {
+     "publisher": "Southwark Council",
+     "title": "2018 local elections",
+     "url": "https://www.southwark.gov.uk/about-council/voting-and-elections/past-election-results/2018-local-elections",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.tendring.st-osyth.by.2019-05-23": {
+   "why": "The ordinary election of May 2019 for both of the ward's seats, put off after a candidate died.",
+   "sources": [
+    {
+     "publisher": "Tendring District Council",
+     "title": "Election of district councillors for St Osyth to be delayed, 11 April 2019",
+     "url": "https://web.archive.org/web/20190511130445/https://www.tendringdc.gov.uk/council/news-pr/news-listing/election-district-councillors-st-osyth-be-delayed",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.salford.walkden-south.by.2019-06-20": {
+   "why": "The ordinary election of May 2019 in this ward, put off after a candidate died.",
+   "sources": [
+    {
+     "publisher": "Salford City Council",
+     "title": "Tribute paid to Salford election candidate, 29 April 2019",
+     "url": "https://web.archive.org/web/20190502090618/https://www.salford.gov.uk/your-council/news/tribute-paid-to-salford-election-candidate/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "corrections": {
+  "local.mid-sussex.burgess-hill-franklands.by.2017-05-04": {
+   "winners": [
+    "Conservative"
+   ],
+   "why": "Democracy Club marks nobody elected. The archive project and the Elections Centre give the seat to the Conservatives, who had the most votes in Democracy Club's own count.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Grand post-election roundup",
+     "url": "https://www.localcouncils.co.uk/2017/05/grand-post-election-roundup-5/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Keith Edkins",
+     "title": "Local Authority Byelection Results, May 2017",
+     "url": "https://www.theedkins.co.uk/byelections/le1705.htm",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.tendring.st-pauls.by.2018-02-15": {
+   "winners": [
+    "Conservative"
+   ],
+   "why": "Democracy Club holds no count and marks nobody elected. The archive project and the Elections Centre give the seat to the Conservatives.",
+   "sources": [
+    {
+     "publisher": "East Anglian Daily Times",
+     "title": "Conservative candidate Susan Honeywood takes St Pauls ward in Clacton",
+     "url": "https://www.eadt.co.uk/news/conservative-candidate-susan-honeywood-takes-st-pauls-ward-in-clacton-2420792",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Keith Edkins",
+     "title": "Local Authority Byelection Results, February 2018",
+     "url": "https://www.theedkins.co.uk/byelections/le1802.htm",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.kent.birchington-rural.by.2018-01-11": {
+   "winners": [
+    "Conservative"
+   ],
+   "why": "Democracy Club marks two candidates elected for one seat. The archive project and the Elections Centre give it to the Conservatives, who had 2,534 votes to Labour's 856.",
+   "sources": [
+    {
+     "publisher": "Kent County Council",
+     "title": "Election results for Birchington & Rural, 11 January 2018",
+     "url": "https://democracy.kent.gov.uk/mgElectionAreaResults.aspx?ID=594&RPID=0",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Thanet District Council",
+     "title": "Declaration of result of poll, Birchington and Rural, 11 January 2018",
+     "url": "https://www.thanet.gov.uk/wp-content/uploads/2018/03/kcc-declaration-of-results.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ],
+   "provenance": "hand_verified_declaration"
+  },
+  "local.charnwood.loughborough-hastings.by.2017-10-26": {
+   "seats": 2,
+   "winners": [
+    "Labour",
+    "Labour"
+   ],
+   "why": "Two councillors had resigned. The archive project and the Elections Centre have two seats, both won by Labour; Democracy Club has one.",
+   "sources": [
+    {
+     "publisher": "Charnwood Borough Council",
+     "title": "Election results, 2017",
+     "url": "https://www.charnwood.gov.uk/pages/election_results_2017",
+     "accessed_at": "2026-12-24"
+    }
+   ],
+   "provenance": "hand_verified_declaration"
+  },
+  "local.glasgow-city.partick-eastkelvindale.by.2021-03-18": {
+   "winners": [
+    "Labour"
+   ],
+   "why": "The council declared the Labour candidate elected after transfers. Democracy Club marks the candidate with most first preferences.",
+   "sources": [
+    {
+     "publisher": "Glasgow City Council",
+     "title": "Declaration of Results, Ward 23 Partick East/Kelvindale, 18 March 2021",
+     "url": "https://web.archive.org/web/20210319122639/https://glasgow.gov.uk/CHttpHandler.ashx?id=52900&p=0",
+     "accessed_at": "2026-12-24"
+    }
+   ],
+   "provenance": "hand_verified_declaration"
+  },
+  "local.south-derbyshire.hilton.by.2021-05-06": {
+   "seats": 2,
+   "winners": [
+    "Conservative",
+    "Conservative"
+   ],
+   "why": "The council's result gives two seats, both won by Conservatives. The archive project counts one.",
+   "sources": [
+    {
+     "publisher": "South Derbyshire District Council",
+     "title": "South Derbyshire by-election results 2021",
+     "url": "https://www.southderbyshire.gov.uk/news/2021/may/south-derbyshire-by-election-results-2021",
+     "accessed_at": "2026-12-24"
+    }
+   ],
+   "provenance": "hand_verified_declaration"
+  },
+  "local.ashfield.hucknall-north.by.2017-10-12": {
+   "winners": [
+    "Other"
+   ],
+   "why": "The ballot name is Democracy Club's, Hucknall First Community Forum. The archive project files the group under its code for the Ashfield Independents. The winner is the same candidate.",
+   "sources": [
+    {
+     "publisher": "Ashfield District Council",
+     "title": "Hucknall North, result as cited by Democracy Club",
+     "url": "https://democracy.ashfield-dc.gov.uk/mgElectionAreaResults.aspx?ID=64&RPID=0",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "second_source": {
+  "local.south-lanarkshire.hamilton-north-and-east.by.2016-01-21": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party, and the Scottish log of by-elections gives the ward and day. The council's own file is no longer online.",
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "2012 South Lanarkshire Council election",
+     "url": "https://en.wikipedia.org/wiki/2012_South_Lanarkshire_Council_election",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.argyll-and-bute.oban-north-and-lorn.by.2016-02-18": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Argyll and Bute Council",
+     "title": "Oban North and Lorn ward election result",
+     "url": "https://web.archive.org/web/20160402061155/http://argyll-bute.gov.uk/news/2016/feb/oban-north-and-lorn-ward-election-result",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.dundee-city.maryfield.by.2016-03-31": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Dundee City Council",
+     "title": "Report 4: Election Results",
+     "url": "https://www.dundeecity.gov.uk/sites/default/files/Report%204%20-%20Election%20Results.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.perth-and-kinross.almond-and-earn.by.2016-04-07": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party.",
+   "sources": [
+    {
+     "publisher": "Holyrood",
+     "title": "Scottish Conservatives celebrate victory in Perth and Kinross by-election, 8 April 2016",
+     "url": "https://www.holyrood.com/news/view,scottish-conservatives-celebrate-victory-in-perth-and-kinross-byelection_6773.htm",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.argyll-and-bute.oban-north-and-lorn.by.2016-06-02": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Argyll and Bute Council",
+     "title": "Oban North and Lorn by-election result",
+     "url": "https://web.archive.org/web/20180917041230/https://www.argyll-bute.gov.uk/news/2016/jun/oban-north-and-lorn-election-result",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.north-ayrshire.irvine-west.by.2016-08-11": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "North Ayrshire Council",
+     "title": "By Election Results, Ward 1 Irvine West, Result Breakdown",
+     "url": "https://north-ayrshire.cmis.uk.com/north-ayrshire/Portals/0/ElectionResults/2016%20Ward%201%20By%20Election/By%20Election%20Results%20Ward%201%20Irvine%20West%20Result%20Breakdown.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.renfrewshire.renfrew-south-and-gallowhill.by.2016-08-11": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The council's result names the person elected and no party; a second published report gives the party.",
+   "sources": [
+    {
+     "publisher": "Renfrewshire Council",
+     "title": "Result of by-election for Ward 2, Renfrew South and Gallowhill",
+     "url": "https://web.archive.org/web/20160818040246/http://www.renfrewshire.gov.uk/article/4194/Result-of-by-election-for-Ward-2---Renfrew-South-and-Gallowhill",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2012 Renfrewshire Council election",
+     "url": "https://en.wikipedia.org/wiki/2012_Renfrewshire_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.fife.the-lochs.by.2016-08-25": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party.",
+   "sources": [
+    {
+     "publisher": "Scottish Elections",
+     "title": "The Lochs By-Election 2016",
+     "url": "https://web.archive.org/web/20160831124458/http://www.scottishelections.org.uk/scotland/lby/thelochs2.php",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.north-lanarkshire.coatbridge-north-and-glenboig.by.2016-09-22": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party.",
+   "sources": [
+    {
+     "publisher": "Holyrood",
+     "title": "Labour takes council seat from SNP, 23 September 2016",
+     "url": "https://www.holyrood.com/news/view,labour-takes-council-seat-from-snp_12414.htm",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.glasgow-city.garscadden-scotstounhill.by.2016-10-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Glasgow City Council",
+     "title": "Declaration of Results report, Ward 13",
+     "url": "https://web.archive.org/web/20170206103857/https://www.glasgow.gov.uk/CHttpHandler.ashx?id=35540&p=0",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.highland.culloden-and-ardersier.by.2016-10-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Highland Council",
+     "title": "Culloden and Ardersier by-election result",
+     "url": "https://web.archive.org/web/20230629110649/https://www.highland.gov.uk/news/article/9750/culloden_and_ardersier_by-election_result",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.aberdeenshire.banff-and-district.by.2016-11-03": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Aberdeenshire Council",
+     "title": "Declaration of Results, Banff and District",
+     "url": "https://aberdeenshire.gov.uk/media/18827/declarationofresults_report_banff_and_district_ward_04112016_110936.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.aberdeenshire.inverurie-and-district.by.2016-11-03": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Aberdeenshire Council",
+     "title": "By-Elections results for Banff and District and Inverurie and District",
+     "url": "https://web.archive.org/web/20190819203212/https://www.aberdeenshire.gov.uk/council-and-democracy/elections/results/by-elections-results-for-banff-and-district-and-inverurie-and-district/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.dumfries-and-galloway.annandale-north.by.2016-11-17": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party.",
+   "sources": [
+    {
+     "publisher": "DNG24",
+     "title": "Tory Doug scoops by-election win, 18 November 2016",
+     "url": "https://dng24.co.uk/tory-doug-scoops-by-election-win",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.angus.arbroath-east-and-lunan.by.2016-11-28": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Angus Council",
+     "title": "Declaration of Results, Arbroath East and Lunan",
+     "url": "https://www.angus.gov.uk/sites/default/files/2021-06/DeclarationOfResults_Report_Arbroath_East_and_Lunan_Ward_29112016_105923.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.angus.carnoustie-and-district.by.2016-12-05": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Angus Council",
+     "title": "Report 436/16 to the meeting of 8 December 2016",
+     "url": "https://www.angus.gov.uk/sites/default/files/2017-07/436.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.fife.leven-kennoway-and-largo.by.2016-12-15": {
+   "provenance": "hand_verified_two_sources",
+   "why": "A second published report names the same party.",
+   "sources": [
+    {
+     "publisher": "The Courier",
+     "title": "Report of the Leven, Kennoway and Largo by-election, 16 December 2016",
+     "url": "https://www.thecourier.co.uk/fp/news/fife/329905/snp-takes-victory-fife-election/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Electoral Management Board for Scotland",
+     "title": "Byelections 2007 to 2022 (ward and polling day)",
+     "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.east-ayrshire.kilmarnock-east-and-hurlford.by.2017-01-26": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "East Ayrshire Council",
+     "title": "Ward 4, Kilmarnock East and Hurlford, by-election result, report to the meeting of 23 February 2017",
+     "url": "https://docs.east-ayrshire.gov.uk/crpadmmin/2012%20agendas/council/23%20february%202017/ward%204%20-%20kilmarnock%20east%20and%20hurlford%20-%20by-election%20result.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.moray.elgin-city-north.by.2017-07-13": {
+   "provenance": "hand_verified_declaration",
+   "why": "The council's own result names the same party.",
+   "sources": [
+    {
+     "publisher": "Moray Council",
+     "title": "Local government by-election, Ward 6 Elgin City North, 13 July 2017",
+     "url": "https://web.archive.org/web/2018/http://www.moray.gov.uk/downloads/file114175.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.shetland-islands.lerwick-south.by.2019-11-07": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The council's page names the person elected and no party; a second published report gives the party, Independent. The archive project does not list the contest.",
+   "sources": [
+    {
+     "publisher": "Shetland Islands Council",
+     "title": "Local Council By-Election 2019: results",
+     "url": "https://www.shetland.gov.uk/election-results/local-council-election-2019",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2017 Shetland Islands Council election",
+     "url": "https://en.wikipedia.org/wiki/2017_Shetland_Islands_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.shetland-islands.shetland-central.by.2019-11-07": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The council's page names the person elected and no party; a second published report gives the party, Independent. The archive project does not list the contest.",
+   "sources": [
+    {
+     "publisher": "Shetland Islands Council",
+     "title": "Local Council By-Election 2019: results",
+     "url": "https://www.shetland.gov.uk/election-results/local-council-election-2019",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2017 Shetland Islands Council election",
+     "url": "https://en.wikipedia.org/wiki/2017_Shetland_Islands_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.epping-forest.waltham-abbey-high-beach.by.2021-05-06": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. A second published report gives the same winner. That it was a by-election rests on Democracy Club's record and on the ward's cycle: its one seat was filled in 2019 and next due in 2023.",
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "2021 Epping Forest District Council election",
+     "url": "https://en.wikipedia.org/wiki/2021_Epping_Forest_District_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.north-hertfordshire.royston-meridian.by.2021-05-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's own results page calls it a by-election and names the same winner.",
+   "sources": [
+    {
+     "publisher": "North Hertfordshire Council",
+     "title": "Election results 2021",
+     "url": "https://www.north-herts.gov.uk/election-results-2021",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.north-hertfordshire.royston-palace.by.2021-05-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's own results page calls it a by-election and names the same winner.",
+   "sources": [
+    {
+     "publisher": "North Hertfordshire Council",
+     "title": "Election results 2021",
+     "url": "https://www.north-herts.gov.uk/election-results-2021",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.rossendale.stacksteads.by.2021-05-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's declaration gives one vacant seat and the same winner. The ward's two seats were filled in 2018 and 2019, so neither was due in 2021.",
+   "sources": [
+    {
+     "publisher": "Rossendale Borough Council",
+     "title": "Declaration of result of poll, Stacksteads, 6 May 2021",
+     "url": "https://www.rossendale.gov.uk/downloads/file/16602/stacksteads-result",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.swindon.chiseldon-and-lawn.by.2021-05-06": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. One report gives the vacancy and another the same winner.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Seat-swapping in Glasgow",
+     "url": "https://www.localcouncils.co.uk/2021/03/seat-swapping-in-glasgow/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2021 Swindon Borough Council election",
+     "url": "https://en.wikipedia.org/wiki/2021_Swindon_Borough_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.tandridge.chaldon.by.2021-05-06": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. One report calls it a by-election and another gives the same winner.",
+   "sources": [
+    {
+     "publisher": "Surrey Live",
+     "title": "Tandridge District Council sits on a knife edge, report before the poll of 6 May 2021",
+     "url": "https://www.getsurrey.co.uk/news/surrey-news/tandridge-district-council-sits-knife-20474863",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2021 Tandridge District Council election",
+     "url": "https://en.wikipedia.org/wiki/2021_Tandridge_District_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.tunbridge-wells.paddock-wood-west.by.2021-05-06": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. A second published report gives the same winner. That it was a by-election rests on Democracy Club's record and on the ward's cycle: its two seats were filled in 2018 and 2019, so neither was due.",
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "2021 Tunbridge Wells Borough Council election",
+     "url": "https://en.wikipedia.org/wiki/2021_Tunbridge_Wells_Borough_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.west-oxfordshire.bampton-and-clanfield.by.2021-05-06": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's results say the poll was to fill a vacancy, and name the same winner.",
+   "sources": [
+    {
+     "publisher": "West Oxfordshire District Council",
+     "title": "District council election results, 6 May 2021",
+     "url": "https://www.westoxon.gov.uk/media/ha1nkmyf/district-council-election-results-6-may-2021.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.dover.alkham-capel-le-ferne.by.2021-07-22": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's declaration gives one vacant seat and the same winner.",
+   "sources": [
+    {
+     "publisher": "Dover District Council",
+     "title": "Declaration of Result of Poll, Alkham and Capel-le-Ferne, 22 July 2021",
+     "url": "https://www.dover.gov.uk/Council--Democracy/Elections/Election-Results/Declaration-of-Result-of-Poll-Alkham-and-Capel-le-Ferne-District-Ward.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.epping-forest.waltham-abbey-north-east.by.2022-05-05": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. One report gives the vacancy and another the same winner.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Square Mile square-off",
+     "url": "https://www.localcouncils.co.uk/2022/03/square-mile-square-off/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2022 Epping Forest District Council election",
+     "url": "https://en.wikipedia.org/wiki/2022_Epping_Forest_District_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.west-lancashire.wrightington.by.2022-05-05": {
+   "provenance": "hand_verified_two_sources",
+   "why": "The archive project's page for the day does not list this contest. One report gives the vacancy and another the same winner.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Unitaries on the way",
+     "url": "https://www.localcouncils.co.uk/2022/03/unitaries-on-the-way/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2022 West Lancashire Borough Council election",
+     "url": "https://en.wikipedia.org/wiki/2022_West_Lancashire_Borough_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.na-h-eileanan-an-iar.barraigh-agus-bhatarsaigh.by.2022-06-30": {
+   "provenance": "hand_verified_declaration",
+   "why": "Democracy Club's file does not hold this poll. Too few candidates came forward in May 2022 to fill the ward, and this poll filled the empty seat. The council's declaration names the person elected, and a second report the same party.",
+   "sources": [
+    {
+     "publisher": "Comhairle nan Eilean Siar",
+     "title": "By-election result, Barraigh agus Bhatarsaigh",
+     "url": "https://web.archive.org/web/20221007021720/https://www.cne-siar.gov.uk/your-council/elections-and-voting/by-election/results/ward-01/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2022 Comhairle nan Eilean Siar election",
+     "url": "https://en.wikipedia.org/wiki/2022_Comhairle_nan_Eilean_Siar_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.na-h-eileanan-an-iar.sgir-uige-agus-carlabhagh.by.2022-06-30": {
+   "provenance": "hand_verified_declaration",
+   "why": "Democracy Club's file does not hold this poll. Too few candidates came forward in May 2022 to fill the ward, and this poll filled the empty seat. The council's declaration names the person elected, and a second report the same party.",
+   "sources": [
+    {
+     "publisher": "Comhairle nan Eilean Siar",
+     "title": "By-election result, Sgìr' Ùige agus Càrlabhagh",
+     "url": "https://web.archive.org/web/20221007021720/https://www.cne-siar.gov.uk/your-council/elections-and-voting/by-election/results/ward-06/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "2022 Comhairle nan Eilean Siar election",
+     "url": "https://en.wikipedia.org/wiki/2022_Comhairle_nan_Eilean_Siar_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.brentwood.south-weald.by.2023-05-04": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's notice gives the vacancy and its declaration the same winner.",
+   "sources": [
+    {
+     "publisher": "Brentwood Borough Council",
+     "title": "Notice of Vacancy, South Weald, March 2023",
+     "url": "https://www.brentwood.gov.uk/sites/default/files/2023-03/South%20Weald%20Notice%20of%20Vacancy%20March%202023.pdf",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Brentwood Borough Council",
+     "title": "Declaration of result, South Weald, May 2023",
+     "url": "https://www.brentwood.gov.uk/sites/default/files/2023-05/Results%20South%20Weald%202023.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.west-oxfordshire.ducklington.by.2023-05-04": {
+   "provenance": "hand_verified_declaration",
+   "why": "The archive project's page for the day does not list this contest. The council's return says the poll was to fill a vacancy, and names the same winner.",
+   "sources": [
+    {
+     "publisher": "West Oxfordshire District Council",
+     "title": "Return of the Returning Officer, elections of 4 May 2023",
+     "url": "https://meetings.westoxon.gov.uk/documents/s7773/Return%20of%20the%20Returning%20Officer.pdf",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "elections_centre_same": {
+  "2016-05-05 Hampshire: Liphook Headley & Grayshott": {
+   "ballot": "local.hampshire.headley.by.2016-05-05",
+   "why": "One contest: the division Democracy Club and the archive project call Headley."
+  },
+  "2017-02-17 Dudley: St. Thomas": {
+   "ballot": "local.dudley.st-thomass.by.2017-02-16",
+   "why": "Two reports and the archive project give 16 February 2017; the Elections Centre prints 17 February.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Report of the by-elections of 16 February 2017",
+     "url": "https://www.localcouncils.co.uk/2017/02/your-mission-should-you-choose-to-accept-it-is-to-win-for-the-green-party/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Association of Liberal Democrat Councillors",
+     "title": "Dudley MB, St Thomas's Ward, 16th February 2017",
+     "url": "https://www.aldc.org/2017/02/dudley-mb-st-thomass-ward-16th-february-2017/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2017-07-20 Folkestone & Hythe: New Romney": {
+   "ballot": "local.shepway.new-romney.by.2017-07-20",
+   "why": "The council was called Shepway until 2018."
+  },
+  "2017-08-30 Scarborough: Mulgrave": {
+   "ballot": "local.scarborough.mulgrave.by.2017-08-29",
+   "why": "Democracy Club and the archive project give this day; the Elections Centre prints another."
+  },
+  "2018-05-18 Lancaster: Skerton West": {
+   "ballot": "local.lancaster.skerton-west.by.2018-05-17",
+   "why": "Democracy Club and the archive project give this day; the Elections Centre prints another."
+  },
+  "2018-05-19 Lancaster: University & Scotforth Rural": {
+   "ballot": "local.lancaster.university-scotforth-rural.by.2018-05-17",
+   "why": "Democracy Club and the archive project give this day; the Elections Centre prints another."
+  },
+  "2018-05-19 Suffolk Coastal: Leiston": {
+   "ballot": "local.suffolk-coastal.leiston.by.2018-05-17",
+   "why": "Democracy Club and the archive project give this day; the Elections Centre prints another."
+  },
+  "2018-07-26 West Lancashire: Moorside": {
+   "ballot": "local.west-lancashire.knowsley.by.2018-07-26",
+   "why": "The council's list of elections has Knowsley on this day and no poll in Moorside, the ward the Elections Centre names.",
+   "sources": [
+    {
+     "publisher": "West Lancashire Borough Council",
+     "title": "Election results index",
+     "url": "https://democracy.westlancs.gov.uk/mgManageElectionResults.aspx",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Lib Dems have Torridge time",
+     "url": "https://www.localcouncils.co.uk/2018/07/lib-dems-have-torridge-time/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2019-12-28 North Norfolk: Sheringham North": {
+   "ballot": "local.north-norfolk.sheringham-north.by.2019-11-28",
+   "why": "Democracy Club and the archive project give this day; the Elections Centre prints another."
+  },
+  "2020-02-13 High Peak: Whaley Bridge": {
+   "ballot": "local.derbyshire.whaley-bridge.by.2020-02-13",
+   "why": "A division of Derbyshire County Council; the Elections Centre files it under the borough."
+  }
+ },
+ "elections_centre_only": {
+  "2018-05-24 Stockport: Edgeley & Cheadle Heath": {
+   "why": "The ordinary election of May 2018 in this ward, put off after a candidate died.",
+   "sources": [
+    {
+     "publisher": "Stockport Council",
+     "title": "Notice of cancelled election, Edgeley and Cheadle Heath, linked from the reference list",
+     "url": "https://en.wikipedia.org/wiki/2018_Stockport_Metropolitan_Borough_Council_election",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "2018-05-25 Tamworth: Glascote": {
+   "why": "The ordinary election of May 2018 in this ward, held late. Neither of the other two files lists it as a by-election.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Labour crash out of Ashfield",
+     "url": "https://www.localcouncils.co.uk/2018/04/labour-crash-out-of-ashfield/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "Power to the Peaple",
+     "url": "https://www.localcouncils.co.uk/2018/06/power-to-the-peaple/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "not_in_elections_centre": {
+  "local.staffordshire.uttoxeter-town.by.2016-05-05": {
+   "why": "The Elections Centre does not list it. Democracy Club's result cites the archive project, so a separate report was read: it gives the same winner.",
+   "sources": [
+    {
+     "publisher": "Keith Edkins",
+     "title": "Local Authority Byelection Results, May 2016",
+     "url": "https://www.theedkins.co.uk/byelections/le1605.htm",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  },
+  "local.isles-of-scilly.st-marys.by.2019-05-23": {
+   "why": "The Elections Centre does not list it. Democracy Club took the result from a local paper and the archive project gives the same winner.",
+   "sources": [
+    {
+     "publisher": "This is Scilly",
+     "title": "Isles of Scilly by-election result announced, 24 May 2019",
+     "url": "https://www.thisisscillynews.com/single-post/2019/05/24/Isles-of-Scilly-by-election-result-announced",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "scotland_log": {
+  "_about": "A second count for Scotland, by ward and polling day, from a source that neither file was made from.",
+  "contests": 112,
+  "cancelled": [
+   "local.renfrewshire.paisley-southeast.by.2021-12-14"
+  ],
+  "date_differs": [
+   {
+    "contest": "local.edinburgh.corstorphinemurrayfield.by.2023-03-09",
+    "log": "2023-03-02",
+    "why": "Democracy Club and the archive project both give 9 March."
+   }
+  ],
+  "sources": [
+   {
+    "publisher": "Electoral Management Board for Scotland",
+    "title": "Byelections 2007 to 2022 (ward and polling day)",
+    "url": "https://www.emb.scot/downloads/file/986/byelections-2007-to-2022",
+    "accessed_at": "2026-12-24"
+   },
+   {
+    "publisher": "Electoral Management Board for Scotland",
+    "title": "Log of by-elections since May 2022, as at 15 May 2025",
+    "url": "https://www.emb.scot/downloads/file/1114/log-of-by-elections-since-may-2022-as-at-15-may-2025",
+    "accessed_at": "2026-12-24"
+   }
+  ]
+ },
+ "void_poll": {
+  "local.blackburn-with-darwen.higher-croft.by.2017-03-23": {
+   "why": "Labour's candidate had the most votes, was found ineligible and never took the seat, and the result was declared void. No seat was filled, so there is no win to count. The by-election that filled it, on 8 June 2017, is counted. The Elections Centre leaves the March poll out too.",
+   "sources": [
+    {
+     "publisher": "LocalCouncils.co.uk (David Boothroyd)",
+     "title": "An unfortunate loophole in Blackburn, Lancashire",
+     "url": "https://www.localcouncils.co.uk/2017/03/an-unfortunate-loophole-in-blackburn-lancashire/",
+     "accessed_at": "2026-12-24"
+    },
+    {
+     "publisher": "Association of Liberal Democrat Councillors",
+     "title": "By-election review for Thursday 23rd March",
+     "url": "https://www.aldc.org/2017/03/by-election-review-for-thursday-24th-march/",
+     "accessed_at": "2026-12-24"
+    }
+   ]
+  }
+ }
+}

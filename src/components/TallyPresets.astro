@@ -1,0 +1,53 @@
+---
+/** The start dates, each a link to its own static page, so changing one needs no script. */
+import type { TallyView } from "../lib/byElectionTally";
+interface Props {
+  views: TallyView[]; current?: string | null;
+  /** The number that marks each start on the chart below, by period. */
+  marks?: Map<string, number>;
+}
+const { views, current = null, marks } = Astro.props;
+// Twenty chips would push the answer off a phone, so the older dates fold away.
+const RECENT = "2024-07-04";
+const recent = views.filter((v) => v.period.start_date >= RECENT);
+const earlier = views.filter((v) => v.period.start_date < RECENT);
+---
+
+<nav class="tally-presets" aria-label="Count from another date">
+  <p>Count from</p>
+  <ul>
+    {recent.map((v) => (
+      <li><a href={v.path} aria-current={v.id === current ? "page" : undefined}>{marks?.has(v.id) && <span class="mark" aria-hidden="true">{marks.get(v.id)}</span>}{v.short}</a></li>
+    ))}
+  </ul>
+  {earlier.length > 0 && (
+    <details open={earlier.some((v) => v.id === current)}>
+      <summary>Earlier dates, back to {earlier.map((v) => v.period.start_date.slice(0, 4)).sort()[0]}</summary>
+      <ul>
+        {earlier.map((v) => (
+          <li><a href={v.path} aria-current={v.id === current ? "page" : undefined}>{marks?.has(v.id) && <span class="mark" aria-hidden="true">{marks.get(v.id)}</span>}{v.short}</a></li>
+        ))}
+      </ul>
+    </details>
+  )}
+</nav>
+
+<style>
+  p { margin: 0 0 var(--space-xs); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+  ul { display: flex; gap: var(--space-xs); margin: 0; padding: 0 0 var(--space-xs); list-style: none; overflow-x: auto; }
+  li { flex: none; }
+  details { margin-top: var(--space-xs); }
+  summary { cursor: pointer; padding-block: var(--space-xs); font-size: var(--text-small); font-weight: 600; }
+  a {
+    display: block; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--space-xs);
+    background: var(--surface); color: var(--ink); font-size: var(--text-small); text-decoration: none;
+  }
+  .mark {
+    display: inline-block; min-width: var(--space-lg); margin-right: var(--space-xs); border: 1px solid var(--muted); border-radius: var(--space-md);
+    color: var(--ink-soft); font-size: var(--text-eyebrow); font-weight: 600; text-align: center;
+  }
+  a:hover { border-color: var(--accent); }
+  a[aria-current] { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+  /* Fixed columns: wrapped chips changed from three rows to two as the web font arrived. */
+  @media (min-width: 64rem) { ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-x: visible; } }
+</style>

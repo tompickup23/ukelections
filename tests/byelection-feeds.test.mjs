@@ -65,7 +65,8 @@ describe("local by-election scorecard", () => {
         expect(c.ward).toBeTruthy();
         expect(c.council).toBeTruthy();
         expect(c.winner).toBeTruthy();
-        expect(c.previous).toBeTruthy();
+        // Null only with a reason, where sources disagree about who held the seat.
+        expect(c.previous || c.previous_not_established).toBeTruthy();
         if (c.share_pct != null) {
           expect(c.share_pct).toBeGreaterThan(0);
           expect(c.share_pct).toBeLessThanOrEqual(100);

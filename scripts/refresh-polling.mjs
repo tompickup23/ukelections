@@ -9,7 +9,8 @@
 //
 // Stages:
 //   1. Fetch wikitext via the MediaWiki API for each polling page.
-//   2. Parse the polling table (first wikitable on the page) into rows.
+//   2. Parse the polling tables into rows: every table under a "=== YYYY ==="
+//      heading, or the first wikitable on a page with no year headings.
 //   3. Take all polls within the last 14 days, share-weighted average per
 //      party, write to data/polling/override.json.
 //   4. If parse fails, surface an error and keep the prior override (do
@@ -31,6 +32,9 @@ import {
 } from "./lib/polling-reconciliation.mjs";
 import { buildVerificationLedger } from "./lib/polling-verification.mjs";
 import { repairYearTypos } from "./lib/poll-date-sequence.mjs";
+import { writePollsAfterJoin } from "./lib/polls-after-join.mjs";
+import { isGreatBritainSample, isUnitedKingdomSample, sampleArea } from "./lib/poll-sample-area.mjs";
+import { plainFieldwork } from "./extract-wikipedia-polls.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OVERRIDE = path.join(ROOT, "data/polling/override.json");
@@ -40,6 +44,7 @@ const POLL_RECORDS = path.join(ROOT, "data/polling/current-polls.json");
 const SOURCE_REGISTRY = path.join(ROOT, "data/polling/source-registry.json");
 const PRIMARY_VERIFICATIONS = path.join(ROOT, "data/polling/primary-verifications.json");
 const VERIFICATION_LEDGER = path.join(ROOT, "data/polling/verification-ledger.json");
+const LEFT_OUT = path.join(ROOT, "data/polling/left-out-of-gb-series.json");
 const USER_AGENT = "ukelections.co.uk polling-refresh (contact: tom@ukelections.co.uk)";
 
 const DRY_RUN = process.argv.includes("--dry-run");
@@ -55,8 +60,9 @@ const WINDOW_DAYS = 14;
 //             / client / [area] / sample varies per page)
 //   columns:  ordered share-column labels (matching Wikipedia table order;
 //             we discard "Lead" trailing column by only reading N share cols)
-//   filter_area: true → require GB/UK in the area cell (only the UK page has
-//             this column; Welsh/Scottish pages don't and shouldn't be filtered)
+//   filter_area: true → require a Great Britain sample in the area cell, by the
+//             rule in lib/poll-sample-area.mjs (only the UK page has this
+//             column; Welsh/Scottish pages don't and shouldn't be filtered)
 const SOURCES = {
   uk_westminster: {
     page: "Opinion_polling_for_the_next_United_Kingdom_general_election",
@@ -76,9 +82,13 @@ const SOURCES = {
       "Restore Britain", "Other",
     ],
     fold_into_other: ["Restore Britain"],
-    // RB + Plaid are both frequently blank in the same row; tolerate two
-    // missing share cells (the 0.85 sum floor still guards row validity).
-    max_missing: 2,
+    // Tables for earlier years have no column for a party that did not yet
+    // exist. Each is recognised by its header link.
+    optional_columns: { "Restore Britain": /\|RB\]\]/ },
+    // SNP, Plaid Cymru and Restore Britain can all be blank in one row (JL
+    // Partners reports none of them), so three blank share cells are allowed;
+    // the 0.85 sum floor still guards row validity.
+    max_missing: 3,
     label: "UK Westminster",
   },
   welsh: {
@@ -118,7 +128,7 @@ const SOURCES = {
 
 const MONTHS = {
   jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
-  may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7, sep: 8, september: 8,
+  may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7, sep: 8, sept: 8, september: 8,
   oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11,
 };
 
@@ -128,7 +138,7 @@ function parseOpdrts(s) {
   //   {{opdrts|D1|D2|Mon|YYYY}}    — two-day fieldwork window
   //   {{opdrts|D1|D2|Mon|YYYY|year}} — formatted-year flag, ignore extra args
   const m = s.match(/\{\{opdrts\|([^}]+)\}\}/i);
-  if (!m) return null;
+  if (!m) return parseTextDates(s);
   const parts = m[1].split("|").map((p) => p.trim()).filter(Boolean);
   // Find the year (4 digits)
   const yearIdx = parts.findIndex((p) => /^\d{4}$/.test(p));
@@ -147,6 +157,15 @@ function parseOpdrts(s) {
   // averaging then discarded (Opinium for the Observer, 7 Oct 2026).
   const day = parseInt(dayParts[dayParts.length - 1], 10);
   return new Date(Date.UTC(year, month, day));
+}
+
+// A few rows write fieldwork as text ("8 Aug to 15 Sep") with the end date in a
+// sort value instead of the date template.
+function parseTextDates(s) {
+  const m = s.match(TEXT_DATE_CELL);
+  if (!m) return null;
+  const dates = plainFieldwork(m[2], Number(m[1]));
+  return dates ? new Date(`${dates.end}T00:00:00Z`) : null;
 }
 
 function stripWikiMarkup(cell) {
@@ -169,13 +188,15 @@ function parsePercent(cell) {
   return parseFloat(m[1]) / 100;
 }
 
+const TEXT_DATE_CELL = /data-sort-value="(\d{4})-\d{2}-\d{2}"\s*\|([^\n<{]*)/;
+
 async function fetchWikitext(page) {
-  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=wikitext&format=json&formatversion=2`;
+  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=wikitext%7Crevid&format=json&formatversion=2`;
   const r = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "application/json" } });
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${page}`);
   const d = await r.json();
   if (!d.parse?.wikitext) throw new Error(`no wikitext in response for ${page}`);
-  return d.parse.wikitext;
+  return { wikitext: d.parse.wikitext, revid: d.parse.revid ?? null };
 }
 
 async function fetchRoadTo326Archive() {
@@ -197,6 +218,43 @@ function extractFirstTable(wt) {
   return after.slice(0, end);
 }
 
+// The page keeps one table per year under "=== YYYY ===" headings, newest
+// first. Tables under any other heading (sub-national, sub-sample) are not
+// national polls.
+function extractYearTables(wt) {
+  const tables = [];
+  let heading = "";
+  for (const m of wt.matchAll(/^(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$|^\{\| class="wikitable/gm)) {
+    if (m[1]) { heading = m[2]; continue; }
+    if (!/^\d{4}$/.test(heading)) continue;
+    const table = extractFirstTable(wt.slice(m.index));
+    if (/Pollster/.test(table)) tables.push(table);
+  }
+  return tables;
+}
+
+// Rows from every year table, newest first. A table without one of the
+// optional columns gets a blank cell there, so every row has the same layout.
+function pollRows(wt, spec) {
+  const tables = extractYearTables(wt);
+  if (!tables.length) return parseRows(extractFirstTable(wt));
+  return tables.flatMap((table) => {
+    const rows = parseRows(table);
+    const absent = Object.entries(spec.optional_columns || {})
+      .filter(([, header]) => !header.test(table))
+      .map(([label]) => spec.columns.indexOf(label))
+      .sort((a, b) => a - b);
+    if (!absent.length) return rows;
+    return rows
+      .filter((cells) => cells.length >= spec.preamble + spec.columns.length - absent.length)
+      .map((cells) => {
+        const out = cells.slice();
+        for (const i of absent) out.splice(spec.preamble + i, 0, "");
+        return out;
+      });
+  });
+}
+
 function insideMarkup(text) {
   const count = (re) => (text.match(re) || []).length;
   return count(/\{\{/g) > count(/\}\}/g)
@@ -211,7 +269,7 @@ function parseRows(tableBody) {
   const chunks = tableBody.split(/\n\|-/);
   const rows = [];
   for (const chunk of chunks) {
-    if (!/\{\{opdrts/i.test(chunk)) continue;
+    if (!/\{\{opdrts/i.test(chunk) && !/^\|data-sort-value="\d{4}-/m.test(chunk)) continue;
     const cells = [];
     // Cells in MediaWiki row syntax can be on separate lines starting with `|`,
     // or pipe-separated on one line. Normalise to one cell per `|` boundary.
@@ -231,9 +289,20 @@ function parseRows(tableBody) {
       }
     }
     if (buf.trim()) cells.push(buf);
-    rows.push(cells);
+    rows.push(cells.flatMap(splitInlineCells));
   }
   return rows;
+}
+
+// "|4%||0%||1%" is three cells on one line. A "||" inside a template, link or
+// citation belongs to that cell.
+function splitInlineCells(cell) {
+  const parts = [];
+  for (const piece of cell.split("||")) {
+    if (parts.length && insideMarkup(parts[parts.length - 1])) parts[parts.length - 1] += `||${piece}`;
+    else parts.push(piece);
+  }
+  return parts;
 }
 
 // Fieldwork date per table row, with year typos repaired against the rows
@@ -261,10 +330,7 @@ function averageRecentPolls(rows, spec, windowDays) {
     if (!date) continue;
     if (date.getTime() < cutoff) continue;
     if (date.getTime() > Date.now() + 86400 * 1000) continue;
-    if (filter_area) {
-      const area = stripWikiMarkup(cells[3] || "").toUpperCase();
-      if (!/(GB|UK|GREAT BRITAIN|UNITED KINGDOM)/.test(area)) continue;
-    }
+    if (filter_area && !isGreatBritainSample(stripWikiMarkup(cells[3] || ""))) continue;
 
     const shareCells = cells.slice(preamble, preamble + columnLabels.length);
     const parsed = shareCells.map(parsePercent);
@@ -331,7 +397,7 @@ function averageRecentPolls(rows, spec, windowDays) {
 }
 
 // ---- full poll series (for /polling/trends/) --------------------------------
-// Every valid GB poll row in the table, with pollster attribution, canonical
+// Every valid Great Britain poll row in the table, with pollster attribution, canonical
 // folded shares, and the where-reported Restore Britain figure. Same parse,
 // same validity rules as the averaging above, no recency cutoff.
 function stripPollsterCell(cell) {
@@ -355,10 +421,7 @@ function extractPollSeries(rows, spec) {
     const date = dates[rowIdx];
     if (!date) continue;
     if (date.getTime() > Date.now() + 86400 * 1000) continue;
-    if (filter_area) {
-      const area = stripWikiMarkup(cells[3] || "").toUpperCase();
-      if (!/(GB|UK|GREAT BRITAIN|UNITED KINGDOM)/.test(area)) continue;
-    }
+    if (filter_area && !isGreatBritainSample(stripWikiMarkup(cells[3] || ""))) continue;
     const shareCells = cells.slice(preamble, preamble + columnLabels.length);
     const parsed = shareCells.map(parsePercent);
     const missing = parsed.filter((v) => v == null).length;
@@ -412,6 +475,31 @@ function rollingAverageSeries(polls, windowDays) {
     out.push({ date: polls[i].date, shares, polls_in_window: win.length });
   }
   return out;
+}
+
+// Every dated row the area rule keeps out, with the area as the source states it.
+function rowsLeftOut(rows) {
+  const dates = rowDates(rows);
+  return rows.flatMap((cells, i) => {
+    const date = dates[i];
+    if (!date || date.getTime() > Date.now() + 86400 * 1000) return [];
+    // A political event written across the table is not a poll.
+    if (/colspan\s*=\s*"?\d\d/.test(cells[1] || "")) return [];
+    const stated = stripWikiMarkup(cells[3] || "");
+    if (isGreatBritainSample(stated)) return [];
+    const template = (cells[0] || "").match(/\{\{opdrts\|([^}]+)\}\}/i);
+    const sample = Number(stripPollsterCell(cells[4] || "").replace(/[^0-9]/g, ""));
+    return [{
+      pollster: stripPollsterCell(cells[1] || "") || "Unknown",
+      fieldwork: template
+        ? template[1].split("|").map((x) => x.trim()).filter((x) => x && x !== "year").join(" ")
+        : (cells[0].match(TEXT_DATE_CELL)?.[2] || "").replace(/\s*[\u2013\u2014]\s*/g, " to ").trim(),
+      fieldwork_end: date.toISOString().slice(0, 10),
+      area_as_stated: stated,
+      sample: sample || null,
+      reason: isUnitedKingdomSample(stated) ? "United Kingdom sample" : "sample area not stated",
+    }];
+  });
 }
 
 function mergeCurrentPolls(wikipediaPolls, reconciledPolls) {
@@ -482,10 +570,9 @@ async function main() {
       continue;
     }
     try {
-      const wt = await fetchWikitext(spec.page);
+      const { wikitext: wt, revid } = await fetchWikitext(spec.page);
       const sha = createHash("sha256").update(wt).digest("hex");
-      const tableBody = extractFirstTable(wt);
-      const rows = parseRows(tableBody);
+      const rows = pollRows(wt, spec);
       let avg = averageRecentPolls(rows, spec, WINDOW_DAYS);
       if (!avg) throw new Error(`no valid polls in last ${WINDOW_DAYS} days`);
       let refreshMethod = "Wikipedia table, unweighted trailing 14-day mean";
@@ -538,7 +625,7 @@ async function main() {
             client: null,
             sample_size: null,
             mode: null,
-            geography: "GB_or_UK_as_listed",
+            geography: "GB",
             question_type: "general_election_voting_intention",
             shares: poll.shares,
             ...(poll.restore_britain_reported != null ? { restore_britain_reported: poll.restore_britain_reported } : {}),
@@ -567,6 +654,16 @@ async function main() {
         );
         writeFileSync(VERIFICATION_LEDGER, JSON.stringify(verificationLedger, null, 2));
         process.stdout.write(`✓ ${spec.label}: wrote current-polls.json (${selectedCurrentRecords.length} current records; ${selectedCurrentRecords === reconciledPolls ? "source-linked" : "Wikipedia fallback"})\n`);
+      }
+
+      const leftOut = key === "uk_westminster" ? rowsLeftOut(rows) : [];
+      if (key === "uk_westminster" && !DRY_RUN) {
+        writeFileSync(LEFT_OUT, JSON.stringify({
+          generated_at: now,
+          about: "Rows of the Wikipedia polling table left out of the Great Britain series because of their sample area. The rule is scripts/lib/poll-sample-area.mjs; the area is as the table states it.",
+          source: { page: spec.page, revision_id: revid, url: `https://en.wikipedia.org/w/index.php?title=${spec.page}&oldid=${revid}`, licence: "CC BY-SA 4.0", wikitext_sha256: sha },
+          rows: leftOut,
+        }, null, 2) + "\n");
       }
 
       result.sources[key] = {
@@ -605,15 +702,25 @@ async function main() {
             wikipedia: { page: spec.page, url: `https://en.wikipedia.org/wiki/${spec.page}`, wikitext_sha256: sha },
             ...(sourceDetail.archive_url ? { reconciled_current_window: sourceDetail } : {}),
           },
-          method: sourceDetail.archive_url
+          method: (sourceDetail.archive_url
             ? `Every valid GB-wide poll row parsed from the Wikipedia table, with source-linked records reconciled into the current window when they are at least as fresh. The UK Elections average is the trailing ${WINDOW_DAYS}-day unweighted mean per party, renormalised, computed retrospectively at each poll date; it is exactly the series the seat model anchors on.`
-            : `Every valid GB-wide poll row parsed from the Wikipedia table. The source-linked archive was not as fresh as this run's selected data, so it was not mixed into the series. The UK Elections average is the trailing ${WINDOW_DAYS}-day unweighted mean per party, renormalised, computed retrospectively at each poll date; it is exactly the series the seat model anchors on.`,
+            : `Every valid GB-wide poll row parsed from the Wikipedia table. The source-linked archive was not as fresh as this run's selected data, so it was not mixed into the series. The UK Elections average is the trailing ${WINDOW_DAYS}-day unweighted mean per party, renormalised, computed retrospectively at each poll date; it is exactly the series the seat model anchors on.`)
+            + ` Polls with United Kingdom samples are left out of this Great Britain series; ${leftOut.filter((r) => r.reason === "United Kingdom sample").length} rows of the table since July 2024 are left out for that reason.`,
+          left_out_record: "data/polling/left-out-of-gb-series.json",
           window_days: WINDOW_DAYS,
           polls,
           uke_average: rollingAverageSeries(polls, WINDOW_DAYS),
         };
         writeFileSync(path.join(ROOT, "data/polling/timeseries.json"), JSON.stringify(series, null, 2));
         process.stdout.write(`✓ ${spec.label}: wrote timeseries.json (${polls.length} polls, ${series.uke_average.length} average points)\n`);
+        // The by-election comparison's polls after its join date. A failure here
+        // keeps the file already held and never stops the polling refresh.
+        try {
+          const added = writePollsAfterJoin({ root: ROOT, wikitext: wt, page: spec.page, today: now.slice(0, 10), sha256: sha });
+          process.stdout.write(`✓ ${spec.label}: wrote ${added.length} polls for the by-election comparison\n`);
+        } catch (error) {
+          process.stdout.write(`! Polls for the by-election comparison not updated: ${error.message}\n`);
+        }
       }
       process.stdout.write(`✓ ${spec.label}: averaged ${avg.polls_used} polls from ${avg.fieldwork_window.earliest} to ${avg.fieldwork_window.latest} (${refreshMethod})\n`);
       for (const [p, v] of Object.entries(avg.shares)) {

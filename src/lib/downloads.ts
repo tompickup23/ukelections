@@ -9,6 +9,8 @@ export const OUTPUT_LICENCE = "https://creativecommons.org/licenses/by/4.0/";
 /** Locations refer to fields in the linked file or its companion JSON. */
 const SOURCE_NOTES: Record<string, { section: string; upstream: string }> = {
   "polling/current-polls.json": { section: "source, records and data_quality", upstream: "Wikipedia, Opinion polling for the next United Kingdom general election. The source URL and captured revision hash are recorded in source. Primary verification is separate." },
+  "polling/left-out-of-gb-series.json": { section: "source and rows", upstream: "Wikipedia, Opinion polling for the next United Kingdom general election, at the revision recorded in source. Each row gives the sample area as the table states it." },
+  "polling/uk-sample-checks.json": { section: "checked_on and rows", upstream: "Each pollster's own published tables, at the address in cited_url." },
   "polling/override.json": { section: "sources", upstream: "Westminster: Wikipedia polling table, with source URL, capture hash and fieldwork window in sources.uk_westminster. Devolved series retain their own dates; they are not refreshed by the Westminster average." },
   "polling/source-registry.json": { section: "target_series and pollsters", upstream: "UK Elections registry of named pollsters, publication patterns and primary hosts. A registry entry does not certify an individual poll." },
   "polling/verification-ledger.json": { section: "publication_ready, counts and records", upstream: "UK Elections verification ledger. Each record names the pollster and evidence URL. Pending primary verification is not a verified poll." },

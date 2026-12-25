@@ -1,0 +1,72 @@
+---
+/**
+ * Seats won by party, always beside the contests that party stood in.
+ *
+ * Rows come from tallyView() or yearTally() in src/lib/byElectionTally.ts,
+ * already in order. With `limit` it shows the first rows only, plus any level
+ * with the last of them, and says how many are left out.
+ */
+import type { TallyRow } from "../lib/byElectionTally";
+import { partyColour } from "../lib/predictions";
+import { partyPagePath } from "../lib/tallyParties";
+
+interface Props {
+  rows: TallyRow[];
+  /** What the table counts and over which days, read out before the table. */
+  caption: string;
+  limit?: number;
+}
+const { rows, caption, limit } = Astro.props;
+const cut = limit && rows.length > limit ? rows[limit - 1].seats : null;
+const shown = cut === null ? rows : rows.filter((r, i) => i < limit! || r.seats === cut);
+const top = Math.max(1, ...rows.map((r) => r.seats));
+const changes = rows.some((r) => r.net !== null);
+const n = (x: number) => x.toLocaleString("en-GB");
+const signed = (x: number) => (x > 0 ? `+${n(x)}` : x < 0 ? `−${n(-x)}` : "0");
+---
+
+<table class="tally-table">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Party</th>
+      <th scope="col">Seats won</th>
+      <th scope="col">Contests won, of those stood in</th>
+      {changes && <th scope="col">Net change in seats</th>}
+    </tr>
+  </thead>
+  <tbody>
+    {shown.map((r) => (
+      <tr>
+        <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span>{partyPagePath(r.party) ? <a href={partyPagePath(r.party)}>{r.name}</a> : <span>{r.name}</span>}</span></th>
+        <td class="seats">
+          <span class="figure">{n(r.seats)}</span>
+          <span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * r.seats) / top).toFixed(1)}%;background:${partyColour(r.party)}`}></span></span>
+        </td>
+        <td class="figure">{n(r.contestsWon)} <span class="of">of {n(r.contestsStood)}</span></td>
+        {changes && <td><span class="figure">{signed(r.net!)}</span> <span class="of">gained {n(r.gained!)},</span> <span class="of">lost {n(r.lost!)}</span></td>}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .tally-table { width: 100%; border-collapse: collapse; margin-top: var(--space-md); }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  th, td { padding: var(--space-xs); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); }
+  th:first-child { padding-left: 0; }
+  thead th { color: var(--muted); font-size: var(--text-small); font-weight: 600; vertical-align: bottom; }
+  tbody th { color: var(--ink); font-weight: 600; }
+  .name { display: flex; align-items: baseline; }
+  .party-pill { border: 1px solid var(--border); flex: none; }
+  .seats { width: 38%; }
+  .figure { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .seats .figure { display: block; }
+  .track { display: block; height: var(--space-xs); background: var(--surface-muted); }
+  .fill { display: block; height: 100%; }
+  .of { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+  @media (max-width: 40rem) {
+    .seats { width: 26%; }
+    .of { display: block; }
+  }
+</style>

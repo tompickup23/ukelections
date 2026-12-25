@@ -8,6 +8,7 @@
  *   node scripts/build-seats-defended.mjs --check      rebuild, compare, write nothing
  *
  * Inputs, best first where they overlap:
+ *   data/contests/local-byelection-holder-records.json  the record the by-election tally counts from
  *   data/contests/local-byelection-holders.json   hand verified, two sources each
  *   data/results/local-byelections.json           previous party as published by roundups
  *   election results with elected flags:
@@ -34,6 +35,7 @@ import {
   thirdsDefended,
   validateSeats,
 } from "./lib/seats-defended.mjs";
+import { HAND_HOLDERS_FILE, HOLDER_RECORDS_FILE, settledHolder } from "./lib/seat-holders.mjs";
 
 const ROOT = process.cwd();
 const p = (...xs) => path.join(ROOT, ...xs);
@@ -114,7 +116,8 @@ function main() {
   const contestFiles = loadContestFiles();
   const { byWard, snapshot, total } = buildHistory(contestFiles);
   const byId = new Map([...byWard.values()].flat().map((c) => [c.id, c]));
-  const hand = readJson(p("data/contests/local-byelection-holders.json")).holders || {};
+  const hand = readJson(p(HAND_HOLDERS_FILE)).holders || {};
+  const records = readJson(p(HOLDER_RECORDS_FILE)).contests;
   const roundups = roundupIndex(readJson(p("data/results/local-byelections.json")));
   const handRecorded = readJson(p("data/seats/hand-recorded.json"));
   const contestIds = new Set(contestFiles.map((d) => d.contest.ballot_paper_id));
@@ -128,7 +131,7 @@ function main() {
     const id = c.ballot_paper_id;
     const history = (byWard.get(`${c.council_slug}|${c.ward_slug}`) || []).filter((h) => h.id !== id);
     const derived = sittingParties(history, { date: c.polling_day, seats: c.seats_total, boundary_start: c.boundary_set_start });
-    const rec = byElectionRecord(c, { hand: hand[id], roundup: roundupFor(roundups, c), derived, handRecorded: handRecorded.by_elections?.[id] });
+    const rec = byElectionRecord(c, { settled: settledHolder(id, { records, holders: hand }), hand: hand[id], roundup: roundupFor(roundups, c), derived, handRecorded: handRecorded.by_elections?.[id] });
     if (rec.review_status === "derived") rec.source = sourcesFor(derived.evidence || [], byId);
     if (c.voting_system === "STV" && rec.confidence === "unresolved" && rec.reason !== "sources_disagree") {
       rec.detail = `${rec.detail}. Scottish wards elect by STV, and held data has no elected flags for them`;
@@ -239,8 +242,9 @@ function main() {
     return { records: vals.length, determined: vals.filter((r) => r.confidence === "determined").length, determined_by_tier: tiers, unresolved_by_reason: reasons };
   };
   const out = {
-    _readme: "Which party was defending each council seat before a contest. Rules, sources and licences: data/seats/README.md. Built by scripts/build-seats-defended.mjs; entries marked hand_recorded come from data/seats/hand-recorded.json and hand_verified_two_sources from data/contests/local-byelection-holders.json.",
+    _readme: "Which party was defending each council seat before a contest. Rules, sources and licences: data/seats/README.md. Built by scripts/build-seats-defended.mjs; entries marked hand_recorded come from data/seats/hand-recorded.json, hand_verified_two_sources from data/contests/local-byelection-holders.json, and council_record and two_published_sources from data/contests/local-byelection-holder-records.json.",
     inputs: {
+      holder_records: HOLDER_RECORDS_FILE,
       hand_holders: "data/contests/local-byelection-holders.json",
       hand_recorded: "data/seats/hand-recorded.json",
       roundups: "data/results/local-byelections.json",

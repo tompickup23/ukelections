@@ -32,6 +32,19 @@ previous run cannot block the next one. Run it locally with
 `npm run publish:polling -- --no-deploy` to exercise every gate except the
 production swap.
 
+**The first step installs packages when the lockfile changes (25 Dec 2026).**
+The checkout reset every night but nothing installed, so the server kept old
+packages, security updates included. `scripts/lib/publisher-packages.mjs` runs
+`npm ci` in `.cache/deps/next` when `package-lock.json` differs from the hash
+stamped in `node_modules`, checks the result against the lockfile (npm exits 0
+when an optional native binary fails to download), then swaps the folders and
+keeps the old one in `.cache/deps/previous/`. A failed install logs
+`! Packages:` and publishes with the previous packages. A dependency update that
+installs but breaks the build still stops the publication: revert it on main and
+the next run reinstalls. The publisher's `node_modules` began as a link to
+`/root/ukelections/node_modules`; its first install replaces the link with its
+own folder, so the two checkouts no longer share packages.
+
 **The scoreboard logger is a second soft step, straight after the contest
 refresh (Nov 2026).** `scripts/scoreboard-log.mjs --state=.cache/scoreboard/site-forecasts.json`
 records each upcoming council by-election's forecast in
@@ -39,6 +52,20 @@ records each upcoming council by-election's forecast in
 day is what makes an entry live on `/by-elections/scoreboard/`. The log lives in
 `.cache/` because this checkout resets and never commits; the Friday sweep folds
 it into the tracked ledger with `--merge-only`. See `data/scoreboard/README.md`.
+
+**The by-election tally and barometer are the next two soft steps (Dec 2026).**
+The cron calls `publish-polling-update.mjs`, which calls
+`scripts/nightly-byelection-tally.mjs` and then
+`scripts/nightly-byelection-barometer.mjs`. Each runs the ordinary builder and
+keeps the committed files, with a warning, if the result has lost contests,
+seats, months or a complete period, or changed a winner without a hand-verified
+source. The tally never reads the gitignored archive; the barometer cannot be
+rebuilt without it, so a missing or old archive leaves the committed months up.
+The tally's `as_at` stops the day before the first contest with no winner, and
+the log names that contest. Neither result is committed by the nightly.
+`tests/nightly-publisher-steps.test.mjs` is in the publishing gate so neither
+step can be dropped unnoticed; it reads the script, not the data, so a tally
+fault can never fail the gate.
 
 **The by-election contest refresh inside it is a deliberate soft step, and it
 warns on most nights.** It reaches two Democracy Club APIs across an ~8 minute
@@ -70,6 +97,7 @@ by the next morning regardless. Use it when something must be live today:
 ```bash
 ssh vps-main
 cd /root/ukelections && git pull --ff-only --autostash && git log --oneline -1   # see the pull-fights-output note under Deployment
+npm ci                                                                          # the nightly installs only its own checkout
 npm test --silent
 rm -rf dist .astro node_modules/.vite && npm run build                          # ~5 min, 3,820 pages
 rm -rf /tmp/uke-deploy-x && cp -a dist /tmp/uke-deploy-x                        # never deploy the shared dist
@@ -228,6 +256,31 @@ Every detail page renders data as visual, not text. `/polling/` has a trend char
 - **lastmod and RSS pubDate come from the discovery ledger**, stamped by the publisher before deploy. See `docs/discovery-release.md`. Never date a route by the build clock.
 - **Search Console baseline and re-measure date:** `docs/seo/README.md`.
 
+## Public changelog (Dec 2026)
+
+**Every PR adds one file** saying what readers will see, at
+`data/transparency/changelog-copy/<branch name, with / written as -->.json`
+(branch `claude/fix-x` gives `claude--fix-x.json`; the PR number is not needed):
+
+```json
+{ "category": "pages", "summary": "One or two plain sentences for a reader." }
+```
+
+Categories: `data`, `results`, `model`, `pages`, `corrections`. No change for
+readers: `{ "omit": true, "reason": "why" }`. If an earlier PR used the same
+branch name, name the file `<PR number>.json`. The `validate` check fails a PR
+with no copy and prints what to add. Dependabot PRs need none. Do not add to
+`changelog-copy.json`, which holds the older entries.
+
+**Nobody runs the builder.** `.github/workflows/changelog.yml` rebuilds
+`data/transparency/changelog.json` from GitHub's merge records after each push
+to main (and nightly at 02:40 UTC) and commits it to main; the 04:30 publisher
+picks it up. So do not commit that file in a PR, except to correct the wording
+of a line already published: edit its copy, run
+`node scripts/build-changelog.mjs` (needs `gh`) and commit both. A red
+`Changelog` run means a merged PR lacks usable copy; the other entries are
+still published. Nothing in this touches the polling publisher.
+
 ## Sister-site links (Dec 2026)
 
 Constituency and council pages link the same place on UK Demographics, UK
@@ -258,6 +311,8 @@ Three fitted corrections sit between the raw model and the published forecast. E
 | `confidence.json` | replaces the old high/medium/low label with a winner probability by predicted margin | `scripts/calibrate-confidence.mjs` | Brier 0.228 vs 0.247 flat |
 | `baseline-recency.json` | half-life for blending a ward's earlier contests into its baseline | hold-out sweep, see the file | -0.135pp MAE |
 | `reform-regional-multiplier.json` | step 9b uplift multipliers per region tier | `scripts/sweep-uplift-multipliers.mjs` | +1.50pp winners (metropolitan tier) |
+
+**The ward engine takes the election as an input (Dec 2026).** `node scripts/run-bulk-predictions.mjs --election=may-2027` reads its polling day, ward list, history, rosters and output paths from `scripts/lib/local-election-config.mjs`; with no flag it is May 2026, byte for byte as before. The 2027 entry is a dry run of the engine on main, not the pre-registered U1 forecast, and writes only to `.cache/`. It stops at the first missing input, which today is the 2027 ward history.
 
 **A calibration is a property of the model, so refit every one of them whenever the engine changes.** Changing the baseline rule or an uplift multiplier moves the residual error the calibrations describe.
 
@@ -355,6 +410,19 @@ counted contests become permanent only after 21 days; declared Scottish STV
 contests without comparable candidate counts remain live and are published as a
 declaration, never as a gradeable result. Tests fail any contest left
 `polls_closed` for more than 30 days with neither a result nor a declaration.
+
+## By-election tally record (Dec 2026)
+
+`data/tally/` holds who won each council by-election since 1 January 2016 and the
+one list of starting points. Read `data/tally/README.md` before touching it.
+The years before 5 July 2024 are a closed record built from saved, hashed files
+by `scripts/build-tally-2016-2024.mjs`; the nightly reads it and never rebuilds
+it. Do not fetch Democracy Club's by-elections file again: one copy was taken.
+Rebuild by hand with `node scripts/build-byelection-tally.mjs --as-at=YYYY-MM-DD`. Scottish winners without counts live in `winner_only` in
+`byelection-appends.json`, never in `results`: every forecast reads `results`.
+The nightly also rebuilds it, through `scripts/nightly-byelection-tally.mjs`.
+`defending` on a contest row is the party the member sat for at the vacancy,
+from a named source only; never fill it from the ward's last election.
 
 ## Critical rules
 

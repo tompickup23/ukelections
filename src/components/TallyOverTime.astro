@@ -1,0 +1,221 @@
+---
+/**
+ * Council by-election results over time, for any start, end and measure.
+ *
+ * The build draws the page's own period as a full chart with its table, so it
+ * reads without script. The script then lets the reader move the start and the
+ * end, change the measure, switch parties off and share the view. Both use
+ * src/lib/tallyOverTime.ts, so they count and draw alike.
+ *
+ * CSP: the series is a JSON block and the script is bundled by Astro; nothing
+ * is fetched and no handler is written into the markup.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import TallyPresets from "./TallyPresets.astro";
+import { TALLY_PATH, TALLY_SOURCE, type TallyView } from "../lib/byElectionTally";
+import { MEASURES, captionOf, countDays, dayNumber, renderParties, renderPlot, renderTable, settle, slugOf, viewOf, type TallySeries } from "../lib/tallyOverTime";
+
+interface Props {
+  views: TallyView[]; series: TallySeries;
+  /** A tally page's own period. A party page gives `own` in its place. */
+  view?: TallyView;
+  /** A party page: the whole record with one party's line on, shared as a fragment of that page. */
+  own?: { start: string; end: string; party: string; path: string; source: string };
+}
+const { view: page, views, series, own: party } = Astro.props;
+const days = countDays(series);
+const own = settle(series, {
+  start: party?.start ?? page!.period.start_date, end: party?.end ?? page!.to, measure: MEASURES[0].id,
+  hidden: party ? series.parties.filter((p) => p.key !== party.party).map(slugOf) : [],
+});
+const view = viewOf(series, days, own);
+const marks = new Map(series.starts.filter((s) => s.mark !== null).map((s) => [s.id, s.mark!]));
+
+const span = dayNumber(series.last) - dayNumber(series.first);
+const along = (iso: string) => ((dayNumber(iso) - dayNumber(series.first)) / span).toFixed(4);
+const years = Array.from({ length: Number(series.last.slice(0, 4)) - Number(series.first.slice(0, 4)) }, (_, i) => String(Number(series.first.slice(0, 4)) + i + 1));
+---
+
+<figure class="tot" data-chart="over-time" data-start={own.start} data-end={own.end} data-hidden={own.hidden.join(".") || undefined} data-home={party?.path ?? TALLY_PATH}>
+  <TallyPresets views={views} current={page?.id} marks={marks} />
+
+  <fieldset class="tot-live tot-measures">
+    <legend>Show</legend>
+    {MEASURES.map((m, i) => <label><input type="radio" name="tot-measure" value={m.id} checked={i === 0} /><span>{m.label}</span></label>)}
+  </fieldset>
+
+  <div class="tot-body">
+    <div class="tot-main">
+      <p class="tot-title" data-tot="title">{view.measure.title}</p>
+      <div class="tot-plot" data-tot="plot" set:html={renderPlot(series, view)} />
+
+      <div class="tot-live tot-range" role="group" aria-label="Days counted">
+        <div class="tot-dates">
+          <label>Count after<input type="date" data-tot="start-date" value={own.start} /></label>
+          <label>To the end of<input type="date" data-tot="end-date" value={own.end} /></label>
+        </div>
+        <div class="tot-track" data-tot="track" style={`--from:${along(own.start)};--to:${along(own.end)}`}>
+          <span class="tot-rail"></span>
+          {series.starts.filter((s) => s.mark !== null).map((s) => <span class="tot-tick" style={`--at:${along(s.start)}`}></span>)}
+          {years.map((y) => <span class="tot-year" style={`--at:${along(`${y}-01-01`)}`} aria-hidden="true">{years.length > 6 ? `’${y.slice(2)}` : y}</span>)}
+          <input type="range" data-tot="start-range" aria-label="Start: count after this day" />
+          <input type="range" data-tot="end-range" aria-label="End: the last day counted" />
+        </div>
+      </div>
+      <p class="tot-summary" data-tot="summary">{view.sentence}</p>
+      <div class="tot-live tot-tools">
+        <button type="button" data-tot="copy">Copy link to this view</button>
+        <button type="button" data-tot="reset" disabled>Reset</button>
+        <span role="status" data-tot="copied"></span>
+        <input type="text" data-tot="manual" aria-label="Link to this view" readonly hidden />
+      </div>
+    </div>
+
+    <div class="tot-side">
+      <div class="tot-live tot-switches"><span>Lines shown</span> <button type="button" data-tot="all">Show all</button> <button type="button" data-tot="none">Hide all</button></div>
+      <ul class="tot-parties" data-tot="parties" aria-label="Totals by party" set:html={renderParties(view, false)} />
+    </div>
+  </div>
+
+  <p class="tot-caption"><button class="tot-known" type="button" data-tot="known" hidden></button><span data-tot="caption">{captionOf(series, view)}</span> Dashed lines mark the ordinary May elections. Numbers mark the starting points listed above.</p>
+  <p class="tot-caption" data-tot="moved" hidden>The rest of this page still counts the period in its heading.<span hidden> The full page for this start, with every contest: <a data-tot="page" href={TALLY_PATH}></a>.</span></p>
+
+  <details>
+    <summary>The figures as a table</summary>
+    <div class="table-scroll" role="region" aria-label="The figures in the chart" tabindex="0" data-tot="table" set:html={renderTable(series, days, view)} />
+  </details>
+  <ChartFooter source={party?.source ?? TALLY_SOURCE} updated={series.last} />
+  <script type="application/json" is:inline data-tot="series" set:html={JSON.stringify(series).replace(/</g, "\\u003c")} />
+</figure>
+
+<script>
+  import { initTallyOverTime } from "../lib/tallyOverTimeClient";
+  document.querySelectorAll<HTMLElement>("figure.tot").forEach(initTallyOverTime);
+</script>
+
+<style is:global>
+  .tot { margin: 0; }
+  :root[data-theme="dark"] .tot { color-scheme: dark; }
+  :root[data-theme="light"] .tot { color-scheme: light; }
+
+  /* Controls take their room from the first paint where script can run, and none where it cannot. */
+  .tot-live { display: none !important; }
+  @media (scripting: enabled) { .tot-live { display: flex !important; visibility: hidden; } }
+  .tot[data-live] .tot-live { display: flex !important; visibility: visible; }
+
+  .tot button, .tot input { font: inherit; color: var(--ink); }
+  .tot [hidden] { display: none; }
+  .tot button { cursor: pointer; background: var(--surface); border: 1px solid var(--border); border-radius: var(--space-xs); }
+  .tot button:hover:not(:disabled) { border-color: var(--accent); }
+  .tot button:disabled { color: var(--muted); cursor: default; }
+
+  .tot-measures { flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; border: 0; min-width: 0; }
+  .tot-measures legend { float: left; width: 100%; padding: 0; margin-bottom: var(--space-xs); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+  .tot-measures label { position: relative; }
+  .tot-measures input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .tot-measures span { display: block; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--space-xs); font-size: var(--text-small); }
+  .tot-measures input:checked + span { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
+  .tot-measures input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+  /* Room for the longest usual sentence, so nothing below it moves as the handles do. */
+  .tot-summary { min-height: 4lh; margin: var(--space-sm) 0; }
+  .tot-body { margin-top: var(--space-lg); }
+  .tot-title { margin: 0 0 var(--space-xs); font-weight: 600; font-size: var(--text-small); }
+
+  .tot-plot {
+    display: grid; grid-template: auto calc(4.5 * var(--space-3xl)) var(--space-lg) / var(--space-xl) minmax(0, 1fr) 7.25rem;
+    font-size: var(--text-eyebrow); line-height: 1.2; color: var(--ink-soft);
+  }
+  .tot-marks, .tot-area, .tot-x { grid-column: 2; position: relative; }
+  .tot-marks span {
+    position: absolute; transform: translateX(-50%); min-width: 1.5em; padding-inline: 0.2em; box-sizing: border-box;
+    border: 1px solid var(--muted); border-radius: 1em; background: var(--surface); text-align: center; font-weight: 600;
+  }
+  .tot-y { grid-column: 1; grid-row: 2; position: relative; }
+  .tot-y span { position: absolute; right: var(--space-xs); transform: translateY(-50%); }
+  .tot-area { grid-row: 2; }
+  .tot-area > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tot-area path { vector-effect: non-scaling-stroke; fill: none; }
+  .tot-line, .tot-edge { fill: none; stroke-linejoin: round; }
+  .tot-grid { stroke: var(--border); }
+  .tot-zero { stroke: var(--ink-soft); }
+  .tot-may { stroke: var(--ink-soft); stroke-dasharray: 6 4; }
+  .tot-start { stroke: var(--muted); stroke-dasharray: 1 3; }
+  .tot-gap { fill: var(--surface-muted); }
+  .tot-line { stroke-width: 2.5; }
+  .tot-edge { stroke: var(--ink-soft); stroke-width: 3.5; }
+  .tot-gap-note, .tot-empty { position: absolute; top: 40%; margin: 0; padding-inline: var(--space-xs); text-align: center; box-sizing: border-box; }
+  .tot-gap-note { background: var(--surface-muted); }
+  .tot-empty { inset-inline: 0; }
+  .tot-ends { grid-column: 3; grid-row: 2; position: relative; color: var(--ink); }
+  .tot-ends svg { position: absolute; left: 0; width: var(--space-sm); height: 100%; overflow: visible; }
+  .tot-ends path { fill: none; stroke: var(--muted); vector-effect: non-scaling-stroke; }
+  .tot-ends span { position: absolute; left: var(--space-md); right: 0; display: flex; gap: 0.25em; transform: translateY(-50%); white-space: nowrap; }
+  .tot-ends i { overflow: hidden; text-overflow: ellipsis; font-style: normal; }
+  .tot-x { grid-row: 3; }
+  .tot-x span { position: absolute; top: var(--space-2xs); transform: translateX(-50%); white-space: nowrap; }
+  .tot-x .first { transform: none; }
+  .tot-x .last { transform: translateX(-100%); }
+
+  .tot-range { flex-direction: column; gap: var(--space-xs); margin-top: var(--space-sm); }
+  .tot-dates { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+  .tot-dates label { display: grid; gap: var(--space-2xs); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+  .tot-dates input { min-height: 2.75rem; padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--muted); border-radius: var(--space-xs); background: var(--surface); font-size: var(--text-body); font-weight: 400; }
+  .tot-track { position: relative; height: calc(var(--space-xl) + var(--space-lg)); }
+  .tot-rail { position: absolute; top: calc(var(--space-xl) / 2 - 2px); inset-inline: calc(var(--space-xl) / 2); height: 4px; background: var(--border); }
+  .tot-rail::after {
+    content: ""; position: absolute; inset-block: 0; background: var(--accent);
+    left: calc(var(--from) * 100%); right: calc((1 - var(--to)) * 100%);
+  }
+  .tot-tick, .tot-year { position: absolute; left: calc(var(--space-xl) / 2 + var(--at) * (100% - var(--space-xl))); transform: translateX(-50%); }
+  .tot-tick { top: calc(var(--space-xl) / 2 - var(--space-xs)); width: 1px; height: var(--space-md); background: var(--ink-soft); }
+  .tot-year { top: var(--space-xl); color: var(--ink-soft); font-size: var(--text-eyebrow); }
+  .tot-track input { position: absolute; top: 0; left: 0; width: 100%; height: var(--space-xl); margin: 0; appearance: none; background: transparent; pointer-events: none; }
+  .tot-track input.on-top { z-index: 1; }
+  .tot-track input:focus-visible { outline: none; }
+  .tot-track input::-webkit-slider-thumb {
+    appearance: none; pointer-events: auto; width: var(--space-xl); height: var(--space-xl); border: 3px solid var(--surface); border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 1px var(--accent); cursor: ew-resize; touch-action: none;
+  }
+  .tot-track input::-moz-range-thumb {
+    pointer-events: auto; width: var(--space-xl); height: var(--space-xl); box-sizing: border-box; border: 3px solid var(--surface); border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 1px var(--accent); cursor: ew-resize; touch-action: none;
+  }
+  .tot-track input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .tot-track input:focus-visible::-moz-range-thumb { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+  .tot-tools, .tot-switches { flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-sm); font-size: var(--text-small); }
+  .tot-tools button, .tot-switches button { min-height: 2.75rem; padding-inline: var(--space-sm); }
+  .tot-tools input { flex: 1 1 100%; min-height: 2.75rem; padding: var(--space-xs); border: 1px solid var(--border); border-radius: var(--space-xs); background: var(--surface); }
+  .tot-switches { margin: var(--space-lg) 0 var(--space-xs); color: var(--muted); }
+  .tot-switches span { margin-right: auto; font-weight: 600; }
+
+  .tot-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-small); }
+  .tot-parties li > * {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-xs); align-items: baseline; align-content: start; box-sizing: border-box;
+    width: 100%; height: 100%; min-height: 2.75rem; padding: var(--space-xs); border: 1px solid var(--border); border-radius: var(--space-xs); text-align: left; line-height: 1.3;
+  }
+  .tot-parties small { grid-column: 2 / -1; color: var(--muted); font-size: var(--text-eyebrow); }
+  .tot-swatch { width: 0.75rem; height: 0.75rem; border: 1px solid var(--muted); border-radius: 50%; }
+  .tot-parties [aria-pressed="false"] { background: var(--surface-muted); border-style: dashed; }
+  .tot-parties [aria-pressed="false"] .tot-name { text-decoration: line-through; }
+  .tot-parties [aria-pressed="false"] .tot-swatch { background: transparent !important; }
+
+  .tot-caption { margin: var(--space-md) 0 0; color: var(--ink-soft); font-size: var(--text-small); }
+  .tot-known { display: block; min-height: 2.75rem; margin-bottom: var(--space-sm); padding: var(--space-xs) var(--space-sm); text-align: left; }
+  .tot details { margin-top: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--border); }
+  .tot summary { cursor: pointer; font-weight: 600; font-size: var(--text-small); }
+  .tot table { border-collapse: collapse; font-size: var(--text-small); }
+  .tot caption { padding-block: var(--space-xs); text-align: left; color: var(--ink-soft); }
+  .tot th, .tot td { padding: var(--space-xs); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border); }
+
+  @media (min-width: 64rem) {
+    .tot-summary { min-height: 2lh; }
+    .tot-body { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: var(--space-xl); }
+    .tot-plot { grid-template-rows: auto calc(6 * var(--space-3xl)) var(--space-lg); grid-template-columns: var(--space-xl) minmax(0, 1fr) 8.5rem; font-size: var(--text-small); }
+    .tot-parties { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+    .tot-switches { margin-top: 0; }
+    .tot-measures { align-items: center; }
+    .tot-measures legend { width: auto; margin: 0 var(--space-sm) 0 0; }
+  }
+</style>

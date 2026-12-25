@@ -20,6 +20,12 @@ export interface ContestOutcome {
   kind: "hold" | "gain" | null;
   /** "Labour hold", "Reform UK gain from Labour", or null when unknown. */
   label: string | null;
+  /** Seats each party won, where the contest filled more than one. */
+  seats?: Array<{ party: string; seats: number }>;
+  /** Seats each party was defending, where different parties held them. */
+  defended?: Array<{ party: string; seats: number }>;
+  /** Seats that changed hands, where the previous holders are known. */
+  changed?: number;
 }
 
 export interface PartyTally {
@@ -40,6 +46,7 @@ export interface PollingDay {
   tally: PartyTally[];
   /** Contests whose winner and previous holder are both known. */
   changeKnown: number;
+  /** Seats, not contests, that changed hands in them. */
   changedHands: number;
   candidates: number;
   forecasts: number;
@@ -60,6 +67,9 @@ export function contestOutcome(d: any): ContestOutcome {
   const dec = d?.declaration?.declared ? d.declaration : null;
   const winner: string | null = result?.winner_party ?? dec?.winner_party ?? null;
   if (!winner) return { winner: null, previous: null, kind: null, label: null };
+  const won = new Map<string, number>();
+  if (Number(result?.seats_contested) > 1) for (const w of result.winners ?? []) won.set(w.party, (won.get(w.party) ?? 0) + 1);
+  const seats = won.size ? { seats: [...won].map(([party, n]) => ({ party, seats: n })) } : {};
   const known = new Set(Object.keys(result?.shares || {}));
   let previous: string | null = null;
   const outcome: string | null = typeof result?.outcome === "string" ? result.outcome : null;
@@ -67,12 +77,22 @@ export function contestOutcome(d: any): ContestOutcome {
   if (outcome && /\shold$/.test(outcome)) previous = winner;
   else if (gain) previous = known.has(gain[2]) ? gain[2] : "Other";
   else if (d?.previous_holder?.established && d.previous_holder.party) previous = d.previous_holder.party;
-  if (!previous) return { winner, previous: null, kind: null, label: null };
+  // Several seats held by different parties: count each party's seats, and say how many moved.
+  const held: string[] = d?.previous_holder?.established && !d.previous_holder.party ? d.previous_holder.seats ?? [] : [];
+  if (!previous && won.size && held.length === [...won.values()].reduce((a, b) => a + b, 0)) {
+    const defended = [...new Set(held)].map((party) => ({ party, seats: held.filter((p) => p === party).length }));
+    const kept = (party: string) => Math.min(won.get(party) ?? 0, defended.find((x) => x.party === party)?.seats ?? 0);
+    const label = [...won].map(([party, n]) => `${shortPartyLabel(party)} ${[n - kept(party) && `gained ${n - kept(party)}`, kept(party) && `held ${kept(party)}`].filter(Boolean).join(", ")}`).join("; ");
+    const changed = [...won].reduce((n, [party, seatsWon]) => n + seatsWon - kept(party), 0);
+    return { winner, previous: null, kind: changed ? "gain" : "hold", label, ...seats, defended, changed };
+  }
+  if (!previous) return { winner, previous: null, kind: null, label: null, ...seats };
   const kind = previous === winner ? "hold" : "gain";
   const label = outcome ?? (kind === "hold"
     ? `${shortPartyLabel(winner)} hold`
     : `${shortPartyLabel(winner)} gain from ${shortPartyLabel(previous)}`);
-  return { winner, previous, kind, label };
+  const changed = won.size ? [...won].reduce((n, [party, s]) => n + (party === previous ? 0 : s), 0) : Number(kind === "gain");
+  return { winner, previous, kind, label, ...seats, changed };
 }
 
 /** Seats won and net change by party, most seats first, then alphabetical. */
@@ -84,11 +104,15 @@ export function dayTally(outcomes: ContestOutcome[]): PartyTally[] {
   };
   for (const o of outcomes) {
     if (!o.winner) continue;
-    row(o.winner).won += 1;
-    if (o.kind === "gain" && o.previous) {
-      row(o.winner).net += 1;
-      row(o.previous).net -= 1;
+    for (const { party, seats } of o.seats ?? [{ party: o.winner, seats: 1 }]) {
+      row(party).won += seats;
+      if (o.kind && o.previous && party !== o.previous) {
+        row(party).net += seats;
+        row(o.previous).net -= seats;
+      }
+      if (o.defended) row(party).net += seats;
     }
+    for (const { party, seats } of o.defended ?? []) row(party).net -= seats;
   }
   return [...rows.values()].sort((a, b) => b.won - a.won || b.net - a.net || a.party.localeCompare(b.party, "en-GB"));
 }
@@ -130,7 +154,7 @@ export function buildPollingDays(contests: any[], today = new Date().toISOString
         outcomes,
         tally: dayTally([...outcomes.values()]),
         changeKnown: known.length,
-        changedHands: known.filter((o) => o.kind === "gain").length,
+        changedHands: known.reduce((n, o) => n + (o.changed ?? 0), 0),
         candidates: ordered.reduce((n, d) => n + (d.field?.candidate_count || 0), 0),
         forecasts: ordered.filter((d) => d.forecast).length,
         standing: [...standingCount.entries()]

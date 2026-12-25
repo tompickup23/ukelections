@@ -2,10 +2,29 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ByElectionFilters from "../../../components/ByElectionFilters.astro";
 import CouncilRoundup from "../../../components/CouncilRoundup.astro";
-import { archiveYears, loadLocalContests, loadParliamentContests, isDeclared, localStatus, roundupHref, prettyElectionDate } from "../../../lib/byElections";
+import { archiveYears, loadLocalContests, loadParliamentContests, isDeclared, localStatus, roundupHref, prettyElectionDate, isIndexedYear } from "../../../lib/byElections";
+import ChartFooter from "../../../components/ChartFooter.astro";
+import TallyContests from "../../../components/TallyContests.astro";
+import TallyTable from "../../../components/TallyTable.astro";
+import { TALLY_PATH, tallySource, contestsInYear, count, loadTallyData, loadTallyViews, mainTally, yearTally } from "../../../lib/byElectionTally";
 import { readFileSync } from "node:fs";
 export function getStaticPaths() { return archiveYears().map(year=>({params:{year}})); }
 const {year} = Astro.params;
+// Null for a year the tally does not hold from its first day, and while it is incomplete.
+const tally = yearTally(year);
+const alsoSince = tally ? loadTallyViews().filter((v) => v.indexed && v.period.start_date.startsWith(year)) : [];
+const contestFiles = new Set(loadLocalContests().map((d:any)=>d.contest.ballot_paper_id));
+// The tally's contests with no result page here: every one before June 2026.
+const all = contestsInYear(year!);
+const earlier = all.filter((c)=>!contestFiles.has(c.ballot_paper_id));
+// If the older record is ever withdrawn, its first year has a list and no count for the whole year.
+const partial = !tally && all.length > 0 && loadTallyData().countsFrom > `${year}-01-01` ? prettyElectionDate(loadTallyData().countsFrom) : null;
+const title = partial ? `Council by-election results ${year}, from ${partial.replace(/ \d{4}$/, "")}` : tally ? `Council by-election results ${year}, by party and date` : `${year} UK by-election results archive`;
+const description = partial
+  ? `All ${count(all.length, "council by-election")} held in Great Britain from ${partial} to the end of the year, by month: ward, council, winning party and the source of each result.`
+  : tally
+  ? `Council by-election results in ${year}: ${tally.contests} contests by polling day, with seats won by every party, winners and the parliamentary by-elections.`
+  : `Parliamentary and council by-election results covered by UK Elections in ${year}. Browse winners, polling dates, councils and source-linked result pages.`;
 const today = new Date().toISOString().slice(0,10);
 const past = (d:any)=>d.contest.polling_day?.startsWith(year) && d.contest.polling_day < today;
 const local = loadLocalContests().filter(past).sort((a,b)=>b.contest.polling_day.localeCompare(a.contest.polling_day)||a.contest.council_name.localeCompare(b.contest.council_name));
@@ -15,13 +34,23 @@ const roundup = JSON.parse(readFileSync("data/results/local-byelections.json","u
 const dayLinks = [...new Set(local.map((d:any)=>d.contest.polling_day as string))];
 const additional = roundup.dates.filter((d:any)=>d.date.startsWith(year)).map((d:any)=>({...d,contests:d.contests.filter((c:any)=>!roundupHref(d.date,c,local))})).filter((d:any)=>d.contests.length);
 ---
-<BaseLayout title={`${year} UK by-election results archive`} description={`Parliamentary and council by-election results covered by UK Elections in ${year}. Browse winners, polling dates, councils and source-linked result pages.`}
+<BaseLayout title={title} description={description} noIndex={!isIndexedYear(year!)}
  breadcrumbs={[{name:"By-elections",href:"/by-elections/"},{name:"Results archive",href:"/by-elections/archive/"},{name:`${year} results`,href:`/by-elections/archive/${year}/`}]}>
-  <section class="page-hero compact-hero"><h1>{year} by-election results</h1><p class="lede">The contests in our {year} coverage, newest first. Result-awaited entries remain labelled until a declaration is recorded. Coverage is not a complete register of every UK by-election.</p></section>
-  <section class="section"><h2>Parliamentary by-elections</h2>
+  <section class="page-hero compact-hero"><h1>{year} by-election results</h1>{local.length > 0
+    ? <p class="lede">The contests in our {year} coverage, newest first. Result-awaited entries remain labelled until a declaration is recorded. Coverage is not a complete register of every UK by-election.</p>
+    : <p class="lede">{partial ? `The ${count(all.length, "council by-election")} held from ${partial}, when our record begins, to the end of ${year}.` : `The ${count(all.length, "council by-election")} held in Great Britain in ${year}.`} The City of London, Northern Ireland, and parish and mayoral contests are not included.</p>}</section>
+  {tally && <section class="section" aria-labelledby="party-h"><h2 id="party-h">Council seats won by party in {year}</h2>
+    <p>{tally.sentence}</p>
+    <TallyTable rows={tally.rows} caption={`Council by-elections in Great Britain, 1 January ${year} to ${prettyElectionDate(tally.to)}. A win is one seat filled.`} />
+    <ChartFooter source={tallySource(`${year}-01-01`)} updated={tally.to}><a href={`${TALLY_PATH}#how`}>How this is counted</a>.</ChartFooter>
+    <p>Count from another date: <a href={TALLY_PATH}>since the 2024 general election</a>{alsoSince.map((v) => <>, <a href={v.path}>{v.crumb.replace("Since", "since")}</a></>)}.</p>
+  </section>}
+  {partial && mainTally() && <p>For seats won by each party, see <a href={TALLY_PATH}>the count since the 2024 general election</a>.</p>}
+  {parliament.length > 0 && <section class="section"><h2>Parliamentary by-elections</h2>
     <ul>{parliament.map(d=><li><a href={`/by-elections/${d.fileSlug}/`}>{d.contest.constituency_name}</a> · {prettyElectionDate(d.contest.polling_day)} · {isDeclared(d) ? d.result.outcome || d.result.winner_candidate || "Result declared" : "Result awaited"}</li>)}</ul>
-  </section>
-  <section class="section"><h2>Council by-elections</h2>
+  </section>}
+  {local.length > 0 && <section class="section"><h2 id="contests">Council by-elections</h2>
+    {earlier.length > 0 && <p>With a result page here. The {count(earlier.length, "earlier contest")} of {year} are <a href="#earlier">listed below</a>.</p>}
     {dayLinks.length > 0 && <p>By polling day: {dayLinks.map((date, i) => <>{i > 0 && " · "}<a href={`/by-elections/week/${date}/`}>{prettyElectionDate(date)}</a></>)}</p>}
     <ByElectionFilters contests={local} />
     <div class="table-scroll" role="region" aria-label={`${year} council results`} tabindex="0">
@@ -30,7 +59,12 @@ const additional = roundup.dates.filter((d:any)=>d.date.startsWith(year)).map((d
         <td>{prettyElectionDate(d.contest.polling_day)}</td><td><a href={`/by-elections/local/${d.slug}/`}>{d.contest.ward_name}</a></td><td>{d.contest.council_name}</td><td>{isDeclared(d) ? `${(d.result || d.declaration).winner_candidate || ""} · ${(d.result || d.declaration).winner_party}` : localStatus(d)}</td>
       </tr>)}</tbody></table>
     </div>
-  </section>
+  </section>}
+  {earlier.length > 0 && <section class="section"><h2 id={local.length ? "earlier" : "contests"}>{local.length ? `Earlier in ${year}` : "Every council by-election"}</h2>
+    <p>{count(earlier.length, "contest")}, newest first, each linked to the source of its result.</p>
+    <TallyContests contests={earlier} />
+    <ChartFooter source={tallySource(`${year}-01-01`)} updated={earlier[0].date} />
+  </section>}
   {additional.length > 0 && <section class="section"><h2>Additional sourced council results</h2><p>These results are preserved in our weekly roundups but have no matching individual contest page. The council filters above apply to the individual contest records.</p><CouncilRoundup dates={additional} contests={local} openFirst={false} /></section>}
   <p><a href="/by-elections/local/">Latest council results and upcoming polls</a> · <a href="/by-elections/archive/">All archive years</a></p>
 </BaseLayout>

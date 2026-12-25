@@ -14,6 +14,9 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import MiniMap from "../../../components/MiniMap.astro";
 import PartyBars from "../../../components/PartyBars.astro";
 import ExploreNext from "../../../components/ExploreNext.astro";
+import PlaceLinks, { type PlaceLinkGroup } from "../../../components/PlaceLinks.astro";
+import { tallyLinkGroup } from "../../../lib/byElectionTally";
+import { councilPage, seatsForCouncil, seatsForWard } from "../../../lib/seatGeography";
 import VoteTracker from "../../../components/VoteTracker.astro";
 import ChanceDots from "../../../components/ChanceDots.astro";
 import HistoryStrip from "../../../components/HistoryStrip.astro";
@@ -77,6 +80,40 @@ const prior = d.prior_result;
 const profile = d.ward_profile;
 const holder = d.previous_holder;
 const result = d.result;
+
+// The council's own page and the Westminster seat this ward lies in, from the
+// generated boundary lookup. Where the ward's boundary is not on file the
+// block lists every seat the council overlaps and says so.
+const councilHref = councilPage(c.council_slug)?.href ?? null;
+const wardSeats = seatsForWard(c.ward_gss);
+const seatLink = (seat: { slug: string; name: string; winner: string | null }) => ({
+  href: `/seats/parliament/${seat.slug}/`,
+  label: seat.name,
+  note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
+  swatch: seat.winner ? partyColour(seat.winner) : undefined,
+});
+const placeGroups: PlaceLinkGroup[] = [
+  wardSeats?.length
+    ? {
+        heading: wardSeats.length === 1 ? "Westminster constituency" : "Westminster constituencies",
+        links: wardSeats.map(seatLink),
+        caption: wardSeats.length === 1
+          ? `${c.ward_name} lies in this constituency, from ONS boundaries. The party named is ahead in the current general election forecast.`
+          : `${c.ward_name} is split between these constituencies, largest part first, from ONS boundaries by land area.`,
+      }
+    : {
+        heading: `Westminster constituencies covering ${c.council_name}`,
+        links: seatsForCouncil(c.council_slug).map(seatLink),
+        caption: "This ward's boundary is not on file, so the list is for the whole council, from ONS boundaries by land area.",
+      },
+  {
+    heading: `${c.council_name} council`,
+    links: councilHref
+      ? [{ href: councilHref, label: `${c.council_name} council seats, results and next election` }]
+      : [],
+  },
+  ...(isDeclared(d) ? [tallyLinkGroup(c.ballot_paper_id)] : []),
+];
 
 const metaPath = path.join(process.cwd(), DIR, "_meta.json");
 const meta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf8")) : null;
@@ -220,10 +257,16 @@ const cardExists = !d.result?.declared && !d.declaration?.declared && existsSync
 // inserting a space before the comma and before the full stop: "held by
 // Independent (Gareth Slater) , who was elected as Labour".
 const esc = (x: string) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const heldBy = holder?.seats ?? (holder?.party ? [holder.party] : []);
+// A former member is never named here: the names in the holder files are for
+// checking an entry. A note that names one stays in the file and off the page.
+const memberWords = [holder?.member, holder?.member?.split(" ").at(-1)].filter(Boolean);
+const holderNote = holder?.note && !memberWords.some((w: string) => holder.note.includes(w)) ? holder.note : null;
 const holderSentence = holder?.established
-  ? `The seat was held by <strong>${esc(shortPartyLabel(holder.party))}</strong>` +
-    (holder.member ? ` (${esc(holder.member)})` : "") +
-    "."
+  ? (heldBy.length > 1
+    ? `The ${heldBy.length} seats were held by ${[...new Set<string>(heldBy)].map((p) => `<strong>${esc(shortPartyLabel(p))}</strong> (${heldBy.filter((x: string) => x === p).length})`).join(" and ")}`
+    : `The seat was held by <strong>${esc(shortPartyLabel(holder.party))}</strong>`)
+    + ` when ${heldBy.length > 1 ? "they" : "it"} fell vacant.${(holder.evidence || !holderNote) && holder.elected_as ? ` The member had been elected ${holder.elected_as === "Independent" ? "as an independent" : `for ${esc(shortPartyLabel(holder.elected_as))}`}.` : ""}`
   : "";
 
 // A contest whose winner our source records but whose counts it does not
@@ -263,6 +306,8 @@ const breadcrumbs: Crumb[] = [
   { name: "Council by-elections", href: "/by-elections/local/" },
   { name: `${c.ward_name}, ${c.council_name}`, href: `/by-elections/local/${d.slug}/` }
 ];
+// Candidates the Independent bar adds together; the opening line gives the winner's own share.
+const independents = (f?.candidates ?? []).filter((c: any) => c.party === "Independent").length;
 ---
 
 <BaseLayout title={title} description={description} image={cardExists ? cardPath : undefined} breadcrumbs={breadcrumbs} structuredData={structuredData}>
@@ -329,7 +374,7 @@ const breadcrumbs: Crumb[] = [
       <PartyBars rows={rows(result.shares)} large={true} />
       {multiSeat
         ? <p class="note">{seatCount(seatsFilled).replace(/^./, (m) => m.toUpperCase())} seats were filled, so each voter could vote for up to {seatCount(seatsFilled)} candidates. The bars show the notional single-seat contest: each party's best-placed candidate, normalised.</p>
-        : <p class="note">{result.total_votes.toLocaleString("en-GB")} valid votes across {f.candidate_count} candidates.</p>}
+        : <p class="note">{result.total_votes.toLocaleString("en-GB")} valid votes across {f.candidate_count} candidates.{independents > 1 && ` The Independent bar adds together ${independents} candidates counted as independents.`}</p>}
       {resultSummary.length > 1 && <p class="note">{resultSummary.slice(1).join(" ")}</p>}
       {result.grading && (
         <p class="grading">
@@ -415,13 +460,13 @@ const breadcrumbs: Crumb[] = [
     {holder?.established ? (
       <>
         <p set:html={holderSentence} />
-        {holder.note && <p class="note">{holder.note}</p>}
+        {holderNote && <p class="note">{holderNote}</p>}
         {holder.sources?.length > 0 && (
           <p class="note">
-            Verified against{" "}
+            {holder.evidence === "council_record" ? "Checked against the council's own record and published sources: " : holder.evidence ? "Named by published sources that agree: " : "Verified against "}
             {holder.sources.map((s: any, i: number) => (
               <>
-                {i > 0 ? " and " : ""}
+                {i === 0 ? "" : i === holder.sources.length - 1 ? " and " : ", "}
                 <a href={s.url} rel="nofollow">{s.label}</a>
               </>
             ))}<span>.</span>
@@ -651,6 +696,8 @@ const breadcrumbs: Crumb[] = [
       )}
     </section>
   )}
+
+  <PlaceLinks title={`${c.ward_name}: constituency and council`} eyebrow="The same area" groups={placeGroups} />
 
   <ExploreNext links={relatedLinks} title="Where to go next" eyebrow="Related election pages" />
 

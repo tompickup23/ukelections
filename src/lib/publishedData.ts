@@ -20,6 +20,14 @@ export const PUBLISHED_DATA: PublishedFile[] = [
     label: "Current Westminster polls used by the published polling average",
   },
   {
+    path: "polling/left-out-of-gb-series.json",
+    label: "Polling rows left out of the Great Britain series because of their sample area",
+  },
+  {
+    path: "polling/uk-sample-checks.json",
+    label: "United Kingdom sample polls checked against the pollsters' own tables",
+  },
+  {
     path: "polling/override.json",
     label: "The rolling Westminster polling average used by the forecasts",
   },

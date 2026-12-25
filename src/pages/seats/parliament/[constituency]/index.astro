@@ -5,6 +5,10 @@ import MiniMap from "../../../../components/MiniMap.astro";
 import PartyBars from "../../../../components/PartyBars.astro";
 import ExploreNext from "../../../../components/ExploreNext.astro";
 import SisterSiteLinks from "../../../../components/SisterSiteLinks.astro";
+import PlaceLinks, { type PlaceLinkGroup } from "../../../../components/PlaceLinks.astro";
+import { tallyLinkGroup } from "../../../../lib/byElectionTally";
+import { neighbouringSeats, councilsForSeat, contestsForSeat } from "../../../../lib/seatGeography";
+import { loadLocalContests, prettyElectionDate } from "../../../../lib/byElections";
 import { constituencySisterLinks } from "../../../../lib/sisterLinks";
 import { loadGePredictions, loadGeBacktestForSeat, partyColour } from "../../../../lib/predictions";
 import { shortPartyLabel, forecastStamp } from "../../../../lib/siteData";
@@ -154,6 +158,46 @@ const pageDescription = [
   `${record.name} forecast: ${answer}.`,
 ].find((d) => d.length <= 155) ?? `${record.name} forecast: ${answer}.`.slice(0, 155);
 const ge2024Top = ge2024Ranked.slice(0, 3);
+// Bordering seats, the councils this seat overlaps and council by-elections in
+// those councils, all from the generated boundary lookup.
+const today = new Date().toISOString().slice(0, 10);
+const seatCouncils = councilsForSeat(slug);
+const seatContests = contestsForSeat(slug, loadLocalContests(), today);
+const placeGroups: PlaceLinkGroup[] = [
+  {
+    heading: "Neighbouring constituencies",
+    links: neighbouringSeats(slug).map((seat) => ({
+      href: `/seats/parliament/${seat.slug}/`,
+      label: seat.name,
+      note: seat.winner ? `${shortPartyLabel(seat.winner)} ahead` : undefined,
+      swatch: seat.winner ? partyColour(seat.winner) : undefined,
+    })),
+    caption: "Seats sharing a land border, with the party ahead in the current forecast.",
+  },
+  {
+    heading: "Councils covering this constituency",
+    links: seatCouncils.map((council) => ({
+      href: `/seats/${council.slug}/`,
+      label: `${council.name} council`,
+      note: council.nextYear ? `next election ${council.nextYear}` : undefined,
+    })),
+    caption: "Worked out from ONS boundaries by land area. A council holding only a small corner of the seat may not be listed.",
+  },
+  {
+    heading: "Council by-elections in this constituency",
+    links: seatContests.map((contest) => ({
+      href: contest.href,
+      label: contest.label,
+      note: `${contest.pollingDay >= today ? "polls" : contest.declared ? "result," : "polled"} ${prettyElectionDate(contest.pollingDay)}`,
+    })),
+    caption: seatContests.some((contest) => contest.wardMatched === false)
+      ? "Wards and divisions wholly or partly inside the seat, from ONS boundaries. Where a ward's boundary is not on file, any contest in the councils listed here is shown."
+      : "Wards and divisions wholly or partly inside the seat, from ONS boundaries.",
+  },
+  // The count covers Great Britain, so a Northern Ireland seat does not carry it.
+  ...(seatCouncils.length ? [tallyLinkGroup()] : []),
+];
+const votes2027 = seatCouncils.some((council) => council.nextYear === 2027);
 const ge2024Majority = record.ge2024?.majority;
 ---
 
@@ -335,6 +379,13 @@ const ge2024Majority = record.ge2024?.majority;
         <a href="/data-quality/ge-backtest/">full GE backtest across all 650 seats</a> for the model's national accuracy.
       </p>
     </section>
+  )}
+
+  <PlaceLinks title={`Around ${record.name}`} groups={placeGroups} />
+  {votes2027 && (
+    <p class="meta-row">
+      A council covering this seat votes on 6 May 2027. <a href="/elections/2027/">See every council voting in 2027</a>.
+    </p>
   )}
 
   <SisterSiteLinks links={sisterSiteLinks} placeName={record.name} />

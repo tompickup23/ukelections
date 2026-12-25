@@ -9,11 +9,12 @@
  * the files and the tests feed these functions small hand-built histories.
  */
 import { canonParty } from "./local-byelection-model.mjs";
+import { HOLDER_RECORDS_FILE } from "./seat-holders.mjs";
 
 export const SEATS_FILE = "data/seats/seats-defended.json";
 
 /** Review tiers, best first. Only the generator's own tier is ever rebuilt. */
-export const TIERS = ["hand_verified_two_sources", "hand_recorded", "published_roundup", "derived"];
+export const TIERS = ["council_record", "two_published_sources", "hand_verified_two_sources", "hand_recorded", "published_roundup", "derived"];
 export const HAND_TIERS = new Set(["hand_verified_two_sources", "hand_recorded"]);
 export const CONFIDENCE = ["determined", "unresolved"];
 
@@ -208,8 +209,9 @@ export function nameKey(s) {
     .replace(/[^a-z]+/g, "");
 }
 
-/** "Labour x2" to ["Labour", "Labour"]; "Labour" to ["Labour"]. */
+/** "Labour x2" to ["Labour", "Labour"]; "Independent x2, Reform UK" to three seats; "Labour" to ["Labour"]. */
 export function parsePrevious(s) {
+  if (/ x\d+,|, .* x\d+$/.test(String(s || ""))) return String(s).split(/,\s*/).flatMap(parsePrevious);
   const m = String(s || "").trim().match(/^(.*?)\s*x\s*(\d+)$/i);
   if (m) return Array(Number(m[2])).fill(partyLabel(m[1]));
   return s ? [partyLabel(s)] : [];
@@ -243,6 +245,7 @@ const sameParties = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([
 
 /**
  * The record for one by-election, from the best tier that answers it.
+ * settled: settledHolder() from scripts/lib/seat-holders.mjs, the tally's own answer
  * hand: hand-verified holder from data/contests/local-byelection-holders.json
  * roundup: matching row of the published roundup, or null
  * derived: sittingParties() result
@@ -263,7 +266,7 @@ export function byElectionRecord(contest, inputs) {
   return rec;
 }
 
-function byElectionRecordInner(contest, { hand, roundup, derived, handRecorded }) {
+function byElectionRecordInner(contest, { settled, hand, roundup, derived, handRecorded }) {
   const base = {
     kind: "by_election",
     council: contest.council_name,
@@ -277,6 +280,26 @@ function byElectionRecordInner(contest, { hand, roundup, derived, handRecorded }
     : derived
       ? `Held election data leaves it open: ${derived.detail}.`
       : null;
+  // The record the by-election tally counts from decides wherever it holds the contest.
+  if (settled && !settled.seats && settled.sources_differ) {
+    return { ...base, confidence: "unresolved", holders: null, reason: "named_sources_differ", detail: settled.why.replace(/\.$/, ""), review_status: "two_published_sources", source: [{ label: HOLDER_RECORDS_FILE, url: null }] };
+  }
+  if (settled?.seats && !settled.hand) {
+    const rec = {
+      ...base,
+      confidence: "determined",
+      holders: settled.seats.map(partyLabel),
+      elected_as: settled.elected_as.find((p) => p) ?? null,
+      basis: settled.tier === "council_record" ? "party_named_by_the_council" : "party_named_by_two_published_sources",
+      review_status: settled.tier,
+      source: [{ label: HOLDER_RECORDS_FILE, url: null }, ...settled.sources],
+      note: null,
+    };
+    if (derived?.determined && !sameParties([...new Set(derived.parties)], [...new Set(rec.holders)])) {
+      rec.disagreement = `Kept the party at the vacancy. ${derivedNote}`;
+    }
+    return rec;
+  }
   if (hand) {
     const rec = {
       ...base,

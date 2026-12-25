@@ -9,13 +9,14 @@
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PartyBars from "../../../components/PartyBars.astro";
-import { isDeclared, prettyElectionDate } from "../../../lib/byElections";
+import { isDeclared, prettyElectionDate, archiveYears, winnerVotes } from "../../../lib/byElections";
 import { loadPollingDays, pollingDayDescription, pollingDayTitle, type PollingDay } from "../../../lib/byElectionDays";
 import { pollingDaySummary } from "../../../lib/pageSummaries";
 import { councilAreaNoun } from "../../../lib/councilAreaNoun";
 import { partyColour } from "../../../lib/predictions";
 import { resultWinnerLabel, shortPartyLabel } from "../../../lib/siteData";
 import { externalHref } from "../../../lib/seo";
+import { daysInTally, loadTallyViews } from "../../../lib/byElectionTally";
 
 export function getStaticPaths() {
   const days = loadPollingDays();
@@ -33,6 +34,8 @@ const summary = pollingDaySummary(day);
 const longDate = prettyElectionDate(day.date);
 const weekday = new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
 const n = day.contests.length;
+const inTally = daysInTally(day.date, day.date);
+const tallies = inTally ? loadTallyViews().filter((v) => v.indexed && day.date >= v.from && day.date <= v.to) : [];
 const polled = day.phase !== "upcoming";
 const pct1 = (x: number) => `${(x * 100).toFixed(1)}%`;
 
@@ -92,7 +95,7 @@ const statusLine = day.phase === "declared"
       <p class="note">
         Across the {day.declared === n ? `${n} contest${n === 1 ? "" : "s"}` : `${day.declared} declared contest${day.declared === 1 ? "" : "s"} of ${n}`}.
         {day.changeKnown
-          ? ` Net change counts the ${day.changeKnown} where the previous holder is recorded${day.changeKnown < day.declared ? `; the other ${day.declared - day.changeKnown} count as seats won only` : ""}.`
+          ? ` Net change counts the ${day.changeKnown} where the previous holder is recorded${day.changeKnown < day.declared ? `; ${day.declared - day.changeKnown === 1 ? "the other counts" : `the other ${day.declared - day.changeKnown} count`} as seats won only` : ""}.`
           : " No previous holder is recorded for these contests, so no net change is shown."}
       </p>
     </section>
@@ -101,6 +104,14 @@ const statusLine = day.phase === "declared"
       <h2 id="summary-h">Parties standing</h2>
       <PartyBars rows={standingRows} />
       <p class="note">How many of the day's {n} contest{n === 1 ? "" : "s"} each party has a candidate in, from the published candidate lists. Independents and local parties are grouped as the contest pages group them.</p>
+    </section>
+  )}
+
+  {inTally && (
+    <section class="day-tally" aria-labelledby="tally-h">
+      <h2 id="tally-h">What this day added to the tally</h2>
+      <p>{inTally.join(" ")}</p>
+      <p class="links">See wins by party {tallies.map((v, i) => <>{i > 0 && " or "}<a href={v.path}>{v.main ? "since the 2024 general election" : v.crumb.replace("Since", "since")}</a></>)}.</p>
     </section>
   )}
 
@@ -114,6 +125,7 @@ const statusLine = day.phase === "declared"
         const dec = !result && d.declaration?.declared ? d.declaration : null;
         const outcome = day.outcomes.get(d.slug);
         const f = d.forecast;
+        const ownVotes = winnerVotes(d);
         const source = externalHref(result?.source ?? dec?.source);
         const winnerLabel = result ? resultWinnerLabel(result) : dec ? shortPartyLabel(dec.winner_party) : null;
         const winnerParty = result?.winner_party ?? dec?.winner_party ?? null;
@@ -133,8 +145,8 @@ const statusLine = day.phase === "declared"
                 </p>
                 {result && <PartyBars rows={shareRows(result.shares)} />}
                 <p class="facts">
-                  {result && Number.isFinite(result.winner_votes) && result.total_votes
-                    ? `Winner ${pct1(result.winner_votes / result.total_votes)}. `
+                  {result && ownVotes !== null && result.total_votes
+                    ? `Winner ${pct1(ownVotes / result.total_votes)}. `
                     : ""}
                   {result && result.majority_votes != null ? `Majority ${result.majority_votes.toLocaleString("en-GB")}. ` : ""}
                   {result && (result.seats_contested ?? 1) > 1 && result.last_seat_margin_votes != null ? `${result.seats_contested} seats filled; last seat won by ${result.last_seat_margin_votes.toLocaleString("en-GB")}. ` : ""}
@@ -177,7 +189,9 @@ const statusLine = day.phase === "declared"
   </section>
 
   <p class="day-foot">
-    <a href="/by-elections/this-week/">This week</a> · <a href="/by-elections/local/">Every council by-election we track</a> · <a href={`/by-elections/archive/${day.date.slice(0, 4)}/`}>{day.date.slice(0, 4)} archive</a> · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a>
+    <a href="/by-elections/this-week/">This week</a> · <a href="/by-elections/local/">Every council by-election we track</a> · {archiveYears().includes(day.date.slice(0, 4))
+      ? <a href={`/by-elections/archive/${day.date.slice(0, 4)}/`}>{day.date.slice(0, 4)} archive</a>
+      : <a href="/by-elections/archive/">Results archive</a>} · <a href="/by-elections/scoreboard/">Forecaster scoreboard</a>
   </p>
   <p class="note">Contest data from Democracy Club, used under their open licence; results from each council's declaration where linked. Shares are of valid votes. Forecasts are the ones published before polling day and are never revised after it.</p>
 </BaseLayout>

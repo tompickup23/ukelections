@@ -1,0 +1,111 @@
+{
+ "spec": "JANUARY_SPEC.md",
+ "scikit_learn": "1.9.1",
+ "seed": 20261127,
+ "other_seeds": [
+  20261128,
+  20261129,
+  20261130,
+  20261131,
+  20261132,
+  20261133,
+  20261134
+ ],
+ "inputs_sha256": {
+  "bridge_level_dataset.pkl": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8",
+  "bridge_level_predictions.pkl": "bb7586ce43bded0159aa7dca8af41fbf1532a26ac7ae3a5337c363d6d8e25d8a",
+  "fit_meta.pkl": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad",
+  "westminster-2025-04-15-to-2026-04-25.json": "1da7b7a373f1dee1de3fd55ce2b3e494f0a60db9ff40e56785cfa8fd014dc461"
+ },
+ "run_date": "2026-01-31",
+ "january_anchor": {
+  "Reform UK": 0.2875,
+  "Labour": 0.195,
+  "Conservative": 0.1875,
+  "Liberal Democrats": 0.1242,
+  "Green Party": 0.1383,
+  "Others": 0.0675
+ },
+ "january_polls": {
+  "polls": 12,
+  "first_fieldwork_end": "2026-01-19",
+  "last_fieldwork_end": "2026-01-29"
+ },
+ "polling_day_anchor": {
+  "Reform UK": 0.2629,
+  "Labour": 0.185,
+  "Conservative": 0.185,
+  "Liberal Democrats": 0.1186,
+  "Green Party": 0.1571,
+  "Others": 0.0914
+ },
+ "training_rows": {
+  "polling_day": {
+   "ref": 2568,
+   "lab": 14223,
+   "con": 14522,
+   "ld": 11629,
+   "grn": 9963,
+   "oth": 6558
+  },
+  "january": {
+   "ref": 2535,
+   "lab": 14194,
+   "con": 14490,
+   "ld": 11599,
+   "grn": 9933,
+   "oth": 6539
+  }
+ },
+ "contests_removed_by_the_run_date": 33,
+ "others_assumed_standing": {
+  "all_2576": 1044,
+  "outside_london": 829
+ },
+ "earlier_contest_outside_london": 1804,
+ "checks": {
+  "wards": 2576,
+  "standing_rule_2576": {
+   "wards": 2576,
+   "whole_slate_right": 1425,
+   "errors_assumed_not_stood_and_stood_not_assumed": {
+    "Reform UK": [
+     7,
+     0
+    ],
+    "Labour": [
+     107,
+     0
+    ],
+    "Conservative": [
+     68,
+     0
+    ],
+    "Liberal Democrats": [
+     376,
+     0
+    ],
+    "Green Party": [
+     105,
+     0
+    ],
+    "Others": [
+     377,
+     382
+    ]
+   }
+  },
+  "inputs_largest_difference": {
+   "training rows, polling day frame against stored": 0.0,
+   "training rows, January frame against stored": 0.0,
+   "2,576 wards, inputs with no list in them, polling day frame against stored": 1.1102230246251565e-16
+  },
+  "wards_whose_own_history_inputs_move_in_january": 7,
+  "refit_against_stored": {
+   "largest_offset_difference": 0.0,
+   "largest_share_difference": 0.0
+  }
+ },
+ "lane_fits": 54,
+ "fit_seconds": 60
+}

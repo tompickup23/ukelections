@@ -1,0 +1,12 @@
+---
+/** One static page for each other starting point. An incomplete period has no page. */
+import TallyPage from "../../../components/TallyPage.astro";
+import { loadTallyViews, type TallyView } from "../../../lib/byElectionTally";
+
+export function getStaticPaths() {
+  return loadTallyViews().filter((view) => !view.main).map((view) => ({ params: { since: view.id }, props: { view } }));
+}
+const { view } = Astro.props as { view: TallyView };
+---
+
+<TallyPage view={view} />

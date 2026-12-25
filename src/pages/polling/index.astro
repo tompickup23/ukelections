@@ -4,6 +4,7 @@ import { buildDataset, type Crumb } from "../../lib/seo";
 import { SITE_URL } from "../../lib/site";
 import PartyBars from "../../components/PartyBars.astro";
 import PartyTrendChart from "../../components/PartyTrendChart.astro";
+import PollingCorrection from "../../components/PollingCorrection.astro";
 import { partyColour } from "../../lib/predictions";
 import { shortPartyLabel, forecastStamp } from "../../lib/siteData";
 import { readFileSync, existsSync } from "node:fs";
@@ -315,8 +316,8 @@ const structuredData = [
         </table>
       </div>
       <p class="caption">
-        Movement between rows is real polling drift, not model noise. The parser averages every UK
-        Westminster poll within a 14-day window per snapshot.
+        Each row is the average as published at that refresh, so rows before a dated correction keep the figures
+        of the time. The parser averages every Great Britain Westminster poll within a 14-day window per snapshot.
       </p>
     </section>
   )}
@@ -385,7 +386,8 @@ const structuredData = [
         The Welsh and Scottish sources are frozen at their final pre-election snapshots since the 7 May 2026 devolved elections.
       </li>
       <li>
-        <strong>Average.</strong> Each party's share is the mean across those polls. The snapshot
+        <strong>Average.</strong> Each party's share is the mean across those polls. Only polls with Great Britain
+        samples count; United Kingdom samples are left out. The snapshot
         is written to <code>data/polling/override.json</code>; a copy lands in <code>ledger.json</code>.
       </li>
       <li>
@@ -402,6 +404,7 @@ const structuredData = [
         wins it. Seat tallies + national share roll up into <code>summary.json</code>.
       </li>
     </ol>
+    <PollingCorrection />
     <p class="muted-row">
       <a href="/methodology/">Full methodology →</a>
       · <a href="/forecasts/general-election/">Current general-election forecast →</a>

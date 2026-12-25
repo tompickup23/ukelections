@@ -9,10 +9,16 @@
  * them and declined to index most: they arrived with no signal that anything on
  * the site considered them worth reaching.
  *
- * Since October 2026 it links the twelve region hubs rather than all 650 seats
- * in one list: each hub lists its seats with the 2024 and projected winners, and
- * the home page links the hubs directly, so every seat is two clicks from home
- * through a page of at most 91 links.
+ * Since October 2026 it links the twelve region hubs: each hub lists its seats
+ * with the 2024 and projected winners, and the home page links the hubs
+ * directly.
+ *
+ * December 2026: it also lists every seat by name. With hubs alone, 534 of the
+ * 650 seat pages had exactly one internal link pointing at them (their hub),
+ * and Search Console still showed 576 seat pages as discovered and never
+ * fetched. The A to Z list gives each seat a second route, one click from the
+ * page the nav points at, and lets a reader who knows the seat name skip the
+ * region step.
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { loadGePredictions, partyColour } from "../../../lib/predictions";
@@ -29,6 +35,13 @@ const hubs = PARLIAMENT_REGIONS.map((region) => {
   const seats = byRegion.get(region.slug) || [];
   return { region, count: seats.length, leaders: tally(seats.map((r: any) => r.winner || null)).slice(0, 3) };
 });
+
+const letters = new Map<string, any[]>();
+for (const record of [...records].sort((a: any, b: any) => String(a.name).localeCompare(String(b.name), "en-GB"))) {
+  const letter = String(record.name).normalize("NFD")[0].toUpperCase();
+  if (!letters.has(letter)) letters.set(letter, []);
+  letters.get(letter)!.push(record);
+}
 
 const breadcrumbs: Crumb[] = [{ name: "Constituencies", href: "/seats/parliament/" }];
 const structuredData = [
@@ -84,6 +97,30 @@ const structuredData = [
       ))}
     </div>
   </section>
+
+  <section class="section" id="a-to-z">
+    <div class="section-head">
+      <p class="eyebrow">By name</p>
+      <h2>All {records.length} constituencies, A to Z</h2>
+    </div>
+    <p class="az-jump">
+      {[...letters.keys()].map((letter) => <a href={`#seats-${letter.toLowerCase()}`}>{letter}</a>)}
+    </p>
+    {[...letters.entries()].map(([letter, seats]) => (
+      <div class="az-group">
+        <h3 id={`seats-${letter.toLowerCase()}`}>{letter}</h3>
+        <ul class="az-list">
+          {seats.map((seat: any) => (
+            <li>
+              <span class="party-pill" style={`background:${partyColour(seat.winner)}`}></span>
+              <a href={`/seats/parliament/${seat.slug}/`}>{seat.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="caption">The dot is the party ahead in the current forecast for that seat.</p>
+  </section>
 </BaseLayout>
 
 <style>
@@ -94,5 +131,26 @@ const structuredData = [
     border-radius: 50%;
     margin-right: 0.35rem;
     vertical-align: baseline;
+  }
+  .az-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+    font-weight: 600;
+  }
+  .az-group h3 {
+    margin: var(--space-lg) 0 var(--space-xs);
+    font-size: var(--text-h3);
+  }
+  .az-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 16rem;
+    column-gap: var(--space-lg);
+  }
+  .az-list li {
+    padding-block: var(--space-2xs);
+    break-inside: avoid;
   }
 </style>

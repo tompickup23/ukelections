@@ -1,0 +1,12 @@
+---
+/** One page for each party with enough contests in the record; see src/lib/tallyParties.ts. */
+import TallyPartyPage from "../../../../components/TallyPartyPage.astro";
+import { loadTallyParties, type TallyParty } from "../../../../lib/tallyParties";
+
+export function getStaticPaths() {
+  return loadTallyParties().map((party) => ({ params: { party: party.slug }, props: { party } }));
+}
+const { party } = Astro.props as { party: TallyParty };
+---
+
+<TallyPartyPage party={party} />

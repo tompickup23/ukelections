@@ -4,7 +4,8 @@
 // + data/candidates/may-2026/{election_group}.json per council/group.
 //
 // Provenance: snapshot_id, source_url, retrieved_at, sha256, licence on every
-// upstream call. DC API is licensed CC0 for raw data; party metadata is OGL/CC-BY.
+// upstream call. Credit Democracy Club wherever its data is used;
+// party metadata is OGL.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -92,7 +93,7 @@ function makeSnapshot(content, sourceUrl, name) {
     source_name: "Democracy Club Candidates API",
     source_url: sourceUrl,
     retrieved_at: new Date().toISOString(),
-    licence: "Democracy Club election data is published under CC0 1.0 for raw fields; party metadata sourced from Electoral Commission (OGL).",
+    licence: "Contest and result data from Democracy Club, which must be credited wherever it is used. Its candidates site states CC BY 4.0 and its Who Can I Vote For site states CC BY-SA; which applies is not yet confirmed. Party metadata from the Electoral Commission (OGL).",
     sha256: sha,
     quality_status: "imported_quarantined",
     review_notes: "Bulk DC API fetch. Verify candidate locks + cancellations + SoPN URLs before any per-contest publication.",

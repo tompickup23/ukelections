@@ -1,0 +1,77 @@
+---
+/**
+ * Votes cast by party, beside the contests those votes come from and the
+ * average share where the party stood. A level, never a change: change in share
+ * is the barometer's. Blank means not held or too few, and says which.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import { MIN_CONTESTS, MIN_SHARE_CONTESTS, tallySource, count, votesCast, type TallyView } from "../lib/byElectionTally";
+import { partyColour } from "../lib/predictions";
+
+interface Props { view: TallyView }
+const { view } = Astro.props;
+const table = votesCast(view);
+const top = Math.max(1, ...(table?.rows ?? []).map((r) => r.votes ?? 0));
+const n = (x: number) => x.toLocaleString("en-GB");
+const scotland = view.list.some((c) => c.voting_system === "STV");
+---
+
+{table && (
+  <figure class="votes" data-chart="votes-cast">
+    <p class="summary">{table.summary}</p>
+    <table>
+      <caption>{table.ranked ? "Most votes first." : `Fewer than ${MIN_CONTESTS} contests, so parties are in alphabetical order.`} Votes for all of a party's candidates.</caption>
+      <thead>
+        <tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Contests counted, of those stood in</th><th scope="col">Average share where it stood</th></tr>
+      </thead>
+      <tbody>
+        {table.rows.map((r) => (
+          <tr data-party={r.party} data-votes={r.votes ?? ""}>
+            <th scope="row"><span class="name"><span class="party-pill" style={`background:${partyColour(r.party)}`}></span><span>{r.name}</span></span></th>
+            <td class="bar">
+              {r.votes === null ? <span class="of">no full count held</span> : <>
+                <span class="figure">{n(r.votes)}</span>
+                <span class="track" aria-hidden="true"><span class="fill" style={`width:${((100 * r.votes) / top).toFixed(1)}%;background:${partyColour(r.party)}`}></span></span>
+              </>}
+            </td>
+            <td class="figure">{n(r.counted)}{" "}<span class="of">of {n(r.stood)}</span></td>
+            <td class="figure">{r.share !== null ? `${r.share.toFixed(1)}%` : <span class="of">{r.counted ? `under ${MIN_SHARE_CONTESTS} contests` : "none"}</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="caption">
+      Counted: contests for one seat with a count for every candidate, {n(table.counted)} of {n(view.contests)}. {table.leftOut}
+      {scotland && " Scottish by-elections rank candidates and move votes between them; our record holds who was elected there and not the first preferences, so no votes are shown for them."}
+      {view.list.some((c) => c.seats > 1) && " In a contest for several seats each voter has more than one vote, so the votes do not compare."}
+    </p>
+    <p class="caption">
+      The average share is the mean, over the contests a party stood in, of its share of the votes in each. Parties choose where to stand, so one party's average rests on different wards from another's. It is blank for a party with fewer than {count(MIN_SHARE_CONTESTS, "contest")}. These wards are not a sample of the country, and this is not a national share of the vote.
+    </p>
+    <ChartFooter source={tallySource(view.from)} updated={view.to}>For how shares have moved, see <a href="/by-elections/barometer/">change in vote share</a>.</ChartFooter>
+  </figure>
+)}
+
+<style>
+  .votes { margin: var(--space-md) 0 0; }
+  .summary { margin: 0 0 var(--space-sm); }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  th, td { padding: var(--space-xs); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); }
+  th:first-child { padding-left: 0; }
+  thead th { color: var(--muted); font-size: var(--text-small); font-weight: 600; vertical-align: bottom; }
+  tbody th { color: var(--ink); font-weight: 600; }
+  .name { display: flex; align-items: baseline; }
+  .party-pill { border: 1px solid var(--border); flex: none; }
+  .bar { width: 34%; }
+  .figure { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar .figure { display: block; }
+  .track { display: block; height: var(--space-xs); background: var(--surface-muted); }
+  .fill { display: block; height: 100%; }
+  .of { color: var(--muted); font-weight: 400; font-size: var(--text-small); }
+  .caption { color: var(--ink-soft); font-size: var(--text-small); }
+  @media (max-width: 40rem) {
+    .bar { width: 26%; }
+    .of { display: block; }
+  }
+</style>
