@@ -29,6 +29,13 @@ describe("contest state and search presentation",()=>{
     expect(rows.find(r=>r.party==="Labour")).toMatchObject({wins:2,gains:1,holds:1,losses:0,net:1});
     expect(rows.reduce((n,r)=>n+r.net,0)).toBe(0);
   });
+  it("reads several previous holders as parties and never infers a gain without one",()=>{
+    const rows=partyScorecard([{winner:"Reform UK",previous:"Independent x2, Reform UK"},{winner:"Reform UK",previous:"Labour x2"},{winner:"Labour",previous:null}]);
+    expect(rows.map(r=>r.party)).toEqual(["Independent","Labour","Reform UK"]);
+    expect(rows.find(r=>r.party==="Reform UK")).toMatchObject({wins:2,gains:2,losses:0,net:2});
+    expect(rows.find(r=>r.party==="Labour")).toMatchObject({wins:1,gains:0,holds:0,losses:1,net:-1});
+    expect(rows.reduce((n,r)=>n+r.net,0)).toBe(0);
+  });
   it("links all four checked October roundups and refuses ambiguous matches",()=>{
     const round=JSON.parse(readFileSync("data/results/local-byelections.json","utf8")).dates.find((d:any)=>d.date==="2026-10-08");
     const local=loadLocalContests();

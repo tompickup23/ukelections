@@ -80,13 +80,23 @@ export function roundupHref(date: string, row: any, contests: any[]) {
     placeKey(d.contest.council_name) === placeKey(row.council) && placeKey(d.contest.ward_name) === placeKey(row.ward));
   return matches.length === 1 ? `/by-elections/local/${matches[0].slug}/` : null;
 }
-/** Every party represented, with changes measured within the stated coverage window. */
-export function partyScorecard(rows: any[]) {
+/**
+ * One previous party for a contest: "Labour x2" is Labour, and where the seats
+ * were held by different parties it is the one that lost a seat to the winner.
+ */
+function previousParty(row: any): string | null {
+  if (!row.previous || !/ x\d+/.test(row.previous)) return row.previous || null;
+  const held: string[] = row.previous.split(/,\s*/).map((p: string) => p.replace(/ x\d+$/, ""));
+  return held.find((p) => p !== row.winner) ?? held[0];
+}
+/** Every party represented, with changes measured within the stated coverage window. A gain needs a recorded previous holder. */
+export function partyScorecard(contests: any[]) {
+  const rows = contests.map((c) => ({ winner: c.winner, previous: previousParty(c) }));
   const parties = [...new Set(rows.flatMap(c => [c.winner, c.previous]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en-GB"));
   return parties.map(party => {
     const won = rows.filter(c => c.winner === party);
     const holds = won.filter(c => c.previous === party).length;
-    const gains = won.length - holds;
+    const gains = won.filter(c => c.previous && c.previous !== party).length;
     const losses = rows.filter(c => c.previous === party && c.winner !== party).length;
     return { party, wins: won.length, holds, gains, losses, net: gains - losses };
   });

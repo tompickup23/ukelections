@@ -209,8 +209,9 @@ export function nameKey(s) {
     .replace(/[^a-z]+/g, "");
 }
 
-/** "Labour x2" to ["Labour", "Labour"]; "Labour" to ["Labour"]. */
+/** "Labour x2" to ["Labour", "Labour"]; "Independent x2, Reform UK" to three seats; "Labour" to ["Labour"]. */
 export function parsePrevious(s) {
+  if (/ x\d+,|, .* x\d+$/.test(String(s || ""))) return String(s).split(/,\s*/).flatMap(parsePrevious);
   const m = String(s || "").trim().match(/^(.*?)\s*x\s*(\d+)$/i);
   if (m) return Array(Number(m[2])).fill(partyLabel(m[1]));
   return s ? [partyLabel(s)] : [];
