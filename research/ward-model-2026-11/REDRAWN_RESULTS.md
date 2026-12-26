@@ -1,0 +1,88 @@
+# Forecasting wards redrawn for May 2027 from their old parts: results
+
+26 December 2026. Specification: `REDRAWN_SPEC.md`, committed before any score. **Research only.** No page, engine, calibration or published forecast reads this.
+
+## Answer
+
+The method passes all six of its rules. A redrawn ward can be forecast from a list of the old wards it is made of and how many electors came from each. No boundary file is needed.
+
+**Inputs are ready for 115 of the 438 wards (146 of 662 seats).** The other 323 are blank because the lists have not been read yet, not because the method fails there.
+
+## The test
+
+459 wards redrawn for 7 May 2026 in 20 councils, using only what would have been known on 31 January 2026, and past results at least three and a half years old.
+
+| Arm | Winners called | Rate | Share error, points |
+|---|---|---|---|
+| **Parts and weights** | **317** | **69.1%** | **5.85** |
+| Largest old ward only | 310 | 67.5% | 5.90 |
+| Every old ward counted equally | 307 | 66.9% | 5.96 |
+| Parts, no past result | 276 | 60.1% | 7.14 |
+| The site's engine (U1), with candidate lists and April polls | 249 | 54.2% | 7.03 |
+| Council or county pattern (the fallback) | 229 | 49.9% | 7.81 |
+
+| Rule | Result | Passed |
+|---|---|---|
+| 1. Beats the fallback | 88 more, 95% interval 42 to 138, lower share error | Yes |
+| 2. Beats U1 on the same wards | 68 more, 34 to 103, lower share error | Yes |
+| 3. Within 5 points of wards not redrawn | 69.1% against 60.6% | Yes |
+| 4. No group harmed | None | Yes |
+| 5. Every seed | 312 to 317 against 229 to 236 | Yes |
+| 6. May 2024 redrawing agrees (178 wards, past result only) | 147 against 106, 41 more, 22 to 65 | Yes |
+
+U1's 249 is over these 459 wards. The 106 of 301 quoted elsewhere is a different and harder set. On the 220 wards here that the model's dataset does not hold, U1 called 102, parts 142 and the fallback 103.
+
+Weaker arms: "largest" and "equal" also beat U1 by themselves, so the specification allows them where weights are unknown. The council pattern does not, so **a ward about which nothing is known stays blank**.
+
+### Where it is weaker
+
+- One old part: 72.2% of 270. Several parts: 64.6% of 189.
+- Largest part under 60%: 26 of 38 called, too few to read much into.
+- The fallback did better in Essex (24 against 22), Thurrock (18 against 14) and Wakefield (21 against 19).
+- Intervals come from 20 councils and are wide.
+- These wards were scored in November with better inputs, so the test is not blind (see the specification).
+
+### Checks
+
+- The called counts were recomputed by separate code from the published results and agree: 317, 310, 307 and 229.
+- **One rerun, after the score.** The feature file's `d_total_residents` is four times the number of residents in every council (North Yorkshire 2,461,984, four times 615,496). The model is trained on that scale, but the test gave each redrawn ward its true count, as the existing bridged-ward code does. With the count put on the model's scale: parts 317, largest 308, equal 304, fallback 229, and all six rules still pass (`*_rescaled` files). The first score decides. The 2027 inputs use the model's scale.
+- **The same mismatch is in existing code**, which this study does not edit: `bridge_forecast.py:55`, `history_build.py:210` and `v2027_forecast.py:247`.
+
+## The 438 wards
+
+| Council | Wards | Seats | Built | How | What is missing |
+|---|---|---|---|---|---|
+| North Yorkshire | 87 | 89 | 87 | 71 by counted electors, 16 equal | Split counts for the 16 |
+| Stockton-on-Tees | 27 | 56 | 27 | Old ward whole | A past result for Stainsby Hill |
+| Cheshire East | 47 | 82 | 1 | Crewe St Barnabas, old ward whole | A list of new wards by polling district |
+| Wirral | 22 | 66 | 0 | | 22 council documents, found and readable, need a download |
+| Cumberland | 55 | 55 | 0 | | Electors and old ward by polling district |
+| Somerset | 93 | 96 | 0 | | Electors and old division by polling district |
+| Westmorland and Furness | 35 | 65 | 0 | | New ward by polling district |
+| Middlesbrough | 20 | 46 | 0 | | Council document behind a bot check |
+| East Riding of Yorkshire | 28 | 67 | 0 | | A list of new wards by polling district |
+| Canterbury | 24 | 40 | 0 | | A list of new wards by polling district |
+
+**North Yorkshire.** The council prints each polling district's electors, its new division and its code in February 2024, whose first three letters give the old division. The reading was tested against the council's sentence on each division and against the alphabetical order of the codes. Two disagreements: the sentence for Harlow Hill omits the old Washburn and Birstwith division, from which one district of 147 electors comes by its code; and Appleton Roebuck and Church Fenton is marked "No change", though one district of 173 electors carries a Spofforth code. The codes were followed. The rows add up to 487,167 electors against 483,598 in the Commission's 2024 table; the largest gap in one division is 9%. Where districts from different old divisions are merged under one count, the split is not printed and is not estimated. In 16 divisions that leaves under 80% known, so the old divisions are named but counted equally. Figures are from the initial proposals; the final version was not found.
+
+**Stockton-on-Tees is probably not redrawn at all.** The 2023 Order replaces the 2022 Order under which the May 2023 election was held, with the same 27 ward names and councillor numbers. Its memorandum says the corrections concern the parishes. The maps were not compared. If accepted, these wards can take the ordinary route by their existing codes (E05014858 to E05014884). Their 2023 results come from Wikipedia, a secondary source, because the council's site refuses automated requests; the parser was checked against the archive on East Riding, where all 26 wards agree.
+
+## The inputs file
+
+`~/ukelections-research-cache/redrawn-2026-12/redrawn_2027_inputs.json`, outside git (see `REDRAWN_SOURCES.md`). Its hash and the treatment of all 438 wards are in `results/redrawn_2027_coverage.json`. `wards` is keyed by the `id` in `data/identity/wards-2027.json`:
+
+| Field | Meaning |
+|---|---|
+| `council`, `ward`, `seats_up` | As in the ward list |
+| `method` | `parts`, `equal` or `unchanged` |
+| `parts` | Old ward code to name and weight; weights sum to 1 |
+| `cover` | Share of the new ward's electors whose old ward is known. Under 0.8 for `equal`, where weights are not electors |
+| `precision`, `source` | How exact the parts are, and the document |
+| `features` | The model's numeric inputs, `region` and `region_code`; `null` where blank. `d_total_residents` is on the feature file's scale |
+| `past` | `null`, or `date`, `cover`, `others_stood`, `sources` and `shares` by lane (0 to 1). A lane at 0 did not stand |
+
+To use it: take `features` as the ward's row, turn `past` into the model's inputs with `redrawn_parts.past_inputs(...)` and assume the five main lanes stand, with Others as `past.others_stood`. **No forecast has been made from it.**
+
+## To rerun
+
+`redrawn_backtest_build.py`, `redrawn_backtest_fit.py`, `redrawn_backtest_score.py` (add `--residents-scale 4` and `--rescaled` for the rerun), then `redrawn_leap.py`, `redrawn_stockton.py`, `redrawn_ny.py <text of the review>` and `redrawn_2027_inputs.py`.
