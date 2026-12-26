@@ -31,6 +31,8 @@ Figures are from `results/filled_results.json` unless another file is named. "Ca
 - **A was not blind.** The native and blanked scores were known. The B wards had been scored once without history (1,416 of 2,677, reproduced here), never with it.
 - **Real 2027 conditions are harder than B.** B had the parties that stood and polling day polls. Vintage 1 will have neither.
 
+- **Correction, found after the score:** the joined table attached some county council results to district wards of the same name. It touches 9 of the 1,427 wards in A1 and none in A2 or B. Without those 9, A1 is 840 to 1,014 of 1,418. In the trial of `V2027_TRIAL.md`, 12 of the 1,850 filled wards took a May 2025 county result in place of their own May 2023 one. The next run must exclude them.
+
 ## What it means for May 2027
 
 Putting A2's success rates on the wards that would be filled, and January's on those that have history:
