@@ -1,9 +1,9 @@
 // Brings wards-2027.json and wards-2027-baselines.json into line with the
 // current public calendar and applies hand-sourced corrections, in place.
 //
-// Why in place: the full build (scripts/build-wards-2027.mjs) reads a Democracy
-// Club export that no longer exists (docs/wards-2027-method.md, section 12), so
-// it cannot be rerun without losing sourced results.
+// The November DC export has since been recovered (docs/wards-2027-method.md,
+// section 13). Keep this pass separate so rerunning it preserves the order
+// review and sourced rows without needing every primary document again.
 //
 // Two inputs decide everything here:
 //   data/identity/councils-2027.json       the public calendar

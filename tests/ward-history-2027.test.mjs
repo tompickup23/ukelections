@@ -40,3 +40,24 @@ it("honours both hand-verified tiers without mutating the source", () => {
     expect(bye.source).toBeUndefined();
   }
 });
+
+import { readOrder } from "../scripts/lib/wards-2027-orders.mjs";
+import { readFileSync } from "node:fs";
+import { wardEditions } from "../scripts/lib/ward-history-2027.mjs";
+
+it("uses May 2026 codes even where the nomination file had a provisional key", () => {
+  const years = wardEditions(process.cwd());
+  expect(years.get(2026)("barnsley", "penistone-east")).toBe("E05016581");
+  expect(years.get(2023)("stockton-on-tees", "stainsby-hill")).toBe("E05014881");
+  expect(years.get(2025)("lancashire", "burnley-central")).toBeNull();
+});
+
+it("keeps the exception in article 3 of the Wirral order", () => {
+  const xml = `<Body>The number of councillors to be elected for each ward is 3, save for the ward of Hoylake &amp; Meols, in relation to which the number of councillors to be elected is 2.</Body>
+    <Schedule><Title>Wards of Wirral</Title><ListItem>Heswall</ListItem><ListItem>Hoylake &amp; Meols</ListItem></Schedule>
+    <ExplanatoryNotes>replaces them with 22 new ones for the purposes of elections on or after the ordinary day of election of councillors in England in 2027</ExplanatoryNotes>`;
+  expect(readOrder(xml).redraw.wards.map(w => w.councillors)).toEqual([3, 2]);
+  const wards = JSON.parse(readFileSync("data/identity/wards-2027.json")).wards.filter(w => w.council_slug === "wirral");
+  expect(wards.find(w => w.id === "wirral/hoylake-and-meols").seats_up).toBe(2);
+  expect(wards.reduce((s,w) => s + w.seats_up, 0)).toBe(65);
+});

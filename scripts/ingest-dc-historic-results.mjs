@@ -248,7 +248,23 @@ async function main2027() {
     const read = name => JSON.parse(readFileSync(path.join(ROOT, "data/identity", name), "utf8")).wards;
     const wards = read("wards-2027.json"), baselines = read("wards-2027-baselines.json");
     const appends = JSON.parse(readFileSync(APPENDS_PATH, "utf8")).results;
-    const indexes = indexHistory(inScope, wards, baselines, wardEditions(ROOT), appends);
+    const editions = wardEditions(ROOT);
+    const indexes = indexHistory(inScope, wards, baselines, editions, appends);
+    const codes = new Map(read("wards-may-2026.json").filter(w => w.tier === "local" && /^E58[0-9]{6}$/.test(w.gss_code))
+      .map(w => [w.ballot_paper_id, w.gss_code]));
+    for (const [code, ids] of Object.entries(indexes.by_code)) {
+      for (const id of ids) {
+        if (codes.has(id) && codes.get(id) !== code) throw Error("Inconsistent ward code " + id);
+        codes.set(id, code);
+      }
+    }
+    const archive = raw.map(compactResult).map(r => {
+      const code = r.tier === "local" && (codes.get(r.ballot_paper_id) ||
+        editions.get(r.year)?.(r.council_slug, r.ward_slug));
+      return { ...r, gss: code || null };
+    });
+    if (new Set(archive.map(r => r.ballot_paper_id)).size !== archive.length) throw Error("Duplicate DC ballot");
+    writeFileSync(path.join(ROOT, ".cache/dc-archive.json"), JSON.stringify(archive));
     const model = { snapshot, election_date_target: "2027-05-06", raw_results_fetched: raw.length,
       by_year: byYear, results: inScope, references, ...indexes };
     writeFileSync(OUT, JSON.stringify(model));

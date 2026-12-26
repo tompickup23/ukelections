@@ -18,6 +18,11 @@ export function wardEditions(root) {
     }
     indexes.set(year, wardSlugIndex(wards));
   }
+  // May 2026 identity also contains provisional election identifiers.
+  // Resolve real codes against the actual May edition, including redraws.
+  const geo = JSON.parse(readFileSync(join(root, "data/geography/wd26-bgc.geojson"), "utf8"));
+  indexes.set(2026, wardSlugIndex(geo.features.filter(f => f.properties.WD26CD.startsWith("E05"))
+    .map(({ properties: p }) => ({ code: p.WD26CD, slug: slugify(p.WD26NM), ladSlug: ladSlug(p.LAD26NM) }))));
   return indexes;
 }
 
