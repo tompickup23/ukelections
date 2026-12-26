@@ -45,7 +45,9 @@ def finish(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--residents-scale", type=float, default=1.0, help="rerun only: the feature file counts residents four times over")
     args = ap.parse_args()
+    tag = "" if args.residents_scale == 1 else "_rescaled"
     t0 = time.time()
     for p in (jf.BASE, jf.FIT_META):
         if sha256(p) != jf.HASHES[p]:
@@ -80,7 +82,7 @@ def main():
             n = notional(parts, last) if last is not None else None
             r = {"ballot_paper_id": bid, "gss": w["code"], "council": w["council"], "date": MAY26, "is_by": False, **features(parts, universe), **day,
                  **past_inputs(n, MAY26, means, nat), "used": n["date"] if n else ""}
-            r["d_total_residents"] = w[residents]
+            r["d_total_residents"] = w[residents] * args.residents_scale
             for k in KEYS:
                 r[f"stood_{k}"] = True
                 r[f"cou_stand_{k}"] = 1.0
@@ -156,12 +158,12 @@ def main():
                         o[f"{arm}_{k}"] = np.round(m[:, q], 6)
                 o[f"{arm}_lead_{s}"] = np.array(KEYS)[m.argmax(axis=1)]
         out.append(o)
-    pd.concat(out, ignore_index=True).sort_values(["test", "ballot_paper_id"]).to_csv(OUT / "redrawn_backtest_forecasts.csv", index=False, lineterminator="\n")
+    pd.concat(out, ignore_index=True).sort_values(["test", "ballot_paper_id"]).to_csv(OUT / f"redrawn_backtest_forecasts{tag}.csv", index=False, lineterminator="\n")
     facts = {"spec": "REDRAWN_SPEC.md", "seeds": SEEDS, "base_sha256": sha256(jf.BASE), "parts_sha256": build["parts_sha256"], "history_sha256": build["history_sha256"],
              "training_rows": trained, "lane_fits": len(jobs), "seconds": round(time.time() - t0),
              "past_result_used": {f"test {n} {arm}": a["used"].ne("").sum().item() for n, arms in (("1", a1), ("2", a2)) for arm, a in arms.items()},
              "latest_past_date": {arm: max(a["used"]) for arm, a in a1.items()}}
-    (OUT / "redrawn_backtest_fit.json").write_text(json.dumps(facts, indent=1) + "\n")
+    (OUT / f"redrawn_backtest_fit{tag}.json").write_text(json.dumps(facts, indent=1) + "\n")
     print(json.dumps(facts, indent=1))
 
 

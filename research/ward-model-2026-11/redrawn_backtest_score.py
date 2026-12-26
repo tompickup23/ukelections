@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections
 import json
+import sys
 
 import numpy as np
 import pandas as pd
@@ -24,10 +25,11 @@ LANE = np.array(KEYS)
 
 
 def main():
-    if sha256(STORE / "backtest_parts.json") != json.loads((OUT / "redrawn_backtest_fit.json").read_text())["parts_sha256"]:
+    tag = "_rescaled" if "--rescaled" in sys.argv else ""  # the one rerun; see REDRAWN_RESULTS.md
+    if sha256(STORE / "backtest_parts.json") != json.loads((OUT / f"redrawn_backtest_fit{tag}.json").read_text())["parts_sha256"]:
         jf.stop("the parts changed")
     T = json.loads((STORE / "backtest_parts.json").read_text())
-    f = pd.read_csv(OUT / "redrawn_backtest_forecasts.csv", dtype={"test": str}, keep_default_na=False)
+    f = pd.read_csv(OUT / f"redrawn_backtest_forecasts{tag}.csv", dtype={"test": str}, keep_default_na=False)
     ds = pd.read_pickle(jf.BASE)  # this folder's own cache
     may = read_json(MAY26_ACTUALS)["by_ballot"]
 
@@ -107,7 +109,7 @@ def main():
                   "5 every seed": all(right(one, "parts", s).sum() > right(one, "council", s).sum() for s in SEEDS), "6 May 2024 agrees": R["test2"]["parts_against_council"]["holds"]}
     R["passes"] = all(R["rules"].values())
     R["weaker_arms_usable"] = {a: bool(R["passes"] and v["holds"]) for a, v in R["test1"]["weaker_arms_against_u1"].items()}
-    (OUT / "redrawn_backtest_results.json").write_text(json.dumps(R, indent=1) + "\n")
+    (OUT / f"redrawn_backtest_results{tag}.json").write_text(json.dumps(R, indent=1) + "\n")
     print(json.dumps(R, indent=None))
 
 
