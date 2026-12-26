@@ -21,6 +21,8 @@ import VoteTracker from "../../../components/VoteTracker.astro";
 import ChanceDots from "../../../components/ChanceDots.astro";
 import HistoryStrip from "../../../components/HistoryStrip.astro";
 import ForecastRecordStrip from "../../../components/ForecastRecordStrip.astro";
+import ContestChances from "../../../components/ContestChances.astro";
+import { contestChances } from "../../../lib/expectedSeats";
 import WardModelForecast from "../../../components/WardModelForecast.astro";
 import { LEAD_BYELECTION_FORECAST, wardModelFor, resultComparison } from "../../../lib/wardModelForecasts";
 import { contestFromCandidates, orderContests } from "../../../lib/wardHistory";
@@ -114,6 +116,10 @@ const placeGroups: PlaceLinkGroup[] = [
   },
   ...(isDeclared(d) ? [tallyLinkGroup(c.ballot_paper_id)] : []),
 ];
+
+const pollChances = result?.declared
+  ? contestChances(c.ballot_paper_id, (f.candidates ?? []).filter((x: any) => x.elected).map((x: any) => ({ party: x.party, label: x.party_name })))
+  : null;
 
 const metaPath = path.join(process.cwd(), DIR, "_meta.json");
 const meta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf8")) : null;
@@ -409,6 +415,7 @@ const independents = (f?.candidates ?? []).filter((c: any) => c.party === "Indep
           </table></div>
         </div>
       )}
+      {pollChances && <ContestChances {...pollChances} />}
     </section>
   )}
 

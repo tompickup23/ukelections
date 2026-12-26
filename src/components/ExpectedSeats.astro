@@ -1,0 +1,77 @@
+---
+/**
+ * Seats won against expected seats, football's expected goals for council
+ * by-elections: a bar for seats won, a line across it for seats expected and
+ * the two numbers with their difference.
+ */
+import ChartFooter from "./ChartFooter.astro";
+import { TALLY_PATH, count, tallySource } from "../lib/byElectionTally";
+import type { ExpectedSeats } from "../lib/expectedSeats";
+import { prettyElectionDate } from "../lib/byElections";
+import { partyColour } from "../lib/predictions";
+
+interface Props {
+  expected: ExpectedSeats & { since: string };
+  /** The method is set out once, on the main tally page; the others link to it. */
+  method: boolean;
+}
+const { expected: e, method } = Astro.props;
+const top = Math.max(...e.rows.flatMap((r) => [r.won, r.expected]));
+const width = (n: number) => `${((100 * n) / top).toFixed(1)}%`;
+const signed = (x: number) => (x > 0 ? `+${x.toFixed(1)}` : x < 0 ? `−${(-x).toFixed(1)}` : "0.0");
+const VERDICT = { usual: "could be luck", low: "unusually low", high: "unusually high" };
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+---
+
+<p class="answer">{e.sentence}</p>
+<p>This is football's expected goals, for elections. A party with a 40% chance in a ward has 0.4 of an expected seat there. Add up every ward, then compare the total with the seats it won.</p>
+<p class="key" aria-hidden="true"><span class="bar"></span> Seats won <span class="line"></span> Seats expected from the polls</p>
+<table class="expected">
+  <caption>Council by-elections since {e.since}: {count(e.seats, "seat")} in {count(e.contests, "contest")}{e.seats > e.contests && ". Some contests fill more than one seat."}</caption>
+  <thead><tr><th scope="col">Party</th><th scope="col">Won</th><th scope="col">Expected</th><th scope="col">Difference</th></tr></thead>
+  <tbody>
+    {e.rows.map((r) => (
+      <tr>
+        <th scope="row"><span>{r.name}</span><span class="track" aria-hidden="true"><span class="fill" style={`width:${width(r.won)};background:${partyColour(r.party)}`}></span><span class="mark" style={`left:${width(r.expected)}`}></span></span></th>
+        <td class="won">{r.won}</td>
+        <td>{r.expected.toFixed(1)}</td>
+        <td><strong>{signed(r.difference)}</strong>{" "}<span class:list={["verdict", r.verdict]}>{VERDICT[r.verdict]}</span></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<ChartFooter source={`${tallySource(e.from)}; Great Britain polls listed on Wikipedia`} updated={e.to} />
+{!method && <p><a href={`${TALLY_PATH}#expected-method`}>How expected seats are worked out</a>. {count(e.leftOut, "contest")} with no comparable earlier result {e.leftOut === 1 ? "is" : "are"} left out.</p>}
+{method && <details id="expected-method">
+  <summary>How expected seats are worked out</summary>
+  <ul>
+    <li><strong>The chance.</strong> Each party's share at the ward's last ordinary election is moved by the change in its national poll average since then. A party that did not stand last time starts from its national poll average. Past by-elections set how likely a lead of each size is to win.</li>
+    <li><strong>No result sets its own chance.</strong> Each contest's chance comes from by-elections in other months.</li>
+    <li><strong>Could be luck.</strong> The seats won are inside the range that nine in ten runs of the same contests would give. With this many parties, one can fall outside it by chance.</li>
+    <li><strong>Does it hold up?</strong> Parties given a 60% to 80% chance averaged {pct(e.favourites.given)} and won {pct(e.favourites.won)} of the time ({count(e.favourites.chances, "case")} since August 2024).</li>
+    <li><strong>What is left out.</strong> {count(e.leftOut, "contest")} in this period {e.leftOut === 1 ? "has" : "have"} no chance worked out, because the ward has no comparable earlier result. That includes every contest in Scotland.</li>
+    <li><strong>Not our forecast.</strong> This looks back at how seats compare with national polls. It knows nothing about candidates or local issues.</li>
+  </ul>
+</details>}
+
+<style>
+  .answer { font-size: var(--text-h3); margin-block: 0 var(--space-sm); }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-small); color: var(--ink-soft); }
+  .key .bar { width: var(--space-lg); height: var(--space-sm); background: var(--muted); }
+  .key .line { width: var(--space-2xs); height: var(--space-md); background: var(--ink); margin-left: var(--space-sm); }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; color: var(--ink-soft); font-size: var(--text-small); padding-bottom: var(--space-xs); }
+  th, td { padding: var(--space-sm) var(--space-xs); text-align: right; vertical-align: middle; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  th:first-child { padding-left: 0; text-align: left; width: 60%; }
+  thead th { color: var(--muted); font-size: var(--text-small); font-weight: 600; vertical-align: bottom; }
+  tbody th { color: var(--ink); font-weight: 600; }
+  .won { font-weight: 600; }
+  .track { display: block; position: relative; height: var(--space-md); margin-top: var(--space-2xs); }
+  .fill { display: block; height: 100%; }
+  .mark { position: absolute; inset-block: calc(-1 * var(--space-2xs)); width: var(--space-2xs); margin-left: calc(-1 * var(--space-2xs) / 2); background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+  .verdict { display: block; color: var(--muted); font-size: var(--text-small); white-space: nowrap; }
+  .verdict.low, .verdict.high { color: var(--ink); font-weight: 600; }
+  details { margin-top: var(--space-sm); }
+  summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 40rem) { th:first-child { width: 46%; } }
+</style>

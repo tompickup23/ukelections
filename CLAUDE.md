@@ -256,6 +256,24 @@ Every detail page renders data as visual, not text. `/polling/` has a trend char
 - **lastmod and RSS pubDate come from the discovery ledger**, stamped by the publisher before deploy. See `docs/discovery-release.md`. Never date a route by the build clock.
 - **Search Console baseline and re-measure date:** `docs/seo/README.md`.
 
+## Expected seats (Dec 2026)
+
+Football's expected goals for council by-elections: each party's chance of
+winning, added up and set beside seats won. Shown on tally pages where at least
+75% of the contests are covered (the main page uses the longest such count) and
+on each declared by-election page. Method and reasons:
+`scripts/lib/expected-seats.mjs`. It describes the past; no forecast reads it.
+
+- `scripts/build-expected-seats.mjs` is a soft nightly step that only adds new
+  contests. A chance already in `data/transparency/expected-seats.json` never
+  changes on its own. The nightly does not commit, so run it by hand after a
+  tally rebuild.
+- `--refit` rewrites every chance and needs the history archive. Do it when the
+  method changes or after a round of May elections, and say so in the changelog.
+- A party that was not on the ward's last ballot starts from its national poll
+  average, not from nothing. Starting it from nothing put Reform UK at 32
+  expected seats since May 2026 instead of about 41, and reversed the finding.
+
 ## Public changelog (Dec 2026)
 
 **Every PR adds one file** saying what readers will see, at
