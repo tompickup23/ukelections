@@ -234,7 +234,7 @@ Check each file against the sha256 in the output's `inputs` block.
 
 ## 11. Seats up: the second pass (13 December 2026)
 
-`scripts/wards-2027-seats-up.mjs` runs after the build and rewrites `wards-2027.json` in place. It changes no baseline and no other file. The rules are in `scripts/lib/wards-2027-seats.mjs`. Every ward now carries:
+`scripts/wards-2027-seats-up.mjs` runs after the build and rewrites `wards-2027.json` in place. When first written it changed no other file; since section 12 it also writes the baselines. The rules are in `scripts/lib/wards-2027-seats.mjs`. Every ward now carries:
 
 - `cycle`: its council's cycle (`all_out`, `thirds` or `halves`). Council rows carry `cycle_code` and `cycle_source`. For verified councils the source is `councils-2027.json`. For the seven unverified councils with no stored cycle (Bolsover, Braintree, Dartford, East Hampshire, East Staffordshire, Tewkesbury, Wychavon) it is `councils-2027-cycle-evidence.json`, where Democracy Club's results show a whole-council poll in 2019 and in 2023. No council in scope elects by halves: Adur and Hastings do, and neither is due in 2027.
 - `seats_up_source`: where the figure came from (a Democracy Club ballot id, an order's title, URL and quote, or a LEAP page). Where seats up is null it is null too, and `seats_up_null_reason` and `seats_up_null_note` say why.
@@ -293,3 +293,69 @@ Each council's notice of election, due by late March 2027, settles all of them. 
 
 - **PR 219's research dry run** (`data/forecasts/research/wards-2027-dryrun.json`, `research/ward-model-2026-11/v2027_*`) read the first-cut seats, so its seat totals count three seats a ward in the nine councils. Its defended-seat rule for `order_retirement_2027` takes the lowest-polling May 2026 winners, which does not fit these councils: the 2027 retiree is the 2023 winner with the most votes (Bolton's order, article 4(4)). It is unpublished research; rerun it before using its seat totals.
 - No page reads `wards-2027.json`, so nothing on the site changes.
+
+## 12. Calendar, corrections and checks (26 December 2026)
+
+`scripts/lib/wards-2027-corrections.mjs`, called by `scripts/wards-2027-seats-up.mjs`, brings both files into line with `councils-2027.json` and applies `data/identity/wards-2027-corrections.json`, where every correction is listed with its page, quote and date read. The pass now also writes the baselines file. Rerun it when either input changes:
+
+`node scripts/wards-2027-seats-up.mjs --history=<Democracy Club results file>`
+
+**Why the files were amended, not rebuilt.** The full build reads `dc-historic-results-2027.json` (results sha256 `955d88d5...`). That export is no longer on vps-main or on the Mac that ran the build, and nor are the cached orders and lookups. A rebuild would have lost sourced results.
+
+### Before and after
+
+| | Before | After |
+|---|---|---|
+| English councils verified | 158 | 194 |
+| English councils not verified | 65 (59 with wards listed) | 29 (23 with wards listed) |
+| Wards listed in verified councils | 3,696 | 4,405 |
+| Wards listed in unverified councils | 1,170 | 432 |
+| Wards with seats up blank, both blocks | 53 | 0 |
+| Seats up, verified councils | 5,742 | 6,999 |
+| Seats up, unverified councils | 1,819 | 597 |
+| Wards with no baseline, outside the ten redrawn councils | 35 | 34 |
+
+The list is 29 wards shorter because those wards have no seat due in 2027. They are named on their council's row, in `wards_not_voting_2027`.
+
+### Councils moved to verified: 36
+
+**17 from the public calendar**, which verified them after the list was built: Basingstoke and Deane, Blackpool, Dartford, Exeter, Harborough, Hart, Mid Sussex, Newark and Sherwood, North Devon, North Lincolnshire, Peterborough, South Gloucestershire, South Norfolk, Southend-on-Sea, Stoke-on-Trent, Tendring, Winchester.
+
+**19 from a page read for this work** that says elections take place in 2027: Braintree, East Staffordshire, Erewash, Fylde, Lichfield, Malvern Hills, Mid Devon, Norwich, Oadby and Wigston, Rugby, Rushmoor, South Hams, Stratford-on-Avon, Tewkesbury, Thanet, Watford, West Devon, Windsor and Maidenhead, Wyre. Eighteen are the council's own page. Thanet's is the Local Government Boundary Commission for England's page on its review of the district's wards. Wyre's is the weakest: it is undated and does not name the council. These 19 are not yet in the public calendar, so `/elections/2027/` does not list them as verified.
+
+### Councils still not verified: 29
+
+- **Only a term of office ending in 2027 (9):** Bury, Halton, Hartlepool, Knowsley, Pendle, Portsmouth, Reading, Sheffield, Slough. A term record is not an election notice, the rule the public calendar already uses.
+- **The council's site refused automated reading (7):** Blackburn with Darwen, Bolsover, East Lindsey, Great Yarmouth, Lewes, Swale, Wychavon. A person needs to open the page.
+- **A page that does not settle it (7):** Broxbourne, Colchester, Crawley, Derbyshire Dales, East Hampshire, Three Rivers, Welwyn Hatfield.
+- **No sign of a 2027 election (6, no wards listed):** Adur and South Cambridgeshire say they have none; Hastings, Huntingdonshire, Stroud and Worcester give a cycle or terms that point to another year.
+
+### Sample check of the May 2023 baselines
+
+2,958 baselines dated 2023, outside the ten redrawn councils, were put in a random order (seed 20261226) and the first 330 looked up on their council's own page. 98 could be read. The rest were PDF or social media links, which were not opened, or pages that refused automated reading, so the sample leans towards councils that publish results as web pages.
+
+| Result | Wards |
+|---|---|
+| Same votes for every party | 90 |
+| Every listed candidate agrees, but the page omits one | 2 |
+| Differ by one or two votes (all Stratford-on-Avon) | 4 |
+| Differ by 28 votes, under one point (Borough Green and Platt) | 1 |
+| Differ by more than one point (Oadby Brocks Hill) | 1 |
+
+The rate of material error is 1 in 98 (1.0%), under the 2% limit set for this check. Counting any difference at all it is 6 in 98 (6.1%). Four of the 98 are Blackpool wards, checked against the council's figures as already held in `data/results/blackpool-2023.json`. The cause at Oadby Brocks Hill is known: the council first published lower figures and its Returning Officer later corrected them.
+
+A wider check compared all 1,015 baselines in councils whose 2023 results LEAP hosts: 997 were identical, 12 differed slightly and 6 by more.
+
+### Baselines corrected or added: 12
+
+Each uses the council's published votes and has a second source. LEAP agrees on eight: Blackpool Waterloo; Great Yarmouth Nelson; Medway Watling; and Moordown, Newtown and Heatherlands, Redhill and Northbourne, Westbourne and West Cliff, and Winton East in Bournemouth, Christchurch and Poole. For four the second source is Wikipedia, which is weaker because it may copy the council: Ashfield Jacksdale and Westwood (added; there was no result), Mansfield Lindhurst, Oadby Brocks Hill, and Borough Green and Platt in Tonbridge and Malling.
+
+### Found but not changed
+
+One source only, so left as they were: Brighton and Hove (Hanover and Elm Grove, Hollingdean and Fiveways, Wish), Central Bedfordshire Stotfold, North Lincolnshire (Ashby Central, Axholme Central), Tendring (Dovercourt Tollgate, St James, Weeley and Tendring) and the four Stratford-on-Avon wards. In Redcar and Cleveland, Loftus, LEAP differs but the council's page agrees with ours.
+
+### Seats and wards with no past result
+
+- Of the 53 blanks, 24 now have a figure and 29 wards have no seat due. Ten of the 29 rest on LEAP alone (Eastleigh Botley, four in Hyndburn, two in Kingston upon Hull, Crawley Tilgate, two in Rugby); the rest on councillors' terms or an order.
+- Seven wards outside the ten redrawn councils had no past result of any kind. All seven were returned unopposed in 2023, so there are no votes to find. LEAP does hold a 2019 vote for Fulstow (East Lindsey), added as context.
+- Of the 34 wards still without a baseline, 29 were unopposed in 2023 and say so in their note. The other five are not proven: Kelsey Wold (West Lindsey) and Castle, Glen, Lincrest and Morton (South Kesteven).
