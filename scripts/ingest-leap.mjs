@@ -59,14 +59,17 @@ const PARTY_MAP = {
   "Lab/Co-op": "Labour",
   LD: "Liberal Democrats",
   LDM: "Liberal Democrats",
-  Lib: "Liberal Democrats",
+  // The archive codes the Liberal Democrats "LD". "Lib" is the separate Liberal
+  // Party, which has gone on standing since 1989.
+  Lib: "Liberal Party",
   LibDem: "Liberal Democrats",
   Grn: "Green Party",
   GP: "Green Party",
   Green: "Green Party",
   G: "Green Party",
-  UKIP: "Reform UK",
-  UK: "Reform UK",
+  // Named as it stood on the ballot. Where the engine wants UKIP as Reform UK's
+  // predecessor, normalizePartyName() does that; a public page must not.
+  UKIP: "UKIP",
   Reform: "Reform UK",
   ReformUK: "Reform UK",
   Brexit: "Brexit Party",
