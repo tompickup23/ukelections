@@ -1,0 +1,7375 @@
+{
+ "status": "RESEARCH, UNPUBLISHED, TRIAL",
+ "run_date": "2026-12-26",
+ "anchor": {
+  "Reform UK": 0.208,
+  "Labour": 0.28,
+  "Conservative": 0.218,
+  "Liberal Democrats": 0.099,
+  "Green Party": 0.099,
+  "Others": 0.096
+ },
+ "inputs": {
+  "code_commit": "603ab85474a5e603e33acac3c83ccb6905b60f2f",
+  "code_dirty": false,
+  "captured_at": "2026-12-26T20:24:10Z",
+  "run_date": "2026-12-26",
+  "specification": "research/ward-model-2026-11/V2027_SPEC.md",
+  "dataset": {
+   "file": "research/ward-model-2026-11/cache/rebuild/corrected/bridge_level_dataset.pkl",
+   "sha256": "3393cfdba3437f46ad2f2b8485e1621b8a38d4c5605ee33c4c4cd9be38de53a8"
+  },
+  "fit_meta": {
+   "file": "research/ward-model-2026-11/cache/fit_meta.pkl",
+   "sha256": "936d07ee4d9004d1cdd811796f60dbfb1b22a723e7575789b56292c287ac67ad"
+  },
+  "ward_features": {
+   "file": "research/ward-model-2026-11/cache/drive07/universe_features_v2.csv",
+   "sha256": "592a5e96f447a719c61db231c93e14babacbc9d0a344c83041cf1a03b3f97404"
+  },
+  "polls": {
+   "file": "research/ward-model-2026-11/live/inputs/timeseries-cff7a2f76fa7.json",
+   "sha256": "cff7a2f76fa76e07c81b160cd065618415fd1d8271aa0d7d2a156260b9b78200",
+   "generated_at": "2026-12-26T04:30:14.502Z",
+   "latest_poll_date": "2026-12-23",
+   "also_read": {
+    "file": "data/polling/wikipedia/westminster-2025-04-15-to-2026-04-25.json",
+    "sha256": "1da7b7a373f1dee1de3fd55ce2b3e494f0a60db9ff40e56785cfa8fd014dc461"
+   }
+  },
+  "contest_files": {
+   "path": "data/contests/local-byelections",
+   "commit": "ac28f8d0d84b10d66cd7342c2dda18e49f3250ca"
+  },
+  "wards": {
+   "file": "data/identity/wards-2027.json",
+   "sha256": "ad682677b8c66ffa20e7b020d00c383f19f3d7892aee8be3c10ac597ff1222ea"
+  },
+  "bridge": {
+   "file": "research/ward-model-2026-11/cache/v2027/bridge.pkl",
+   "sha256": "7e951349621b9e873a3dd5cd580e588f220361f3ce272802067827b02cbb80c4"
+  }
+ },
+ "forecast_wards": 3258,
+ "history_held": 1408,
+ "history_filled": 1850,
+ "history_none": 8,
+ "filled_by_year": {
+  "2019": 14,
+  "2023": 1817,
+  "2024": 7,
+  "2025": 12
+ },
+ "filled_by_source": {
+  "baselines": 1747,
+  "leap19": 14,
+  "dc": 47,
+  "doge": 42
+ },
+ "leader_changed_by_the_fill": {
+  "filled_wards": 959,
+  "other_wards": 13,
+  "from_to": {
+   "Conservative to Liberal Democrats": 217,
+   "Conservative to Others": 145,
+   "Reform UK to Labour": 126,
+   "Reform UK to Others": 80,
+   "Reform UK to Conservative": 77,
+   "Reform UK to Liberal Democrats": 65,
+   "Conservative to Green Party": 64,
+   "Conservative to Labour": 52,
+   "Labour to Liberal Democrats": 25,
+   "Conservative to Reform UK": 21,
+   "Labour to Green Party": 19,
+   "Reform UK to Green Party": 12,
+   "Liberal Democrats to Conservative": 11,
+   "Labour to Others": 10,
+   "Liberal Democrats to Green Party": 9,
+   "Labour to Reform UK": 9,
+   "Liberal Democrats to Others": 7,
+   "Labour to Conservative": 7,
+   "Liberal Democrats to Labour": 5,
+   "Green Party to Labour": 5,
+   "Green Party to Liberal Democrats": 3,
+   "Green Party to Others": 2,
+   "Liberal Democrats to Reform UK": 1
+  }
+ },
+ "leader_differs_from_november_dry_run": 1043,
+ "without_fill": {
+  "seats": {
+   "verified_wards": 3696,
+   "verified_seats_up_known": 5742,
+   "wards_with_blank_seats_up": 34,
+   "wards_with_forecast_and_blank_seats_up": 34,
+   "wards_counted": 3224,
+   "seats_counted": 5080,
+   "seats_up_not_covered": 662,
+   "arms": {
+    "c2": {
+     "m0": {
+      "Reform UK": 1307,
+      "Labour": 1002,
+      "Conservative": 2045,
+      "Liberal Democrats": 517,
+      "Green Party": 130,
+      "Others": 79
+     },
+     "expected": {
+      "Reform UK": 1319.3,
+      "Labour": 993.3,
+      "Conservative": 1741.2,
+      "Liberal Democrats": 709.2,
+      "Green Party": 231.5,
+      "Others": 85.5
+     },
+     "wards_led": {
+      "Reform UK": 818,
+      "Conservative": 1263,
+      "Labour": 686,
+      "Green Party": 79,
+      "Liberal Democrats": 342,
+      "Others": 70
+     }
+    },
+    "m50": {
+     "m0": {
+      "Reform UK": 1326,
+      "Labour": 1003,
+      "Conservative": 2021,
+      "Liberal Democrats": 509,
+      "Green Party": 134,
+      "Others": 87
+     },
+     "expected": {
+      "Reform UK": 1321.0,
+      "Labour": 1000.4,
+      "Conservative": 1749.4,
+      "Liberal Democrats": 690.2,
+      "Green Party": 228.0,
+      "Others": 91.1
+     },
+     "wards_led": {
+      "Reform UK": 826,
+      "Conservative": 1253,
+      "Labour": 691,
+      "Green Party": 77,
+      "Liberal Democrats": 333,
+      "Others": 78
+     }
+    }
+   },
+   "m0_by_council_type": {
+    "district": {
+     "c2": {
+      "Reform UK": 906,
+      "Conservative": 1563,
+      "Labour": 286,
+      "Green Party": 54,
+      "Liberal Democrats": 339,
+      "Others": 48
+     },
+     "m50": {
+      "Reform UK": 932,
+      "Conservative": 1533,
+      "Labour": 279,
+      "Green Party": 65,
+      "Others": 52,
+      "Liberal Democrats": 335
+     }
+    },
+    "metropolitan borough": {
+     "c2": {
+      "Labour": 347,
+      "Liberal Democrats": 60,
+      "Reform UK": 151,
+      "Conservative": 64,
+      "Others": 31,
+      "Green Party": 32
+     },
+     "m50": {
+      "Labour": 353,
+      "Liberal Democrats": 56,
+      "Reform UK": 146,
+      "Conservative": 70,
+      "Others": 33,
+      "Green Party": 27
+     }
+    },
+    "unitary": {
+     "c2": {
+      "Liberal Democrats": 118,
+      "Conservative": 418,
+      "Green Party": 44,
+      "Reform UK": 250,
+      "Labour": 369
+     },
+     "m50": {
+      "Liberal Democrats": 118,
+      "Conservative": 418,
+      "Green Party": 42,
+      "Reform UK": 248,
+      "Labour": 371,
+      "Others": 2
+     }
+    }
+   }
+  },
+  "control": {
+   "councils_verified": 158,
+   "callable": 88,
+   "not_callable": 70,
+   "not_callable_reasons": {
+    "chamber size blank in councils-2027.json": 34,
+    "wards have blank seats up": 14,
+    "current composition blank in councils-2027.json": 7,
+    "seats defended unresolved": 3,
+    "wards have no forecast": 10,
+    "composition total differs from the chamber": 2
+   },
+   "not_callable_by_council": {
+    "arun": "chamber size blank in councils-2027.json",
+    "ashford": "chamber size blank in councils-2027.json",
+    "babergh": "chamber size blank in councils-2027.json",
+    "barnsley": "chamber size blank in councils-2027.json",
+    "basildon": "chamber size blank in councils-2027.json",
+    "bassetlaw": "chamber size blank in councils-2027.json",
+    "bath-and-north-east-somerset": "chamber size blank in councils-2027.json",
+    "bedford": "chamber size blank in councils-2027.json",
+    "blaby": "1 of 17 wards have blank seats up",
+    "bradford": "current composition blank in councils-2027.json",
+    "brentwood": "chamber size blank in councils-2027.json",
+    "bromsgrove": "chamber size blank in councils-2027.json",
+    "broxtowe": "chamber size blank in councils-2027.json",
+    "burnley": "chamber size blank in councils-2027.json",
+    "cambridge": "seats defended unresolved in cambridge/castle: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "canterbury": "24 of 24 wards have no forecast",
+    "castle-point": "current composition blank in councils-2027.json",
+    "cherwell": "chamber size blank in councils-2027.json",
+    "cheshire-east": "47 of 47 wards have no forecast",
+    "chichester": "chamber size blank in councils-2027.json",
+    "city-of-lincoln": "current composition blank in councils-2027.json",
+    "cotswold": "1 of 32 wards have blank seats up",
+    "cumberland": "55 of 55 wards have no forecast",
+    "east-riding-of-yorkshire": "28 of 28 wards have no forecast",
+    "eastleigh": "1 of 14 wards have blank seats up",
+    "havant": "current composition blank in councils-2027.json",
+    "hyndburn": "4 of 16 wards have blank seats up",
+    "ipswich": "chamber size blank in councils-2027.json",
+    "kingston-upon-hull": "2 of 21 wards have blank seats up",
+    "luton": "1 of 20 wards have blank seats up",
+    "manchester": "composition totals 95, chamber 96",
+    "mansfield": "1 of 36 wards have blank seats up",
+    "middlesbrough": "20 of 20 wards have no forecast",
+    "north-east-derbyshire": "chamber size blank in councils-2027.json",
+    "north-kesteven": "3 of 24 wards have blank seats up",
+    "north-west-leicestershire": "2 of 38 wards have blank seats up",
+    "north-yorkshire": "87 of 87 wards have no forecast",
+    "plymouth": "1 of 20 wards have blank seats up",
+    "preston": "seats defended unresolved in preston/preston-rural-east: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "redditch": "current composition blank in councils-2027.json",
+    "ribble-valley": "chamber size blank in councils-2027.json",
+    "rochford": "current composition blank in councils-2027.json",
+    "salford": "seats defended unresolved in salford/pendlebury-and-clifton: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "solihull": "chamber size blank in councils-2027.json",
+    "somerset": "93 of 93 wards have no forecast",
+    "south-holland": "chamber size blank in councils-2027.json",
+    "south-tyneside": "chamber size blank in councils-2027.json",
+    "southampton": "chamber size blank in councils-2027.json",
+    "st-albans": "3 of 20 wards have blank seats up",
+    "stafford": "chamber size blank in councils-2027.json",
+    "staffordshire-moorlands": "chamber size blank in councils-2027.json",
+    "stockton-on-tees": "27 of 27 wards have no forecast",
+    "sunderland": "chamber size blank in councils-2027.json",
+    "tameside": "chamber size blank in councils-2027.json",
+    "tamworth": "chamber size blank in councils-2027.json",
+    "teignbridge": "chamber size blank in councils-2027.json",
+    "telford-and-wrekin": "chamber size blank in councils-2027.json",
+    "test-valley": "chamber size blank in councils-2027.json",
+    "tonbridge-and-malling": "chamber size blank in councils-2027.json",
+    "trafford": "chamber size blank in councils-2027.json",
+    "tunbridge-wells": "1 of 13 wards have blank seats up",
+    "uttlesford": "chamber size blank in councils-2027.json",
+    "walsall": "chamber size blank in councils-2027.json",
+    "west-berkshire": "chamber size blank in councils-2027.json",
+    "west-oxfordshire": "11 of 27 wards have blank seats up",
+    "westmorland-and-furness": "35 of 35 wards have no forecast",
+    "wigan": "composition totals 74, chamber 75",
+    "wirral": "22 of 22 wards have no forecast",
+    "wolverhampton": "current composition blank in councils-2027.json",
+    "worthing": "2 of 13 wards have blank seats up"
+   },
+   "control_counts": {
+    "c2": {
+     "Reform UK": 14,
+     "No overall control": 31,
+     "Conservative": 30,
+     "Labour": 10,
+     "Liberal Democrats": 3
+    },
+    "m50": {
+     "Reform UK": 14,
+     "No overall control": 33,
+     "Conservative": 28,
+     "Labour": 9,
+     "Liberal Democrats": 4
+    }
+   },
+   "arms_disagree_on_control": [
+    "dacorum",
+    "horsham",
+    "sandwell",
+    "west-suffolk"
+   ],
+   "councils": {
+    "amber-valley": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 42,
+     "seats_up": 42,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 22,
+       "Labour": 2,
+       "Conservative": 18,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 27,
+       "Labour": 2,
+       "Conservative": 13,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "ashfield": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 35,
+     "seats_up": 35,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 35,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 35,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "bolton": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 17,
+      "Conservative": 7,
+      "Liberal Democrats": 5,
+      "Green Party": 2,
+      "Others": 8
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 24,
+       "Conservative": 10,
+       "Liberal Democrats": 7,
+       "Green Party": 2,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 23,
+       "Conservative": 11,
+       "Liberal Democrats": 7,
+       "Green Party": 2,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "boston": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 30,
+     "seats_up": 30,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 3,
+       "Conservative": 3,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 26,
+       "Labour": 3,
+       "Conservative": 1,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "bournemouth-christchurch-and-poole": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 76,
+     "seats_up": 76,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 23,
+       "Labour": 11,
+       "Conservative": 35,
+       "Liberal Democrats": 5,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 23,
+       "Labour": 11,
+       "Conservative": 38,
+       "Liberal Democrats": 2,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "bracknell-forest": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 41,
+     "seats_up": 41,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 5,
+       "Conservative": 27,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 5,
+       "Conservative": 27,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "breckland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 49,
+     "seats_up": 49,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 4,
+       "Conservative": 37,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 2,
+       "Conservative": 37,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "brighton-and-hove": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 18,
+       "Conservative": 0,
+       "Liberal Democrats": 10,
+       "Green Party": 24,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 18,
+       "Conservative": 0,
+       "Liberal Democrats": 10,
+       "Green Party": 24,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     }
+    },
+    "broadland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 47,
+     "seats_up": 47,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 16,
+       "Labour": 0,
+       "Conservative": 31,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 16,
+       "Labour": 0,
+       "Conservative": 31,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "calderdale": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 23,
+      "Labour": 6,
+      "Conservative": 0,
+      "Liberal Democrats": 1,
+      "Green Party": 4,
+      "Others": 2
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 30,
+       "Labour": 13,
+       "Conservative": 1,
+       "Liberal Democrats": 3,
+       "Green Party": 4,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 12,
+       "Conservative": 1,
+       "Liberal Democrats": 2,
+       "Green Party": 4,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "cannock-chase": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 36,
+     "seats_up": 12,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 11,
+      "Conservative": 7,
+      "Liberal Democrats": 1,
+      "Green Party": 3,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 11,
+       "Conservative": 7,
+       "Liberal Democrats": 1,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 11,
+       "Conservative": 7,
+       "Liberal Democrats": 1,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "central-bedfordshire": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 63,
+     "seats_up": 63,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 6,
+       "Conservative": 50,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 6,
+       "Conservative": 50,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "charnwood": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 52,
+     "seats_up": 52,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 10,
+       "Conservative": 39,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 10,
+       "Conservative": 39,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "chelmsford": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 57,
+     "seats_up": 57,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 28,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 28,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "cheshire-west-and-chester": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 70,
+     "seats_up": 70,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 25,
+       "Conservative": 33,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 25,
+       "Conservative": 33,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "chesterfield": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 40,
+     "seats_up": 40,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 19,
+       "Conservative": 3,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 17,
+       "Conservative": 3,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "chorley": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 42,
+     "seats_up": 14,
+     "seats_not_up": {
+      "Reform UK": 6,
+      "Labour": 16,
+      "Conservative": 3,
+      "Liberal Democrats": 0,
+      "Green Party": 1,
+      "Others": 2
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 28,
+       "Conservative": 4,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 27,
+       "Conservative": 4,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "coventry": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 14,
+      "Labour": 14,
+      "Conservative": 5,
+      "Liberal Democrats": 0,
+      "Green Party": 3,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 30,
+       "Conservative": 7,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 29,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "dacorum": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 51,
+     "seats_up": 51,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 2,
+       "Conservative": 27,
+       "Liberal Democrats": 13,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 4,
+       "Conservative": 25,
+       "Liberal Democrats": 13,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "darlington": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 16,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 16,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "derby": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 51,
+     "seats_up": 51,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 31,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 31,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "dover": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 32,
+     "seats_up": 32,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 1,
+       "Conservative": 18,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 1,
+       "Conservative": 18,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "dudley": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 72,
+     "seats_up": 24,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 14,
+      "Conservative": 25,
+      "Liberal Democrats": 4,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 16,
+       "Conservative": 33,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 17,
+       "Conservative": 33,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "east-cambridgeshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 28,
+     "seats_up": 28,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 19,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 19,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "east-devon": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 60,
+     "seats_up": 60,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 37,
+       "Liberal Democrats": 20,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 37,
+       "Liberal Democrats": 20,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "east-hertfordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 0,
+       "Conservative": 25,
+       "Liberal Democrats": 20,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 0,
+       "Conservative": 25,
+       "Liberal Democrats": 20,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "east-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 0,
+       "Conservative": 29,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 0,
+       "Conservative": 29,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "eastbourne": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 27,
+     "seats_up": 27,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 3,
+       "Conservative": 6,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": null
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 3,
+       "Conservative": 6,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": null
+     }
+    },
+    "epping-forest": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 1,
+      "Conservative": 15,
+      "Liberal Democrats": 6,
+      "Green Party": 0,
+      "Others": 13
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 1,
+       "Conservative": 24,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 1,
+       "Conservative": 22,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "fenland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 43,
+     "seats_up": 43,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 0,
+       "Conservative": 11,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 0,
+       "Conservative": 11,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "folkestone-and-hythe": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 30,
+     "seats_up": 30,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 0,
+       "Conservative": 10,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 0,
+       "Conservative": 10,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "forest-of-dean": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 0,
+       "Conservative": 20,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 0,
+       "Conservative": 20,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "gateshead": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 66,
+     "seats_up": 22,
+     "seats_not_up": {
+      "Reform UK": 26,
+      "Labour": 8,
+      "Conservative": 0,
+      "Liberal Democrats": 7,
+      "Green Party": 2,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 28,
+       "Labour": 22,
+       "Conservative": 0,
+       "Liberal Democrats": 12,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 28,
+       "Labour": 23,
+       "Conservative": 0,
+       "Liberal Democrats": 12,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "gedling": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 41,
+     "seats_up": 41,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 19,
+       "Conservative": 13,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 19,
+       "Conservative": 13,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "gravesham": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 39,
+     "seats_up": 39,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 18,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 18,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "harlow": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 33,
+     "seats_up": 11,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 10,
+      "Conservative": 11,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 10,
+       "Conservative": 22,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 10,
+       "Conservative": 22,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "herefordshire": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 53,
+     "seats_up": 53,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 1,
+       "Conservative": 35,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 1,
+       "Conservative": 35,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "hertsmere": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 39,
+     "seats_up": 39,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 8,
+       "Conservative": 25,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 8,
+       "Conservative": 25,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "high-peak": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 43,
+     "seats_up": 43,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 8,
+       "Conservative": 24,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 8,
+       "Conservative": 24,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "hinckley-and-bosworth": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 34,
+     "seats_up": 34,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 0,
+       "Conservative": 21,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 0,
+       "Conservative": 21,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "horsham": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 48,
+     "seats_up": 48,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 14,
+       "Liberal Democrats": 24,
+       "Green Party": 10,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 26,
+       "Green Party": 15,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "kings-lynn-and-west-norfolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 0,
+       "Conservative": 23,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 0,
+       "Conservative": 23,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "kirklees": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 69,
+     "seats_up": 23,
+     "seats_not_up": {
+      "Reform UK": 16,
+      "Labour": 0,
+      "Conservative": 7,
+      "Liberal Democrats": 4,
+      "Green Party": 8,
+      "Others": 11
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 5,
+       "Conservative": 11,
+       "Liberal Democrats": 7,
+       "Green Party": 10,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 6,
+       "Conservative": 11,
+       "Liberal Democrats": 6,
+       "Green Party": 10,
+       "Others": 16
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "lancaster": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 61,
+     "seats_up": 61,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 21,
+       "Labour": 19,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 9,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 21,
+       "Labour": 19,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 9,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "leeds": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 99,
+     "seats_up": 33,
+     "seats_not_up": {
+      "Reform UK": 10,
+      "Labour": 26,
+      "Conservative": 10,
+      "Liberal Democrats": 4,
+      "Green Party": 10,
+      "Others": 6
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 40,
+       "Conservative": 16,
+       "Liberal Democrats": 6,
+       "Green Party": 15,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 42,
+       "Conservative": 16,
+       "Liberal Democrats": 6,
+       "Green Party": 13,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "leicester": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 54,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 54,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "liverpool": {
+     "type": "metropolitan borough",
+     "kind": "all_out",
+     "chamber": 85,
+     "seats_up": 85,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 70,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 5,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 70,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 5,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "maldon": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 31,
+     "seats_up": 31,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 0,
+       "Conservative": 15,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 0,
+       "Conservative": 15,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "medway": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 59,
+     "seats_up": 59,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 22,
+       "Labour": 23,
+       "Conservative": 14,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 22,
+       "Labour": 23,
+       "Conservative": 14,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "melton": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 28,
+     "seats_up": 28,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 0,
+       "Conservative": 19,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 0,
+       "Conservative": 19,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "mid-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 34,
+     "seats_up": 34,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 0,
+       "Conservative": 24,
+       "Liberal Democrats": 0,
+       "Green Party": 4,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 0,
+       "Conservative": 24,
+       "Liberal Democrats": 0,
+       "Green Party": 4,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "milton-keynes": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 19,
+     "seats_not_up": {
+      "Reform UK": 6,
+      "Labour": 13,
+      "Conservative": 9,
+      "Liberal Democrats": 13,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 22,
+       "Conservative": 12,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 22,
+       "Conservative": 12,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "new-forest": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 48,
+     "seats_up": 48,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 0,
+       "Conservative": 38,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 0,
+       "Conservative": 38,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "newcastle-upon-tyne": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 78,
+     "seats_up": 26,
+     "seats_not_up": {
+      "Reform UK": 14,
+      "Labour": 2,
+      "Conservative": 0,
+      "Liberal Democrats": 17,
+      "Green Party": 16,
+      "Others": 3
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 8,
+       "Conservative": 0,
+       "Liberal Democrats": 26,
+       "Green Party": 23,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 9,
+       "Conservative": 0,
+       "Liberal Democrats": 26,
+       "Green Party": 21,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "north-east-lincolnshire": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 42,
+     "seats_up": 15,
+     "seats_not_up": {
+      "Reform UK": 13,
+      "Labour": 5,
+      "Conservative": 3,
+      "Liberal Democrats": 2,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 7,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 6,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "north-norfolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 40,
+     "seats_up": 40,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 0,
+       "Conservative": 22,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 0,
+       "Conservative": 22,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "north-somerset": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 1,
+       "Conservative": 26,
+       "Liberal Democrats": 10,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 1,
+       "Conservative": 26,
+       "Liberal Democrats": 10,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "north-tyneside": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 32,
+      "Conservative": 6,
+      "Liberal Democrats": 0,
+      "Green Party": 1,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 46,
+       "Conservative": 7,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 45,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "north-warwickshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 35,
+     "seats_up": 35,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 29,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 29,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "nottingham": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 49,
+       "Conservative": 3,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 49,
+       "Conservative": 3,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "oldham": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 3,
+      "Labour": 15,
+      "Conservative": 4,
+      "Liberal Democrats": 5,
+      "Green Party": 0,
+      "Others": 13
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 20,
+       "Conservative": 4,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 16
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 20,
+       "Conservative": 4,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "redcar-and-cleveland": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 59,
+     "seats_up": 59,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 12,
+       "Conservative": 13,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 12,
+       "Conservative": 13,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "rochdale": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 15,
+      "Labour": 16,
+      "Conservative": 4,
+      "Liberal Democrats": 1,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 28,
+       "Conservative": 7,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 27,
+       "Conservative": 7,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "rother": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 6,
+       "Conservative": 15,
+       "Liberal Democrats": 5,
+       "Green Party": 0,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 4,
+       "Conservative": 9,
+       "Liberal Democrats": 5,
+       "Green Party": 4,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "rushcliffe": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 44,
+     "seats_up": 44,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 41,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 41,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "rutland": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 27,
+     "seats_up": 27,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 25,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "sandwell": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 72,
+     "seats_up": 24,
+     "seats_not_up": {
+      "Reform UK": 26,
+      "Labour": 19,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 2,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 37,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 33,
+       "Labour": 36,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "sefton": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 66,
+     "seats_up": 22,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 25,
+      "Conservative": 0,
+      "Liberal Democrats": 12,
+      "Green Party": 1,
+      "Others": 5
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 41,
+       "Conservative": 0,
+       "Liberal Democrats": 18,
+       "Green Party": 1,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 41,
+       "Conservative": 0,
+       "Liberal Democrats": 18,
+       "Green Party": 1,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "sevenoaks": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 0,
+       "Conservative": 40,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 0,
+       "Conservative": 40,
+       "Liberal Democrats": 9,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "south-derbyshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 0,
+       "Conservative": 17,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 0,
+       "Conservative": 17,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "south-kesteven": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 56,
+     "seats_up": 56,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 4,
+       "Conservative": 43,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 4,
+       "Conservative": 43,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "south-oxfordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 0,
+       "Conservative": 15,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 0,
+       "Conservative": 15,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "south-ribble": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 14,
+       "Conservative": 23,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 14,
+       "Conservative": 23,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "south-staffordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 42,
+     "seats_up": 42,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "stevenage": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 39,
+     "seats_up": 13,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 19,
+      "Conservative": 1,
+      "Liberal Democrats": 4,
+      "Green Party": 0,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 29,
+       "Conservative": 1,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 29,
+       "Conservative": 1,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "stockport": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 63,
+     "seats_up": 21,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 12,
+      "Conservative": 1,
+      "Liberal Democrats": 21,
+      "Green Party": 2,
+      "Others": 6
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 18,
+       "Conservative": 2,
+       "Liberal Democrats": 32,
+       "Green Party": 3,
+       "Others": 8
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 18,
+       "Conservative": 2,
+       "Liberal Democrats": 32,
+       "Green Party": 3,
+       "Others": 8
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "torbay": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 29,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 29,
+       "Labour": 0,
+       "Conservative": 5,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "torridge": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 0,
+       "Conservative": 16,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 0,
+       "Conservative": 16,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "vale-of-white-horse": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 12,
+       "Liberal Democrats": 26,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 12,
+       "Liberal Democrats": 26,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "wakefield": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 63,
+     "seats_up": 21,
+     "seats_not_up": {
+      "Reform UK": 36,
+      "Labour": 1,
+      "Conservative": 0,
+      "Liberal Democrats": 1,
+      "Green Party": 1,
+      "Others": 3
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 49,
+       "Labour": 9,
+       "Conservative": 0,
+       "Liberal Democrats": 1,
+       "Green Party": 1,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 46,
+       "Labour": 12,
+       "Conservative": 0,
+       "Liberal Democrats": 1,
+       "Green Party": 1,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "warwick": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 44,
+     "seats_up": 44,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 11,
+       "Conservative": 25,
+       "Liberal Democrats": 2,
+       "Green Party": 6,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 11,
+       "Conservative": 25,
+       "Liberal Democrats": 2,
+       "Green Party": 6,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "wealden": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 45,
+     "seats_up": 45,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 0,
+       "Conservative": 32,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 0,
+       "Conservative": 32,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "west-lancashire": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 45,
+     "seats_up": 15,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 13,
+      "Conservative": 9,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 8
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 15,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 15
+      },
+      "control": "No overall control",
+      "largest": null
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 17,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "west-lindsey": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 0,
+       "Conservative": 28,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 0,
+       "Conservative": 28,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "west-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 64,
+     "seats_up": 64,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 13,
+       "Conservative": 33,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 13
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 7,
+       "Conservative": 31,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 15
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "wokingham": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 4,
+      "Conservative": 14,
+      "Liberal Democrats": 17,
+      "Green Party": 1,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 5,
+       "Conservative": 22,
+       "Liberal Democrats": 26,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 5,
+       "Conservative": 23,
+       "Liberal Democrats": 25,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "wyre-forest": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 33,
+     "seats_up": 33,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 25,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 25,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "york": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 47,
+     "seats_up": 47,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 17,
+       "Conservative": 6,
+       "Liberal Democrats": 13,
+       "Green Party": 8,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 17,
+       "Conservative": 6,
+       "Liberal Democrats": 13,
+       "Green Party": 8,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    }
+   }
+  },
+  "plausibility": {
+   "wards_with_may_2026_result": 1033,
+   "mean_share": {
+    "may_2026_actual": {
+     "Reform UK": 0.3279,
+     "Labour": 0.2028,
+     "Conservative": 0.1446,
+     "Liberal Democrats": 0.1167,
+     "Green Party": 0.1599,
+     "Others": 0.0482
+    },
+    "c2": {
+     "Reform UK": 0.2689,
+     "Labour": 0.2765,
+     "Conservative": 0.172,
+     "Liberal Democrats": 0.1243,
+     "Green Party": 0.1106,
+     "Others": 0.0476
+    },
+    "m50": {
+     "Reform UK": 0.2689,
+     "Labour": 0.2846,
+     "Conservative": 0.1708,
+     "Liberal Democrats": 0.1185,
+     "Green Party": 0.1094,
+     "Others": 0.0478
+    }
+   },
+   "first_places": {
+    "may_2026_actual": {
+     "Reform UK": 510,
+     "Labour": 135,
+     "Liberal Democrats": 153,
+     "Conservative": 92,
+     "Green Party": 93,
+     "Others": 50
+    },
+    "c2": {
+     "Labour": 381,
+     "Liberal Democrats": 157,
+     "Reform UK": 265,
+     "Conservative": 145,
+     "Others": 49,
+     "Green Party": 36
+    },
+    "m50": {
+     "Labour": 393,
+     "Liberal Democrats": 148,
+     "Reform UK": 262,
+     "Conservative": 150,
+     "Others": 54,
+     "Green Party": 26
+    }
+   },
+   "same_leader_as_may_2026": {
+    "c2": 699,
+    "m50": 694
+   },
+   "wards_where_arms_disagree_on_leader": 124
+  }
+ },
+ "with_fill": {
+  "seats": {
+   "verified_wards": 3696,
+   "verified_seats_up_known": 5742,
+   "wards_with_blank_seats_up": 34,
+   "wards_with_forecast_and_blank_seats_up": 34,
+   "wards_counted": 3224,
+   "seats_counted": 5080,
+   "seats_up_not_covered": 662,
+   "arms": {
+    "c2": {
+     "m0": {
+      "Reform UK": 666,
+      "Labour": 1234,
+      "Conservative": 1415,
+      "Liberal Democrats": 1001,
+      "Green Party": 284,
+      "Others": 480
+     },
+     "expected": {
+      "Reform UK": 960.1,
+      "Labour": 1081.0,
+      "Conservative": 1325.2,
+      "Liberal Democrats": 874.9,
+      "Green Party": 332.4,
+      "Others": 506.5
+     },
+     "wards_led": {
+      "Reform UK": 489,
+      "Conservative": 859,
+      "Green Party": 173,
+      "Labour": 804,
+      "Liberal Democrats": 619,
+      "Others": 314
+     }
+    },
+    "m50": {
+     "m0": {
+      "Reform UK": 706,
+      "Labour": 1143,
+      "Conservative": 1246,
+      "Liberal Democrats": 1020,
+      "Green Party": 373,
+      "Others": 592
+     },
+     "expected": {
+      "Reform UK": 954.3,
+      "Labour": 1033.5,
+      "Conservative": 1193.5,
+      "Liberal Democrats": 906.5,
+      "Green Party": 411.6,
+      "Others": 580.6
+     },
+     "wards_led": {
+      "Labour": 757,
+      "Conservative": 759,
+      "Reform UK": 507,
+      "Others": 386,
+      "Green Party": 224,
+      "Liberal Democrats": 625
+     }
+    }
+   },
+   "m0_by_council_type": {
+    "district": {
+     "c2": {
+      "Reform UK": 407,
+      "Conservative": 1096,
+      "Green Party": 183,
+      "Labour": 509,
+      "Liberal Democrats": 653,
+      "Others": 348
+     },
+     "m50": {
+      "Labour": 459,
+      "Conservative": 946,
+      "Reform UK": 449,
+      "Others": 415,
+      "Green Party": 260,
+      "Liberal Democrats": 667
+     }
+    },
+    "metropolitan borough": {
+     "c2": {
+      "Labour": 335,
+      "Liberal Democrats": 75,
+      "Reform UK": 149,
+      "Conservative": 57,
+      "Others": 37,
+      "Green Party": 32
+     },
+     "m50": {
+      "Labour": 337,
+      "Liberal Democrats": 70,
+      "Reform UK": 146,
+      "Conservative": 65,
+      "Others": 40,
+      "Green Party": 27
+     }
+    },
+    "unitary": {
+     "c2": {
+      "Liberal Democrats": 273,
+      "Green Party": 69,
+      "Labour": 390,
+      "Reform UK": 110,
+      "Others": 95,
+      "Conservative": 262
+     },
+     "m50": {
+      "Liberal Democrats": 283,
+      "Green Party": 86,
+      "Conservative": 235,
+      "Reform UK": 111,
+      "Labour": 347,
+      "Others": 137
+     }
+    }
+   }
+  },
+  "control": {
+   "councils_verified": 158,
+   "callable": 88,
+   "not_callable": 70,
+   "not_callable_reasons": {
+    "chamber size blank in councils-2027.json": 34,
+    "wards have blank seats up": 14,
+    "current composition blank in councils-2027.json": 7,
+    "seats defended unresolved": 3,
+    "wards have no forecast": 10,
+    "composition total differs from the chamber": 2
+   },
+   "not_callable_by_council": {
+    "arun": "chamber size blank in councils-2027.json",
+    "ashford": "chamber size blank in councils-2027.json",
+    "babergh": "chamber size blank in councils-2027.json",
+    "barnsley": "chamber size blank in councils-2027.json",
+    "basildon": "chamber size blank in councils-2027.json",
+    "bassetlaw": "chamber size blank in councils-2027.json",
+    "bath-and-north-east-somerset": "chamber size blank in councils-2027.json",
+    "bedford": "chamber size blank in councils-2027.json",
+    "blaby": "1 of 17 wards have blank seats up",
+    "bradford": "current composition blank in councils-2027.json",
+    "brentwood": "chamber size blank in councils-2027.json",
+    "bromsgrove": "chamber size blank in councils-2027.json",
+    "broxtowe": "chamber size blank in councils-2027.json",
+    "burnley": "chamber size blank in councils-2027.json",
+    "cambridge": "seats defended unresolved in cambridge/castle: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "canterbury": "24 of 24 wards have no forecast",
+    "castle-point": "current composition blank in councils-2027.json",
+    "cherwell": "chamber size blank in councils-2027.json",
+    "cheshire-east": "47 of 47 wards have no forecast",
+    "chichester": "chamber size blank in councils-2027.json",
+    "city-of-lincoln": "current composition blank in councils-2027.json",
+    "cotswold": "1 of 32 wards have blank seats up",
+    "cumberland": "55 of 55 wards have no forecast",
+    "east-riding-of-yorkshire": "28 of 28 wards have no forecast",
+    "eastleigh": "1 of 14 wards have blank seats up",
+    "havant": "current composition blank in councils-2027.json",
+    "hyndburn": "4 of 16 wards have blank seats up",
+    "ipswich": "chamber size blank in councils-2027.json",
+    "kingston-upon-hull": "2 of 21 wards have blank seats up",
+    "luton": "1 of 20 wards have blank seats up",
+    "manchester": "composition totals 95, chamber 96",
+    "mansfield": "1 of 36 wards have blank seats up",
+    "middlesbrough": "20 of 20 wards have no forecast",
+    "north-east-derbyshire": "chamber size blank in councils-2027.json",
+    "north-kesteven": "3 of 24 wards have blank seats up",
+    "north-west-leicestershire": "2 of 38 wards have blank seats up",
+    "north-yorkshire": "87 of 87 wards have no forecast",
+    "plymouth": "1 of 20 wards have blank seats up",
+    "preston": "seats defended unresolved in preston/preston-rural-east: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "redditch": "current composition blank in councils-2027.json",
+    "ribble-valley": "chamber size blank in councils-2027.json",
+    "rochford": "current composition blank in councils-2027.json",
+    "salford": "seats defended unresolved in salford/pendlebury-and-clifton: seats up basis elected_2023_less_casual_vacancy has no defended seat rule",
+    "solihull": "chamber size blank in councils-2027.json",
+    "somerset": "93 of 93 wards have no forecast",
+    "south-holland": "chamber size blank in councils-2027.json",
+    "south-tyneside": "chamber size blank in councils-2027.json",
+    "southampton": "chamber size blank in councils-2027.json",
+    "st-albans": "3 of 20 wards have blank seats up",
+    "stafford": "chamber size blank in councils-2027.json",
+    "staffordshire-moorlands": "chamber size blank in councils-2027.json",
+    "stockton-on-tees": "27 of 27 wards have no forecast",
+    "sunderland": "chamber size blank in councils-2027.json",
+    "tameside": "chamber size blank in councils-2027.json",
+    "tamworth": "chamber size blank in councils-2027.json",
+    "teignbridge": "chamber size blank in councils-2027.json",
+    "telford-and-wrekin": "chamber size blank in councils-2027.json",
+    "test-valley": "chamber size blank in councils-2027.json",
+    "tonbridge-and-malling": "chamber size blank in councils-2027.json",
+    "trafford": "chamber size blank in councils-2027.json",
+    "tunbridge-wells": "1 of 13 wards have blank seats up",
+    "uttlesford": "chamber size blank in councils-2027.json",
+    "walsall": "chamber size blank in councils-2027.json",
+    "west-berkshire": "chamber size blank in councils-2027.json",
+    "west-oxfordshire": "11 of 27 wards have blank seats up",
+    "westmorland-and-furness": "35 of 35 wards have no forecast",
+    "wigan": "composition totals 74, chamber 75",
+    "wirral": "22 of 22 wards have no forecast",
+    "wolverhampton": "current composition blank in councils-2027.json",
+    "worthing": "2 of 13 wards have blank seats up"
+   },
+   "control_counts": {
+    "c2": {
+     "No overall control": 48,
+     "Others": 2,
+     "Conservative": 9,
+     "Reform UK": 5,
+     "Liberal Democrats": 9,
+     "Labour": 15
+    },
+    "m50": {
+     "No overall control": 47,
+     "Others": 2,
+     "Conservative": 11,
+     "Green Party": 2,
+     "Reform UK": 5,
+     "Liberal Democrats": 10,
+     "Labour": 11
+    }
+   },
+   "arms_disagree_on_control": [
+    "brighton-and-hove",
+    "chesterfield",
+    "gravesham",
+    "horsham",
+    "leicester",
+    "mid-suffolk",
+    "north-warwickshire",
+    "sandwell",
+    "south-oxfordshire",
+    "west-lindsey"
+   ],
+   "councils": {
+    "amber-valley": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 42,
+     "seats_up": 42,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 7,
+       "Conservative": 11,
+       "Liberal Democrats": 0,
+       "Green Party": 4,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 10,
+       "Conservative": 4,
+       "Liberal Democrats": 0,
+       "Green Party": 6,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "ashfield": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 35,
+     "seats_up": 35,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 23
+      },
+      "control": "Others",
+      "largest": "Others"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 28
+      },
+      "control": "Others",
+      "largest": "Others"
+     }
+    },
+    "bolton": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 17,
+      "Conservative": 7,
+      "Liberal Democrats": 5,
+      "Green Party": 2,
+      "Others": 8
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 24,
+       "Conservative": 10,
+       "Liberal Democrats": 7,
+       "Green Party": 2,
+       "Others": 11
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 23,
+       "Conservative": 10,
+       "Liberal Democrats": 7,
+       "Green Party": 2,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "boston": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 30,
+     "seats_up": 30,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 23
+      },
+      "control": "Others",
+      "largest": "Others"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 23
+      },
+      "control": "Others",
+      "largest": "Others"
+     }
+    },
+    "bournemouth-christchurch-and-poole": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 76,
+     "seats_up": 76,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 6,
+       "Conservative": 9,
+       "Liberal Democrats": 31,
+       "Green Party": 9,
+       "Others": 11
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 4,
+       "Conservative": 14,
+       "Liberal Democrats": 26,
+       "Green Party": 9,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "bracknell-forest": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 41,
+     "seats_up": 41,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 19,
+       "Conservative": 20,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 19,
+       "Conservative": 17,
+       "Liberal Democrats": 5,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "breckland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 49,
+     "seats_up": 49,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 10,
+       "Conservative": 30,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 10,
+       "Conservative": 30,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "brighton-and-hove": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 24,
+       "Conservative": 3,
+       "Liberal Democrats": 0,
+       "Green Party": 25,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 20,
+       "Conservative": 3,
+       "Liberal Democrats": 0,
+       "Green Party": 29,
+       "Others": 2
+      },
+      "control": "Green Party",
+      "largest": "Green Party"
+     }
+    },
+    "broadland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 47,
+     "seats_up": 47,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 5,
+       "Conservative": 23,
+       "Liberal Democrats": 15,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 5,
+       "Conservative": 22,
+       "Liberal Democrats": 15,
+       "Green Party": 4,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "calderdale": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 23,
+      "Labour": 6,
+      "Conservative": 0,
+      "Liberal Democrats": 1,
+      "Green Party": 4,
+      "Others": 2
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 30,
+       "Labour": 13,
+       "Conservative": 1,
+       "Liberal Democrats": 3,
+       "Green Party": 4,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 12,
+       "Conservative": 1,
+       "Liberal Democrats": 2,
+       "Green Party": 4,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "cannock-chase": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 36,
+     "seats_up": 12,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 11,
+      "Conservative": 7,
+      "Liberal Democrats": 1,
+      "Green Party": 3,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 11,
+       "Conservative": 7,
+       "Liberal Democrats": 1,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 11,
+       "Conservative": 7,
+       "Liberal Democrats": 1,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "central-bedfordshire": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 63,
+     "seats_up": 63,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 2,
+       "Conservative": 27,
+       "Liberal Democrats": 11,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 2,
+       "Conservative": 15,
+       "Liberal Democrats": 11,
+       "Green Party": 0,
+       "Others": 31
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "charnwood": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 52,
+     "seats_up": 52,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 17,
+       "Conservative": 32,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 17,
+       "Conservative": 29,
+       "Liberal Democrats": 0,
+       "Green Party": 6,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "chelmsford": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 57,
+     "seats_up": 57,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 20,
+       "Liberal Democrats": 35,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 20,
+       "Liberal Democrats": 35,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "cheshire-west-and-chester": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 70,
+     "seats_up": 70,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 35,
+       "Conservative": 19,
+       "Liberal Democrats": 6,
+       "Green Party": 2,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 32,
+       "Conservative": 20,
+       "Liberal Democrats": 6,
+       "Green Party": 3,
+       "Others": 5
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "chesterfield": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 40,
+     "seats_up": 40,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 27,
+       "Conservative": 0,
+       "Liberal Democrats": 11,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 20,
+       "Conservative": 0,
+       "Liberal Democrats": 15,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "chorley": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 42,
+     "seats_up": 14,
+     "seats_not_up": {
+      "Reform UK": 6,
+      "Labour": 16,
+      "Conservative": 3,
+      "Liberal Democrats": 0,
+      "Green Party": 1,
+      "Others": 2
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 28,
+       "Conservative": 4,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 27,
+       "Conservative": 4,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "coventry": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 14,
+      "Labour": 14,
+      "Conservative": 5,
+      "Liberal Democrats": 0,
+      "Green Party": 3,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 30,
+       "Conservative": 7,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 28,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "dacorum": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 51,
+     "seats_up": 51,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 2,
+       "Conservative": 22,
+       "Liberal Democrats": 26,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 2,
+       "Conservative": 22,
+       "Liberal Democrats": 26,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "darlington": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 22,
+       "Conservative": 15,
+       "Liberal Democrats": 3,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 11,
+       "Conservative": 14,
+       "Liberal Democrats": 3,
+       "Green Party": 7,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "derby": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 51,
+     "seats_up": 51,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 21,
+       "Conservative": 14,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 17,
+       "Conservative": 17,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": null
+     }
+    },
+    "dover": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 32,
+     "seats_up": 32,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 16,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 14,
+       "Conservative": 13,
+       "Liberal Democrats": 0,
+       "Green Party": 2,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "dudley": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 72,
+     "seats_up": 24,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 14,
+      "Conservative": 25,
+      "Liberal Democrats": 4,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 17,
+       "Conservative": 32,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 17,
+       "Conservative": 33,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "east-cambridgeshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 28,
+     "seats_up": 28,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 14,
+       "Liberal Democrats": 14,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": null
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 14,
+       "Liberal Democrats": 14,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": null
+     }
+    },
+    "east-devon": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 60,
+     "seats_up": 60,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 12,
+       "Liberal Democrats": 27,
+       "Green Party": 3,
+       "Others": 18
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 30,
+       "Green Party": 4,
+       "Others": 18
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "east-hertfordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 4,
+       "Conservative": 23,
+       "Liberal Democrats": 10,
+       "Green Party": 13,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 4,
+       "Conservative": 20,
+       "Liberal Democrats": 10,
+       "Green Party": 16,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "east-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 14,
+       "Labour": 3,
+       "Conservative": 15,
+       "Liberal Democrats": 10,
+       "Green Party": 13,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 12,
+       "Green Party": 16,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "eastbourne": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 27,
+     "seats_up": 27,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 21,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 21,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "epping-forest": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 1,
+      "Conservative": 15,
+      "Liberal Democrats": 6,
+      "Green Party": 0,
+      "Others": 13
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 1,
+       "Conservative": 24,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 1,
+       "Conservative": 22,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "fenland": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 43,
+     "seats_up": 43,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 0,
+       "Conservative": 32,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 11,
+       "Labour": 0,
+       "Conservative": 32,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "folkestone-and-hythe": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 30,
+     "seats_up": 30,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 8,
+       "Conservative": 3,
+       "Liberal Democrats": 2,
+       "Green Party": 11,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 8,
+       "Conservative": 3,
+       "Liberal Democrats": 2,
+       "Green Party": 11,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     }
+    },
+    "forest-of-dean": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 15,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 1,
+       "Green Party": 10,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 13,
+       "Labour": 0,
+       "Conservative": 4,
+       "Liberal Democrats": 1,
+       "Green Party": 12,
+       "Others": 8
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "gateshead": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 66,
+     "seats_up": 22,
+     "seats_not_up": {
+      "Reform UK": 26,
+      "Labour": 8,
+      "Conservative": 0,
+      "Liberal Democrats": 7,
+      "Green Party": 2,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 28,
+       "Labour": 22,
+       "Conservative": 0,
+       "Liberal Democrats": 12,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 28,
+       "Labour": 23,
+       "Conservative": 0,
+       "Liberal Democrats": 12,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "gedling": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 41,
+     "seats_up": 41,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 26,
+       "Conservative": 8,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 26,
+       "Conservative": 8,
+       "Liberal Democrats": 4,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "gravesham": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 39,
+     "seats_up": 39,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 22,
+       "Conservative": 17,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 19,
+       "Conservative": 20,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "harlow": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 33,
+     "seats_up": 11,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 10,
+      "Conservative": 11,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 10,
+       "Conservative": 22,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 10,
+       "Conservative": 22,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "herefordshire": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 53,
+     "seats_up": 53,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 1,
+       "Conservative": 20,
+       "Liberal Democrats": 8,
+       "Green Party": 6,
+       "Others": 9
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 1,
+       "Conservative": 14,
+       "Liberal Democrats": 10,
+       "Green Party": 10,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": null
+     }
+    },
+    "hertsmere": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 39,
+     "seats_up": 39,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 8,
+       "Conservative": 25,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 8,
+       "Conservative": 25,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "high-peak": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 43,
+     "seats_up": 43,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 25,
+       "Conservative": 18,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 24,
+       "Conservative": 15,
+       "Liberal Democrats": 0,
+       "Green Party": 4,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "hinckley-and-bosworth": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 34,
+     "seats_up": 34,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 21,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 21,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "horsham": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 48,
+     "seats_up": 48,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 14,
+       "Liberal Democrats": 24,
+       "Green Party": 10,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 26,
+       "Green Party": 15,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "kings-lynn-and-west-norfolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 28,
+       "Labour": 3,
+       "Conservative": 14,
+       "Liberal Democrats": 1,
+       "Green Party": 0,
+       "Others": 9
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 36,
+       "Labour": 1,
+       "Conservative": 4,
+       "Liberal Democrats": 1,
+       "Green Party": 0,
+       "Others": 13
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "kirklees": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 69,
+     "seats_up": 23,
+     "seats_not_up": {
+      "Reform UK": 16,
+      "Labour": 0,
+      "Conservative": 7,
+      "Liberal Democrats": 4,
+      "Green Party": 8,
+      "Others": 11
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 19,
+       "Labour": 4,
+       "Conservative": 11,
+       "Liberal Democrats": 7,
+       "Green Party": 11,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 20,
+       "Labour": 6,
+       "Conservative": 11,
+       "Liberal Democrats": 6,
+       "Green Party": 10,
+       "Others": 16
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "lancaster": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 61,
+     "seats_up": 61,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 17,
+       "Conservative": 3,
+       "Liberal Democrats": 6,
+       "Green Party": 24,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 10,
+       "Labour": 12,
+       "Conservative": 3,
+       "Liberal Democrats": 6,
+       "Green Party": 24,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     }
+    },
+    "leeds": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 99,
+     "seats_up": 33,
+     "seats_not_up": {
+      "Reform UK": 10,
+      "Labour": 26,
+      "Conservative": 10,
+      "Liberal Democrats": 4,
+      "Green Party": 10,
+      "Others": 6
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 40,
+       "Conservative": 16,
+       "Liberal Democrats": 6,
+       "Green Party": 15,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 42,
+       "Conservative": 16,
+       "Liberal Democrats": 6,
+       "Green Party": 13,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "leicester": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 30,
+       "Conservative": 17,
+       "Liberal Democrats": 2,
+       "Green Party": 3,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 27,
+       "Conservative": 20,
+       "Liberal Democrats": 2,
+       "Green Party": 5,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "liverpool": {
+     "type": "metropolitan borough",
+     "kind": "all_out",
+     "chamber": 85,
+     "seats_up": 85,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 59,
+       "Conservative": 0,
+       "Liberal Democrats": 17,
+       "Green Party": 4,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 55,
+       "Conservative": 0,
+       "Liberal Democrats": 17,
+       "Green Party": 5,
+       "Others": 7
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "maldon": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 31,
+     "seats_up": 31,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "medway": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 59,
+     "seats_up": 59,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 33,
+       "Conservative": 22,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 33,
+       "Conservative": 19,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "melton": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 28,
+     "seats_up": 28,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 2,
+       "Conservative": 14,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 13,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 8
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "mid-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 34,
+     "seats_up": 34,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 0,
+       "Conservative": 11,
+       "Liberal Democrats": 4,
+       "Green Party": 16,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 0,
+       "Conservative": 5,
+       "Liberal Democrats": 4,
+       "Green Party": 24,
+       "Others": 0
+      },
+      "control": "Green Party",
+      "largest": "Green Party"
+     }
+    },
+    "milton-keynes": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 19,
+     "seats_not_up": {
+      "Reform UK": 6,
+      "Labour": 13,
+      "Conservative": 9,
+      "Liberal Democrats": 13,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 22,
+       "Conservative": 12,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 22,
+       "Conservative": 12,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "new-forest": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 48,
+     "seats_up": 48,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 27,
+       "Liberal Democrats": 13,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 0,
+       "Conservative": 26,
+       "Liberal Democrats": 13,
+       "Green Party": 2,
+       "Others": 2
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "newcastle-upon-tyne": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 78,
+     "seats_up": 26,
+     "seats_not_up": {
+      "Reform UK": 14,
+      "Labour": 2,
+      "Conservative": 0,
+      "Liberal Democrats": 17,
+      "Green Party": 16,
+      "Others": 3
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 8,
+       "Conservative": 0,
+       "Liberal Democrats": 26,
+       "Green Party": 23,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 9,
+       "Conservative": 0,
+       "Liberal Democrats": 26,
+       "Green Party": 21,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "north-east-lincolnshire": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 42,
+     "seats_up": 15,
+     "seats_not_up": {
+      "Reform UK": 13,
+      "Labour": 5,
+      "Conservative": 3,
+      "Liberal Democrats": 2,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 7,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 24,
+       "Labour": 6,
+       "Conservative": 4,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "north-norfolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 40,
+     "seats_up": 40,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 0,
+       "Conservative": 7,
+       "Liberal Democrats": 28,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 0,
+       "Conservative": 6,
+       "Liberal Democrats": 28,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "north-somerset": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 7,
+       "Conservative": 16,
+       "Liberal Democrats": 10,
+       "Green Party": 7,
+       "Others": 7
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 7,
+       "Conservative": 11,
+       "Liberal Democrats": 10,
+       "Green Party": 8,
+       "Others": 9
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "north-tyneside": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 32,
+      "Conservative": 6,
+      "Liberal Democrats": 0,
+      "Green Party": 1,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 46,
+       "Conservative": 7,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 4,
+       "Labour": 45,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 1,
+       "Others": 2
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "north-warwickshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 35,
+     "seats_up": 35,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 8,
+       "Conservative": 14,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 6,
+       "Conservative": 18,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "nottingham": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 55,
+     "seats_up": 55,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 50,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 48,
+       "Conservative": 0,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "oldham": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 3,
+      "Labour": 15,
+      "Conservative": 4,
+      "Liberal Democrats": 5,
+      "Green Party": 0,
+      "Others": 13
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 20,
+       "Conservative": 4,
+       "Liberal Democrats": 8,
+       "Green Party": 0,
+       "Others": 16
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 12,
+       "Labour": 20,
+       "Conservative": 4,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "redcar-and-cleveland": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 59,
+     "seats_up": 59,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 17,
+       "Labour": 10,
+       "Conservative": 5,
+       "Liberal Democrats": 13,
+       "Green Party": 0,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 6,
+       "Conservative": 2,
+       "Liberal Democrats": 16,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Reform UK"
+     }
+    },
+    "rochdale": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 60,
+     "seats_up": 20,
+     "seats_not_up": {
+      "Reform UK": 15,
+      "Labour": 16,
+      "Conservative": 4,
+      "Liberal Democrats": 1,
+      "Green Party": 0,
+      "Others": 4
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 28,
+       "Conservative": 6,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 18,
+       "Labour": 27,
+       "Conservative": 7,
+       "Liberal Democrats": 2,
+       "Green Party": 0,
+       "Others": 6
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "rother": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 6,
+       "Conservative": 13,
+       "Liberal Democrats": 7,
+       "Green Party": 0,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 4,
+       "Conservative": 9,
+       "Liberal Democrats": 5,
+       "Green Party": 4,
+       "Others": 10
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "rushcliffe": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 44,
+     "seats_up": 44,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 7,
+       "Conservative": 25,
+       "Liberal Democrats": 2,
+       "Green Party": 2,
+       "Others": 8
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 7,
+       "Conservative": 24,
+       "Liberal Democrats": 2,
+       "Green Party": 3,
+       "Others": 8
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "rutland": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 27,
+     "seats_up": 27,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 10,
+       "Liberal Democrats": 12,
+       "Green Party": 0,
+       "Others": 5
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 9,
+       "Liberal Democrats": 10,
+       "Green Party": 0,
+       "Others": 8
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "sandwell": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 72,
+     "seats_up": 24,
+     "seats_not_up": {
+      "Reform UK": 26,
+      "Labour": 19,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 2,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 32,
+       "Labour": 37,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 33,
+       "Labour": 36,
+       "Conservative": 0,
+       "Liberal Democrats": 0,
+       "Green Party": 2,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "sefton": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 66,
+     "seats_up": 22,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 25,
+      "Conservative": 0,
+      "Liberal Democrats": 12,
+      "Green Party": 1,
+      "Others": 5
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 41,
+       "Conservative": 0,
+       "Liberal Democrats": 18,
+       "Green Party": 1,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 41,
+       "Conservative": 0,
+       "Liberal Democrats": 18,
+       "Green Party": 1,
+       "Others": 5
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "sevenoaks": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 54,
+     "seats_up": 54,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 40,
+       "Liberal Democrats": 10,
+       "Green Party": 3,
+       "Others": 1
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 38,
+       "Liberal Democrats": 11,
+       "Green Party": 4,
+       "Others": 1
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "south-derbyshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 19,
+       "Conservative": 12,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 19,
+       "Conservative": 12,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "south-kesteven": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 56,
+     "seats_up": 56,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 6,
+       "Labour": 2,
+       "Conservative": 26,
+       "Liberal Democrats": 4,
+       "Green Party": 3,
+       "Others": 15
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 0,
+       "Conservative": 19,
+       "Liberal Democrats": 5,
+       "Green Party": 3,
+       "Others": 20
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "south-oxfordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 3,
+       "Conservative": 9,
+       "Liberal Democrats": 19,
+       "Green Party": 2,
+       "Others": 3
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 3,
+       "Conservative": 4,
+       "Liberal Democrats": 17,
+       "Green Party": 9,
+       "Others": 3
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "south-ribble": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 50,
+     "seats_up": 50,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 23,
+       "Conservative": 22,
+       "Liberal Democrats": 5,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 23,
+       "Conservative": 22,
+       "Liberal Democrats": 5,
+       "Green Party": 0,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "south-staffordshire": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 42,
+     "seats_up": 42,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 9,
+       "Labour": 0,
+       "Conservative": 26,
+       "Liberal Democrats": 3,
+       "Green Party": 0,
+       "Others": 4
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 7,
+       "Labour": 0,
+       "Conservative": 24,
+       "Liberal Democrats": 5,
+       "Green Party": 2,
+       "Others": 4
+      },
+      "control": "Conservative",
+      "largest": "Conservative"
+     }
+    },
+    "stevenage": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 39,
+     "seats_up": 13,
+     "seats_not_up": {
+      "Reform UK": 1,
+      "Labour": 19,
+      "Conservative": 1,
+      "Liberal Democrats": 4,
+      "Green Party": 0,
+      "Others": 1
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 29,
+       "Conservative": 1,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 29,
+       "Conservative": 1,
+       "Liberal Democrats": 6,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Labour",
+      "largest": "Labour"
+     }
+    },
+    "stockport": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 63,
+     "seats_up": 21,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 12,
+      "Conservative": 1,
+      "Liberal Democrats": 21,
+      "Green Party": 2,
+      "Others": 6
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 18,
+       "Conservative": 1,
+       "Liberal Democrats": 33,
+       "Green Party": 3,
+       "Others": 8
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 18,
+       "Conservative": 2,
+       "Liberal Democrats": 32,
+       "Green Party": 3,
+       "Others": 8
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "torbay": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 5,
+       "Labour": 0,
+       "Conservative": 14,
+       "Liberal Democrats": 15,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 0,
+       "Conservative": 9,
+       "Liberal Democrats": 17,
+       "Green Party": 0,
+       "Others": 2
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "torridge": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 0,
+       "Conservative": 2,
+       "Liberal Democrats": 15,
+       "Green Party": 0,
+       "Others": 11
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 0,
+       "Conservative": 2,
+       "Liberal Democrats": 15,
+       "Green Party": 0,
+       "Others": 17
+      },
+      "control": "No overall control",
+      "largest": "Others"
+     }
+    },
+    "vale-of-white-horse": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 38,
+     "seats_up": 38,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 3,
+       "Liberal Democrats": 34,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 1,
+       "Liberal Democrats": 34,
+       "Green Party": 3,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "wakefield": {
+     "type": "metropolitan borough",
+     "kind": "partial",
+     "chamber": 63,
+     "seats_up": 21,
+     "seats_not_up": {
+      "Reform UK": 36,
+      "Labour": 1,
+      "Conservative": 0,
+      "Liberal Democrats": 1,
+      "Green Party": 1,
+      "Others": 3
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 49,
+       "Labour": 9,
+       "Conservative": 0,
+       "Liberal Democrats": 1,
+       "Green Party": 1,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 46,
+       "Labour": 12,
+       "Conservative": 0,
+       "Liberal Democrats": 1,
+       "Green Party": 1,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "warwick": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 44,
+     "seats_up": 44,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 7,
+       "Conservative": 9,
+       "Liberal Democrats": 10,
+       "Green Party": 15,
+       "Others": 3
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 7,
+       "Conservative": 6,
+       "Liberal Democrats": 10,
+       "Green Party": 18,
+       "Others": 3
+      },
+      "control": "No overall control",
+      "largest": "Green Party"
+     }
+    },
+    "wealden": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 45,
+     "seats_up": 45,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 1,
+       "Labour": 1,
+       "Conservative": 14,
+       "Liberal Democrats": 12,
+       "Green Party": 8,
+       "Others": 9
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 1,
+       "Conservative": 10,
+       "Liberal Democrats": 13,
+       "Green Party": 10,
+       "Others": 9
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "west-lancashire": {
+     "type": "district",
+     "kind": "partial",
+     "chamber": 45,
+     "seats_up": 15,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 13,
+      "Conservative": 9,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 8
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 3,
+       "Labour": 15,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 15
+      },
+      "control": "No overall control",
+      "largest": null
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 17,
+       "Conservative": 12,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 14
+      },
+      "control": "No overall control",
+      "largest": "Labour"
+     }
+    },
+    "west-lindsey": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 36,
+     "seats_up": 36,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 17,
+       "Liberal Democrats": 18,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 0,
+       "Conservative": 15,
+       "Liberal Democrats": 20,
+       "Green Party": 0,
+       "Others": 1
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "west-suffolk": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 64,
+     "seats_up": 64,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 2,
+       "Labour": 13,
+       "Conservative": 31,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 15
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 8,
+       "Labour": 7,
+       "Conservative": 28,
+       "Liberal Democrats": 1,
+       "Green Party": 2,
+       "Others": 18
+      },
+      "control": "No overall control",
+      "largest": "Conservative"
+     }
+    },
+    "wokingham": {
+     "type": "unitary",
+     "kind": "partial",
+     "chamber": 54,
+     "seats_up": 18,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 4,
+      "Conservative": 14,
+      "Liberal Democrats": 17,
+      "Green Party": 1,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 5,
+       "Conservative": 21,
+       "Liberal Democrats": 27,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 5,
+       "Conservative": 23,
+       "Liberal Democrats": 25,
+       "Green Party": 1,
+       "Others": 0
+      },
+      "control": "No overall control",
+      "largest": "Liberal Democrats"
+     }
+    },
+    "wyre-forest": {
+     "type": "district",
+     "kind": "all_out",
+     "chamber": 33,
+     "seats_up": 33,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 22,
+       "Labour": 0,
+       "Conservative": 8,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 25,
+       "Labour": 0,
+       "Conservative": 5,
+       "Liberal Democrats": 0,
+       "Green Party": 0,
+       "Others": 3
+      },
+      "control": "Reform UK",
+      "largest": "Reform UK"
+     }
+    },
+    "york": {
+     "type": "unitary",
+     "kind": "all_out",
+     "chamber": 47,
+     "seats_up": 47,
+     "seats_not_up": {
+      "Reform UK": 0,
+      "Labour": 0,
+      "Conservative": 0,
+      "Liberal Democrats": 0,
+      "Green Party": 0,
+      "Others": 0
+     },
+     "c2": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 16,
+       "Conservative": 2,
+       "Liberal Democrats": 24,
+       "Green Party": 5,
+       "Others": 0
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     },
+     "m50": {
+      "seats": {
+       "Reform UK": 0,
+       "Labour": 16,
+       "Conservative": 0,
+       "Liberal Democrats": 24,
+       "Green Party": 6,
+       "Others": 1
+      },
+      "control": "Liberal Democrats",
+      "largest": "Liberal Democrats"
+     }
+    }
+   }
+  },
+  "plausibility": {
+   "wards_with_may_2026_result": 1033,
+   "mean_share": {
+    "may_2026_actual": {
+     "Reform UK": 0.3279,
+     "Labour": 0.2028,
+     "Conservative": 0.1446,
+     "Liberal Democrats": 0.1167,
+     "Green Party": 0.1599,
+     "Others": 0.0482
+    },
+    "c2": {
+     "Reform UK": 0.269,
+     "Labour": 0.2767,
+     "Conservative": 0.1672,
+     "Liberal Democrats": 0.1245,
+     "Green Party": 0.1123,
+     "Others": 0.0504
+    },
+    "m50": {
+     "Reform UK": 0.269,
+     "Labour": 0.2848,
+     "Conservative": 0.1684,
+     "Liberal Democrats": 0.1186,
+     "Green Party": 0.1103,
+     "Others": 0.049
+    }
+   },
+   "first_places": {
+    "may_2026_actual": {
+     "Reform UK": 510,
+     "Labour": 135,
+     "Liberal Democrats": 153,
+     "Conservative": 92,
+     "Green Party": 93,
+     "Others": 50
+    },
+    "c2": {
+     "Labour": 380,
+     "Liberal Democrats": 160,
+     "Reform UK": 268,
+     "Conservative": 138,
+     "Others": 50,
+     "Green Party": 37
+    },
+    "m50": {
+     "Labour": 392,
+     "Liberal Democrats": 148,
+     "Reform UK": 265,
+     "Conservative": 148,
+     "Others": 54,
+     "Green Party": 26
+    }
+   },
+   "same_leader_as_may_2026": {
+    "c2": 704,
+    "m50": 697
+   },
+   "wards_where_arms_disagree_on_leader": 339
+  }
+ }
+}
