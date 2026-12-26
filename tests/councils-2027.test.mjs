@@ -60,7 +60,7 @@ describe("councils voting on 6 May 2027", () => {
     }
   });
 
-  it("keeps the four disputed councils out of the list, with both sides recorded", () => {
+  it("keeps the disputed councils out of the list, with both sides recorded", () => {
     const listed = new Set(data.councils.map((c) => c.slug));
     for (const slug of CONFLICT_SLUGS) {
       expect(listed.has(slug)).toBe(false);

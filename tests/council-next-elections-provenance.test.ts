@@ -8,6 +8,8 @@ const calendar = read("data/identity/council-next-elections.json");
 const records = calendar.councils as Record<string, CouncilNextRecord>;
 const provenance = read("data/identity/council-next-elections-provenance.json");
 const audit = read("docs/research/next-elections-2026-12-03.json");
+// Councils verified after the 3 December audit, each with its own evidence.
+const later = read("docs/research/next-elections-2026-12-26.json");
 const digest = (url: string, quote: string) => createHash("sha256").update(`${url}\n${quote}`).digest("hex");
 const printable = (r: CouncilNextRecord) => r.status === "verified"
   && Number.isInteger(r.next_year) && r.quote?.includes(String(r.next_year))
@@ -44,8 +46,10 @@ describe("council source provenance", () => {
   it("keeps retained source dates visible instead of stamping the whole file as newly read", () => {
     expect(councilNextElection("aberdeen-city").checked_at).toBe("Saturday 24 October 2026");
     expect(councilNextElection("blackpool").checked_at).toBe("Thursday 3 December 2026");
-    expect(councilNextElection("mid-devon").date_iso).toBeNull();
-    expect(councilNextElection("mid-devon").checked_at).toBe("Thursday 3 December 2026");
+    expect(councilNextElection("mid-devon").date_iso).toBe("2027-05-06");
+    expect(councilNextElection("mid-devon").checked_at).toBe("Saturday 26 December 2026");
+    expect(councilNextElection("bury").date_iso).toBeNull();
+    expect(councilNextElection("bury").checked_at).toBe("Thursday 3 December 2026");
   });
 
   it("covers the fixed billing denominator and recomputes the downstream selection without sibling paths", () => {
@@ -60,8 +64,16 @@ describe("council source provenance", () => {
       expect(r, p.gss).toBeDefined();
       const predecessor: Record<string, string> = { E08000038: "E08000016", E08000039: "E08000019" };
       expect(r.lad24cd, p.gss).toBe(predecessor[p.gss] ?? p.gss);
-      counts[r.status]++;
-      if (printable(r)) counts.admitted++;
+      counts[p.after.status as keyof typeof counts]++;
+      if (p.after.admitted) counts.admitted++;
+      const review = later.councils[p.slug];
+      if (review) {
+        // The audit stays as it was written; the later review carries the change.
+        const { admitted, ...after } = p.after;
+        expect(review.before, p.gss).toEqual(after);
+        expect(review.after, p.gss).toEqual({ status: r.status, next_year: r.next_year, pattern: r.pattern });
+        continue;
+      }
       expect(p.after, p.gss).toEqual({ status: r.status, next_year: r.next_year, pattern: r.pattern, admitted: !!printable(r) });
     }
     expect(counts).toEqual(audit.counts.billing_profiles.after);
@@ -71,7 +83,7 @@ describe("council source provenance", () => {
     for (const p of audit.profiles) {
       const r = records[p.slug];
       const proof = provenance.records[p.slug];
-      if (r.status !== "verified" || proof.date_basis !== "source_read_this_review") continue;
+      if (r.status !== "verified" || proof.date_basis !== "source_read_this_review" || later.councils[p.slug]) continue;
       const evidence = audit.reviewed_gaps[p.gss].evidence;
       expect(evidence.some((s: { role: string; url: string; quote: string; read_at: string }) =>
         s.role === "year" && s.url === r.source_url && s.quote === r.quote
@@ -88,11 +100,30 @@ describe("council source provenance", () => {
     }
   });
 
-  it("keeps conflicting evidence unverified and separates Surrey county from Surrey Heath", () => {
+  it("gives every council verified on 26 December its own year and pattern evidence", () => {
+    expect(Object.keys(later.councils)).toHaveLength(19);
+    for (const [slug, review] of Object.entries<any>(later.councils)) {
+      const r = records[slug];
+      expect(r.lad24cd, slug).toBe(review.gss);
+      expect(provenance.records[slug].source_read_at, slug).toBe(later.reviewed_at);
+      const year = review.evidence.find((s: { role: string }) => s.role === "year");
+      expect([year.url, year.quote], slug).toEqual([r.source_url, r.quote]);
+      // Erewash says "May next year" in an entry dated 30 October 2026.
+      expect(year.quote, slug).toMatch(slug === "erewash" ? /May next year/ : /2027/);
+      expect(review.evidence.some((s: { role: string; quote: string }) => s.role === "pattern" && s.quote.length > 10), slug).toBe(true);
+      // A councillor's term of office is not an election notice.
+      for (const s of review.evidence) expect(s.quote, slug).not.toMatch(/term of office expires/i);
+    }
+    // The one source that is not the council's own site says so in its label.
+    expect(records.thanet.source_label).toMatch(/^Local Government Boundary Commission for England/);
+  });
+
+  it("keeps both sides of settled conflicts on record and separates Surrey county from Surrey Heath", () => {
     for (const gss of ["E07000042", "E07000083"]) {
       const review = audit.reviewed_gaps[gss];
-      expect(records[review.slug].status).toBe("unverified");
-      expect(records[review.slug].next_year).toBeNull();
+      expect(records[review.slug].status).toBe("verified");
+      expect(later.councils[review.slug].before.status).toBe("unverified");
+      expect(later.councils[review.slug].evidence.length).toBeGreaterThanOrEqual(3);
       expect(new Set(review.evidence.map((s: { url: string }) => s.url)).size).toBeGreaterThanOrEqual(2);
     }
     expect(records.surrey.lad24cd).toBe("E10000030");
