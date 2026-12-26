@@ -14,6 +14,7 @@ import math
 
 import pandas as pd
 
+import redrawn_districts
 import redrawn_ny
 from bridge_level_fit import KEYS
 from common import OUT, REPO, UNIVERSE, sha256
@@ -25,6 +26,11 @@ from redrawn_parts import features, notional
 COVER = 0.8
 NY = "North Yorkshire Council, Interim review 2026, initial proposals; https://www.northyorks.gov.uk/sites/default/files/2026-07/Interim%20review%202026%20initial%20proposals.pdf"
 STOCKTON = "The Stockton-on-Tees (Electoral Changes) Order 2023, SI 2023/1342, which replaces SI 2022/966 with the same ward names and councillor numbers; its explanatory memorandum says the corrections concern the parishes. Maps not compared."
+PROFORMA = "electors by polling district and existing ward from the council's electorate workbook for the Local Government Boundary Commission for England, checked against the Commission's electors by new ward"
+DISTRICTS = {"cumberland": ("Cumberland", "Cumberland Council, Interim Polling District and Polling Place Review 2026, proposals; " + PROFORMA),
+             "somerset": ("Somerset", "Somerset Council, polling district review 2026, consultation schedule; " + PROFORMA),
+             "westmorland-and-furness": ("Westmorland and Furness", "Commission's final recommendations report, compositions confirmed by their totals; " + PROFORMA),
+             "wirral": ("Wirral", "Wirral Council, Warding and Polling District Review 2026, proposed changes by ward")}
 CREWE = "Local Government Boundary Commission for England, final recommendations for Cheshire East, paragraph 52: proposal to retain the existing boundaries of Crewe St Barnabas ward"
 
 
@@ -41,6 +47,13 @@ def main():
     ny_old = [g for g, v in old.items() if v["council"] == "North Yorkshire"]
     per_elector = sum(fnum(universe[g]["d_total_residents"]) for g in ny_old) / sum(v["electors"] for v in ny.values())
 
+    byname["Somerset", norm("Wellington & Rockwell Green")] = byname["Somerset", norm("Wellington")]
+    byname["Somerset", norm("Highbridge & Burnham-on-Sea South")] = byname["Somerset", norm("Highbridge & Burnham South")]
+    more, rate = redrawn_districts.main(), {}
+    for slug, (council, _) in DISTRICTS.items():
+        more[slug] = {norm(k): v for k, v in more[slug].items()}
+        rate[slug] = sum(fnum(universe[g]["d_total_residents"]) for g, v in old.items() if v["council"] == council) / sum(v["electors"] for v in more[slug].values())
+
     out, cov = {}, {}
     for w in wards:
         c, name, r = w["council_slug"], norm(w["ward_name"]), None
@@ -56,6 +69,18 @@ def main():
         elif c == "stockton-on-tees" or (c, w["ward_name"]) == ("cheshire-east", "Crewe St Barnabas"):
             g = byname["Stockton-on-Tees" if c[0] == "s" else "Cheshire East", name]
             r = {"method": "unchanged", "parts": {g: 1.0}, "cover": 1.0, "residents": fnum(universe[g]["d_total_residents"]), "source": STOCKTON if c[0] == "s" else CREWE}
+        elif c in DISTRICTS and more[c][name]["cover"] >= COVER:
+            council, source = DISTRICTS[c]
+            v = more[c][name]
+            t = sum(v["placed"].values())
+            parts = collections.Counter()
+            for o, n in v["placed"].items():
+                if n:
+                    parts[byname[council, norm(o)]] += n / t
+            r = {"method": "parts", "parts": dict(parts), "cover": v["cover"], "residents": v["electors"] * rate[c], "source": source}
+        elif c in DISTRICTS:
+            cov[w["id"]] = "blank: the sources place under 80% of its electors in a named old ward"
+            continue
         if r is None:
             cov[w["id"]] = "blank: old wards and electors not yet read from an open source"
             continue
