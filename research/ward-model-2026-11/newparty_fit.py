@@ -14,6 +14,8 @@ from datetime import date
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
+from sklearn.ensemble import HistGradientBoostingRegressor
+from threadpoolctl import threadpool_limits
 
 import filled_history_fit as ff
 import january_fit as jf
@@ -57,6 +59,15 @@ def trial_dataset():
     return df[~df._target].reset_index(drop=True)
 
 
+def fit_lane(params, seed, cols, Xt, yt, tests):
+    """january_fit.fit_lane with the region column marked for either set of inputs."""
+    Xt = Xt.copy()
+    Xt[:, np.isnan(Xt).all(axis=0)] = 0.0
+    with threadpool_limits(1):
+        m = HistGradientBoostingRegressor(categorical_features=[c == "region_code" for c in cols], random_state=seed, **params).fit(Xt, yt)
+        return [m.predict(x) if len(x) else np.array([]) for x in tests]
+
+
 def is_new(rows):
     return ((rows.has_prev == 1) & rows.prev_rel_ref.isna() & rows.stood_ref.astype(bool)).to_numpy()
 
@@ -95,7 +106,7 @@ def main():
             if len(tr) < MIN_ROWS or not len(te):
                 continue
             for a in COLS:
-                jobs.append(delayed(jf.fit_lane)(params[k], SEED, X[a][tr], jf.target(df, k)[tr], [R[a][te]]))
+                jobs.append(delayed(fit_lane)(params[k], SEED, COLS[a], X[a][tr], jf.target(df, k)[tr], [R[a][te]]))
                 tags.append(("roll", a, k, te))
 
     # ---- January 2026 model on May 2026, as filled_history_fit.py builds it
@@ -121,7 +132,7 @@ def main():
             tr = np.flatnonzero(anj & jan[f"stood_{k}"].to_numpy(dtype=bool))
             tr = tr[tr < nj]
             for s in JAN_SEEDS:
-                jobs.append(delayed(jf.fit_lane)(params[k], s, Xj[tr], jf.target(jan, k)[tr], [x.loc[x[f"stood_{k}"].astype(bool), c].astype(float).to_numpy() for x in arms.values()]))
+                jobs.append(delayed(fit_lane)(params[k], s, c, Xj[tr], jf.target(jan, k)[tr], [x.loc[x[f"stood_{k}"].astype(bool), c].astype(float).to_numpy() for x in arms.values()]))
                 tags.append(("jan", a, k, s))
     done = Parallel(n_jobs=args.jobs)(jobs)
 
