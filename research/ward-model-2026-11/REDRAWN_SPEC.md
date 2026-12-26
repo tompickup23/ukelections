@@ -81,3 +81,10 @@ The parts method **passes** if all six hold:
 ## Run rule
 
 `redrawn_backtest_build.py` prints counts only. `redrawn_backtest_fit.py` writes forecasts and prints no score. `redrawn_backtest_score.py` is run once. A fault that stops a run may be fixed before a score is read. Any rerun after a score is reported with its reason.
+
+## Amended before any score, 26 December 2026
+
+Two faults were found by `redrawn_backtest_build.py`, which prints counts only.
+
+1. **County divisions had no past results.** The filled history holds wards only. For an old ward or division with no row there, the ordinary contests of the same code in the model's own dataset are used, under the same date limits. This affects the 89 divisions of Essex, Norfolk and Suffolk.
+2. **Test 2 rows carried abolished codes.** 108 of the 178 May 2024 rows had been given the old ward's code by name. The ward's 2024 code is now found by its name within its council, and its features and region are read from the feature file on that code. A ward with no single match is left out.
