@@ -180,10 +180,10 @@ import { parseCouncilPage } from "../scripts/wards-2027-fetch-leap2023.mjs";
 const orders2023 = JSON.parse(readFileSync("data/identity/wards-2027-retirement-orders-2023.json", "utf8"));
 const leap2023 = JSON.parse(readFileSync("data/identity/wards-2027-leap-2023.json", "utf8"));
 const CYCLES = new Set(["all_out", "thirds", "halves"]);
-const SOURCES = new Set(["dc2027", "dc", "leap2023", "leap2019", "order"]);
-// Thirds councils whose known seats fall more than one short of a third of the
-// council, because some wards are blank (each blank carries its reason).
-const THIRDS_SHORT_BY_BLANKS = { "st-albans": 3, worthing: 2 };
+const SOURCES = new Set(["dc2027", "dc", "leap2023", "leap2019", "order", "hand"]);
+// Thirds councils whose seats up fall more than one short of a third of the
+// council, because wards with fewer councillors have no seat due in 2027.
+const THIRDS_SHORT = { worthing: { seats_up: 11, wards_not_voting: 2 } };
 
 describe("wards-2027 seats up and sources", () => {
   const council = new Map(wards.councils.map((c) => [c.slug, c]));
@@ -205,6 +205,10 @@ describe("wards-2027 seats up and sources", () => {
         const s = w.seats_up_source;
         if (s.source === "dc2027") expect(s.ballot_paper_id, w.id).toMatch(/^local\..+\.2023-\d\d-\d\d$/);
         if (s.source === "order") expect(s.url, w.id).toMatch(/^https:\/\/www\.legislation\.gov\.uk\/uksi\/\d{4}\/\d+\/made$/);
+        if (s.source === "hand") {
+          expect(s.url, w.id).toMatch(/^https:\/\//);
+          expect(s.quote, w.id).toBeTruthy();
+        }
         if (s.source === "leap2023") expect(s.url, w.id).toMatch(/^https:\/\/www\.andrewteale\.me\.uk\/leap\/results\/2023\/\d+\/#ward\d+$/);
       } else {
         expect(Object.keys(NULL_REASONS), w.id).toContain(w.seats_up_null_reason);
@@ -249,11 +253,10 @@ describe("wards-2027 seats up and sources", () => {
   it("put close to a third of a thirds council's seats up, with the exceptions listed", () => {
     for (const c of listed.filter((x) => x.cycle_code === "thirds" && x.council_total_seats != null)) {
       const third = c.council_total_seats / 3;
-      const blanks = c.wards_listed - c.ward_seats_known;
-      if (THIRDS_SHORT_BY_BLANKS[c.slug] != null) {
-        expect(blanks, c.slug).toBe(THIRDS_SHORT_BY_BLANKS[c.slug]);
-        expect(c.ward_seats_known_sum + blanks, c.slug).toBeGreaterThanOrEqual(third - 1);
-        expect(c.ward_seats_known_sum, c.slug).toBeLessThanOrEqual(third + 1);
+      const short = THIRDS_SHORT[c.slug];
+      if (short) {
+        expect(c.ward_seats_sum, c.slug).toBe(short.seats_up);
+        expect(c.wards_not_voting_2027.length, c.slug).toBe(short.wards_not_voting);
       } else {
         expect(Math.abs(c.ward_seats_known_sum - third), `${c.slug}: ${c.ward_seats_known_sum} up of ${c.council_total_seats}`).toBeLessThanOrEqual(1);
       }
@@ -301,5 +304,66 @@ describe("wards-2027 seats up and sources", () => {
     expect(normaliseCycle("All out")).toBe("all_out");
     expect(normaliseCycle("Thirds")).toBe("thirds");
     expect(leap2023.source.licence).toMatch(/CC BY-SA/);
+  });
+});
+
+// Calendar moves and hand-sourced corrections (method document, section 12).
+import { applyCorrections, CORRECTIONS_FILE } from "../scripts/lib/wards-2027-corrections.mjs";
+
+const corrections = JSON.parse(readFileSync(CORRECTIONS_FILE, "utf8"));
+const councils27 = JSON.parse(readFileSync("data/identity/councils-2027.json", "utf8"));
+
+describe("wards-2027 corrections", () => {
+  it("are already applied: a second pass changes nothing", () => {
+    const w = structuredClone(wards);
+    const b = structuredClone(base);
+    applyCorrections({ wardsJson: w, baseJson: b, councils27, corrections });
+    // If this fails after councils-2027.json changed, run
+    // node scripts/wards-2027-seats-up.mjs --history=<Democracy Club results file>
+    expect(w.councils.filter((c, i) => JSON.stringify(c) !== JSON.stringify(wards.councils[i])).map((c) => c.slug)).toEqual([]);
+    expect(w).toEqual(wards);
+    expect(b).toEqual(base);
+  });
+
+  it("verify exactly the councils the calendar or a quoted page verifies", () => {
+    const want = new Set([
+      ...councils27.councils.filter((c) => c.nation === "E").map((c) => c.slug),
+      ...corrections.councils_verified.map((c) => c.slug),
+    ]);
+    expect(new Set(wards.councils.filter((c) => c.block === "verified").map((c) => c.slug))).toEqual(want);
+    for (const c of corrections.councils_not_verified) expect(want.has(c.slug), c.slug).toBe(false);
+  });
+
+  it("quote a source for every council, and never rest on a term of office alone", () => {
+    for (const c of corrections.councils_verified) {
+      expect(c.source.url, c.slug).toMatch(/^https:\/\//);
+      expect(c.source.quote, c.slug).toMatch(/2027|May next year/);
+      expect(c.source.quote, c.slug).not.toMatch(/term of office/i);
+    }
+  });
+
+  it("give every corrected baseline a primary source and a second one", () => {
+    for (const f of corrections.baselines) {
+      expect(f.source.url, f.id).toMatch(/^https:\/\//);
+      expect(f.corroboration.url, f.id).toMatch(/^https:\/\//);
+      expect(new URL(f.source.url).host, f.id).not.toBe(new URL(f.corroboration.url).host);
+      expect(Object.values(f.votes).flat().reduce((a, v) => a + v, 0), f.id).toBe(f.total_votes);
+    }
+  });
+
+  it("list no ward the corrections say has no seat due, and name it on its council", () => {
+    const ids = new Set(wards.wards.map((w) => w.id));
+    for (const n of corrections.wards_not_voting) {
+      expect(ids.has(n.id), n.id).toBe(false);
+      const c = wards.councils.find((x) => x.slug === n.id.split("/")[0]);
+      expect(c.wards_not_voting_2027.some((x) => x.url === n.source.url), n.id).toBe(true);
+    }
+  });
+
+  it("leave the ten redrawn councils alone", () => {
+    const redrawn = new Set(wards.councils.filter((c) => c.boundaries === "new").map((c) => c.slug));
+    for (const x of [...corrections.baselines, ...corrections.seats, ...corrections.wards_not_voting, ...corrections.uncontested]) {
+      expect(redrawn.has(x.id.split("/")[0]), x.id).toBe(false);
+    }
   });
 });
