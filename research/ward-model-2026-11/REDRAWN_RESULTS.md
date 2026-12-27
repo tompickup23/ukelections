@@ -6,7 +6,7 @@
 
 The method passes all six of its rules. A redrawn ward can be forecast from a list of the old wards it is made of and how many electors came from each. No boundary file is needed.
 
-**Inputs are ready for 115 of the 438 wards (146 of 662 seats).** The other 323 are blank because the lists have not been read yet, not because the method fails there.
+**Inputs are ready for 306 of the 438 wards (414 of 662 seats).** The other 132 are blank because no list settles what they are made of, not because the method fails there.
 
 ## The test
 
@@ -53,15 +53,43 @@ Weaker arms: "largest" and "equal" also beat U1 by themselves, so the specificat
 | Council | Wards | Seats | Built | How | What is missing |
 |---|---|---|---|---|---|
 | North Yorkshire | 87 | 89 | 87 | 71 by counted electors, 16 equal | Split counts for the 16 |
+| Cumberland | 55 | 55 | 55 | Counted electors | |
+| Westmorland and Furness | 35 | 65 | 35 | Counted electors, compositions confirmed by their totals | |
+| Wirral | 22 | 66 | 22 | The council's own count of every move | |
 | Stockton-on-Tees | 27 | 56 | 27 | Old ward whole | A past result for Stainsby Hill |
+| Somerset | 93 | 96 | 79 | Counted electors by parish | 14 divisions in Bridgwater, Burnham, Frome, Highbridge, Yeovil and the Mendips |
 | Cheshire East | 47 | 82 | 1 | Crewe St Barnabas, old ward whole | A list of new wards by polling district |
-| Wirral | 22 | 66 | 0 | | 22 council documents, found and readable, need a download |
-| Cumberland | 55 | 55 | 0 | | Electors and old ward by polling district |
-| Somerset | 93 | 96 | 0 | | Electors and old division by polling district |
-| Westmorland and Furness | 35 | 65 | 0 | | New ward by polling district |
-| Middlesbrough | 20 | 46 | 0 | | Council document behind a bot check |
 | East Riding of Yorkshire | 28 | 67 | 0 | | A list of new wards by polling district |
 | Canterbury | 24 | 40 | 0 | | A list of new wards by polling district |
+| Middlesbrough | 20 | 46 | 0 | | Council document behind a bot check |
+
+**Seats.** The table uses the ward list. For Hoylake and Meols the list says three councillors; the Commission's final report and Wirral Council's document both say two, so the true total is probably 661. The list is not edited here.
+
+### The four councils added on 26 December 2026
+
+The council workbooks held by the Commission give electors by polling district and existing ward. Their totals match the Commission's table of new wards: exactly for Cumberland (216,592) and Wirral (243,614), within 1 for Somerset and within 21 for Westmorland and Furness. So each new ward's electors can be checked against a printed total. The rule in `redrawn_districts.py` is the same everywhere:
+
+1. Electors whose old and new ward are both named are placed.
+2. What is missing from the printed total is placed only if every district it could come from lies in one old ward. Where too many are named, the excess is taken off only if all of them came from one old ward.
+3. Anything else lowers the ward's cover. Under 80%, the ward is blank.
+4. An old ward cannot give more electors than it has. Any excess over 25 counts against the cover of every ward filled from it by subtraction. This rule was added in the review below.
+
+No number is estimated, but some are found by subtraction, and some compositions are inferred:
+
+- **Cumberland.** The review gives each current district's new ward. 17 of 55 wards match the printed total to the elector before any subtraction. Twelve districts are split between two wards, and their shares follow from the totals. Small street moves that the review does not count stay unplaced; the lowest cover is 90%. In Cleator Moor South 177 electors (5%) are counted as Egremont's though they probably came from Cleator Moor North.
+- **Westmorland and Furness.** No list exists. Eight wards have the same number of electors as an old ward of nearly the same name. The rest were proposed from the Commission's report and the ward names, and accepted because they add up: Hesket and Lazonby, for example, is its old ward plus Greystoke, 5,552 electors in both. Every old ward's electors are used once, within 25. Weaker points: Kendal South and Oxenholme takes 991 electors that can only be from Kendal Castle on this reading; Penrith South's 729 are a net figure; a sum that agrees is strong evidence, not proof.
+- **Somerset.** The council's schedule gives each parish or parish ward's new division. Town wards are matched by name, so a boundary that moved inside a town is seen only through the total. The schedule prints Blackmoor Vale's parishes as Milborne Port; Milborne Port, Henstridge and Charlton Horethorne add up to that division exactly (4,525), so the others are Blackmoor Vale. It lists Stogumber under Brendon Hills and Coast; its 580 electors fit only Lydeard and Stogumber. In five divisions the names left two choices and geography settled it (`SOMERSET_REST`).
+- **Wirral.** The council states every move between wards with its electors, and each appears in the documents of both wards. Nine wards keep the same name and count, the number the Commission gives as unchanged. Two more, Liscard and Upton, change only their names.
+
+### Review of the added wards, 26 December 2026
+
+The 192 added wards were checked before use. **One was withdrawn, leaving 191.** No forecast had been made from them.
+
+- **Fault found.** Burnham-on-Sea South and Highbridge North, and Highbridge South, were both filled from the old Highbridge and Burnham-on-Sea South division, and together took 860 more electors than it has. The likely cause is an old Brent parish ward named Highbridge, with 700 electors, that the schedule does not place. How the 860 divide is not known, so rule 4 counts them against both. Highbridge South falls to 77.5% and is now blank. The other falls to 83.6% and stays.
+- **Rule 4 also lowers the cover** of Egremont and Cleator Moor South in Cumberland, to 96% and 95%, for the 177 electors noted above. No weight changes.
+- **Checks passed** (`redrawn_review.py`, `results/redrawn_review.json`), for all 306 wards: weights add up; every old ward is in the same council; the old wards behind each new ward join up on the May 2025 boundaries; every past result recomputes. The map check allows about 250 metres, so it would catch a wrong town and not a wrong street.
+- **Wirral** was also checked against the "after ward changes" column in the council's documents, which the builder does not use, for Birkenhead and Tranmere and for Rock Ferry and New Ferry. Both agree exactly. Bromborough and Port Sunlight differs by 2.
+- **Still inferred.** In 27 of the 191, over a fifth of the electors were found by subtraction: 12 in Somerset, 9 in Cumberland and 6 in Westmorland and Furness. The totals support them but no document states them.
 
 **North Yorkshire.** The council prints each polling district's electors, its new division and its code in February 2024, whose first three letters give the old division. The reading was tested against the council's sentence on each division and against the alphabetical order of the codes. Two disagreements: the sentence for Harlow Hill omits the old Washburn and Birstwith division, from which one district of 147 electors comes by its code; and Appleton Roebuck and Church Fenton is marked "No change", though one district of 173 electors carries a Spofforth code. The codes were followed. The rows add up to 487,167 electors against 483,598 in the Commission's 2024 table; the largest gap in one division is 9%. Where districts from different old divisions are merged under one count, the split is not printed and is not estimated. In 16 divisions that leaves under 80% known, so the old divisions are named but counted equally. Figures are from the initial proposals; the final version was not found.
 
@@ -69,7 +97,7 @@ Weaker arms: "largest" and "equal" also beat U1 by themselves, so the specificat
 
 ## The inputs file
 
-`~/ukelections-research-cache/redrawn-2026-12/redrawn_2027_inputs.json`, outside git (see `REDRAWN_SOURCES.md`). Its hash and the treatment of all 438 wards are in `results/redrawn_2027_coverage.json`. `wards` is keyed by the `id` in `data/identity/wards-2027.json`:
+`~/ukelections-research-cache/redrawn-2026-12/redrawn_2027_inputs.json`, outside git (see `REDRAWN_SOURCES.md`). Its hash (`inputs_sha256`) and the treatment of all 438 wards are in `results/redrawn_2027_coverage.json`. `wards` is keyed by the `id` in `data/identity/wards-2027.json`:
 
 | Field | Meaning |
 |---|---|
@@ -85,4 +113,4 @@ To use it: take `features` as the ward's row, turn `past` into the model's input
 
 ## To rerun
 
-`redrawn_backtest_build.py`, `redrawn_backtest_fit.py`, `redrawn_backtest_score.py` (add `--residents-scale 4` and `--rescaled` for the rerun), then `redrawn_leap.py`, `redrawn_stockton.py`, `redrawn_ny.py <text of the review>` and `redrawn_2027_inputs.py`.
+`redrawn_backtest_build.py`, `redrawn_backtest_fit.py`, `redrawn_backtest_score.py` (add `--residents-scale 4` and `--rescaled` for the rerun), then `redrawn_leap.py`, `redrawn_stockton.py`, `redrawn_ny.py <text of the review>`, `redrawn_totals.py`, `redrawn_districts.py <folder of text extracts>` (with `uv run --with openpyxl`) `redrawn_2027_inputs.py` and `redrawn_review.py` (with `uv run --with shapely`).
