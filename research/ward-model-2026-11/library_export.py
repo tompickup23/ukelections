@@ -8,6 +8,20 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 QUERIES = {
+    "boundary_review": """SELECT c.id,l.name,l.council,l.seats,
+          CASE WHEN c.route LIKE 'inferred scenario %' THEN 'sensitivity only' ELSE 'current' END AS inclusion,
+          json_extract(r.record,'$.district_evidence.arm') AS arm,
+          json_extract(r.record,'$.district_evidence.basis') AS finding,
+          json_extract(r.record,'$.district_evidence.draft_paragraphs') AS draft_paragraphs,
+          json_extract(r.record,'$.district_evidence.final_paragraphs') AS final_paragraphs,
+          json_extract(r.record,'$.district_evidence.input_ratio') AS input_ratio,
+          json_extract(r.record,'$.district_evidence.reference_units') AS reference_units,
+          json_extract(r.record,'$.district_evidence.new_to_old') AS new_to_old,
+          json_extract(r.record,'$.parts') AS predecessors,
+          json_extract(r.record,'$.source') AS source,
+          json_extract(r.record,'$.past.sources') AS result_sources
+        FROM input_coverage c JOIN latest_2027 l USING(id) JOIN redrawn_2027 r USING(id)
+        WHERE json_extract(r.record,'$.district_evidence.review')=4 ORDER BY l.council,l.name""",
     "model_inputs_matched": "SELECT * FROM model_inputs_matched ORDER BY ward",
     "model_inputs_strict": "SELECT * FROM model_inputs_strict ORDER BY ward",
     "model_inputs_sensitivity": """SELECT m.*, c.route AS evidence_route

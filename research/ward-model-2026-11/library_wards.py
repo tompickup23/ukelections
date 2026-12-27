@@ -10,6 +10,7 @@ import pandas as pd
 
 from common import OUT, REPO, UNIVERSE, sha256
 from election_library import ARCHIVE, HOME, KEYS, read, slate
+from library_lineage import BASE, DOCUMENTS, revisit
 from library_extensions import alternatives, check_decision, CE_URL, SUPPLEMENTS
 from library_reconcile import COUNTS, INGLEBY, reviewed
 from redrawn_leap import norm
@@ -77,8 +78,12 @@ def matches(folder, council, report, pairs, names):
         urls = ["https://www.lgbce.org.uk/sites/default/files/" + path for path in (
             "2026-10/somerset_final_recommendations_full_report.pdf",
             "2024-11/c_-_electoral_forecasting_proforma_v6.xlsx")]
+        districts = {r["pd"]: (r["old"], r["electors"], None)
+                     for r in read(STORE / "redrawn_districts.json")[council]["rows"]}
+        assigned = set()
+        urls.extend(BASE + path for path in DOCUMENTS[council])
         for name, counts, evidence, number in alternatives(folder, STORE, council, {}, {}, set(), names):
-            evidence["scenario"] = True
+            counts, evidence["scenario"] = revisit(council, name, evidence, districts, counts, assigned)
             yield name, counts, 1, urls + SUPPLEMENTS[council], number, evidence, sum(totals.values())
         return
     key = council.replace("-of-", "-")
@@ -130,10 +135,15 @@ def matches(folder, council, report, pairs, names):
         evidence = {"section": section, "districts": units, "electors": n, "projected": future}
         links = [CE_URL] if section.startswith("Council") else SUPPLEMENTS[council] if "draft" in section else []
         yield name, split, seats, urls + links, number, evidence, total
+    assigned = used.copy()
     for name, counts, evidence, number in alternatives(folder, STORE, council, table, districts, used, names):
         check_decision(council, number, evidence, districts, counts)
-        evidence["scenario"] = "final_paragraphs" not in evidence
-        yield name, counts, table[number][0], urls + SUPPLEMENTS[council], number, evidence, total
+        evidence["scenario"] = False
+        links = urls + SUPPLEMENTS[council]
+        if "final_paragraphs" not in evidence:
+            counts, evidence["scenario"] = revisit(council, number, evidence, districts, counts, assigned)
+            links.extend(BASE + path for path in DOCUMENTS[council])
+        yield name, counts, table[number][0], links, number, evidence, total
 
 
 def build(folder):
@@ -224,7 +234,7 @@ def build(folder):
                 past = prior[g]
                 precision = "Inferred single predecessor. Both electorate totals agree, boundaries unverified."
             else:
-                if "final_paragraphs" in evidence:
+                if "final_paragraphs" in evidence and not evidence["scenario"]:
                     method = documented[i] = evidence["weighting"]
                     cover = None
                     additions.append(i)
@@ -246,7 +256,7 @@ def build(folder):
                 precision = "Inferred polling districts. Both totals agree. Old-ward votes are weighted proxies."
                 if cover is None:
                     tier = "Documented inference" if i in documented else "Sensitivity only"
-                    precision = f"{tier} ({method}). {evidence['basis']}. Exact boundary overlap unknown."
+                    precision = f"{tier} ({method}). {evidence['basis'].rstrip('.')}. Exact boundary overlap unknown."
                     past["cover"] = None
             ready[i] = {"ward": name, "council": c, "seats_up": seats, "method": method, "cover": cover,
                         "parts": {g: {"weight": w, "ward": universe[g]["name"]} for g, w in weights.items()},
@@ -256,7 +266,7 @@ def build(folder):
                         "past": past}
     if set(ready) - set(wards) or any(not r["past"] or abs(sum(r["past"]["shares"].values()) - 1) > 1e-6 for r in ready.values()):
         raise ValueError("Invalid ward input")
-    if set(ready) != set(wards) or len(scenarios) != 51 or len(documented) != 44 or len(splits) != 20:
+    if set(ready) != set(wards) or len(scenarios) != 25 or len(documented) != 70 or len(splits) != 20:
         raise ValueError("Check December 2026 ward scope and evidence")
     additions = sorted(additions + list(scenarios))
     if len(additions) != 103:

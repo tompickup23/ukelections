@@ -79,79 +79,33 @@ CANT = {
     10: "HH1:HH2 HH2:HH3 HH3:HH4 HH4:HH5",
     14: "CN1 CN2", 15: "HR1:HR3",
     17: "CSM2:CB1 CSM3:CB2 CSM4:CB8 CSM5:CB7 CSM6:CB4 CSM7:CB3",
-    18: "CSS1 CSS2 CSS3 CSS4",
+    18: "CSS1 CSS2 CSS3 CSS4 CSS6:RBF2",
     21: "WT1 WT2",
     22: "HW1:HR1 HW2:HR2 HW3:HHB4",
-    23: "CWE2 CWE3:CWE4 CWE4:CWE5",
+    23: "CWE1:CN3 CWE2 CWE3:CWE4 CWE4:CWE5",
     24: "CWI1 CWI2 CWI3 CWI4",
 }
-
-# Alternatives without a measured intersection. Each entry identifies a core
-# predecessor or a set to test with equal weights, plus the supporting locality.
-MIDDLESBROUGH = {
-    1: ("Acklam", "Acklam polling places, minor Kader transfer, final para 63"),
-    2: ("Ayresome", "Three Ayresome venues, renamed Acklam North"),
-    4: ("Longlands & Beechwood|Ladgate", "GC, GD and Easterside community hub"),
-    5: ("Berwick Hills & Pallister|Park End & Beckfield", "HA, HD and OAM"),
-    6: ("Brambles & Thorntree", "IA, IC and ID core, excludes Priory 16"),
-    7: ("Central", "Three retained Central polling places"),
-    8: ("Coulby Newham", "Retained sites, base electorate 6278"),
-    10: ("Kader", "Four Kader sites, minor changes on Acklam boundary"),
-    13: ("Longlands & Beechwood", "GA and GB, omits Breckon Hill"),
-    14: ("Marton East", "Retained Marton East polling places"),
-    15: ("Marton West", "Three retained sites, omits Marton Manor, final paras 47–48"),
-    16: ("North Ormesby", "CA and CB, omits Kestrel"),
-    17: ("Nunthorpe", "Retained Nunthorpe venues"),
-    18: ("Berwick Hills & Pallister|Brambles & Thorntree|Park End & Beckfield", "HB, HC, IB and OB"),
-    19: ("Stainton & Thornton", "Three retained venues"),
-    20: ("Trimdon", "Three retained Trimdon polling places"),
-}
-RIDING = {
-    2: ("St Mary's", "Northern Beverley core, cross-town changes, final paras 82–84"),
-    4: ("Minster & Woodmansey", "Woodmansey and south Beverley, final paras 82–84"),
-    5: ("Bridlington Central & Old Town", "Central town core, final paras 40–43"),
-    6: ("Bridlington North", "Flamborough and north Bridlington, final paras 40–43"),
-    7: ("Bridlington South", "Southern Bridlington core, final paras 40–43"),
-    8: ("Cottingham North|Dale", "Cottingham North including Dunswell, plus Skidby GG, paras 71–74"),
-    9: ("Cottingham South", "Southern Cottingham core, paras 71–74"),
-    13: ("Dale", "Brantingham, Ellerker, Elloughton-cum-Brough, South Cave, para 80"),
-    20: ("East Wolds & Coastal", "Nafferton, Kilham and Skipsea, paras 52–53"),
-    24: ("South Hunsley", "Welton, Swanland and North Ferriby, parish adjustments, para 81"),
-}
-SOMERSET = {
-    "Bridgwater Eastover": ("Bridgwater North & Central|Bridgwater East & Bawdrip", "Eastover and Dunwear North/South"),
-    "Bridgwater Hamp": ("Bridgwater South", "Hamp N-BAI, omits Elmwood"),
-    "Bridgwater Kingsdown": ("Bridgwater North & Central|Bridgwater East & Bawdrip", "Fairfax West and Bridgwater Without"),
-    "Bridgwater Victoria & Chilton Trinity": ("Bridgwater West", "Victoria N-BAJ, omits Chilton Trinity"),
-    "Brympton & Preston": ("Brympton|Yeovil West", "Brympton and Preston/Summerlands, final paras 196–200"),
-    "Burnham-on-Sea North, Berrow & Brean": ("Burnham on Sea North|Brent", "Burnham North, Berrow and Brean"),
-    "Frome East": ("Frome East", "Berkley Down E-CN to E-CP"),
-    "Frome South": ("Frome West|Frome East", "Market and Park, Selwood East"),
-    "Frome West": ("Frome West", "Oakfield and Selwood West"),
-    "Highbridge South": ("Highbridge & Burnham South", "Highbridge N-WEP and N-WEQ, omits Alstone"),
-    "Mendip Hills": ("Mendip Hills|Mendip West|Shepton Mallet", "Chewton Mendip, St Cuthbert Out and Croscombe"),
-    "Yeovil Central": ("Yeovil Central|Yeovil South", "Commercial centre, draft para 225, final para 203. Town centre split uncertain"),
-    "Yeovil North East": ("Yeovil East|Yeovil Central|Castle Cary", "Eastern Yeovil Without, Mudford Urban and Mudford, final paras 206–208"),
-    "Yeovil North West": ("Yeovil West|Brympton", "Brimsmore, Merlin Woods and Chilthorne Domer, final paras 206–209"),
-}
-
 
 def alternatives(folder, store, council, table, districts, used, names):
     """Return method, inputs and evidence. No verified cover for these alternatives."""
     if council == "somerset":
         info = read_json(store / "redrawn_districts.json")[council]
-        for name, (parents, detail) in SOMERSET.items():
+        from library_lineage import SOMERSET
+        for name in SOMERSET:
             parts = [a + " " + b for a, b, target in info["listed"] if target == name]
             if not parts:
                 raise ValueError(name)
-            yield name, Counter(parents.split("|")), {"basis": detail, "new_units": parts,
-                "electors": info["totals"][name]}, None
+            yield name, {}, {"new_units": parts, "electors": info["totals"][name]}, None
         return
 
     if council in ("middlesbrough", "east-riding-of-yorkshire"):
-        rows = MIDDLESBROUGH if council == "middlesbrough" else RIDING
-        for num, (parents, detail) in rows.items():
-            yield names[num], Counter(parents.split("|")), {"basis": detail, "electors": table[num][1]}, num
+        from library_lineage import MIDDLESBROUGH, RIDING
+        if council == "middlesbrough":
+            for num, ids, basis in [(16, "CA CB", "CA and CB"), (19, "PAM PBM PCM", "Three retained venues")]:
+                old, = {districts[k][0] for k in ids.split()}
+                yield names[num], Counter([old]), {"basis": basis, "electors": table[num][1]}, num
+        for num in MIDDLESBROUGH if council == "middlesbrough" else RIDING:
+            yield names[num], {}, {"electors": table[num][1]}, num
         return
 
     if council == "canterbury":
@@ -171,6 +125,10 @@ def alternatives(folder, store, council, table, districts, used, names):
                     raise ValueError((a, new[a][0], names[num]))
                 taken.add(a)
                 pairs[a] = b
+                if a == "CSS6":
+                    if old[b][4] != old["RBF3"][4]:
+                        raise ValueError("University districts have different origins")
+                    pairs[a] = "RBF2 + RBF3"
                 totals[old[b][4]] += new[a][2]
             units = {k for k, x in new.items() if norm(x[0]) == norm(names[num])}
             n = sum(new[k][2] for k in units)

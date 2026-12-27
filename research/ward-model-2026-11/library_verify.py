@@ -32,14 +32,31 @@ def verify(folder):
         full = {x["ward"]: x for x in rows("model_inputs_sensitivity")}
         strict = {x["ward"]: x for x in rows("model_inputs_strict")}
         assert set(latest) == set(full) == {x["id"] for x in wards}
-        assert len(strict) == 4273 and len(current) == 4354 and len(matched) == 4310
+        assert len(strict) == 4273 and len(current) == 4380 and len(matched) == 4310
         assert strict.keys() < matched.keys() < current.keys() < full.keys()
         assert {i for i in full if full[i]["evidence_route"].startswith("inferred documented")} == current.keys() - matched.keys()
         assert sum(int(latest[i]["seats"]) for i in matched) == 6827
-        assert sum(int(latest[i]["seats"]) for i in current) == 6904
+        assert sum(int(latest[i]["seats"]) for i in current) == 6956
         assert sum(int(x["seats"]) for x in latest.values()) == 6998
         gap = rows("ward_gap_review")
-        assert len(gap) == 103
+        assert len(gap) == len({x["id"] for x in gap}) == 103
+        review = rows("boundary_review")
+        assert len(review) == len({x["id"] for x in review}) == 51
+        assert Counter(x["arm"] for x in review) == {"counts": 20, "origin": 6, "largest": 11, "equal": 14}
+        assert {x["id"] for x in review if x["arm"] in ("equal", "largest")} == full.keys() - current.keys()
+        for x in review:
+            assert (x["inclusion"] == "current") == (x["id"] in current)
+            assert x["finding"] and x["draft_paragraphs"] and x["final_paragraphs"]
+            assert x["reference_units"] or x["new_to_old"]
+            parts = json.loads(x["predecessors"])
+            if x["id"] == "somerset/yeovil-central":
+                assert {p["ward"] for p in parts.values()} == {"Yeovil Central", "Yeovil South"}
+            if x["arm"] == "counts":
+                assert .8 <= float(x["input_ratio"]) <= 1
+            elif x["arm"] == "equal":
+                assert len(parts) > 1 and all(p["weight"] == 1/len(parts) for p in parts.values())
+            else:
+                assert len(parts) == 1
         assert {x["id"] for x in gap if x["inclusion"] == "sensitivity only"} == full.keys() - current.keys()
         assert len(rows("division_history")) == 7846 and len(rows("annual_contests")) == 61326
         assert len(rows("council_review")) == 9 and len(rows("candidate_changes")) == 6
@@ -47,7 +64,8 @@ def verify(folder):
         assert len(checked) == len({(x["gss"], x["date"]) for x in checked}) == 46279
         assert all(x["src"] != "history_disputed" for x in checked)
         reviews = rows("history_review")
-        assert Counter(x["level"] for x in reviews) == {"council": 60, "secondary": 2}
+        assert Counter(x["level"] for x in reviews) == {"council": 61, "secondary": 1}
+        assert [x["ballot"] for x in reviews if x["level"] == "secondary"] == ["local.bexley.belvedere.2026-05-07"]
         assert {x["ballot"] for x in reviews if x["level"] != "disputed"} == {
             x["ballot"] for x in checked if x["src"].startswith("history_")}
         assert sum(x["status"] == "no votes" for x in latest.values()) == 8
@@ -66,6 +84,13 @@ def verify(folder):
         print("Verified", len(hashes), "packaged files and all coverage tiers")
 
     with sqlite3.connect((folder / "elections.sqlite").as_uri() + "?mode=ro", uri=True) as db:
+        assert db.execute("SELECT count(*) FROM history_edits").fetchone()[0] == 12
+        birmingham = db.execute("""SELECT name,votes,reviewed_votes FROM reviewed_candidates
+             WHERE ballot LIKE 'local.birmingham.%.2026-05-07' AND name IN
+             ('Lu O''Shea','Sanjeev Mehta','Nowshed Abu','Karen Jayne Strangward','Sheila Ann Kelly-Trow')""")
+        assert sorted(birmingham) == [
+            ("Karen Jayne Strangward", 114, 114), ("Lu O'Shea", 567, 577), ("Nowshed Abu", 663, 643),
+            ("Sanjeev Mehta", 907, 987), ("Sheila Ann Kelly-Trow", 269, 269)]
         # Reconstruct each reviewed share from the exported candidate overlay.
         reviewed = db.execute("""SELECT ballot,s_con,s_lab,s_grn,s_ld,s_ref,s_oth FROM ordinary_history
                                 WHERE src IN ('stockton_council','council_review') OR src LIKE 'history_%'""")
@@ -78,9 +103,21 @@ def verify(folder):
             for k, v in zip(("con", "lab", "grn", "ld", "ref", "oth"), shares, strict=True):
                 assert abs(by_lane[k] / sum(by_lane.values()) - v) < 1e-7, (ballot, k)
             counts += 1
-        assert counts >= 71
+        assert counts == 73
         print("Rebuilt", counts, "reviewed share vectors")
 
+    baseline = folder.parent / "r3"
+    if (baseline / "ward_gap_review.csv").exists():
+        with (baseline / "ward_gap_review.csv").open() as f:
+            pending = {x["id"] for x in csv.DictReader(f) if x["inclusion"] == "sensitivity only"}
+        assert pending == {x["id"] for x in review}
+        with (baseline / "ordinary_checked.csv").open() as f:
+            before = {(x["gss"], x["date"]) for x in csv.DictReader(f)}
+        assert before < {(x["gss"], x["date"]) for x in checked}
+        assert {x["ballot"] for x in checked if (x["gss"], x["date"]) not in before} == {
+            f"local.birmingham.{ward}.2026-05-07" for ward in
+            ("acocks-green", "alum-rock", "bartley-green", "sparkbrook-balsall-heath-east")}
+        print("Reconciled all 51 prior scenarios and four historical exclusions")
     # Compare with frozen r2 when available. Only contextual standing rates may move.
     previous = folder.parent / "r2"
     if (previous / "model_inputs_current.csv").exists():
