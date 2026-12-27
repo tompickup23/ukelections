@@ -75,7 +75,10 @@ def main():
     wards = [where.get(gss[i], {}) for i in c2.ballot_paper_id]
 
     doc = read_json(REPO / "data/features/pcon-mrp-priors.json")
-    pr = {c: v for c, v in doc["priors"].items() if c.startswith("E")}
+    # E14001000 to E14001062 are 2010 seats the builder took for 2024 ones; they cannot be placed.
+    pr = {c: v for c, v in doc["priors"].items() if c.startswith("E") and c >= "E14001063"}
+    if len(pr) != 320:
+        stop(f"{len(pr)} constituencies surveyed, not 320")
     B = {c: np.array([v["shares"][p] for p in BES]) for c, v in pr.items()}
     N = {c: v["n_respondents"] for c, v in pr.items()}
     R = {r: np.array([v[p] for p in BES]) for r, v in doc["regions"].items()}

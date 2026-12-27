@@ -10,7 +10,7 @@ C2 uses national polls but no local ones. Does moving its ward forecasts towards
 
 `data/features/pcon-mrp-priors.json`: voting intention for five parties by constituency, from waves 28 to 30 of the BES internet panel, each constituency pulled towards its region with the weight of 15 respondents. It was committed on 26 April 2026, before the election it is tested on. The site's older engine already reads the BES; C2 never has.
 
-- It covers 383 of England's 543 constituencies, with a median of 69 respondents. Respondents on old boundaries were given to the first new constituency listed, so the other 160 have none and some have the wrong people.
+- **It covers 320 of England's 543 constituencies**, with a median of 72 respondents. Respondents on old boundaries were given to the first new constituency listed, so some seats have none and some have the wrong people. The file lists 383, but 63 of those are seats of 2010 (codes E14001000 to E14001062) that its builder took for 2024 seats. Their 3,762 respondents cannot be placed without the ONS lookup, which is not on this machine. This was found when the first run stopped at a check, before any score.
 - It is one snapshot, so it cannot be a training input: C2 would have nothing to learn from in earlier years. It is tested as an adjustment to finished forecasts.
 
 ## Method
