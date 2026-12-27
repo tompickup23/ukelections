@@ -11,6 +11,8 @@ import pandas as pd
 
 from common import CACHE, MATRIX, REPO, UNIVERSE, sha256
 from filled_history_build import KEYS
+from library_series import annual_panel, counties
+from library_reconcile import COUNTS, STOCKTON, division_links, reviewed, trim
 
 HOME = Path.home() / "ukelections-research-cache"
 DATA = REPO / "data"
@@ -79,7 +81,9 @@ def link_archive(dc, folder):
     # No name-only ward joins. Require an identical candidate vote and
     # election-status multiset that occurs exactly once on each side that day.
     def council(s):
-        return re.sub("[^a-z0-9]", "", s.lower().replace("&", "and"))
+        key = re.sub("[^a-z0-9]", "", s.lower().replace("&", "and"))
+        return {"durham": "countydurham", "lincoln": "cityoflincoln", "eastriding": "eastridingofyorkshire",
+                "folkestonehythe": "folkestoneandhythe"}.get(key, key)
     groups = defaultdict(list)
     for day, lad, lad_code, ward, code, name, party, votes, elected in annual_rows(folder):
         if code and re.fullmatch(r"E(?:05|58)\d{6}", code) and day >= "2016":
@@ -116,7 +120,13 @@ def history(dc, bundle, folder):
     if len(old) - len(clean) != 66:
         raise ValueError("Unexpected change in the trial's county exclusions")
     rows = {(r["gss"], r["date"]): r for r in clean.to_dict("records")}
-    current = {r["ballot_paper_id"]: r for r in dc}
+    removed = trim(rows, dc, KEYS)
+    current = {r["ballot_paper_id"]: reviewed(r) for r in dc}
+    annual = defaultdict(list)
+    labels = {"C": "con", "LD": "ld", "Lab": "lab", "Grn": "grn", "RUK": "ref"}
+    for d, _, _, _, code, _, party, votes, elected in annual_rows(folder):
+        if code and d >= "2016" and votes and votes.isdigit() and elected in ("0", "1"):
+            annual[code, d].append((labels.get(party, "oth"), int(votes), int(elected)))
     may = {r["ballot_paper_id"]: r for r in read(DATA / "results/may-2026/local-and-mayor.merged.json")["results"]}
     conflicts = []
     repaired = 0
@@ -144,11 +154,14 @@ def history(dc, bundle, folder):
             merged = may.get(bid, {})
             check = sorted((LABEL.get(x["party_canonical"], "oth"), x["votes"]) for x in merged.get("candidates", []))
             actual = sorted((LANE.get(x["party_ec_id"], LABEL.get(x["party_name"], "oth")), x["votes"]) for x in r["candidates"])
-            if check != actual:
+            from_annual = sorted(annual[g, day])
+            signature = sorted((LANE.get(x["party_ec_id"], LABEL.get(x["party_name"], "oth")), x["votes"],
+                                x["elected"]) for x in r["candidates"])
+            if check != actual and from_annual != signature and bid not in COUNTS:
                 conflicts.append((g, day, bid, "existing full-slate shares differ"))
                 continue
             repaired += 1
-        put(g, day, s, stood, "dc_archive", bid)
+        put(g, day, s, stood, "stockton_council" if bid in COUNTS else "dc_archive", bid)
     bases = {x["id"]: x for x in read(BASE)["wards"]}
     for fix in read(CORRECTIONS)["baselines"]:
         b = bases[fix["id"]]
@@ -163,7 +176,7 @@ def history(dc, bundle, folder):
     if h.duplicated(["gss", "date"]).any() or (h[[f"s_{k}" for k in KEYS]].sum(axis=1) - 1).abs().max() > 1e-6:
         raise ValueError("Invalid shares or duplicate code/date")
     h.drop(columns="ballot").to_pickle(folder / "history.pkl")
-    return h, conflicts, clean, repaired
+    return h, conflicts, clean, repaired, removed
 
 
 def csv_table(db, table, file, names=None):
@@ -187,9 +200,16 @@ def build(folder, drive, previous):
     if len(ids) != len(dc) or len(dc) != bundle["raw_results_fetched"]:
         raise ValueError("DC snapshot count mismatch")
     links = link_archive(dc, folder)
+    editions = {2025: HOME / "research/ward-model-2026-11/cache/drive03/ward25_to_ced25_lookup.csv",
+                2026: DATA / "geography/ced26-bgc.geojson"}
+    divisions = division_links(dc, editions)
+    if links.keys() & divisions.keys():
+        raise ValueError("Overlapping code sources")
+    links.update(divisions)
     coded = [dict(r, gss=links[r["ballot_paper_id"]]) if r["ballot_paper_id"] in links else r for r in dc]
-    h, conflicts, before, repaired = history(coded, bundle, folder)
+    h, conflicts, before, repaired, removed = history(coded, bundle, folder)
     sources = {name: drive / (f + ".csv") for name, f in DRIVE.items()}
+    sources.update({f"ced{y}": path for y, path in editions.items()})
     sources.update(features=UNIVERSE, matrix=MATRIX, centroids=folder / "geo/lsoa21_population_weighted_centroids.csv")
     for year in (23, 24, 25):
         sources[f"lsoa_wd{year}"] = folder / "geo" / f"lsoa21_to_ward_wd{year}.csv"
@@ -202,7 +222,12 @@ def build(folder, drive, previous):
           party TEXT, ec_id TEXT, votes INT, elected INT, PRIMARY KEY(ballot,ordinal));
         CREATE TABLE leap_annual (date TEXT, council TEXT, council_code TEXT, ward TEXT, ward_code TEXT,
           name TEXT, party TEXT, votes INT, elected INT);
-        CREATE TABLE archive_links (ballot TEXT PRIMARY KEY REFERENCES ballots, gss TEXT);
+        CREATE TABLE archive_links (ballot TEXT PRIMARY KEY REFERENCES ballots, gss TEXT, method TEXT);
+        CREATE TABLE exclusions (gss TEXT, date TEXT, reason TEXT, ballot TEXT, old_row TEXT);
+        CREATE TABLE candidate_changes (ballot TEXT REFERENCES ballots, name TEXT, original INT, corrected INT,
+          source TEXT, PRIMARY KEY(ballot,name));
+        CREATE VIEW reviewed_candidates AS SELECT c.*,coalesce(x.corrected,c.votes) AS reviewed_votes,
+          x.source AS correction_source FROM candidates c LEFT JOIN candidate_changes x USING(ballot,name);
         CREATE TABLE exceptions (gss TEXT, date TEXT, ballot TEXT, reason TEXT);
         CREATE TABLE source_files (source TEXT PRIMARY KEY, file TEXT, sha256 TEXT);
         CREATE TABLE snapshot_changes (ballot TEXT PRIMARY KEY, change TEXT, previous_record TEXT);
@@ -220,11 +245,16 @@ def build(folder, drive, previous):
         (r["ballot_paper_id"], i, c["person_id"], c["name"], c["party_name"], c["party_ec_id"], c["votes"], c["elected"])
         for r in dc for i, c in enumerate(r["candidates"], 1)))
     db.executemany("INSERT INTO leap_annual VALUES (?,?,?,?,?,?,?,?,?)", annual_rows(folder))
-    db.executemany("INSERT INTO archive_links VALUES (?,?)", links.items())
+    db.executemany("INSERT INTO archive_links VALUES (?,?,?)",
+                   ((k, g, "ONS division" if k in divisions else "annual votes") for k, g in links.items()))
+    db.executemany("INSERT INTO exclusions VALUES (?,?,?,?,?)", removed)
+    db.executemany("INSERT INTO candidate_changes VALUES (?,?,?,?,?)",
+                   ((bid, n, a, b, STOCKTON) for bid, changes in COUNTS.items() for n, (a, b) in changes.items()))
     db.executemany("INSERT INTO exceptions VALUES (?,?,?,?)", conflicts)
     h.to_sql("ordinary_history", db, index=False)
     for name, file in sources.items():
-        csv_table(db, name, file)
+        if name != "ced2026":
+            csv_table(db, name, file)
     sources.update({f"annual_{y}": f for y, f in annual_files(folder).items()})
     for file in TALLY:
         db.executemany("INSERT INTO by_elections VALUES (?,?,?,?,?,?,?,?,?)", (
@@ -275,6 +305,9 @@ def build(folder, drive, previous):
         CREATE VIEW missing_from_drive AS SELECT b.* FROM ballots b
           WHERE NOT EXISTS (SELECT 1 FROM drive_dc d WHERE d.ballot_paper_id=b.id);
     """)
+    annual_panel(db)
+    counties(db, coded, slate, KEYS, LANE, LABEL)
+
     def count(query):
         return db.execute("SELECT count(*) FROM " + query).fetchone()[0]
     report = {
@@ -292,6 +325,7 @@ def build(folder, drive, previous):
     }
     if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Database check failed")
+    db.commit()
     db.close()
     path.replace(folder / "elections.sqlite")
     (folder / "coverage.json").write_text(json.dumps(report, indent=2)+"\n")

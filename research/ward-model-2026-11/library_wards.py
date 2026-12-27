@@ -10,6 +10,7 @@ import pandas as pd
 
 from common import OUT, REPO, UNIVERSE, sha256
 from election_library import ARCHIVE, HOME, KEYS, read, slate
+from library_reconcile import COUNTS, INGLEBY, reviewed
 from redrawn_leap import norm
 from redrawn_parts import features
 
@@ -74,7 +75,7 @@ def build(folder):
     results = collections.defaultdict(list)
     for r in read(ARCHIVE):
         if r["gss"] and r["year"] == 2023 and not r["is_by_election"] and slate(r):
-            results[r["gss"]].append(r)
+            results[r["gss"]].append(reviewed(r))
 
     def actual(g, c):
         r, = results[g]
@@ -94,7 +95,13 @@ def build(folder):
             continue
         g, = w["parts"]
         p = actual(g, w["council"])
-        if not w["past"]:
+        if results[g][0]["ballot_paper_id"] in COUNTS:
+            if max(abs(w["past"]["shares"][k] - p["shares"][k]) for k in KEYS) > 1e-6:
+                raise ValueError("Stockton council and secondary shares differ")
+            w["past"] = p
+            if results[g][0]["ballot_paper_id"] == INGLEBY:
+                w["past"]["note"] = "Council page says results to be confirmed."
+        elif not w["past"]:
             w["past"] = p
         elif max(abs(w["past"]["shares"][k] - p["shares"][k]) for k in KEYS) > 1e-6:
             different.append(i)
