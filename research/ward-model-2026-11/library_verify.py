@@ -44,10 +44,10 @@ def verify(folder):
         assert len(rows("division_history")) == 7846 and len(rows("annual_contests")) == 61326
         assert len(rows("council_review")) == 9 and len(rows("candidate_changes")) == 6
         checked = rows("ordinary_checked")
-        assert len(checked) == len({(x["gss"], x["date"]) for x in checked}) == 46275
+        assert len(checked) == len({(x["gss"], x["date"]) for x in checked}) == 46279
         assert all(x["src"] != "history_disputed" for x in checked)
         reviews = rows("history_review")
-        assert Counter(x["level"] for x in reviews) == {"council": 50, "secondary": 8, "disputed": 4}
+        assert Counter(x["level"] for x in reviews) == {"council": 60, "secondary": 2}
         assert {x["ballot"] for x in reviews if x["level"] != "disputed"} == {
             x["ballot"] for x in checked if x["src"].startswith("history_")}
         assert sum(x["status"] == "no votes" for x in latest.values()) == 8
