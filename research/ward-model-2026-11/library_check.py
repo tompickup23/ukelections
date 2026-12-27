@@ -12,6 +12,89 @@ from common import UNIVERSE, read_json, sha256
 from v2027_rerun import v, t1
 
 
+def latest_ordinary(db):
+    """As-of export independent of the original experiment and its by-election features."""
+    db.executescript("""
+        DROP TABLE IF EXISTS latest_2027;
+        CREATE TABLE latest_2027 AS
+        WITH ranked AS (
+          SELECT *,row_number() OVER (PARTITION BY gss ORDER BY date DESC) AS rn
+          FROM ordinary_history WHERE date<'2027-05-06'
+        )
+        SELECT c.id, w.name, w.council, w.seats, b.gss, c.route, c.previous AS trial_previous,
+          coalesce(h.date,json_extract(r.record,'$.past.date')) AS ordinary_date,
+          CASE WHEN r.id IS NOT NULL THEN 'predecessor'
+               WHEN h.gss IS NULL THEN 'no votes'
+               WHEN e.gss IS NOT NULL AND h.src!='council_correction' THEN 'review'
+               ELSE 'same code' END AS status,
+          coalesce(h.src,json_extract(r.record,'$.method')) AS source, h.ballot,
+          coalesce(h.s_ref,json_extract(r.record,'$.past.shares.ref')) AS s_ref,
+          coalesce(h.s_lab,json_extract(r.record,'$.past.shares.lab')) AS s_lab,
+          coalesce(h.s_con,json_extract(r.record,'$.past.shares.con')) AS s_con,
+          coalesce(h.s_ld,json_extract(r.record,'$.past.shares.ld')) AS s_ld,
+          coalesce(h.s_grn,json_extract(r.record,'$.past.shares.grn')) AS s_grn,
+          coalesce(h.s_oth,json_extract(r.record,'$.past.shares.oth')) AS s_oth,
+          coalesce(json_extract(r.record,'$.past.note'),json_extract(r.record,'$.precision'),
+                   e.reason,CASE WHEN h.gss IS NULL THEN json_extract(b.baseline,'$.note') END) AS note
+        FROM input_coverage c JOIN ward_list w USING(id) JOIN wards_2027 b USING(id)
+          LEFT JOIN ranked h ON h.gss=b.gss AND h.rn=1
+          LEFT JOIN redrawn_2027 r ON c.id=r.id
+          LEFT JOIN exceptions e ON e.gss=h.gss AND e.date=h.date AND h.src!='council_correction'
+        WHERE c.route!='unmapped';
+        CREATE UNIQUE INDEX latest_id ON latest_2027(id);
+    """)
+    if db.execute("""SELECT count(*) FROM latest_2027 WHERE
+        (status='no votes' AND (ordinary_date IS NOT NULL OR s_ref IS NOT NULL)) OR
+        (status!='no votes' AND (ordinary_date IS NULL OR
+            coalesce(abs(s_ref+s_lab+s_con+s_ld+s_grn+s_oth-1),1)>0.000001))""").fetchone()[0]:
+        raise ValueError("Invalid latest ordinary inputs")
+    return dict(db.execute("SELECT status,count(*) FROM latest_2027 GROUP BY status"))
+
+
+def current_inputs(db, df, out):
+    """Apply declarations and postponed polls only to a separate forward-looking feature set."""
+    changes = pd.read_sql_query("""
+        SELECT l.id,l.route,h.* FROM latest_2027 l JOIN ordinary_history h
+          ON h.gss=l.gss AND h.date=l.ordinary_date
+        WHERE l.status='same code' AND h.date>='2026-05-07'
+        AND (l.trial_previous IS NULL OR h.date>l.trial_previous
+             OR (h.src='council_review' AND l.trial_previous=h.date))
+    """, db).set_index("id")
+    current = out.copy()
+    observed = df[~df._target & df.s_ref.notna() & (df.d.dt.year==2026)]
+    if observed.empty or changes.index.has_duplicates:
+        raise ValueError("Invalid reference year or duplicate current prior")
+    for idx, ward in current.ward.items():
+        if ward not in changes.index:
+            continue
+        row = changes.loc[ward]
+        if not row.date.startswith("2026-") or row.date >= v.POLLING_DAY:
+            raise ValueError("Review annual reference for " + ward)
+        ref = observed
+        if row.route == "direct":
+            ref = ref[ref.gss.notna() & (ref.gss != "")]
+        for k in run.KEYS:
+            mean = ref.loc[ref["stood_"+k].astype(bool), "s_"+k].mean()
+            current.at[idx, "prev_rel_"+k] = row["s_"+k] - mean if row["stood_"+k] else float("nan")
+            # Postponed contests have no comparable national slate on that day.
+            if row.date != v.MAY26:
+                current.at[idx, "prev_nat_stand_"+k] = float("nan")
+        current.at[idx, "has_prev"] = 1
+        current.at[idx, "prev_gap_years"] = (pd.Timestamp(v.POLLING_DAY)-pd.Timestamp(row.date)).days / 365.25
+        current.at[idx, "stood_oth"] = bool(row.stood_oth)
+    standing = current[["stood_"+k for k in run.KEYS]].astype(float)
+    current["n_standing"] = standing.sum(axis=1)
+    for k in run.KEYS:
+        current["nat_stand_"+k] = standing["stood_"+k].mean()
+        current["cou_stand_"+k] = standing["stood_"+k].groupby(df.loc[current.index, "council"]).transform("mean")
+    current.to_sql("model_inputs_current", db, index=False, if_exists="replace")
+    db.execute("CREATE UNIQUE INDEX current_id ON model_inputs_current(ward)")
+    if db.execute("""SELECT count(*) FROM model_inputs_current m JOIN latest_2027 l ON m.ward=l.id
+                     WHERE m.has_prev!=(l.ordinary_date IS NOT NULL)""").fetchone()[0]:
+        raise ValueError("Current features disagree with result coverage")
+    return sorted(changes.index)
+
+
 def check(folder):
     history = folder / "history.pkl"
     redrawn = folder / "redrawn.json"
@@ -38,7 +121,8 @@ def check(folder):
     out = df.loc[target, list(dict.fromkeys(v.lf.FEATURES))].copy()
     out.insert(0, "ward", ids)
     out.to_csv(folder / "model_inputs.csv", index=False)
-    inferred = read_json(redrawn)["inferred_pairs"]
+    evidence = read_json(redrawn)
+    inferred = evidence["inferred_pairs"]
     notes = []
     for idx in target:
         bid = df.at[idx, "ballot_paper_id"]
@@ -47,6 +131,8 @@ def check(folder):
         source = "direct" if i not in run.redrawn else "reviewed redraw"
         if i in inferred:
             source = "inferred single predecessor"
+        elif i in evidence["inferred_districts"]:
+            source = "inferred polling districts"
         elif i not in run.redrawn:
             source = info["route"]
         notes.append({"id": i, "route": source, "previous": (prevs.get(bid) or {}).get("date"),
@@ -57,7 +143,11 @@ def check(folder):
         audit.to_sql("input_coverage", db, index=False, if_exists="replace")
         out.to_sql("model_inputs", db, index=False, if_exists="replace")
         db.execute("CREATE UNIQUE INDEX model_id ON model_inputs(ward)")
-    rep = {"verified": len(wards), "ready": len(ids), "redrawn": len(run.redrawn), "unmapped": len(blank),
+        latest = latest_ordinary(db)
+        updated = current_inputs(db, df, out)
+        if sum(latest.values()) != len(ids):
+            raise ValueError("Lost wards from latest ordinary results")
+    rep = {"latest_ordinary": latest, "updated_priors": updated, "verified": len(wards), "ready": len(ids), "redrawn": len(run.redrawn), "unmapped": len(blank),
            "filled_from": dict(Counter(x[1] for x in t1.filled_from.values())),
            "without_previous": sorted(out.loc[out.has_prev != 1, "ward"].tolist())}
     rep["verified_seats"] = sum(w["seats_up"] for w in wards)

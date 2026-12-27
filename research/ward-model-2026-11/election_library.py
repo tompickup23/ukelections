@@ -12,7 +12,7 @@ import pandas as pd
 from common import CACHE, MATRIX, REPO, UNIVERSE, sha256
 from filled_history_build import KEYS
 from library_series import annual_panel, counties
-from library_reconcile import COUNTS, STOCKTON, division_links, reviewed, trim
+from library_reconcile import COUNTS, MAY_REVIEW, declaration, division_links, reviewed, trim
 
 HOME = Path.home() / "ukelections-research-cache"
 DATA = REPO / "data"
@@ -139,14 +139,23 @@ def history(dc, bundle, folder):
         rows[g, date] = dict(gss=g, date=date, src=src, ballot=ballot,
                              **{f"s_{k}": s[k] for k in KEYS}, **{f"stood_{k}": stood[k] for k in KEYS})
 
+    bases = {x["id"]: x for x in read(BASE)["wards"]}
+    reviewed_codes = {x["baseline"]["ballot_paper_id"]: x["gss_code"] for x in bases.values()
+                      if x.get("baseline") and x["baseline"].get("ballot_paper_id") in MAY_REVIEW}
     for (g, day), matches in by_key.items():
         r = matches[0]
         bid = r["ballot_paper_id"]
-        if len(matches) != 1 or bid in bundle["held"] or not slate(r):
+        # A declaration can settle counts only when the ballot and ward agree.
+        if bid in MAY_REVIEW and reviewed_codes.get(bid) != g:
+            raise ValueError("Recheck the ward code " + bid)
+        if len(matches) != 1 or (bid in bundle["held"] and bid not in MAY_REVIEW) or not slate(r):
             conflicts.append((g, day, bid, "ambiguous, disputed or incomplete"))
             continue
         s, stood = slate(r)
         existing = rows.get((g, day))
+        if bid in MAY_REVIEW:
+            put(g, day, s, stood, "council_review", bid)
+            continue
         if existing and max(abs(s[k] - existing[f"s_{k}"]) for k in KEYS) > 1e-6:
             # The original join silently lost candidates or put full party
             # names into Others. Repair only where both underlying slates
@@ -162,7 +171,6 @@ def history(dc, bundle, folder):
                 continue
             repaired += 1
         put(g, day, s, stood, "stockton_council" if bid in COUNTS else "dc_archive", bid)
-    bases = {x["id"]: x for x in read(BASE)["wards"]}
     for fix in read(CORRECTIONS)["baselines"]:
         b = bases[fix["id"]]
         votes = Counter()
@@ -224,6 +232,7 @@ def build(folder, drive, previous):
           name TEXT, party TEXT, votes INT, elected INT);
         CREATE TABLE archive_links (ballot TEXT PRIMARY KEY REFERENCES ballots, gss TEXT, method TEXT);
         CREATE TABLE exclusions (gss TEXT, date TEXT, reason TEXT, ballot TEXT, old_row TEXT);
+        CREATE TABLE council_review (ballot TEXT PRIMARY KEY REFERENCES ballots, finding TEXT, source TEXT);
         CREATE TABLE candidate_changes (ballot TEXT REFERENCES ballots, name TEXT, original INT, corrected INT,
           source TEXT, PRIMARY KEY(ballot,name));
         CREATE VIEW reviewed_candidates AS SELECT c.*,coalesce(x.corrected,c.votes) AS reviewed_votes,
@@ -248,13 +257,20 @@ def build(folder, drive, previous):
     db.executemany("INSERT INTO archive_links VALUES (?,?,?)",
                    ((k, g, "ONS division" if k in divisions else "annual votes") for k, g in links.items()))
     db.executemany("INSERT INTO exclusions VALUES (?,?,?,?,?)", removed)
+    sources_by_id = {r["ballot_paper_id"]: declaration(r) for r in dc}
+    db.executemany("INSERT INTO council_review VALUES (?,?,?)",
+                   ((bid, finding, sources_by_id[bid]) for bid, (_, finding) in MAY_REVIEW.items()))
     db.executemany("INSERT INTO candidate_changes VALUES (?,?,?,?,?)",
-                   ((bid, n, a, b, STOCKTON) for bid, changes in COUNTS.items() for n, (a, b) in changes.items()))
+                   ((bid, n, a, b, sources_by_id[bid]) for bid, changes in COUNTS.items() for n, (a, b) in changes.items()))
     db.executemany("INSERT INTO exceptions VALUES (?,?,?,?)", conflicts)
     h.to_sql("ordinary_history", db, index=False)
     for name, file in sources.items():
         if name != "ced2026":
             csv_table(db, name, file)
+    for file in (folder / "evidence").glob("*.xlsx"):
+        sources["electorate_"+file.stem] = file
+    for file in (folder / "review").glob("*.pdf"):
+        sources["review_"+file.stem] = file
     sources.update({f"annual_{y}": f for y, f in annual_files(folder).items()})
     for file in TALLY:
         db.executemany("INSERT INTO by_elections VALUES (?,?,?,?,?,?,?,?,?)", (
@@ -286,7 +302,7 @@ def build(folder, drive, previous):
             raise ValueError("Rebuild the redrawn inputs with this archive")
         db.execute("CREATE TABLE redrawn_2027 (id TEXT PRIMARY KEY, inferred_pair INT, method TEXT, record TEXT)")
         db.executemany("INSERT INTO redrawn_2027 VALUES (?,?,?,?)", (
-            (i, i in redrawn["inferred_pairs"], w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
+            (i, i in redrawn["inferred_pairs"] or i in redrawn["inferred_districts"], w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
     db.executemany("INSERT INTO source_files VALUES (?,?,?)", ((k, v.name, sha256(v)) for k,v in sources.items()))
     db.executescript("""
         CREATE INDEX annual_key ON leap_annual(ward_code,date);

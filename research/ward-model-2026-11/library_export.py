@@ -1,26 +1,36 @@
 """Export checked flat files for the local research library. No network access."""
 import csv
 import hashlib
+import json
 import sqlite3
 import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 QUERIES = {
+    "model_inputs_current": "SELECT * FROM model_inputs_current ORDER BY ward",
+    "latest_2027": "SELECT * FROM latest_2027 ORDER BY id",
+    "predecessors": """SELECT r.id,c.route,p.key AS old_gss,json_extract(p.value,'$.ward') AS old_ward,
+          json_extract(p.value,'$.weight') AS weight,json_extract(r.record,'$.source') AS source,
+          json_extract(r.record,'$.district_evidence') AS district_evidence
+        FROM redrawn_2027 r JOIN input_coverage c ON c.id=r.id,
+             json_each(r.record,'$.parts') p ORDER BY r.id,p.key""",
     "division_history": "SELECT * FROM division_history ORDER BY date,council,division",
     "annual_contests": "SELECT * FROM annual_contests ORDER BY date,council,ward",
+    "council_review": "SELECT * FROM council_review ORDER BY ballot",
     "candidate_changes": "SELECT * FROM candidate_changes ORDER BY ballot,name",
     "exclusions": "SELECT * FROM exclusions ORDER BY date,gss",
     "ordinary_checked": """SELECT o.* FROM ordinary_history o
         WHERE o.gss LIKE 'E05%' AND (o.src='council_correction' OR NOT EXISTS
         (SELECT 1 FROM exceptions e WHERE e.gss=o.gss AND e.date=o.date)) ORDER BY o.date,o.gss""",
-    "ward_coverage": """SELECT c.id,w.name,w.council,w.seats,w.boundaries,b.gss,c.route,c.previous,c.fill_source,
+    "ward_coverage": """SELECT c.id,w.name,w.council,w.seats,w.boundaries,b.gss,c.route,c.previous AS trial_previous,c.fill_source,l.ordinary_date,l.status AS current_status,
         CASE WHEN c.route='unmapped' THEN 'No supported predecessor assignment'
-             WHEN c.previous IS NULL THEN json_extract(b.baseline,'$.note')
-             WHEN c.route='inferred single predecessor' THEN 'Electorates agree, geometry not verified'
+             WHEN l.status='no votes' THEN json_extract(b.baseline,'$.note')
+             WHEN l.ordinary_date>'2026-05-07' THEN 'Postponed poll included in current inputs'
+             WHEN c.route LIKE 'inferred %' THEN 'Electorates agree, geometry not verified'
              WHEN c.id='stockton-on-tees/ingleby-barwick-south'
              THEN 'Council page says results to be confirmed' ELSE NULL END AS caveat
-        FROM input_coverage c JOIN ward_list w USING(id) JOIN wards_2027 b USING(id) ORDER BY c.id""",
+        FROM input_coverage c JOIN ward_list w USING(id) JOIN wards_2027 b USING(id) LEFT JOIN latest_2027 l USING(id) ORDER BY c.id""",
     "exceptions": """SELECT e.*, o.src AS retained, b.source FROM exceptions e
         LEFT JOIN ordinary_history o USING(gss,date) LEFT JOIN ballots b ON b.id=e.ballot ORDER BY e.date,e.gss""",
     "sources": "SELECT * FROM source_files ORDER BY source",
@@ -37,17 +47,28 @@ QUERIES = {
 def export(folder):
     file = folder / "elections.sqlite"
     with sqlite3.connect(file.as_uri() + "?mode=ro", uri=True) as db:
-        import json
         report = json.loads((folder / "coverage.json").read_text())
         for table, n in report["counts"].items():
             if not table.isidentifier() or db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] != n:
                 raise ValueError("Persisted count mismatch " + table)
-        for check in ("SELECT count(*) FROM division_history WHERE gss IS NOT NULL AND gss NOT LIKE 'E58%'",
-                      "SELECT count(*) FROM division_history WHERE candidate_votes<=0 OR abs(s_ref+s_lab+s_con+s_ld+s_grn+s_oth-1)>0.000001",
+        # The earlier review stored weights rounded to six decimal places.
+        # Each predecessor can contribute at most half a unit in that last place.
+        for check in ("""SELECT count(*) FROM (SELECT r.id FROM redrawn_2027 r,
+                         json_each(r.record,'$.parts') p GROUP BY r.id
+                         HAVING abs(sum(json_extract(p.value,'$.weight'))-1)>count(*)*0.0000005+1e-12)""",
+                      "SELECT count(*) FROM input_coverage c JOIN redrawn_2027 r USING(id) WHERE (c.route LIKE 'inferred %')!=r.inferred_pair",
+                      "SELECT count(*) FROM division_history WHERE gss IS NOT NULL AND gss NOT LIKE 'E58%'",
+                      "SELECT count(*) FROM division_history WHERE candidate_votes IS NULL OR candidate_votes<=0 OR coalesce(abs(s_ref+s_lab+s_con+s_ld+s_grn+s_oth-1),1)>0.000001",
+                      "SELECT count(*) FROM council_review r LEFT JOIN ordinary_history o USING(ballot) WHERE o.src IS NULL OR o.src!='council_review'",
                       "SELECT count(*) FROM exclusions JOIN ordinary_history USING(gss,date)",
                       "SELECT count(*) FROM candidate_changes x LEFT JOIN candidates c USING(ballot,name) WHERE c.votes IS NULL OR c.votes<>x.original",
                       "SELECT count(*) FROM ordinary_history WHERE gss LIKE 'E58%'",
                       "SELECT count(*) FROM candidates WHERE votes<0",
+                      "SELECT count(*) FROM latest_2027 l LEFT JOIN model_inputs_current m ON l.id=m.ward WHERE m.ward IS NULL",
+                      "SELECT count(*) FROM division_history d JOIN ballots b ON d.ballot=b.id WHERE b.by_election OR b.tier!='local'",
+                      """SELECT count(*) FROM (SELECT date,council,ward FROM annual_parties
+                         WHERE status='counts' GROUP BY date,council,ward
+                         HAVING abs(sum(candidate_vote_fraction)-1)>0.000001)""",
                       "SELECT count(*) FROM ordinary_history WHERE abs(s_ref+s_lab+s_con+s_ld+s_grn+s_oth-1)>0.000001",
                       "SELECT count(*) FROM by_elections WHERE system='STV' AND votes IS NOT NULL",
                       "SELECT count(*) FROM model_inputs m LEFT JOIN input_coverage c ON m.ward=c.id WHERE c.id IS NULL OR c.route='unmapped'",
