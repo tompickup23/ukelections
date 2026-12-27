@@ -44,6 +44,7 @@ RESULTS = OUT / "v2027_rerun.json"
 WARDS_SHA = "cf32bc51c6a90c71fb6dd73820de85dae916569e10d9b9ee70bd9b415d39da58"
 REDRAWN = STORE / "redrawn-2026-12/redrawn_2027_inputs.json"
 RESIDENTS = 4
+BLANK = 323  # redrawn wards with no forecast; v2027_trial3.py sets its own
 COUNTIES = set("cambridgeshire cumbria derbyshire devon dorset east-sussex essex gloucestershire hampshire hertfordshire kent lancashire leicestershire lincolnshire norfolk north-yorkshire northamptonshire nottinghamshire oxfordshire somerset staffordshire suffolk surrey warwickshire west-sussex worcestershire buckinghamshire".split())
 UNITARY_FROM = {"north-yorkshire": "2022", "somerset": "2022", "dorset": "2019", "buckinghamshire": "2020"}
 
@@ -166,7 +167,7 @@ def main():
     ver = [w for w in after["wards"] if w["block"] == "verified"]
     fc = [w for w in ver if w["forecast"]]
     none = [w for w in ver if not w["forecast"]]
-    if len(none) != 323 or any(w["gss_code"] for w in none) or any(abs(sum(w["forecast"]["c2"]["shares"].values()) - 1) > 0.001 for w in fc):
+    if len(none) != BLANK or any(w["gss_code"] for w in none) or any(abs(sum(w["forecast"]["c2"]["shares"].values()) - 1) > 0.001 for w in fc):
         t1.stop(f"{len(none)} wards have no forecast, or a ward's shares do not sum to one")
 
     for w in after["wards"]:
