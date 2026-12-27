@@ -12,7 +12,7 @@ import pandas as pd
 from common import CACHE, MATRIX, REPO, UNIVERSE, sha256
 from filled_history_build import KEYS
 from library_series import annual_panel, counties
-from library_reconcile import COUNTS, MAY_REVIEW, declaration, division_links, reviewed, trim
+from library_reconcile import COUNTS, DECISIONS, DECISION_FILE, MAY_REVIEW, decision, declaration, division_links, reviewed, trim
 
 HOME = Path.home() / "ukelections-research-cache"
 DATA = REPO / "data"
@@ -148,6 +148,15 @@ def history(dc, bundle, folder):
         # A declaration can settle counts only when the ballot and ward agree.
         if bid in MAY_REVIEW and reviewed_codes.get(bid) != g:
             raise ValueError("Recheck the ward code " + bid)
+        if bid in DECISIONS:
+            r = decision(r, g)
+            if len(matches) != 1 or not slate(r):
+                raise ValueError("Incomplete or duplicate reviewed slate " + bid)
+            level = DECISIONS[bid]["level"]
+            if level == "disputed":
+                conflicts.append((g, day, bid, DECISIONS[bid]["note"]))
+            put(g, day, *slate(r), "history_" + level, bid)
+            continue
         if len(matches) != 1 or (bid in bundle["held"] and bid not in MAY_REVIEW) or not slate(r):
             conflicts.append((g, day, bid, "ambiguous, disputed or incomplete"))
             continue
@@ -235,8 +244,18 @@ def build(folder, drive, previous):
         CREATE TABLE council_review (ballot TEXT PRIMARY KEY REFERENCES ballots, finding TEXT, source TEXT);
         CREATE TABLE candidate_changes (ballot TEXT REFERENCES ballots, name TEXT, original INT, corrected INT,
           source TEXT, PRIMARY KEY(ballot,name));
-        CREATE VIEW reviewed_candidates AS SELECT c.*,coalesce(x.corrected,c.votes) AS reviewed_votes,
-          x.source AS correction_source FROM candidates c LEFT JOIN candidate_changes x USING(ballot,name);
+        CREATE TABLE history_review (ballot TEXT PRIMARY KEY REFERENCES ballots, gss TEXT, level TEXT,
+          source TEXT, note TEXT, changes TEXT);
+        CREATE TABLE history_edits (ballot TEXT REFERENCES ballots, name TEXT, field TEXT,
+          previous, replacement, source TEXT, PRIMARY KEY(ballot,name,field));
+        CREATE VIEW reviewed_candidates AS SELECT c.*, coalesce(x.corrected,v.replacement,c.votes) AS reviewed_votes,
+          coalesce(p.replacement,c.party) AS reviewed_party, coalesce(i.replacement,c.ec_id) AS reviewed_ec_id,
+          coalesce(e.replacement,c.elected) AS reviewed_elected, coalesce(x.source,v.source,p.source,e.source) AS correction_source
+          FROM candidates c LEFT JOIN candidate_changes x USING(ballot,name)
+          LEFT JOIN history_edits v ON v.ballot=c.ballot AND v.name=c.name AND v.field='votes'
+          LEFT JOIN history_edits p ON p.ballot=c.ballot AND p.name=c.name AND p.field='party_name'
+          LEFT JOIN history_edits i ON i.ballot=c.ballot AND i.name=c.name AND i.field='party_ec_id'
+          LEFT JOIN history_edits e ON e.ballot=c.ballot AND e.name=c.name AND e.field='elected';
         CREATE TABLE exceptions (gss TEXT, date TEXT, ballot TEXT, reason TEXT);
         CREATE TABLE source_files (source TEXT PRIMARY KEY, file TEXT, sha256 TEXT);
         CREATE TABLE snapshot_changes (ballot TEXT PRIMARY KEY, change TEXT, previous_record TEXT);
@@ -262,10 +281,15 @@ def build(folder, drive, previous):
                    ((bid, finding, sources_by_id[bid]) for bid, (_, finding) in MAY_REVIEW.items()))
     db.executemany("INSERT INTO candidate_changes VALUES (?,?,?,?,?)",
                    ((bid, n, a, b, sources_by_id[bid]) for bid, changes in COUNTS.items() for n, (a, b) in changes.items()))
+    sources["history_decisions"] = DECISION_FILE
+    db.executemany("INSERT INTO history_review VALUES (?,?,?,?,?,?)", (
+        (bid, d["gss"], d["level"], d["source"], d["note"], json.dumps(d["changes"])) for bid,d in DECISIONS.items()))
+    db.executemany("INSERT INTO history_edits VALUES (?,?,?,?,?,?)", (
+        (bid, *edit, d["source"]) for bid,d in DECISIONS.items() for edit in d["changes"]))
     db.executemany("INSERT INTO exceptions VALUES (?,?,?,?)", conflicts)
     h.to_sql("ordinary_history", db, index=False)
     for name, file in sources.items():
-        if name != "ced2026":
+        if file.suffix == ".csv":
             csv_table(db, name, file)
     for file in (folder / "evidence").glob("*.xlsx"):
         sources["electorate_"+file.stem] = file

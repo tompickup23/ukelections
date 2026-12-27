@@ -17,6 +17,7 @@ QUERIES = {
              json_each(r.record,'$.parts') p ORDER BY r.id,p.key""",
     "division_history": "SELECT * FROM division_history ORDER BY date,council,division",
     "annual_contests": "SELECT * FROM annual_contests ORDER BY date,council,ward",
+    "history_review": "SELECT * FROM history_review ORDER BY ballot",
     "council_review": "SELECT * FROM council_review ORDER BY ballot",
     "candidate_changes": "SELECT * FROM candidate_changes ORDER BY ballot,name",
     "exclusions": "SELECT * FROM exclusions ORDER BY date,gss",
@@ -60,6 +61,8 @@ def export(folder):
                       "SELECT count(*) FROM division_history WHERE gss IS NOT NULL AND gss NOT LIKE 'E58%'",
                       "SELECT count(*) FROM division_history WHERE candidate_votes IS NULL OR candidate_votes<=0 OR coalesce(abs(s_ref+s_lab+s_con+s_ld+s_grn+s_oth-1),1)>0.000001",
                       "SELECT count(*) FROM council_review r LEFT JOIN ordinary_history o USING(ballot) WHERE o.src IS NULL OR o.src!='council_review'",
+                      """SELECT count(*) FROM history_review r LEFT JOIN ordinary_history h USING(ballot,gss)
+                         WHERE h.src IS NULL OR h.src!='history_'||r.level""",
                       "SELECT count(*) FROM exclusions JOIN ordinary_history USING(gss,date)",
                       "SELECT count(*) FROM candidate_changes x LEFT JOIN candidates c USING(ballot,name) WHERE c.votes IS NULL OR c.votes<>x.original",
                       "SELECT count(*) FROM ordinary_history WHERE gss LIKE 'E58%'",

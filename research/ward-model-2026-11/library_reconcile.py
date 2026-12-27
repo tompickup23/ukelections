@@ -4,6 +4,25 @@ import csv
 import hashlib
 import json
 import re
+from pathlib import Path
+
+DECISION_FILE = Path(__file__).with_name("history_decisions.json")
+DECISIONS = json.loads(DECISION_FILE.read_text())
+
+
+def decision(r, code):
+    bid = r["ballot_paper_id"]
+    d = DECISIONS[bid]
+    rows = [dict(x) for x in r["candidates"]]
+    values = [[x[k] for k in ("name", "party_name", "party_ec_id", "votes", "elected")] for x in rows]
+    if d["gss"] != code or hashlib.sha256(json.dumps(values).encode()).hexdigest() != d["slate_sha256"]:
+        raise ValueError("Recheck changed history " + bid)
+    for name, field, before, after in d["changes"]:
+        match, = [x for x in rows if x["name"] == name]
+        if match[field] != before or field not in ("party_name", "party_ec_id", "votes", "elected"):
+            raise ValueError("Invalid correction " + bid)
+        match[field] = after
+    return dict(r, candidates=rows, source=d["source"])
 
 STOCKTON = "https://www.stockton.gov.uk/article/23067/Election-results"
 HARTBURN = "local.stockton-on-tees.hartburn.2023-06-22"
