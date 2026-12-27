@@ -8,26 +8,40 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 QUERIES = {
+    "model_inputs_strict": "SELECT * FROM model_inputs_strict ORDER BY ward",
+    "model_inputs_sensitivity": """SELECT m.*, c.route AS evidence_route
+        FROM model_inputs_sensitivity m JOIN input_coverage c ON m.ward=c.id ORDER BY ward""",
     "model_inputs_current": "SELECT * FROM model_inputs_current ORDER BY ward",
     "latest_2027": "SELECT * FROM latest_2027 ORDER BY id",
     "predecessors": """SELECT r.id,c.route,p.key AS old_gss,json_extract(p.value,'$.ward') AS old_ward,
           json_extract(p.value,'$.weight') AS weight,json_extract(r.record,'$.source') AS source,
+          r.method,json_extract(r.record,'$.precision') AS precision,json_extract(r.record,'$.cover') AS cover,
+          json_extract(r.record,'$.past.sources') AS result_sources,
           json_extract(r.record,'$.district_evidence') AS district_evidence
         FROM redrawn_2027 r JOIN input_coverage c ON c.id=r.id,
              json_each(r.record,'$.parts') p ORDER BY r.id,p.key""",
     "division_history": "SELECT * FROM division_history ORDER BY date,council,division",
     "annual_contests": "SELECT * FROM annual_contests ORDER BY date,council,ward",
-    "history_review": "SELECT * FROM history_review ORDER BY ballot",
+    "history_review": """SELECT r.*, b.source AS archive_reference FROM history_review r
+        JOIN ballots b ON b.id=r.ballot ORDER BY r.ballot""",
+    "ward_gap_review": """SELECT c.id, l.name, l.council, l.seats, c.route, r.method,
+          CASE WHEN c.route LIKE 'inferred scenario %' THEN 'sensitivity only' ELSE 'current' END AS inclusion,
+          l.ordinary_date, json_extract(r.record,'$.precision') AS precision,
+          json_extract(r.record,'$.parts') AS predecessors, json_extract(r.record,'$.district_evidence') AS evidence,
+          json_extract(r.record,'$.source') AS source, json_extract(r.record,'$.past.sources') AS result_sources
+          FROM input_coverage c JOIN latest_2027 l USING(id) JOIN redrawn_2027 r USING(id)
+          WHERE c.added_in_r3=1 ORDER BY c.id""",
     "council_review": "SELECT * FROM council_review ORDER BY ballot",
     "candidate_changes": "SELECT * FROM candidate_changes ORDER BY ballot,name",
     "exclusions": "SELECT * FROM exclusions ORDER BY date,gss",
     "ordinary_checked": """SELECT o.* FROM ordinary_history o
         WHERE o.gss LIKE 'E05%' AND (o.src='council_correction' OR NOT EXISTS
         (SELECT 1 FROM exceptions e WHERE e.gss=o.gss AND e.date=o.date)) ORDER BY o.date,o.gss""",
-    "ward_coverage": """SELECT c.id,w.name,w.council,w.seats,w.boundaries,b.gss,c.route,c.previous AS trial_previous,c.fill_source,l.ordinary_date,l.status AS current_status,
+    "ward_coverage": """SELECT c.id,w.name,w.council,w.seats,w.boundaries,b.gss,c.route,c.added_in_r3,c.previous AS trial_previous,c.fill_source,l.ordinary_date,l.status AS current_status,
         CASE WHEN c.route='unmapped' THEN 'No supported predecessor assignment'
              WHEN l.status='no votes' THEN json_extract(b.baseline,'$.note')
              WHEN l.ordinary_date>'2026-05-07' THEN 'Postponed poll included in current inputs'
+             WHEN c.route LIKE 'inferred scenario %' THEN 'Sensitivity only. Boundary overlap unknown'
              WHEN c.route LIKE 'inferred %' THEN 'Electorates agree, geometry not verified'
              WHEN c.id='stockton-on-tees/ingleby-barwick-south'
              THEN 'Council page says results to be confirmed' ELSE NULL END AS caveat
@@ -67,7 +81,13 @@ def export(folder):
                       "SELECT count(*) FROM candidate_changes x LEFT JOIN candidates c USING(ballot,name) WHERE c.votes IS NULL OR c.votes<>x.original",
                       "SELECT count(*) FROM ordinary_history WHERE gss LIKE 'E58%'",
                       "SELECT count(*) FROM candidates WHERE votes<0",
-                      "SELECT count(*) FROM latest_2027 l LEFT JOIN model_inputs_current m ON l.id=m.ward WHERE m.ward IS NULL",
+                      """SELECT count(*) FROM input_coverage c LEFT JOIN model_inputs_current m ON c.id=m.ward
+                        LEFT JOIN model_inputs_strict s ON c.id=s.ward
+                        WHERE (m.ward IS NULL)!=(c.route LIKE 'inferred scenario %')
+                           OR (s.ward IS NULL)!=(c.route LIKE 'inferred %')""",
+                      """SELECT count(*) FROM redrawn_2027 r JOIN input_coverage c USING(id)
+                         WHERE (c.route LIKE 'inferred scenario %')!=(json_extract(r.record,'$.cover') IS NULL)""",
+                      "SELECT count(*) FROM latest_2027 l LEFT JOIN model_inputs_sensitivity m ON l.id=m.ward WHERE m.ward IS NULL",
                       "SELECT count(*) FROM division_history d JOIN ballots b ON d.ballot=b.id WHERE b.by_election OR b.tier!='local'",
                       """SELECT count(*) FROM (SELECT date,council,ward FROM annual_parties
                          WHERE status='counts' GROUP BY date,council,ward

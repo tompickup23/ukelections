@@ -82,17 +82,25 @@ def current_inputs(db, df, out):
         current.at[idx, "has_prev"] = 1
         current.at[idx, "prev_gap_years"] = (pd.Timestamp(v.POLLING_DAY)-pd.Timestamp(row.date)).days / 365.25
         current.at[idx, "stood_oth"] = bool(row.stood_oth)
+    return current, sorted(changes.index)
+
+
+def write_inputs(db, df, current, table):
+    """Recompute contextual rates within each tier to prevent scenario leakage."""
+    current = current.copy()
     standing = current[["stood_"+k for k in run.KEYS]].astype(float)
     current["n_standing"] = standing.sum(axis=1)
     for k in run.KEYS:
         current["nat_stand_"+k] = standing["stood_"+k].mean()
         current["cou_stand_"+k] = standing["stood_"+k].groupby(df.loc[current.index, "council"]).transform("mean")
-    current.to_sql("model_inputs_current", db, index=False, if_exists="replace")
-    db.execute("CREATE UNIQUE INDEX current_id ON model_inputs_current(ward)")
-    if db.execute("""SELECT count(*) FROM model_inputs_current m JOIN latest_2027 l ON m.ward=l.id
+    current.to_sql(table, db, index=False, if_exists="replace")
+    db.execute(f"CREATE UNIQUE INDEX {table}_id ON {table}(ward)")
+
+
+def check_current(db):
+    if db.execute("""SELECT count(*) FROM model_inputs_sensitivity m JOIN latest_2027 l ON m.ward=l.id
                      WHERE m.has_prev!=(l.ordinary_date IS NOT NULL)""").fetchone()[0]:
         raise ValueError("Current features disagree with result coverage")
-    return sorted(changes.index)
 
 
 def check(folder):
@@ -120,7 +128,6 @@ def check(folder):
         raise ValueError("A history fill reached the holdout")
     out = df.loc[target, list(dict.fromkeys(v.lf.FEATURES))].copy()
     out.insert(0, "ward", ids)
-    out.to_csv(folder / "model_inputs.csv", index=False)
     evidence = read_json(redrawn)
     inferred = evidence["inferred_pairs"]
     notes = []
@@ -131,32 +138,46 @@ def check(folder):
         source = "direct" if i not in run.redrawn else "reviewed redraw"
         if i in inferred:
             source = "inferred single predecessor"
+        elif i in evidence["scenarios"]:
+            source = "inferred scenario " + evidence["scenarios"][i]
         elif i in evidence["inferred_districts"]:
             source = "inferred polling districts"
         elif i not in run.redrawn:
             source = info["route"]
-        notes.append({"id": i, "route": source, "previous": (prevs.get(bid) or {}).get("date"),
+        notes.append({"id": i, "added_in_r3": int(i in evidence["additions"]), "route": source, "previous": (prevs.get(bid) or {}).get("date"),
                       "fill_source": (t1.filled_from.get(i) or run.used.get(i) or (None, None))[1]})
     audit = pd.DataFrame(notes + [{"id": i, "route": "unmapped"} for i in blank])
     audit.to_csv(folder / "ward_coverage.csv", index=False)
     with sqlite3.connect(folder / "elections.sqlite") as db:
         audit.to_sql("input_coverage", db, index=False, if_exists="replace")
-        out.to_sql("model_inputs", db, index=False, if_exists="replace")
-        db.execute("CREATE UNIQUE INDEX model_id ON model_inputs(ward)")
         latest = latest_ordinary(db)
-        updated = current_inputs(db, df, out)
+        current, updated = current_inputs(db, df, out)
+        scenario = current.ward.isin(evidence["scenarios"])
+        inferred_ids = set(inferred) | set(evidence["inferred_districts"]) | set(evidence["scenarios"])
+        strict = ~current.ward.isin(inferred_ids)
+        write_inputs(db, df, out.loc[~scenario], "model_inputs")
+        pd.read_sql_query("SELECT * FROM model_inputs ORDER BY ward", db).to_csv(folder / "model_inputs.csv", index=False)
+        write_inputs(db, df, current, "model_inputs_sensitivity")
+        write_inputs(db, df, current.loc[~scenario], "model_inputs_current")
+        write_inputs(db, df, current.loc[strict], "model_inputs_strict")
+        check_current(db)
         if sum(latest.values()) != len(ids):
             raise ValueError("Lost wards from latest ordinary results")
     rep = {"latest_ordinary": latest, "updated_priors": updated, "verified": len(wards), "ready": len(ids), "redrawn": len(run.redrawn), "unmapped": len(blank),
            "filled_from": dict(Counter(x[1] for x in t1.filled_from.values())),
            "without_previous": sorted(out.loc[out.has_prev != 1, "ward"].tolist())}
+    rep["sensitivity_only"] = int(scenario.sum())
+    rep["current"] = int((~scenario).sum())
+    rep["strict"] = int(strict.sum())
+    standard = covered - set(evidence["scenarios"])
+    rep["current_seats"] = sum(w["seats_up"] for w in wards if w["id"] in standard)
     rep["verified_seats"] = sum(w["seats_up"] for w in wards)
     rep["ready_seats"] = sum(w["seats_up"] for w in wards if w["id"] in covered)
     with sqlite3.connect(folder / "elections.sqlite") as db:
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Database check failed")
         for name in ("input_coverage", "model_inputs"):
-            if db.execute(f"SELECT count(*) FROM {name}").fetchone()[0] != rep["verified" if name == "input_coverage" else "ready"]:
+            if db.execute(f"SELECT count(*) FROM {name}").fetchone()[0] != rep["verified" if name == "input_coverage" else "current"]:
                 raise ValueError(name)
         if db.execute("SELECT count(*) FROM redrawn_2027 r JOIN ward_list w USING(id) WHERE w.seats != json_extract(r.record, '$.seats_up')").fetchone()[0]:
             raise ValueError("Redrawn seat counts disagree")

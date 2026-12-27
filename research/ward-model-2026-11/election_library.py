@@ -326,7 +326,7 @@ def build(folder, drive, previous):
             raise ValueError("Rebuild the redrawn inputs with this archive")
         db.execute("CREATE TABLE redrawn_2027 (id TEXT PRIMARY KEY, inferred_pair INT, method TEXT, record TEXT)")
         db.executemany("INSERT INTO redrawn_2027 VALUES (?,?,?,?)", (
-            (i, i in redrawn["inferred_pairs"] or i in redrawn["inferred_districts"], w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
+            (i, i in redrawn["inferred_pairs"] or i in redrawn["inferred_districts"] or i in redrawn["scenarios"], w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
     db.executemany("INSERT INTO source_files VALUES (?,?,?)", ((k, v.name, sha256(v)) for k,v in sources.items()))
     db.executescript("""
         CREATE INDEX annual_key ON leap_annual(ward_code,date);
