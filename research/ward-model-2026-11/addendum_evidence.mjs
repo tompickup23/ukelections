@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * addendum_evidence.mjs: the 2027 comparison of JANUARY_RESULTS.md section 4, redone for the ward list and
- * coverage of the second trial (V2027_RERUN.md). Written 26 December 2026, after every score it uses was known.
+ * coverage of the third trial (V2027_TRIAL3.md). Written 26 December 2026 for the second trial, moved to the third on 27 December, after every score it uses was known.
  * It fits nothing, scores no new forecast and changes no rule. Reads only committed files.
  *
  * Each 2027 ward takes the rate at which each model called the May 2026 wards most like it, by council type:
@@ -49,13 +49,13 @@ if (totals.none.join() !== "1940,1139,1153" || totals.filled.slice(0, 2).join() 
 const type2027 = (s) => (METROPOLITAN.has(s) ? "metropolitan" : DISTRICT_TO_PARENT_COUNTY_2025[s] ? "anchored" : "no_anchor");
 const empty = () => Object.fromEntries(TYPES.map((t) => [t, { held: 0, filled: 0, none: 0, redrawn: 0, blank: 0 }]));
 const cells = empty();
-for (const w of readJson("data/forecasts/research/wards-2027-trial-2.json").wards) {
+for (const w of readJson("data/forecasts/research/wards-2027-trial-3.json").wards) {
   if (w.block !== "verified") continue;
   const g = !w.forecast ? "blank" : w.boundaries === "new" ? "redrawn" : w.history_filled ? "filled" : w.previous_contest ? "held" : "none";
   cells[type2027(w.council_slug)][g] += 1;
 }
 const sum = (c, g) => TYPES.reduce((s, t) => s + c[t][g], 0);
-if (sum(cells, "blank") !== 323 || sum(cells, "redrawn") !== 115 || TYPES.reduce((s, t) => s + Object.values(cells[t]).reduce((a, b) => a + b, 0), 0) !== 4405) stop(`2027 cells: ${JSON.stringify(cells)}`);
+if (sum(cells, "blank") !== 8 || sum(cells, "redrawn") !== 430 || TYPES.reduce((s, t) => s + Object.values(cells[t]).reduce((a, b) => a + b, 0), 0) !== 4405) stop(`2027 cells: ${JSON.stringify(cells)}`);
 
 /** Weighted rates from test wards counted as {group|type: [n, c2, u1]}. */
 function mix(count, c) {
@@ -84,7 +84,7 @@ const m = mix(point, cells);
 const out = {
   status: "Arithmetic on May 2026 rates, made after the scores were known. Not a forecast of either model's score, and not part of any rule.",
   test_wards_c2_right_u1_right: totals,
-  by_type: point, cells_2027: cells, wards_2027: 4405, covered: 4405 - 323,
+  by_type: point, cells_2027: cells, wards_2027: 4405, covered: 4405 - 8,
   covered_wards_pct: show("covered", m), whole_list_pct: show("whole", m),
   whole_list_u1_if_blank_wards_match_the_301_harder_ones_pct: r1(m.whole_u1_on_the_harder_set),
 };
