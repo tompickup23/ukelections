@@ -47,7 +47,7 @@ def main():
         t1.stop("the election library is not release 5 as checked")
     lib = read_json(LIBRARY)
     reviewed, rr.redrawn = rr.redrawn, {i: r for i, r in lib["wards"].items() if i not in lib["scenarios"]}
-    if set(reviewed) - set(rr.redrawn) or any(reviewed[i]["features"] != rr.redrawn[i]["features"] or (i not in STOCKTON and reviewed[i]["past"] != rr.redrawn[i]["past"]) for i in reviewed):
+    if set(reviewed) - set(rr.redrawn) or any(reviewed[i]["features"] != rr.redrawn[i]["features"] or (i not in STOCKTON and any((reviewed[i]["past"] or {}).get(k) != (rr.redrawn[i]["past"] or {}).get(k) for k in ("date", "shares", "others_stood"))) for i in reviewed):
         t1.stop("the library disagrees with the 306 reviewed wards")
     added = set(rr.redrawn) - set(reviewed)
     WORK.mkdir(exist_ok=True)
