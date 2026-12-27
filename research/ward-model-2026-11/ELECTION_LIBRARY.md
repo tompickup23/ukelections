@@ -81,6 +81,10 @@ Each current tier applies nine declaration reviews and the postponed Bradford an
 
 [Stockton's council results](https://www.stockton.gov.uk/article/23067/Election-results) agree with the secondary shares for Hartburn and Ingleby Barwick South. Hartburn polled on [22 June](https://www.stockton.gov.uk/article/10505/Stockton-on-Tees-Borough-Council-election-results). The council labels Ingleby results as awaiting confirmation. See `candidate_changes` for six count changes across Stockton and Kirklees and `reviewed_candidates.reviewed_votes` for the corrected totals. The raw DC rows are unchanged. Earlier limitations on North Yorkshire's provisional proposals and inferred electoral splits still apply.
 
+## Unopposed wards
+
+`unopposed_context.csv` lists the eight wards with no 2023 poll. These are separate from the eight uncertain boundaries. Three have 2019 estimates in the UKE baseline archive. Each estimate was checked against the 2019 candidate shares and the archived small-area weights. Billinghay Rural has a subsequent [by-election declaration](https://www.n-kesteven.gov.uk/sites/default/files/2023-12/Declaration%20of%20Results%20%28Billinghay%20Rural%20Ward%29.pdf). All 862 candidate votes agree with the archived candidates. The other four have no comparable context in these sources. The context columns are for research only. Keep ordinary shares blank in every unopposed case.
+
 ## Accuracy of the archived forecasts
 
 `accuracy_2026.csv` is a retrospective check on 7 May 2026 outside London. It counts a correct call when the group with the largest forecast vote share finished first by aggregate candidate votes. The six groups include pooled Others. The measure does not score individual seats or council control. The files were already scored in earlier research and no model was refitted. These scores do not measure 2027 performance.

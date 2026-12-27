@@ -51,6 +51,65 @@ def latest_ordinary(db):
     return dict(db.execute("SELECT status,count(*) FROM latest_2027 GROUP BY status"))
 
 
+def unopposed_context(db):
+    """Expose context without attaching votes to uncontested elections."""
+    nk = "https://www.n-kesteven.gov.uk/sites/default/files/"
+    def notice(area):
+        return nk + "2023-07/" + area.replace(" ", "%20") + "%20Notice%20of%20Uncontested%20Election.pdf"
+    notices = {
+        "luton/farley": "https://www.luton.gov.uk/system/files/file-visibility/migrated/Council_government_and_democracy/Lists/LutonDocuments/PDF/Voting%20and%20elections/Election-2023/farley-uncontested.pdf",
+        "ribble-valley/bowland": "https://www.ribblevalley.gov.uk/news/article/148/candidates-line-up-for-ribble-valley-elections",
+        "north-kesteven/billinghay-rural": notice("Billinghay Rural"),
+        "north-kesteven/cranwell-leasingham-and-wilsford": notice("Cranwell, Leasingham and Wilsford"),
+        "north-kesteven/navenby-and-brant-broughton": notice("Navenby and Brant Broughton"),
+    }
+    for ward, url in notices.items():
+        message = "Returned unopposed on 4 May 2023. No ballot votes. " + url
+        if db.execute("UPDATE latest_2027 SET note=? WHERE id=? AND status='no votes'", (message, ward)).rowcount != 1:
+            raise ValueError(ward)
+    records = []
+    rows = db.execute("""SELECT l.id,l.gss,l.name,l.note,json_extract(b.baseline,'$.fallback_2019')
+                          FROM latest_2027 l JOIN wards_2027 b USING(id) WHERE l.status='no votes'""")
+    labels = {"ref": "Reform UK", "lab": "Labour", "con": "Conservative",
+              "ld": "Liberal Democrats", "grn": "Green Party", "oth": "Others"}
+    for ward, gss, name, note, raw in rows:
+        x = dict(id=ward, gss=gss, name=name, unopposed_date="2023-05-04", evidence=note,
+                 context="none", context_date=None, source=None, ballot=None, geography=None)
+        for key in labels:
+            x["context_"+key] = None
+        if raw:
+            fallback = json.loads(raw)
+            geo = fallback["notional"]
+            if fallback["date"] != "2019-05-02" or geo["lsoas_used"] != geo["lsoas_total"]:
+                raise ValueError(ward)
+            x.update(context="notional", context_date=fallback["date"], source=fallback["source"],
+                     geography=json.dumps(geo))
+            for key, label in labels.items():
+                value = fallback["pooled"][label]
+                rebuilt = 0
+                for weight in geo["weights"]:
+                    prior, = db.execute(f"SELECT s_{key} FROM ordinary_history WHERE gss=? AND date=?",
+                                        (weight["from"], fallback["date"])).fetchall()
+                    rebuilt += weight["weight"] * prior[0]
+                if abs(value - rebuilt) > .000002:
+                    raise ValueError((ward, key))
+                x["context_"+key] = value
+        if ward == "north-kesteven/billinghay-rural":
+            ballot = "local.north-kesteven.billinghay-rural.by.2023-12-14"
+            actual = dict(db.execute("""SELECT c.name,c.reviewed_votes FROM reviewed_candidates c
+                                      JOIN ballots b ON b.id=c.ballot JOIN by_elections t ON b.id=t.ballot
+                                      WHERE c.ballot=? AND b.gss=? AND b.by_election=1 AND t.votes=862""", (ballot, gss)))
+            if raw or actual != {"Anthony Brand": 29, "Wendy Anne Liles": 225,
+                                "Adrian Michael Whittle": 354, "Andy Wilkes": 254}:
+                raise ValueError("Review Billinghay declaration")
+            x.update(context="by-election", context_date="2023-12-14", ballot=ballot,
+                     source=nk+"2023-12/Declaration%20of%20Results%20(Billinghay%20Rural%20Ward).pdf")
+            for key, votes in zip(labels, (0, 0, 254, 354, 0, 225+29), strict=True):
+                x["context_"+key] = votes / sum(actual.values())
+        records.append(x)
+    pd.DataFrame(records).to_sql("unopposed_context", db, index=False, if_exists="replace")
+
+
 def current_inputs(db, df, out):
     """Apply declarations and postponed polls only to a separate forward-looking feature set."""
     changes = pd.read_sql_query("""
@@ -153,6 +212,7 @@ def check(folder):
     with sqlite3.connect(folder / "elections.sqlite") as db:
         audit.to_sql("input_coverage", db, index=False, if_exists="replace")
         latest = latest_ordinary(db)
+        unopposed_context(db)
         current, updated = current_inputs(db, df, out)
         scenario = current.ward.isin(evidence["scenarios"])
         documented = current.ward.isin(evidence["documented"])

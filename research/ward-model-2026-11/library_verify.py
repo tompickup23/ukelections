@@ -84,6 +84,15 @@ def verify(folder):
         assert [x["ballot"] for x in reviews if x["level"] == "secondary"] == ["local.bexley.belvedere.2026-05-07"]
         assert {x["ballot"] for x in reviews if x["level"] != "disputed"} == {
             x["ballot"] for x in checked if x["src"].startswith("history_")}
+        context = rows("unopposed_context")
+        assert {x["id"] for x in context} == {i for i in latest if latest[i]["status"] == "no votes"}
+        assert Counter(x["context"] for x in context) == {"none": 4, "notional": 3, "by-election": 1}
+        for x in context:
+            values = [x["context_"+k] for k in ("ref", "con", "lab", "ld", "grn", "oth")]
+            if x["context"] == "none":
+                assert not any(values)
+            else:
+                assert abs(sum(map(float, values)) - 1) < .000003 and x["source"]
         assert sum(x["status"] == "no votes" for x in latest.values()) == 8
         for i, x in latest.items():
             assert bool(x["ordinary_date"]) == bool(float(full[i]["has_prev"]))

@@ -33,6 +33,7 @@ QUERIES = {
     "model_inputs_sensitivity": """SELECT m.*, c.route AS evidence_route
         FROM model_inputs_sensitivity m JOIN input_coverage c ON m.ward=c.id ORDER BY ward""",
     "model_inputs_current": "SELECT * FROM model_inputs_current ORDER BY ward",
+    "unopposed_context": "SELECT * FROM unopposed_context ORDER BY id",
     "latest_2027": "SELECT * FROM latest_2027 ORDER BY id",
     "predecessors": """SELECT r.id,c.route,p.key AS old_gss,json_extract(p.value,'$.ward') AS old_ward,
           json_extract(p.value,'$.weight') AS weight,json_extract(r.record,'$.source') AS source,
@@ -60,7 +61,7 @@ QUERIES = {
         (SELECT 1 FROM exceptions e WHERE e.gss=o.gss AND e.date=o.date)) ORDER BY o.date,o.gss""",
     "ward_coverage": """SELECT c.id,w.name,w.council,w.seats,w.boundaries,b.gss,c.route,c.added_in_r3,c.previous AS trial_previous,c.fill_source,l.ordinary_date,l.status AS current_status,
         CASE WHEN c.route='unmapped' THEN 'No supported predecessor assignment'
-             WHEN l.status='no votes' THEN json_extract(b.baseline,'$.note')
+             WHEN l.status='no votes' THEN l.note
              WHEN l.ordinary_date>'2026-05-07' THEN 'Postponed poll included in current inputs'
              WHEN c.route LIKE 'inferred scenario %' THEN 'Sensitivity only. Boundary overlap unknown'
              WHEN c.route LIKE 'inferred documented %' THEN 'Adopted arrangement. See evidence for omissions and count differences'
