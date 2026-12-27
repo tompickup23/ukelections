@@ -1,0 +1,2391 @@
+{
+ "spec": "CHANCES_SPEC.md",
+ "dry": false,
+ "inputs_sha256": {
+  "bridge_level_predictions.pkl": "523daf591e246f18a447a13996a0008081f0ea73a99ffac96d6906069ff28ded",
+  "rolling.pkl": "f585970bf7f15ffb1b9fac245106901c16f61e5022af57c3b5629fc108169ce2",
+  "january.pkl": "3a3392efcb375310ae3c7795d3a2c40eee2716bd868ad3e1db1f0c843319556a",
+  "filled_forecasts.csv": "54170e298853d8319d892f43e62a71fb21da34fbcd0667553a7b18cc4aee774d",
+  "seats_actual_wards.csv": "b8e777ebbcc8a169ce5aba4cd667a7c35151969bf5a512386e7087caef5f033d"
+ },
+ "K": {
+  "may2023": {
+   "scale": 0.95,
+   "nat": 0.1077,
+   "council": 0.1629,
+   "contests": 6626,
+   "past_success": 0.8282523392695442,
+   "log_loss_by_scale": {
+    "0.5": 0.5462,
+    "0.55": 0.5236,
+    "0.6": 0.5053,
+    "0.65": 0.4905,
+    "0.7": 0.4788,
+    "0.75": 0.4702,
+    "0.8": 0.4638,
+    "0.85": 0.4602,
+    "0.9": 0.4583,
+    "0.95": 0.4581,
+    "1.0": 0.4598,
+    "1.05": 0.4627,
+    "1.1": 0.4663,
+    "1.15": 0.4708,
+    "1.2": 0.4764,
+    "1.25": 0.4828,
+    "1.3": 0.4895,
+    "1.35": 0.4971,
+    "1.4": 0.5049,
+    "1.45": 0.513,
+    "1.5": 0.5211,
+    "1.55": 0.5295,
+    "1.6": 0.5381,
+    "1.65": 0.5468,
+    "1.7": 0.5557,
+    "1.75": 0.5642,
+    "1.8": 0.5729,
+    "1.85": 0.5817,
+    "1.9": 0.5905,
+    "1.95": 0.5993,
+    "2.0": 0.6081,
+    "2.05": 0.6167,
+    "2.1": 0.6252,
+    "2.15": 0.6337,
+    "2.2": 0.6422,
+    "2.25": 0.6504,
+    "2.3": 0.6587,
+    "2.35": 0.6668,
+    "2.4": 0.6748,
+    "2.45": 0.6827,
+    "2.5": 0.6905
+   }
+  },
+  "may2025": {
+   "scale": 1.05,
+   "nat": 0.1024,
+   "council": 0.1805,
+   "contests": 8910,
+   "past_success": 0.7983164983164983,
+   "log_loss_by_scale": {
+    "0.5": 0.6688,
+    "0.55": 0.6371,
+    "0.6": 0.611,
+    "0.65": 0.5905,
+    "0.7": 0.5734,
+    "0.75": 0.5588,
+    "0.8": 0.5489,
+    "0.85": 0.5419,
+    "0.9": 0.536,
+    "0.95": 0.532,
+    "1.0": 0.53,
+    "1.05": 0.5298,
+    "1.1": 0.5315,
+    "1.15": 0.534,
+    "1.2": 0.5377,
+    "1.25": 0.5423,
+    "1.3": 0.547,
+    "1.35": 0.553,
+    "1.4": 0.5593,
+    "1.45": 0.566,
+    "1.5": 0.5727,
+    "1.55": 0.5796,
+    "1.6": 0.5868,
+    "1.65": 0.5941,
+    "1.7": 0.6018,
+    "1.75": 0.6095,
+    "1.8": 0.6173,
+    "1.85": 0.6252,
+    "1.9": 0.6327,
+    "1.95": 0.6404,
+    "2.0": 0.648,
+    "2.05": 0.6558,
+    "2.1": 0.6634,
+    "2.15": 0.6711,
+    "2.2": 0.6786,
+    "2.25": 0.6859,
+    "2.3": 0.6932,
+    "2.35": 0.7004,
+    "2.4": 0.7075,
+    "2.45": 0.7146,
+    "2.5": 0.7216
+   }
+  },
+  "T1": {
+   "scale": 1.1,
+   "nat": 0.1217,
+   "council": 0.1473,
+   "contests": 10586,
+   "past_success": 0.7542981296051389,
+   "log_loss_by_scale": {
+    "0.5": 0.8179,
+    "0.55": 0.7776,
+    "0.6": 0.7434,
+    "0.65": 0.7177,
+    "0.7": 0.6949,
+    "0.75": 0.6778,
+    "0.8": 0.6641,
+    "0.85": 0.653,
+    "0.9": 0.6455,
+    "0.95": 0.6399,
+    "1.0": 0.636,
+    "1.05": 0.6341,
+    "1.1": 0.6338,
+    "1.15": 0.6355,
+    "1.2": 0.6381,
+    "1.25": 0.6416,
+    "1.3": 0.6456,
+    "1.35": 0.6505,
+    "1.4": 0.6561,
+    "1.45": 0.6621,
+    "1.5": 0.6683,
+    "1.55": 0.6749,
+    "1.6": 0.6817,
+    "1.65": 0.6887,
+    "1.7": 0.6958,
+    "1.75": 0.7029,
+    "1.8": 0.71,
+    "1.85": 0.7173,
+    "1.9": 0.7246,
+    "1.95": 0.732,
+    "2.0": 0.7393,
+    "2.05": 0.7464,
+    "2.1": 0.7538,
+    "2.15": 0.7609,
+    "2.2": 0.7681,
+    "2.25": 0.7752,
+    "2.3": 0.7821,
+    "2.35": 0.789,
+    "2.4": 0.7957,
+    "2.45": 0.8023,
+    "2.5": 0.8089
+   }
+  },
+  "T2": {
+   "scale": 1.05,
+   "nat": 0.1217,
+   "council": 0.1473,
+   "contests": 10414,
+   "past_success": 0.7552333397349722,
+   "log_loss_by_scale": {
+    "0.5": 0.8136,
+    "0.55": 0.7739,
+    "0.6": 0.7418,
+    "0.65": 0.7148,
+    "0.7": 0.6923,
+    "0.75": 0.6738,
+    "0.8": 0.66,
+    "0.85": 0.6486,
+    "0.9": 0.6402,
+    "0.95": 0.6349,
+    "1.0": 0.6321,
+    "1.05": 0.6308,
+    "1.1": 0.6309,
+    "1.15": 0.6323,
+    "1.2": 0.635,
+    "1.25": 0.6387,
+    "1.3": 0.6427,
+    "1.35": 0.6478,
+    "1.4": 0.6532,
+    "1.45": 0.6588,
+    "1.5": 0.6652,
+    "1.55": 0.6717,
+    "1.6": 0.6784,
+    "1.65": 0.6852,
+    "1.7": 0.6921,
+    "1.75": 0.6993,
+    "1.8": 0.7065,
+    "1.85": 0.7137,
+    "1.9": 0.7209,
+    "1.95": 0.7281,
+    "2.0": 0.7353,
+    "2.05": 0.7426,
+    "2.1": 0.7498,
+    "2.15": 0.7569,
+    "2.2": 0.7638,
+    "2.25": 0.7709,
+    "2.3": 0.7778,
+    "2.35": 0.7847,
+    "2.4": 0.7914,
+    "2.45": 0.7981,
+    "2.5": 0.8047
+   }
+  }
+ },
+ "sets": {
+  "may2023": {
+   "N": {
+    "wards": 1881,
+    "right": 1357,
+    "first_named_mean_chance": 76.5,
+    "first_named_won": 72.1,
+    "log_loss": 0.693,
+    "log_loss_flat": 0.841,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 2833,
+      "mean_chance": 3.0,
+      "won": 4.6
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 717,
+      "mean_chance": 14.6,
+      "won": 18.4
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 384,
+      "mean_chance": 24.6,
+      "won": 26.8
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 312,
+      "mean_chance": 34.6,
+      "won": 34.3
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 254,
+      "mean_chance": 45.0,
+      "won": 43.7
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 215,
+      "mean_chance": 54.9,
+      "won": 52.1
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 275,
+      "mean_chance": 65.2,
+      "won": 62.5
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 318,
+      "mean_chance": 75.3,
+      "won": 70.1
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 407,
+      "mean_chance": 84.9,
+      "won": 80.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 519,
+      "mean_chance": 94.9,
+      "won": 89.4
+     }
+    ],
+    "average_gap": 2.61,
+    "worst_band_gap": 5.5,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 2,
+      "mean_chance": 28.0,
+      "won": 0.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 28,
+      "mean_chance": 36.6,
+      "won": 39.3
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 121,
+      "mean_chance": 46.2,
+      "won": 43.0
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 211,
+      "mean_chance": 55.0,
+      "won": 51.2
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 275,
+      "mean_chance": 65.2,
+      "won": 62.5
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 318,
+      "mean_chance": 75.3,
+      "won": 70.1
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 407,
+      "mean_chance": 84.9,
+      "won": 80.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 519,
+      "mean_chance": 94.9,
+      "won": 89.4
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      0.0,
+      0
+     ],
+     "Labour": [
+      403.8,
+      393
+     ],
+     "Conservative": [
+      761.6,
+      619
+     ],
+     "Liberal Democrats": [
+      388.8,
+      426
+     ],
+     "Green Party": [
+      103.1,
+      132
+     ],
+     "Others": [
+      223.6,
+      311
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": true,
+     "3": true
+    }
+   },
+   "A": {
+    "wards": 1881,
+    "right": 1357,
+    "first_named_mean_chance": 90.1,
+    "first_named_won": 72.1,
+    "log_loss": 1.1785,
+    "log_loss_flat": 0.841,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 3751,
+      "mean_chance": 0.9,
+      "won": 8.6
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 245,
+      "mean_chance": 14.6,
+      "won": 26.5
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 145,
+      "mean_chance": 24.4,
+      "won": 35.9
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 135,
+      "mean_chance": 34.6,
+      "won": 37.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 117,
+      "mean_chance": 44.7,
+      "won": 43.6
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 101,
+      "mean_chance": 55.4,
+      "won": 43.6
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 110,
+      "mean_chance": 65.0,
+      "won": 51.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 124,
+      "mean_chance": 75.4,
+      "won": 58.9
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 186,
+      "mean_chance": 85.2,
+      "won": 55.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 1320,
+      "mean_chance": 98.3,
+      "won": 80.7
+     }
+    ],
+    "average_gap": 10.81,
+    "worst_band_gap": 29.8,
+    "first_named_bands": [
+     {
+      "band": "0.3 to 0.4",
+      "wards": 3,
+      "mean_chance": 38.1,
+      "won": 33.3
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 40,
+      "mean_chance": 45.6,
+      "won": 40.0
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 98,
+      "mean_chance": 55.5,
+      "won": 42.9
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 110,
+      "mean_chance": 65.0,
+      "won": 51.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 124,
+      "mean_chance": 75.4,
+      "won": 58.9
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 186,
+      "mean_chance": 85.2,
+      "won": 55.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 1320,
+      "mean_chance": 98.3,
+      "won": 80.7
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      0.0,
+      0
+     ],
+     "Labour": [
+      398.4,
+      393
+     ],
+     "Conservative": [
+      814.0,
+      619
+     ],
+     "Liberal Democrats": [
+      384.4,
+      426
+     ],
+     "Green Party": [
+      76.8,
+      132
+     ],
+     "Others": [
+      207.4,
+      311
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": false
+    }
+   },
+   "K": {
+    "wards": 1881,
+    "right": 1357,
+    "first_named_mean_chance": 77.7,
+    "first_named_won": 72.1,
+    "log_loss": 0.7049,
+    "log_loss_flat": 0.841,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 2921,
+      "mean_chance": 2.8,
+      "won": 4.8
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 662,
+      "mean_chance": 14.5,
+      "won": 19.6
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 363,
+      "mean_chance": 24.5,
+      "won": 27.3
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 301,
+      "mean_chance": 34.6,
+      "won": 34.6
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 236,
+      "mean_chance": 44.9,
+      "won": 42.4
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 211,
+      "mean_chance": 54.9,
+      "won": 50.7
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 250,
+      "mean_chance": 65.1,
+      "won": 62.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 312,
+      "mean_chance": 75.3,
+      "won": 68.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 397,
+      "mean_chance": 85.1,
+      "won": 78.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 581,
+      "mean_chance": 95.2,
+      "won": 88.8
+     }
+    ],
+    "average_gap": 3.3,
+    "worst_band_gap": 6.7,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 2,
+      "mean_chance": 27.3,
+      "won": 0.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 25,
+      "mean_chance": 36.4,
+      "won": 44.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 104,
+      "mean_chance": 46.0,
+      "won": 38.5
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 210,
+      "mean_chance": 54.9,
+      "won": 50.5
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 250,
+      "mean_chance": 65.1,
+      "won": 62.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 312,
+      "mean_chance": 75.3,
+      "won": 68.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 397,
+      "mean_chance": 85.1,
+      "won": 78.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 581,
+      "mean_chance": 95.2,
+      "won": 88.8
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      0.0,
+      0
+     ],
+     "Labour": [
+      402.4,
+      393
+     ],
+     "Conservative": [
+      766.7,
+      619
+     ],
+     "Liberal Democrats": [
+      387.9,
+      426
+     ],
+     "Green Party": [
+      100.7,
+      132
+     ],
+     "Others": [
+      223.2,
+      311
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": true
+    }
+   }
+  },
+  "may2025": {
+   "N": {
+    "wards": 1399,
+    "right": 684,
+    "first_named_mean_chance": 56.7,
+    "first_named_won": 48.9,
+    "log_loss": 1.2762,
+    "log_loss_flat": 1.6318,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 3471,
+      "mean_chance": 3.1,
+      "won": 5.8
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 994,
+      "mean_chance": 14.5,
+      "won": 18.0
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 740,
+      "mean_chance": 24.8,
+      "won": 25.7
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 517,
+      "mean_chance": 34.8,
+      "won": 29.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 462,
+      "mean_chance": 44.8,
+      "won": 42.2
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 353,
+      "mean_chance": 54.7,
+      "won": 47.6
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 272,
+      "mean_chance": 64.5,
+      "won": 52.6
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 135,
+      "mean_chance": 74.1,
+      "won": 61.5
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 73,
+      "mean_chance": 85.2,
+      "won": 64.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 48,
+      "mean_chance": 94.1,
+      "won": 85.4
+     }
+    ],
+    "average_gap": 3.84,
+    "worst_band_gap": 12.6,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 24,
+      "mean_chance": 26.2,
+      "won": 29.2
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 140,
+      "mean_chance": 36.2,
+      "won": 35.7
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 354,
+      "mean_chance": 45.3,
+      "won": 41.0
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 353,
+      "mean_chance": 54.7,
+      "won": 47.6
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 272,
+      "mean_chance": 64.5,
+      "won": 52.6
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 135,
+      "mean_chance": 74.1,
+      "won": 61.5
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 73,
+      "mean_chance": 85.2,
+      "won": 64.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 48,
+      "mean_chance": 94.1,
+      "won": 85.4
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      379.7,
+      551
+     ],
+     "Labour": [
+      131.7,
+      77
+     ],
+     "Conservative": [
+      430.1,
+      278
+     ],
+     "Liberal Democrats": [
+      348.4,
+      340
+     ],
+     "Green Party": [
+      61.7,
+      71
+     ],
+     "Others": [
+      47.4,
+      82
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": true
+    }
+   },
+   "A": {
+    "wards": 1399,
+    "right": 684,
+    "first_named_mean_chance": 69.2,
+    "first_named_won": 48.9,
+    "log_loss": 1.6272,
+    "log_loss_flat": 1.6318,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 4187,
+      "mean_chance": 1.6,
+      "won": 7.8
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 598,
+      "mean_chance": 14.8,
+      "won": 21.9
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 429,
+      "mean_chance": 24.6,
+      "won": 25.6
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 361,
+      "mean_chance": 34.7,
+      "won": 27.7
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 304,
+      "mean_chance": 45.2,
+      "won": 39.8
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 271,
+      "mean_chance": 54.7,
+      "won": 40.2
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 260,
+      "mean_chance": 64.8,
+      "won": 50.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 227,
+      "mean_chance": 75.2,
+      "won": 47.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 211,
+      "mean_chance": 85.2,
+      "won": 57.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 217,
+      "mean_chance": 96.0,
+      "won": 65.9
+     }
+    ],
+    "average_gap": 8.66,
+    "worst_band_gap": 30.1,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 6,
+      "mean_chance": 28.1,
+      "won": 50.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 43,
+      "mean_chance": 36.6,
+      "won": 18.6
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 166,
+      "mean_chance": 46.2,
+      "won": 36.7
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 269,
+      "mean_chance": 54.7,
+      "won": 40.5
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 260,
+      "mean_chance": 64.8,
+      "won": 50.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 227,
+      "mean_chance": 75.2,
+      "won": 47.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 211,
+      "mean_chance": 85.2,
+      "won": 57.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 217,
+      "mean_chance": 96.0,
+      "won": 65.9
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      431.3,
+      551
+     ],
+     "Labour": [
+      130.1,
+      77
+     ],
+     "Conservative": [
+      470.7,
+      278
+     ],
+     "Liberal Democrats": [
+      322.4,
+      340
+     ],
+     "Green Party": [
+      38.6,
+      71
+     ],
+     "Others": [
+      5.9,
+      82
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": true
+    }
+   },
+   "K": {
+    "wards": 1399,
+    "right": 684,
+    "first_named_mean_chance": 55.3,
+    "first_named_won": 48.9,
+    "log_loss": 1.265,
+    "log_loss_flat": 1.6318,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 3352,
+      "mean_chance": 3.3,
+      "won": 5.6
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 1087,
+      "mean_chance": 14.4,
+      "won": 17.3
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 763,
+      "mean_chance": 24.8,
+      "won": 24.9
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 552,
+      "mean_chance": 34.7,
+      "won": 30.6
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 479,
+      "mean_chance": 44.8,
+      "won": 43.4
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 359,
+      "mean_chance": 54.7,
+      "won": 48.5
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 261,
+      "mean_chance": 64.6,
+      "won": 55.2
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 107,
+      "mean_chance": 74.5,
+      "won": 60.7
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 68,
+      "mean_chance": 85.2,
+      "won": 61.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 37,
+      "mean_chance": 93.9,
+      "won": 86.5
+     }
+    ],
+    "average_gap": 3.1,
+    "worst_band_gap": 13.8,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 25,
+      "mean_chance": 25.8,
+      "won": 28.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 164,
+      "mean_chance": 35.9,
+      "won": 36.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 379,
+      "mean_chance": 45.3,
+      "won": 42.5
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 358,
+      "mean_chance": 54.7,
+      "won": 48.6
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 261,
+      "mean_chance": 64.6,
+      "won": 55.2
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 107,
+      "mean_chance": 74.5,
+      "won": 60.7
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 68,
+      "mean_chance": 85.2,
+      "won": 61.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 37,
+      "mean_chance": 93.9,
+      "won": 86.5
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      376.1,
+      551
+     ],
+     "Labour": [
+      132.2,
+      77
+     ],
+     "Conservative": [
+      426.2,
+      278
+     ],
+     "Liberal Democrats": [
+      347.2,
+      340
+     ],
+     "Green Party": [
+      65.3,
+      71
+     ],
+     "Others": [
+      52.0,
+      82
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": true
+    }
+   }
+  },
+  "T1": {
+   "N": {
+    "wards": 1940,
+    "right": 1345,
+    "first_named_mean_chance": 65.1,
+    "first_named_won": 69.3,
+    "log_loss": Infinity,
+    "log_loss_flat": Infinity,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 6343,
+      "mean_chance": 1.9,
+      "won": 1.2
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 958,
+      "mean_chance": 14.7,
+      "won": 11.3
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 695,
+      "mean_chance": 24.8,
+      "won": 22.2
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 547,
+      "mean_chance": 35.0,
+      "won": 36.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 455,
+      "mean_chance": 44.7,
+      "won": 44.8
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 464,
+      "mean_chance": 55.2,
+      "won": 59.7
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 406,
+      "mean_chance": 65.3,
+      "won": 71.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 328,
+      "mean_chance": 74.7,
+      "won": 84.1
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 239,
+      "mean_chance": 84.8,
+      "won": 85.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 150,
+      "mean_chance": 94.6,
+      "won": 93.3
+     }
+    ],
+    "average_gap": 1.72,
+    "worst_band_gap": 9.4,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 7,
+      "mean_chance": 27.5,
+      "won": 14.3
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 82,
+      "mean_chance": 36.4,
+      "won": 48.8
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 264,
+      "mean_chance": 45.8,
+      "won": 43.9
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 464,
+      "mean_chance": 55.2,
+      "won": 59.7
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 406,
+      "mean_chance": 65.3,
+      "won": 71.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 328,
+      "mean_chance": 74.7,
+      "won": 84.1
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 239,
+      "mean_chance": 84.8,
+      "won": 85.8
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 150,
+      "mean_chance": 94.6,
+      "won": 93.3
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      659.8,
+      825
+     ],
+     "Labour": [
+      256.3,
+      203
+     ],
+     "Conservative": [
+      239.3,
+      232
+     ],
+     "Liberal Democrats": [
+      388.4,
+      360
+     ],
+     "Green Party": [
+      248.3,
+      200
+     ],
+     "Others": [
+      147.9,
+      120
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": true,
+     "3": false,
+     "4": false,
+     "5": false,
+     "6": false
+    },
+    "councils": {
+     "cases": 392,
+     "range_holds": 68.1,
+     "below": 62,
+     "above": 63,
+     "mean_width": 3.49,
+     "majority_mean_chance": 9.4,
+     "majority_happened": 15.1,
+     "majority_bands": [
+      {
+       "band": "0.0 to 0.2",
+       "cases": 336,
+       "mean_chance": 1.0,
+       "happened": 5.7
+      },
+      {
+       "band": "0.2 to 0.4",
+       "cases": 21,
+       "mean_chance": 30.2,
+       "happened": 52.4
+      },
+      {
+       "band": "0.4 to 0.6",
+       "cases": 7,
+       "mean_chance": 47.9,
+       "happened": 71.4
+      },
+      {
+       "band": "0.6 to 0.8",
+       "cases": 9,
+       "mean_chance": 69.0,
+       "happened": 66.7
+      },
+      {
+       "band": "0.8 to 1.0",
+       "cases": 19,
+       "mean_chance": 91.9,
+       "happened": 94.7
+      }
+     ]
+    },
+    "seats": {
+     "wards": 1940,
+     "left_out": 0,
+     "seats": 2561,
+     "by_lane": {
+      "Reform UK": {
+       "expected": 899.8,
+       "first_place": 1007,
+       "won": 1125,
+       "range_99": [
+        827,
+        966
+       ]
+      },
+      "Labour": {
+       "expected": 361.3,
+       "first_place": 251,
+       "won": 295,
+       "range_99": [
+        310,
+        414
+       ]
+      },
+      "Conservative": {
+       "expected": 307.0,
+       "first_place": 233,
+       "won": 293,
+       "range_99": [
+        265,
+        349
+       ]
+      },
+      "Liberal Democrats": {
+       "expected": 474.4,
+       "first_place": 571,
+       "won": 450,
+       "range_99": [
+        436,
+        513
+       ]
+      },
+      "Green Party": {
+       "expected": 310.4,
+       "first_place": 280,
+       "won": 245,
+       "range_99": [
+        275,
+        349
+       ]
+      },
+      "Others": {
+       "expected": 208.0,
+       "first_place": 219,
+       "won": 153,
+       "range_99": [
+        173,
+        241
+       ]
+      }
+     },
+     "gap_expected": 450.3,
+     "gap_first_place": 444.0
+    }
+   },
+   "A": {
+    "wards": 1940,
+    "right": 1345,
+    "first_named_mean_chance": 77.3,
+    "first_named_won": 69.3,
+    "log_loss": Infinity,
+    "log_loss_flat": Infinity,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 7141,
+      "mean_chance": 1.0,
+      "won": 2.4
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 610,
+      "mean_chance": 14.4,
+      "won": 16.6
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 416,
+      "mean_chance": 24.6,
+      "won": 26.9
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 333,
+      "mean_chance": 34.7,
+      "won": 35.1
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 279,
+      "mean_chance": 44.7,
+      "won": 47.7
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 281,
+      "mean_chance": 54.9,
+      "won": 42.7
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 268,
+      "mean_chance": 65.4,
+      "won": 61.6
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 302,
+      "mean_chance": 75.0,
+      "won": 71.2
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 335,
+      "mean_chance": 84.9,
+      "won": 77.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 620,
+      "mean_chance": 96.7,
+      "won": 85.3
+     }
+    ],
+    "average_gap": 2.69,
+    "worst_band_gap": 12.2,
+    "first_named_bands": [
+     {
+      "band": "0.3 to 0.4",
+      "wards": 23,
+      "mean_chance": 36.8,
+      "won": 30.4
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 113,
+      "mean_chance": 45.6,
+      "won": 44.2
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 279,
+      "mean_chance": 54.9,
+      "won": 43.0
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 268,
+      "mean_chance": 65.4,
+      "won": 61.6
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 302,
+      "mean_chance": 75.0,
+      "won": 71.2
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 335,
+      "mean_chance": 84.9,
+      "won": 77.3
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 620,
+      "mean_chance": 96.7,
+      "won": 85.3
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      698.6,
+      825
+     ],
+     "Labour": [
+      235.4,
+      203
+     ],
+     "Conservative": [
+      217.1,
+      232
+     ],
+     "Liberal Democrats": [
+      423.3,
+      360
+     ],
+     "Green Party": [
+      222.7,
+      200
+     ],
+     "Others": [
+      142.9,
+      120
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": false,
+     "4": true,
+     "5": true,
+     "6": true
+    },
+    "councils": {
+     "cases": 366,
+     "range_holds": 77.6,
+     "below": 47,
+     "above": 35,
+     "mean_width": 4.67,
+     "majority_mean_chance": 13.8,
+     "majority_happened": 15.8,
+     "majority_bands": [
+      {
+       "band": "0.0 to 0.2",
+       "cases": 292,
+       "mean_chance": 1.9,
+       "happened": 3.8
+      },
+      {
+       "band": "0.2 to 0.4",
+       "cases": 22,
+       "mean_chance": 29.2,
+       "happened": 36.4
+      },
+      {
+       "band": "0.4 to 0.6",
+       "cases": 17,
+       "mean_chance": 50.1,
+       "happened": 52.9
+      },
+      {
+       "band": "0.6 to 0.8",
+       "cases": 10,
+       "mean_chance": 67.8,
+       "happened": 80.0
+      },
+      {
+       "band": "0.8 to 1.0",
+       "cases": 25,
+       "mean_chance": 92.2,
+       "happened": 88.0
+      }
+     ]
+    },
+    "seats": {
+     "wards": 1940,
+     "left_out": 0,
+     "seats": 2561,
+     "by_lane": {
+      "Reform UK": {
+       "expected": 957.6,
+       "first_place": 1007,
+       "won": 1125,
+       "range_99": [
+        610,
+        1284
+       ]
+      },
+      "Labour": {
+       "expected": 329.3,
+       "first_place": 251,
+       "won": 295,
+       "range_99": [
+        157,
+        574
+       ]
+      },
+      "Conservative": {
+       "expected": 281.8,
+       "first_place": 233,
+       "won": 293,
+       "range_99": [
+        141,
+        469
+       ]
+      },
+      "Liberal Democrats": {
+       "expected": 517.6,
+       "first_place": 571,
+       "won": 450,
+       "range_99": [
+        413,
+        614
+       ]
+      },
+      "Green Party": {
+       "expected": 275.7,
+       "first_place": 280,
+       "won": 245,
+       "range_99": [
+        211,
+        361
+       ]
+      },
+      "Others": {
+       "expected": 199.0,
+       "first_place": 219,
+       "won": 153,
+       "range_99": [
+        153,
+        243
+       ]
+      }
+     },
+     "gap_expected": 357.1,
+     "gap_first_place": 444.0
+    }
+   },
+   "K": {
+    "wards": 1940,
+    "right": 1345,
+    "first_named_mean_chance": 62.6,
+    "first_named_won": 69.3,
+    "log_loss": Infinity,
+    "log_loss_flat": Infinity,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 6187,
+      "mean_chance": 2.3,
+      "won": 1.0
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 1029,
+      "mean_chance": 14.7,
+      "won": 10.4
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 779,
+      "mean_chance": 24.8,
+      "won": 22.1
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 586,
+      "mean_chance": 35.0,
+      "won": 36.9
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 506,
+      "mean_chance": 44.8,
+      "won": 46.0
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 475,
+      "mean_chance": 54.8,
+      "won": 61.3
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 432,
+      "mean_chance": 65.0,
+      "won": 74.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 287,
+      "mean_chance": 74.7,
+      "won": 86.4
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 204,
+      "mean_chance": 84.8,
+      "won": 87.7
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 100,
+      "mean_chance": 94.5,
+      "won": 93.0
+     }
+    ],
+    "average_gap": 2.62,
+    "worst_band_gap": 11.7,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 12,
+      "mean_chance": 27.1,
+      "won": 25.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 108,
+      "mean_chance": 36.4,
+      "won": 50.9
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 323,
+      "mean_chance": 45.9,
+      "won": 47.4
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 474,
+      "mean_chance": 54.9,
+      "won": 61.4
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 432,
+      "mean_chance": 65.0,
+      "won": 74.8
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 287,
+      "mean_chance": 74.7,
+      "won": 86.4
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 204,
+      "mean_chance": 84.8,
+      "won": 87.7
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 100,
+      "mean_chance": 94.5,
+      "won": 93.0
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      641.4,
+      825
+     ],
+     "Labour": [
+      261.4,
+      203
+     ],
+     "Conservative": [
+      245.8,
+      232
+     ],
+     "Liberal Democrats": [
+      386.5,
+      360
+     ],
+     "Green Party": [
+      255.9,
+      200
+     ],
+     "Others": [
+      149.1,
+      120
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": false,
+     "4": true,
+     "5": true,
+     "6": false
+    },
+    "councils": {
+     "cases": 401,
+     "range_holds": 85.5,
+     "below": 21,
+     "above": 37,
+     "mean_width": 5.79,
+     "majority_mean_chance": 10.8,
+     "majority_happened": 14.7,
+     "majority_bands": [
+      {
+       "band": "0.0 to 0.2",
+       "cases": 330,
+       "mean_chance": 2.6,
+       "happened": 3.6
+      },
+      {
+       "band": "0.2 to 0.4",
+       "cases": 36,
+       "mean_chance": 30.5,
+       "happened": 50.0
+      },
+      {
+       "band": "0.4 to 0.6",
+       "cases": 14,
+       "mean_chance": 51.7,
+       "happened": 64.3
+      },
+      {
+       "band": "0.6 to 0.8",
+       "cases": 10,
+       "mean_chance": 69.7,
+       "happened": 90.0
+      },
+      {
+       "band": "0.8 to 1.0",
+       "cases": 11,
+       "mean_chance": 85.8,
+       "happened": 100.0
+      }
+     ]
+    },
+    "seats": {
+     "wards": 1940,
+     "left_out": 0,
+     "seats": 2561,
+     "by_lane": {
+      "Reform UK": {
+       "expected": 875.4,
+       "first_place": 1007,
+       "won": 1125,
+       "range_99": [
+        410,
+        1395
+       ]
+      },
+      "Labour": {
+       "expected": 369.1,
+       "first_place": 251,
+       "won": 295,
+       "range_99": [
+        119,
+        752
+       ]
+      },
+      "Conservative": {
+       "expected": 314.2,
+       "first_place": 233,
+       "won": 293,
+       "range_99": [
+        104,
+        647
+       ]
+      },
+      "Liberal Democrats": {
+       "expected": 472.2,
+       "first_place": 571,
+       "won": 450,
+       "range_99": [
+        228,
+        759
+       ]
+      },
+      "Green Party": {
+       "expected": 320.7,
+       "first_place": 280,
+       "won": 245,
+       "range_99": [
+        155,
+        631
+       ]
+      },
+      "Others": {
+       "expected": 209.4,
+       "first_place": 219,
+       "won": 153,
+       "range_99": [
+        70,
+        408
+       ]
+      }
+     },
+     "gap_expected": 499.2,
+     "gap_first_place": 444.0
+    }
+   }
+  },
+  "T2": {
+   "N": {
+    "wards": 347,
+    "right": 223,
+    "first_named_mean_chance": 67.1,
+    "first_named_won": 64.3,
+    "log_loss": 0.8641,
+    "log_loss_flat": 1.181,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 1026,
+      "mean_chance": 2.1,
+      "won": 2.4
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 162,
+      "mean_chance": 14.3,
+      "won": 14.2
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 112,
+      "mean_chance": 24.6,
+      "won": 28.6
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 94,
+      "mean_chance": 34.5,
+      "won": 39.4
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 86,
+      "mean_chance": 44.5,
+      "won": 52.3
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 64,
+      "mean_chance": 54.7,
+      "won": 43.8
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 59,
+      "mean_chance": 64.4,
+      "won": 61.0
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 69,
+      "mean_chance": 75.2,
+      "won": 63.8
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 45,
+      "mean_chance": 85.1,
+      "won": 84.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 44,
+      "mean_chance": 93.9,
+      "won": 88.6
+     }
+    ],
+    "average_gap": 2.19,
+    "worst_band_gap": 11.4,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 3,
+      "mean_chance": 25.9,
+      "won": 66.7
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 10,
+      "mean_chance": 36.2,
+      "won": 40.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 53,
+      "mean_chance": 45.5,
+      "won": 60.4
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 64,
+      "mean_chance": 54.7,
+      "won": 43.8
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 59,
+      "mean_chance": 64.4,
+      "won": 61.0
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 69,
+      "mean_chance": 75.2,
+      "won": 63.8
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 45,
+      "mean_chance": 85.1,
+      "won": 84.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 44,
+      "mean_chance": 93.9,
+      "won": 88.6
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      92.6,
+      101
+     ],
+     "Labour": [
+      40.1,
+      40
+     ],
+     "Conservative": [
+      60.2,
+      61
+     ],
+     "Liberal Democrats": [
+      76.9,
+      86
+     ],
+     "Green Party": [
+      41.5,
+      37
+     ],
+     "Others": [
+      35.6,
+      22
+     ]
+    },
+    "rules": {
+     "1": true,
+     "2": true,
+     "3": true
+    }
+   },
+   "A": {
+    "wards": 347,
+    "right": 223,
+    "first_named_mean_chance": 79.8,
+    "first_named_won": 64.3,
+    "log_loss": 1.1174,
+    "log_loss_flat": 1.181,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 1190,
+      "mean_chance": 1.0,
+      "won": 4.4
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 72,
+      "mean_chance": 14.5,
+      "won": 27.8
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 77,
+      "mean_chance": 25.1,
+      "won": 39.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 51,
+      "mean_chance": 35.3,
+      "won": 31.4
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 41,
+      "mean_chance": 44.0,
+      "won": 34.1
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 56,
+      "mean_chance": 55.2,
+      "won": 55.4
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 41,
+      "mean_chance": 64.7,
+      "won": 51.2
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 42,
+      "mean_chance": 75.1,
+      "won": 47.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 45,
+      "mean_chance": 86.1,
+      "won": 64.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 146,
+      "mean_chance": 97.4,
+      "won": 78.1
+     }
+    ],
+    "average_gap": 6.92,
+    "worst_band_gap": 19.3,
+    "first_named_bands": [
+     {
+      "band": "0.2 to 0.3",
+      "wards": 2,
+      "mean_chance": 28.9,
+      "won": 100.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 4,
+      "mean_chance": 36.0,
+      "won": 25.0
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 11,
+      "mean_chance": 44.7,
+      "won": 45.5
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 56,
+      "mean_chance": 55.2,
+      "won": 55.4
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 41,
+      "mean_chance": 64.7,
+      "won": 51.2
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 42,
+      "mean_chance": 75.1,
+      "won": 47.6
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 45,
+      "mean_chance": 86.1,
+      "won": 64.4
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 146,
+      "mean_chance": 97.4,
+      "won": 78.1
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      93.9,
+      101
+     ],
+     "Labour": [
+      38.2,
+      40
+     ],
+     "Conservative": [
+      58.7,
+      61
+     ],
+     "Liberal Democrats": [
+      82.2,
+      86
+     ],
+     "Green Party": [
+      41.4,
+      37
+     ],
+     "Others": [
+      32.7,
+      22
+     ]
+    },
+    "rules": {
+     "1": false,
+     "2": false,
+     "3": true
+    }
+   },
+   "K": {
+    "wards": 347,
+    "right": 223,
+    "first_named_mean_chance": 65.8,
+    "first_named_won": 64.3,
+    "log_loss": 0.8603,
+    "log_loss_flat": 1.181,
+    "bands": [
+     {
+      "band": "0.0 to 0.1",
+      "pairs": 1009,
+      "mean_chance": 2.2,
+      "won": 2.4
+     },
+     {
+      "band": "0.1 to 0.2",
+      "pairs": 180,
+      "mean_chance": 14.6,
+      "won": 13.9
+     },
+     {
+      "band": "0.2 to 0.3",
+      "pairs": 108,
+      "mean_chance": 24.8,
+      "won": 27.8
+     },
+     {
+      "band": "0.3 to 0.4",
+      "pairs": 102,
+      "mean_chance": 34.6,
+      "won": 39.2
+     },
+     {
+      "band": "0.4 to 0.5",
+      "pairs": 86,
+      "mean_chance": 44.3,
+      "won": 50.0
+     },
+     {
+      "band": "0.5 to 0.6",
+      "pairs": 64,
+      "mean_chance": 54.5,
+      "won": 48.4
+     },
+     {
+      "band": "0.6 to 0.7",
+      "pairs": 68,
+      "mean_chance": 64.5,
+      "won": 54.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "pairs": 57,
+      "mean_chance": 74.9,
+      "won": 73.7
+     },
+     {
+      "band": "0.8 to 0.9",
+      "pairs": 59,
+      "mean_chance": 85.1,
+      "won": 84.7
+     },
+     {
+      "band": "0.9 to 1.0",
+      "pairs": 28,
+      "mean_chance": 94.7,
+      "won": 89.3
+     }
+    ],
+    "average_gap": 1.66,
+    "worst_band_gap": 10.1,
+    "first_named_bands": [
+     {
+      "band": "0.1 to 0.2",
+      "wards": 1,
+      "mean_chance": 18.8,
+      "won": 100.0
+     },
+     {
+      "band": "0.2 to 0.3",
+      "wards": 2,
+      "mean_chance": 28.0,
+      "won": 50.0
+     },
+     {
+      "band": "0.3 to 0.4",
+      "wards": 13,
+      "mean_chance": 36.4,
+      "won": 46.2
+     },
+     {
+      "band": "0.4 to 0.5",
+      "wards": 55,
+      "mean_chance": 45.2,
+      "won": 54.5
+     },
+     {
+      "band": "0.5 to 0.6",
+      "wards": 64,
+      "mean_chance": 54.5,
+      "won": 48.4
+     },
+     {
+      "band": "0.6 to 0.7",
+      "wards": 68,
+      "mean_chance": 64.5,
+      "won": 54.4
+     },
+     {
+      "band": "0.7 to 0.8",
+      "wards": 57,
+      "mean_chance": 74.9,
+      "won": 73.7
+     },
+     {
+      "band": "0.8 to 0.9",
+      "wards": 59,
+      "mean_chance": 85.1,
+      "won": 84.7
+     },
+     {
+      "band": "0.9 to 1.0",
+      "wards": 28,
+      "mean_chance": 94.7,
+      "won": 89.3
+     }
+    ],
+    "wards_by_lane": {
+     "Reform UK": [
+      91.8,
+      101
+     ],
+     "Labour": [
+      40.1,
+      40
+     ],
+     "Conservative": [
+      60.2,
+      61
+     ],
+     "Liberal Democrats": [
+      76.7,
+      86
+     ],
+     "Green Party": [
+      41.8,
+      37
+     ],
+     "Others": [
+      36.4,
+      22
+     ]
+    },
+    "rules": {
+     "1": true,
+     "2": true,
+     "3": true
+    }
+   }
+  }
+ },
+ "reliable": {
+  "N": {
+   "ward_chances": false,
+   "council_ranges": false,
+   "seat_totals": false
+  },
+  "A": {
+   "ward_chances": false,
+   "council_ranges": false,
+   "seat_totals": false
+  },
+  "K": {
+   "ward_chances": false,
+   "council_ranges": false,
+   "seat_totals": false
+  }
+ }
+}

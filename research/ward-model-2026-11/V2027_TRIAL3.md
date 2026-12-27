@@ -4,6 +4,8 @@
 
 Code and checks: `v2027_trial3.py`. Figures: `results/v2027_trial3.json`. Ward by ward: `data/forecasts/research/wards-2027-trial-3.json`. It replaces `V2027_RERUN.md`, which stays as the record of the second trial.
 
+**Rerun the same day on repaired data** (`REPAIR.md`). The last column of the table and `wards-2027-trial-3-repaired.json` are the current figures. The rest of this note describes the run before the repair.
+
 ## Answer
 
 1. **Coverage is 4,397 of 4,405 verified wards**, up from 4,082, and 6,986 of the 6,998 seats. All but 9 have a past result.
@@ -12,15 +14,15 @@ Code and checks: `v2027_trial3.py`. Figures: `results/v2027_trial3.json`. Ward b
 
 ## Seats, every seat in a ward to the party named first
 
-| | Second trial | Same wards, now | All wards, now |
-|---|---|---|---|
-| Reform UK | 809 | 797 | 870 |
-| Labour | 1,492 | 1,490 | 1,624 |
-| Conservative | 1,927 | 1,940 | 2,037 |
-| Liberal Democrats | 1,312 | 1,311 | 1,464 |
-| Green Party | 333 | 333 | 350 |
-| Others | 610 | 612 | 641 |
-| **Seats counted** | **6,483** | **6,483** | **6,986** |
+| | Second trial | Same wards, third trial | All wards, third trial | All wards, repaired data |
+|---|---|---|---|---|
+| Reform UK | 809 | 797 | 870 | 868 |
+| Labour | 1,492 | 1,490 | 1,624 | 1,666 |
+| Conservative | 1,927 | 1,940 | 2,037 | 2,037 |
+| Liberal Democrats | 1,312 | 1,311 | 1,464 | 1,458 |
+| Green Party | 333 | 333 | 350 | 374 |
+| Others | 610 | 612 | 641 | 583 |
+| **Seats counted** | **6,483** | **6,483** | **6,986** | **6,986** |
 
 ## What changed
 
@@ -57,4 +59,4 @@ A first run on 27 December used the 306 reviewed wards alone: 4,273 wards and 6,
 - North Yorkshire's parts come from initial proposals, not the final version.
 - Who stands is assumed, as before.
 - Council control can be worked out for 114 of the 194 councils, mostly because chamber sizes are missing for the rest.
-- The library found party labels misread in the side table of past results: 193 results of May 2026, sampled ones all in London. In the model's own data 127 of 14,142 matched results differ by more than 0.1 points, and 31 have a different winner. That data was not changed here, because every published test rests on it. It should be repaired and the tests rerun before a lock.
+- This run used results that had been copied wrongly. They were repaired the same day and the tests rerun: see `REPAIR.md`.
