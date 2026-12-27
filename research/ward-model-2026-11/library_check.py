@@ -138,6 +138,8 @@ def check(folder):
         source = "direct" if i not in run.redrawn else "reviewed redraw"
         if i in inferred:
             source = "inferred single predecessor"
+        elif i in evidence["documented"]:
+            source = "inferred documented " + evidence["documented"][i]
         elif i in evidence["scenarios"]:
             source = "inferred scenario " + evidence["scenarios"][i]
         elif i in evidence["inferred_districts"]:
@@ -153,12 +155,14 @@ def check(folder):
         latest = latest_ordinary(db)
         current, updated = current_inputs(db, df, out)
         scenario = current.ward.isin(evidence["scenarios"])
-        inferred_ids = set(inferred) | set(evidence["inferred_districts"]) | set(evidence["scenarios"])
+        documented = current.ward.isin(evidence["documented"])
+        inferred_ids = set(evidence["documented"]) | set(inferred) | set(evidence["inferred_districts"]) | set(evidence["scenarios"])
         strict = ~current.ward.isin(inferred_ids)
         write_inputs(db, df, out.loc[~scenario], "model_inputs")
         pd.read_sql_query("SELECT * FROM model_inputs ORDER BY ward", db).to_csv(folder / "model_inputs.csv", index=False)
         write_inputs(db, df, current, "model_inputs_sensitivity")
         write_inputs(db, df, current.loc[~scenario], "model_inputs_current")
+        write_inputs(db, df, current.loc[~scenario & ~documented], "model_inputs_matched")
         write_inputs(db, df, current.loc[strict], "model_inputs_strict")
         check_current(db)
         if sum(latest.values()) != len(ids):
@@ -168,6 +172,7 @@ def check(folder):
            "without_previous": sorted(out.loc[out.has_prev != 1, "ward"].tolist())}
     rep["sensitivity_only"] = int(scenario.sum())
     rep["current"] = int((~scenario).sum())
+    rep["documented"] = int(documented.sum())
     rep["strict"] = int(strict.sum())
     standard = covered - set(evidence["scenarios"])
     rep["current_seats"] = sum(w["seats_up"] for w in wards if w["id"] in standard)

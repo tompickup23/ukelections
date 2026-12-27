@@ -10,7 +10,7 @@ import pandas as pd
 
 from common import OUT, REPO, UNIVERSE, sha256
 from election_library import ARCHIVE, HOME, KEYS, read, slate
-from library_extensions import alternatives, CE_URL, SUPPLEMENTS
+from library_extensions import alternatives, check_decision, CE_URL, SUPPLEMENTS
 from library_reconcile import COUNTS, INGLEBY, reviewed
 from redrawn_leap import norm
 from redrawn_parts import features
@@ -131,7 +131,8 @@ def matches(folder, council, report, pairs, names):
         links = [CE_URL] if section.startswith("Council") else SUPPLEMENTS[council] if "draft" in section else []
         yield name, split, seats, urls + links, number, evidence, total
     for name, counts, evidence, number in alternatives(folder, STORE, council, table, districts, used, names):
-        evidence["scenario"] = True
+        check_decision(council, number, evidence, districts, counts)
+        evidence["scenario"] = "final_paragraphs" not in evidence
         yield name, counts, table[number][0], urls + SUPPLEMENTS[council], number, evidence, total
 
 
@@ -195,6 +196,7 @@ def build(folder):
             different.append(i)
 
     extra, splits, scenarios, additions = {}, {}, {}, []
+    documented = {}
     universe_by_council = collections.defaultdict(dict)
     for g, x in universe.items():
         if x["layer"] == "ward":
@@ -222,7 +224,11 @@ def build(folder):
                 past = prior[g]
                 precision = "Inferred single predecessor. Both electorate totals agree, boundaries unverified."
             else:
-                if evidence.get("scenario"):
+                if "final_paragraphs" in evidence:
+                    method = documented[i] = evidence["weighting"]
+                    cover = None
+                    additions.append(i)
+                elif evidence.get("scenario"):
                     method = evidence.get("weighting", "core" if len(weights) == 1 else "equal")
                     scenarios[i] = method
                     cover = None
@@ -239,7 +245,8 @@ def build(folder):
                         "sources": sorted({u for row in prior.values() for u in row["sources"] if u})}
                 precision = "Inferred polling districts. Both totals agree. Old-ward votes are weighted proxies."
                 if cover is None:
-                    precision = f"Sensitivity only ({method}). {evidence['basis']}. Exact boundary overlap unknown."
+                    tier = "Documented inference" if i in documented else "Sensitivity only"
+                    precision = f"{tier} ({method}). {evidence['basis']}. Exact boundary overlap unknown."
                     past["cover"] = None
             ready[i] = {"ward": name, "council": c, "seats_up": seats, "method": method, "cover": cover,
                         "parts": {g: {"weight": w, "ward": universe[g]["name"]} for g, w in weights.items()},
@@ -249,19 +256,22 @@ def build(folder):
                         "past": past}
     if set(ready) - set(wards) or any(not r["past"] or abs(sum(r["past"]["shares"].values()) - 1) > 1e-6 for r in ready.values()):
         raise ValueError("Invalid ward input")
-    if set(ready) != set(wards) or len(scenarios) != 95 or len(splits) != 20:
+    if set(ready) != set(wards) or len(scenarios) != 51 or len(documented) != 44 or len(splits) != 20:
         raise ValueError("Check December 2026 ward scope and evidence")
     additions = sorted(additions + list(scenarios))
     if len(additions) != 103:
         raise ValueError("Check additional wards")
     inputs["additions"] = additions
+    inputs["documented"] = documented
     inputs["scenarios"] = scenarios
     inputs["inferred_pairs"] = extra
     inputs["inferred_districts"] = splits
     inputs["archive_sha256"] = sha256(ARCHIVE)
     dest = folder / "redrawn.json"
     dest.write_text(json.dumps(inputs, allow_nan=False))
-    rep = {"checked": len(ready) - len(extra) - len(splits) - len(scenarios), "scenarios": scenarios, "district_inferences": splits, "additional_inferred": extra, "stockton_disagreements": different,
+    rep = {"checked": len(ready) - len(extra) - len(splits) - len(scenarios) - len(documented),
+           "scenarios": scenarios, "documented": documented, "district_inferences": splits,
+           "additional_inferred": extra, "stockton_disagreements": different,
            "remaining": sorted(set(wards)-set(ready)), "sha256": sha256(dest)}
     (folder / "redrawn-check.json").write_text(json.dumps(rep, indent=2))
     print(len(ready), "redrawn wards,", len(rep["remaining"]), "blank. Stockton disagreements:", different)

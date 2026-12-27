@@ -325,8 +325,9 @@ def build(folder, drive, previous):
         if redrawn["archive_sha256"] != sha256(ARCHIVE):
             raise ValueError("Rebuild the redrawn inputs with this archive")
         db.execute("CREATE TABLE redrawn_2027 (id TEXT PRIMARY KEY, inferred_pair INT, method TEXT, record TEXT)")
+        inferred = set().union(*(redrawn[k] for k in ("inferred_pairs", "inferred_districts", "documented", "scenarios")))
         db.executemany("INSERT INTO redrawn_2027 VALUES (?,?,?,?)", (
-            (i, i in redrawn["inferred_pairs"] or i in redrawn["inferred_districts"] or i in redrawn["scenarios"], w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
+            (i, i in inferred, w["method"], json.dumps(w)) for i, w in redrawn["wards"].items()))
     db.executemany("INSERT INTO source_files VALUES (?,?,?)", ((k, v.name, sha256(v)) for k,v in sources.items()))
     db.executescript("""
         CREATE INDEX annual_key ON leap_annual(ward_code,date);

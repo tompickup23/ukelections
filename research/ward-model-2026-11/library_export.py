@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 QUERIES = {
+    "model_inputs_matched": "SELECT * FROM model_inputs_matched ORDER BY ward",
     "model_inputs_strict": "SELECT * FROM model_inputs_strict ORDER BY ward",
     "model_inputs_sensitivity": """SELECT m.*, c.route AS evidence_route
         FROM model_inputs_sensitivity m JOIN input_coverage c ON m.ward=c.id ORDER BY ward""",
@@ -42,6 +43,7 @@ QUERIES = {
              WHEN l.status='no votes' THEN json_extract(b.baseline,'$.note')
              WHEN l.ordinary_date>'2026-05-07' THEN 'Postponed poll included in current inputs'
              WHEN c.route LIKE 'inferred scenario %' THEN 'Sensitivity only. Boundary overlap unknown'
+             WHEN c.route LIKE 'inferred documented %' THEN 'Adopted arrangement. See evidence for omissions and count differences'
              WHEN c.route LIKE 'inferred %' THEN 'Electorates agree, geometry not verified'
              WHEN c.id='stockton-on-tees/ingleby-barwick-south'
              THEN 'Council page says results to be confirmed' ELSE NULL END AS caveat
@@ -86,7 +88,7 @@ def export(folder):
                         WHERE (m.ward IS NULL)!=(c.route LIKE 'inferred scenario %')
                            OR (s.ward IS NULL)!=(c.route LIKE 'inferred %')""",
                       """SELECT count(*) FROM redrawn_2027 r JOIN input_coverage c USING(id)
-                         WHERE (c.route LIKE 'inferred scenario %')!=(json_extract(r.record,'$.cover') IS NULL)""",
+                         WHERE (c.route LIKE 'inferred scenario %' OR c.route LIKE 'inferred documented %')!=(json_extract(r.record,'$.cover') IS NULL)""",
                       "SELECT count(*) FROM latest_2027 l LEFT JOIN model_inputs_sensitivity m ON l.id=m.ward WHERE m.ward IS NULL",
                       "SELECT count(*) FROM division_history d JOIN ballots b ON d.ballot=b.id WHERE b.by_election OR b.tier!='local'",
                       """SELECT count(*) FROM (SELECT date,council,ward FROM annual_parties

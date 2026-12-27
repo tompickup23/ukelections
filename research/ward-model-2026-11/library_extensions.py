@@ -15,7 +15,7 @@ CHESHIRE = {
     4: "4EA1 4EB1 4EC1 4ED1 4EDT 4FE2 4FF1",
     5: "3FK6 AST3 BRE1 BRE2 BRE3 BRE4 COWT",
     6: "3EB1 3ED1 3EF1 3EH6 3EJ6 3EJ7 3EN6 3EN7 3EP6 3EP7 3ES1 3FB7 3FB8 3FB9",
-    7: "3CD1 3CN1 3CR1 3CS1 3DA1 3DA2 3DB1 3DC1",
+    7: "3CD1 3CN1 3CR1 3CS1 3DA1 3DA2 3DB1",
     8: "4GCT2 COB1 COB2 CON1 CON2 CON3 COS1 COS2 COS3 COS4",
     9: "4GCT CNW2 CNW3 COC2 COC3 COCT COW1 COW2 COW3 COW4",
     10: "1AC1 1AD1 1CE1 1DF1 1DF3 1DG1",
@@ -61,7 +61,7 @@ SUPPLEMENTS = {
         LGBCE + "2025-01/middlesbrough_further_draft_recommendations.pdf"],
     "east-riding-of-yorkshire": [LGBCE + "2025-02/east_riding_of_yorkshire_draft_recommendations_report_0.pdf"],
     "somerset": [SOM_URL, LGBCE + "2025-11/somersetdraftrecsreport251126.pdf"],
-    "cheshire-east": [CE_URL],
+    "cheshire-east": [CE_URL, LGBCE + "2024-09/cheshire_east_draft_recommendations_report.pdf"],
     "canterbury": [CANT_URL, LGBCE + "2024-02/canterbury_draft_recs_report.pdf"],
 }
 
@@ -211,13 +211,87 @@ def alternatives(folder, store, council, table, districts, used, names):
                 raise ValueError(names[num])
             totals = Counter(["Crewe East"])
             evidence["shared_origin_only"] = shared
-        elif num in (4, 5, 7, 16, 18, 36):
+        elif num in (4, 5):
             parent, count = totals.most_common(1)[0]
             if count <= n/2:
                 raise ValueError(names[num])
             totals = Counter([parent])
         else:
-            if not (.8*n <= actual <= 1.01*n and .8*future <= projected <= 1.01*future):
+            if not (.8*n <= actual <= 1.01*n and (num == 18 or .8*future <= projected <= 1.01*future)):
                 raise ValueError(names[num])
             evidence["weighting"] = "council proposal"
         yield names[num], totals, evidence, num
+
+
+# Draft paragraphs and the final decision. This separate tier requires adoption
+# of the named scheme or specific evidence of a retained predecessor. Compare
+# published counts across vintages only as a check, never to choose a ward.
+DECISIONS = {
+    "cheshire-east": {
+        1: ("90–92", "89"), 3: ("40", "40"), 6: ("41–42", "40"),
+        7: ("88–89", "93"), 8: ("80–84", "81"), 9: ("80–84", "81"),
+        10: ("52", "58"), 11: ("52", "58"), 12: ("54–56", "51"),
+        13: ("57–59", "59"), 15: ("57–59", "59"), 16: ("70–71", "69–70"),
+        18: ("119–122", "94–95"), 19: ("93–94", "90"), 20: ("60–61", "62"),
+        21: ("88–89", "83"), 23: ("64", "49"), 24: (None, "106"),
+        27: (None, "106"), 29: (None, "103"), 30: ("76", "68"),
+        31: ("88–89", "88"), 32: ("43–45", "44"), 33: ("46–47", "44"),
+        35: ("99", "114"), 36: ("88–89", "93"), 37: ("65–66", "66"),
+        38: ("67–68", "66"), 39: ("62–63", "45–46"), 40: ("121–122", "113"),
+        41: ("40, 60–61", "41–43"), 42: ("69", "67"), 43: ("96–98", "90"),
+        45: ("96–98", "90"), 46: ("62–63", "47–48"), 47: ("41–42", "40"),
+    },
+    "canterbury": {2: ("61–65", "52–53"), 8: ("73–77", "70–72"),
+                   9: ("79–84", "54–69"), 10: ("73–77", "70–72"),
+                   15: ("61–65", "66–69"), 22: ("79–84", "54–69")},
+    "middlesbrough": {16: ("9–12", "43–45"), 19: (None, "52–55")},
+}
+
+# Only old whole units enter the denominator used for weights. These published
+# split units are omitted, including Over Alderley, split in the final decision.
+OMIT = {7: "3DC1", 8: "COC1", 9: "AST4 COC1", 18: "AST4", 36: "3DC1",
+        37: "SAE2", 38: "SAE2 SAWR", 39: "1FE2", 42: "SAWR", 43: "8FC1",
+        45: "8FC1", 46: "1FE2"}
+
+
+def check_decision(council, number, evidence, districts, counts):
+    """Confirm documentary support and record the denominator, including omissions."""
+    if number not in DECISIONS.get(council, {}):
+        return
+    draft, final = DECISIONS[council][number]
+    evidence.update(draft_paragraphs=draft, final_paragraphs=final)
+    target = evidence["electors"]
+    if council == "cheshire-east":
+        evidence["omitted"] = OMIT.get(number, "").split()
+        if number in (10, 11):
+            evidence["basis"] += ". Remer Street adjustment within old Crewe East"
+            evidence["weighting"] = "single origin"
+            return
+        known = evidence["proposal_base"]
+        if number == 16:
+            evidence["basis"] += ". Excludes the Bluebell Green and Dunkirk Farm transfer"
+        if number == 18:
+            evidence["basis"] += ". Excludes AST4 including forecast growth"
+        if set(evidence["omitted"]) & set(evidence["whole_districts"]):
+            raise ValueError(number)
+        if number not in OMIT and number != 16:
+            # Paragraph 25 explains geocoding differences. Check identical
+            # absolute changes across both years, including their sign.
+            if target-known != evidence["projected"]-evidence["proposal_projected"] or abs(target-known) > 15:
+                raise ValueError(number)
+        evidence["weighting"] = "adopted districts"
+    elif council == "canterbury":
+        if evidence["omitted"]:
+            raise ValueError(number)
+        known, target = evidence["matched"], evidence["consultation_total"]
+        evidence["weighting"] = "adopted areas"
+    else:
+        units = ["CA", "CB"] if number == 16 else ["PAM", "PBM", "PCM"]
+        if any(norm(districts[k][0]) != norm(next(iter(counts))) for k in units):
+            raise ValueError(number)
+        known = sum(districts[k][1] for k in units)
+        evidence.update(whole_districts=units, matched=known, weighting="retained core")
+        evidence["basis"] += ". Excludes " + ("Boyds" if number == 16 else "Stainsby Hall Farm")
+    if not .80 <= known/target <= 1.005:
+        raise ValueError((number, known, target))
+    evidence["input_ratio"] = known/target
