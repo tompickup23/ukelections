@@ -32,18 +32,27 @@ def verify(folder):
         full = {x["ward"]: x for x in rows("model_inputs_sensitivity")}
         strict = {x["ward"]: x for x in rows("model_inputs_strict")}
         assert set(latest) == set(full) == {x["id"] for x in wards}
-        assert len(strict) == 4273 and len(current) == 4380 and len(matched) == 4310
+        assert len(strict) == 4273 and len(current) == 4397 and len(matched) == 4310
         assert strict.keys() < matched.keys() < current.keys() < full.keys()
         assert {i for i in full if full[i]["evidence_route"].startswith("inferred documented")} == current.keys() - matched.keys()
         assert sum(int(latest[i]["seats"]) for i in matched) == 6827
-        assert sum(int(latest[i]["seats"]) for i in current) == 6956
+        assert sum(int(latest[i]["seats"]) for i in current) == 6986
         assert sum(int(x["seats"]) for x in latest.values()) == 6998
         gap = rows("ward_gap_review")
         assert len(gap) == len({x["id"] for x in gap}) == 103
         review = rows("boundary_review")
         assert len(review) == len({x["id"] for x in review}) == 51
-        assert Counter(x["arm"] for x in review) == {"counts": 20, "origin": 6, "largest": 11, "equal": 14}
+        assert Counter(x["arm"] for x in review) == {"counts": 20, "origin": 6, "largest": 4, "equal": 4, "balance": 17}
         assert {x["id"] for x in review if x["arm"] in ("equal", "largest")} == full.keys() - current.keys()
+        conditional = rows("conditional_wards")
+        assert {x["id"] for x in conditional} == full.keys() - current.keys()
+        assert len(conditional) == 8 and sum(int(x["seats"]) for x in conditional) == 12
+        scores = rows("accuracy_2026")
+        assert len(scores) == len({x["ballot"] for x in scores}) == 2160
+        assert Counter(x["route"] for x in scores) == {"parts": 459, "filled": 134, "native": 1567}
+        assert all(x["ballot"].endswith(".2026-05-07") and ".by." not in x["ballot"] for x in scores)
+        for model, calls in (("c2", 1487), ("u1", 1253)):
+            assert sum(x["actual"] == x[model] for x in scores) == calls
         for x in review:
             assert (x["inclusion"] == "current") == (x["id"] in current)
             assert x["finding"] and x["draft_paragraphs"] and x["final_paragraphs"]
@@ -51,7 +60,14 @@ def verify(folder):
             parts = json.loads(x["predecessors"])
             if x["id"] == "somerset/yeovil-central":
                 assert {p["ward"] for p in parts.values()} == {"Yeovil Central", "Yeovil South"}
-            if x["arm"] == "counts":
+            if x["arm"] == "balance":
+                count = json.loads(x["inferred_counts"])
+                n = sum(count.values())
+                assert min(count.values()) > 0 and .8 <= n/int(x["base_electorate"]) <= 1
+                assert n + int(x["omitted_electors"] or 0) == int(x["base_electorate"])
+                assert sorted(v/n for v in count.values()) == sorted(p["weight"] for p in parts.values())
+                assert x["prior_arm"] in ("largest", "equal")
+            elif x["arm"] == "counts":
                 assert .8 <= float(x["input_ratio"]) <= 1
             elif x["arm"] == "equal":
                 assert len(parts) > 1 and all(p["weight"] == 1/len(parts) for p in parts.values())
@@ -106,6 +122,13 @@ def verify(folder):
         assert counts == 73
         print("Rebuilt", counts, "reviewed share vectors")
 
+    prior = folder.parent / "r4"
+    if (prior / "boundary_review.csv").exists():
+        with (prior / "boundary_review.csv").open() as f:
+            pending = {x["id"] for x in csv.DictReader(f) if x["inclusion"] == "sensitivity only"}
+        assert pending == {x["id"] for x in review if x["arm"] in ("balance", "largest", "equal")}
+        assert (prior / "ordinary_checked.csv").read_bytes() == (folder / "ordinary_checked.csv").read_bytes()
+        print("Reconciled 25 sensitivity cases and verified unchanged history")
     baseline = folder.parent / "r3"
     if (baseline / "ward_gap_review.csv").exists():
         with (baseline / "ward_gap_review.csv").open() as f:

@@ -10,6 +10,7 @@ import pandas as pd
 
 from common import OUT, REPO, UNIVERSE, sha256
 from election_library import ARCHIVE, HOME, KEYS, read, slate
+from library_balances import apply_balance, balances, somerset
 from library_lineage import BASE, DOCUMENTS, revisit
 from library_extensions import alternatives, check_decision, CE_URL, SUPPLEMENTS
 from library_reconcile import COUNTS, INGLEBY, reviewed
@@ -81,10 +82,18 @@ def matches(folder, council, report, pairs, names):
         districts = {r["pd"]: (r["old"], r["electors"], None)
                      for r in read(STORE / "redrawn_districts.json")[council]["rows"]}
         assigned = set()
+        reconciled = somerset(read(STORE / "redrawn_districts.json")[council]["rows"], totals)
         urls.extend(BASE + path for path in DOCUMENTS[council])
         for name, counts, evidence, number in alternatives(folder, STORE, council, {}, {}, set(), names):
             counts, evidence["scenario"] = revisit(council, name, evidence, districts, counts, assigned)
-            yield name, counts, 1, urls + SUPPLEMENTS[council], number, evidence, sum(totals.values())
+            extra = []
+            if name in reconciled:
+                counts = apply_balance(evidence, reconciled[name], districts, partial=True)
+                if name == "Bridgwater Kingsdown":
+                    extra.append(BASE + "2025-06/councillors_1.zip")
+                if name.startswith(("Highbridge", "Burnham")):
+                    extra.append(BASE + "2025-06/mp.zip")
+            yield name, counts, 1, urls + SUPPLEMENTS[council] + extra, number, evidence, sum(totals.values())
         return
     key = council.replace("-of-", "-")
     doc = folder / "evidence" / (key + ".xlsx")
@@ -136,6 +145,7 @@ def matches(folder, council, report, pairs, names):
         links = [CE_URL] if section.startswith("Council") else SUPPLEMENTS[council] if "draft" in section else []
         yield name, split, seats, urls + links, number, evidence, total
     assigned = used.copy()
+    reconciled = balances(council, districts, table)
     for name, counts, evidence, number in alternatives(folder, STORE, council, table, districts, used, names):
         check_decision(council, number, evidence, districts, counts)
         evidence["scenario"] = False
@@ -143,6 +153,14 @@ def matches(folder, council, report, pairs, names):
         if "final_paragraphs" not in evidence:
             counts, evidence["scenario"] = revisit(council, number, evidence, districts, counts, assigned)
             links.extend(BASE + path for path in DOCUMENTS[council])
+            if number in reconciled:
+                core = council == "east-riding-of-yorkshire" and number == 24
+                counts = apply_balance(evidence, reconciled[number], districts, partial=core)
+                if core:
+                    links.append("https://www.pocklington.gov.uk/wp-content/uploads/2023/07/11-Governance-Review-Report.pdf")
+                    evidence.update(weighting="retained core", whole_districts="UA UB UC UD".split(), omitted="UE UF UG".split())
+            if council == "middlesbrough":
+                links.append("https://moderngov.middlesbrough.gov.uk/documents/g7854/Public%20reports%20pack%2016th-Feb-2023%2015.30%20Corporate%20Affairs%20and%20Audit%20Committee.pdf?T=10#page=23")
         yield name, counts, table[number][0], links, number, evidence, total
 
 
@@ -266,7 +284,7 @@ def build(folder):
                         "past": past}
     if set(ready) - set(wards) or any(not r["past"] or abs(sum(r["past"]["shares"].values()) - 1) > 1e-6 for r in ready.values()):
         raise ValueError("Invalid ward input")
-    if set(ready) != set(wards) or len(scenarios) != 25 or len(documented) != 70 or len(splits) != 20:
+    if set(ready) != set(wards) or len(scenarios) != 8 or len(documented) != 87 or len(splits) != 20:
         raise ValueError("Check December 2026 ward scope and evidence")
     additions = sorted(additions + list(scenarios))
     if len(additions) != 103:

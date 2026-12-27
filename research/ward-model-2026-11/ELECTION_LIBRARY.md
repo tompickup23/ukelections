@@ -1,4 +1,4 @@
-# UK Elections research library, December 2026, release 4
+# UK Elections research library, December 2026, release 5
 
 This is a private research snapshot. Start with `years.csv` for coverage, `ward_coverage.csv` for every verified English ward due in May 2027, and `ordinary_checked.csv` for the conservative English ward series. For the latest model features use `model_inputs_current.csv` and join its ward column to the id in `latest_2027.csv`. Open `elections.sqlite` with any SQLite client. It needs no connection or account.
 
@@ -9,13 +9,13 @@ The review starts with the 103 wards missing from release 2 and its 62 outstandi
 | Council | Previously missing | Added to current inputs | Sensitivity only |
 | --- | ---: | ---: | ---: |
 | Canterbury | 16 | 16 | 0 |
-| Cheshire East | 41 | 39 | 2 |
-| East Riding of Yorkshire | 16 | 12 | 4 |
-| Middlesbrough | 16 | 8 | 8 |
-| Somerset | 14 | 3 | 11 |
-| **Total** | **103** | **78** | **25** |
+| Cheshire East | 41 | 41 | 0 |
+| East Riding of Yorkshire | 16 | 14 | 2 |
+| Middlesbrough | 16 | 16 | 0 |
+| Somerset | 14 | 8 | 6 |
+| **Total** | **103** | **95** | **8** |
 
-Release 3 brought 52 wards into the standard file. Release 4 adds 26 more. See `boundary_review.csv` for each of the 51 rechecked wards, the report paragraphs, evidence, predecessors and method. Each of the 103 has a model input. For 25, the sources still leave the share of electors from each old ward uncertain.
+Release 3 brought 52 wards into the standard file. Release 4 added 26 more. Release 5 adds 17 documented inferences, taking the standard set to 4,397 of 4,405 wards covering 6,986 of 6,998 seats. See `boundary_review.csv` for each of the 51 rechecked wards, the report paragraphs, evidence, predecessors and method. Each of the 103 has a model input. For the eight in `conditional_wards.csv`, the available records leave too much uncertainty to use them in the standard file.
 
 Of the 62 historical comparisons, council records settled 61. For St Jude, [Portsmouth’s register of terms](https://democracy.portsmouth.gov.uk/mgUserInfo.aspx?UID=140) confirms the missing election flag for Hugh Mason on 2 May 2024. His vote count is unchanged. Belvedere in Bexley relies on [civicAPI](https://civicapi.org/results/elections/71543) to corroborate the archived counts. All 62 are in the checked English series. For a stricter sample omit the single row marked `history_secondary`.
 
@@ -56,12 +56,12 @@ Archived Birmingham City Council returns settled the last four disputes from 7 M
 | --- | ---: | ---: | --- |
 | `model_inputs_strict.csv` | 4,273 | 6,750 | Earlier boundary review and existing codes |
 | `model_inputs_matched.csv` | 4,310 | 6,827 | Adds 37 inferences matching both published electorate columns |
-| **`model_inputs_current.csv`** | **4,380** | **6,956** | Recommended for research. Adds 70 documented inferences |
-| `model_inputs_sensitivity.csv` | 4,405 | 6,998 | Adds 25 scenarios covering 42 seats. Keep the evidence_route flag out of the features |
+| **`model_inputs_current.csv`** | **4,397** | **6,986** | Recommended for research. Adds 87 documented inferences |
+| `model_inputs_sensitivity.csv` | 4,405 | 6,998 | Adds 8 scenarios covering 12 seats. Keep the evidence_route flag out of the features |
 
 Each tier recalculates national and council standing rates across its own rows. When comparing the 4,302 wards in release 2 with the current file, only these rates for Others changed. All 4,405 targets are on the verified calendar. This designation concerns the election schedule. Boundary links have their own evidence levels. Eight unopposed wards still lack a previous vote share. Candidate availability remains an assumption until nominations. Hoylake & Meols has two seats under [article 3 of the Wirral order](https://www.legislation.gov.uk/uksi/2026/1045/made).
 
-`model_inputs.csv` replays the trial method on the 4,380 standard rows. Its nine missing previous results include Idle & Thackley. The previous contest can be a by-election. `latest_2027.csv` separates the most recent ordinary poll from that contest. It includes **all** targets, so join to your chosen inputs on id = ward. There are 3,959 same-code results, 438 predecessor proxies and eight unopposed wards with blank shares. Among same-code results, 18 go back to 2019. Never use a future result in a historical test.
+`model_inputs.csv` replays the trial method on the 4,397 standard rows. Its nine missing previous results include Idle & Thackley. The previous contest can be a by-election. `latest_2027.csv` separates the most recent ordinary poll from that contest. It includes **all** targets, so join to your chosen inputs on id = ward. There are 3,959 same-code results, 438 predecessor proxies and eight unopposed wards with blank shares. Among same-code results, 18 go back to 2019. Never use a future result in a historical test.
 
 Each current tier applies nine declaration reviews and the postponed Bradford and Tamworth polls to trial features. The June polls have no comparable national standing rates, so those previous national fields are blank. See `input-check.json` for the eleven rechecked wards. The ready totals count the full sensitivity set. See current and current_seats for standard coverage. Use `council_review.csv` for the nine declaration decisions and URLs. The public baselines, historical trial files and generic engine remain separate.
 
@@ -72,11 +72,28 @@ Each current tier applies nine declaration reviews and the postponed Bradford an
 - Of the 44 documented inferences from release 3, 36 follow the [Cheshire East scheme](https://www.cheshireeast.gov.uk/pdf/elections/electoral-review/cec-wardingproposalreport-v5-final-20240315.pdf) checked against draft and [final decisions](https://www.lgbce.org.uk/sites/default/files/2025-05/cheshire_east_final_recommendations_report_0.pdf). Paragraph 25 explains small register differences. Whole districts supply the weights. Split districts are excluded. The two Crewe East successors share a single old origin, so neither requires a division of its votes. Six Canterbury wards use [council descriptions](https://haveyoursay.canterbury.gov.uk/polling-district-review-2026) and new district counts checked against adopted changes. Two Middlesbrough wards use retained old areas, excluding the additions at Boyds and Stainsby Hall Farm.
 - For documented groups with counts, the included units must reach 80% of the relevant base electorate. Weights are normalised over included units. `input_ratio` compares workbook and report counts, or covered and total new consultation counts for Canterbury. It can slightly exceed one across different vintages. It does not measure exact overlap. The cover field stays blank when overlap is unknown. Gawsworth excludes AST4, including its projected growth.
 - In release 4, 20 more wards meet the count threshold. Nine use new Canterbury district counts grouped by previous ward. Greenhill uses the two original districts and omits the changed edge. The other ten use old district counts with unmeasured fragments omitted. A further six wards retain a single old origin. Changes within that origin need no estimate of the transferred vote.
-- For the 25 remaining scenarios, `largest` uses one principal old ward in 11 cases and `equal` gives the identified old wards equal weight in 14. Yeovil Central uses scheme 91 in the main submission 1155426, which includes parts of Yeovil South. The submission also contains a different South Somerset alternative. Reference units identify the old wards. They do not imply whole districts moved. In particular, the largest arm is a judgement about the main predecessor, with no measured percentage. The other 4,380 rows also use standing rates recalculated on the full 4,405 when in this file. For a standard run use the current file directly.
+- Release 5 adds 17 inferences. For those rows, `inferred_counts` records the working electorate totals by old ward. These are arithmetic reconstructions conditional on the named transfers. Retain the original values in the linked sources for verification. The `reference_units` codes identify the old wards used in the calculation, even where several districts in that ward contribute. An empty `input_ratio` on a balance means the old contributions reconcile to the total without an omission. It does not certify exact geometry.
+- Middlesbrough’s 20 old and new totals balance at 99,075. The script checks all old and new totals jointly. The eight previously open cases use the linked changes, including the gains to Nunthorpe, the loss from Central and the two old Park End districts identified by the council. Other wards retain their previous inputs. In Cheshire East, Brereton and Dane Valley have opposing changes in both years. Bollington and Tytherington differ from their joint workbook base by two in both years. In East Riding, the Bridlington calculation isolates the incoming district CD. South Hunsley retains a single origin using North Ferriby and Swanland, with Welton omitted. The parish consultation reports a two-property realignment on the outer Swanland boundary.
+- In Somerset, calculate Kingsdown and Bower together using the two sides of Fairfax and Bridgwater Without. Treat Burnham and Highbridge jointly. The two proposed northern splits are within the same old division. Omit 303 unresolved electors in the north and 41 at the Huntspill edge. The Highbridge South allocation reserves the amount used in the earlier Highbridge North calculation. For the two northern Yeovil divisions the schemes share the Lyde and western districts. Omit the undivided Combe contribution across the pair. The review table gives the base, reference districts, omissions and source documents for each row.
+- For the eight remaining scenarios, `largest` uses one principal old ward in four cases and `equal` gives the identified old wards equal weight in four. Yeovil Central uses scheme 91 in the main submission 1155426, which includes parts of Yeovil South. The submission also contains a different South Somerset alternative. Reference units identify the old wards. They do not imply whole districts moved. In particular, the largest arm is a judgement about the main predecessor, with no measured percentage. The other 4,397 rows also use standing rates recalculated on the full 4,405 when in this file. For a standard run use the current file directly.
 - To replace these assumptions, look for final district lists with electorate counts for split pieces or an authorised address-level crosswalk. A shared polling station alone cannot establish a boundary. Check the findings and references for the affected rows in `boundary_review.csv`. The references distinguish submissions, draft proposals and final decisions.
 - `predecessors.csv` shows each old ward, weight, source and evidence. Old-ward votes are historical proxies. No votes on a new boundary have been observed. The model population feature uses the council ratio of scaled residents to electors for the new groups. No restricted shapefiles were used.
 
 [Stockton's council results](https://www.stockton.gov.uk/article/23067/Election-results) agree with the secondary shares for Hartburn and Ingleby Barwick South. Hartburn polled on [22 June](https://www.stockton.gov.uk/article/10505/Stockton-on-Tees-Borough-Council-election-results). The council labels Ingleby results as awaiting confirmation. See `candidate_changes` for six count changes across Stockton and Kirklees and `reviewed_candidates.reviewed_votes` for the corrected totals. The raw DC rows are unchanged. Earlier limitations on North Yorkshire's provisional proposals and inferred electoral splits still apply.
+
+## Accuracy of the archived forecasts
+
+`accuracy_2026.csv` is a retrospective check on 7 May 2026 outside London. It counts a correct call when the group with the largest forecast vote share finished first by aggregate candidate votes. The six groups include pooled Others. The measure does not score individual seats or council control. The files were already scored in earlier research and no model was refitted. These scores do not measure 2027 performance.
+
+| Group | Contests | C2 first calls | U1 first calls | C2 mean absolute share error |
+| --- | ---: | ---: | ---: | ---: |
+| Wards | 1,734 | 1,217 (70.2%) | 1,037 (59.8%) | 5.16 points |
+| County divisions | 426 | 270 (63.4%) | 216 (50.7%) | 4.92 points |
+| Combined | 2,160 | 1,487 (68.8%) | 1,253 (58.0%) | 5.11 points |
+
+This combines 1,940 January cases and 459 redraw cases with 239 in both. In a redraw use the rescaled parts forecast. Otherwise use the saved January C2 forecast, switching only the 134 cases missing a prior where the history experiment found one. C2 uses January polling information and its standing rule. Reconstructed U1 uses April polls and candidate lists. Only scheduled contests with a forecast from both models and a checked result count. The U1 file also has 81 Surrey contests with no C2 forecast and 20 by-elections. Outcomes use the corrected ordinary and division files, so U1 totals can differ from earlier studies. The original January C2 subset still scores 1,359 of 1,940 (70.1%) before switching routes.
+
+Across 10,000 resamples of whole councils, the 95% interval for C2 is 66.1% to 71.7%. The paired advantage over U1 is 10.8 percentage points with a 95% interval of 7.3 to 14.3 points. The comparison spans 102 councils. These intervals describe variation across the councils in this test. The combined method was checked after the results were known. Use the original studies for the prespecified comparisons.
 
 ## Example queries
 
@@ -103,7 +120,7 @@ On the original Mac use the research checkout with its existing cache link, the 
 # From the checkout root, for a live refresh only
 node scripts/ingest-dc-historic-results.mjs --scope=2027 --model-inputs --fresh
 # From research/ward-model-2026-11
-L="$HOME/ukelections-research-cache/election-library-2026-12/r4"
+L="$HOME/ukelections-research-cache/election-library-2026-12/r5"
 uv run --frozen --with openpyxl python library_wards.py "$L"
 uv run --frozen python election_library.py --out "$L" --drive "$L/drive01" --previous "$L/september.json"
 uv run --frozen python library_check.py "$L"
@@ -111,4 +128,4 @@ uv run --frozen python library_export.py "$L"
 uv run --frozen python library_verify.py "$L"
 ```
 
-The r4 folder links to the frozen annual, drive01, geo, review, evidence and wards directories and the September, cases and 2022 files in r3. The checks folder holds the downloaded review material. The archive builder needs the existing research cache, including the corrected second-trial history and bridge, old ward features, annual CSVs and council evidence. Keep the linked wards/cant.xlsx workbook and the redrawn-2026-12 cache. The verifier also compares r2 and r3 when available. The scripts do not download these files. The SQLite database and CSVs in the ZIP can be used independently.
+The r5 folder links to the frozen annual, drive01, geo, review, evidence and wards directories and the September, cases and 2022 files via r4. The checks folder holds the downloaded review material. The archive builder needs the existing research cache, including the corrected second-trial history and bridge, old ward features, annual CSVs and council evidence. Keep the linked wards/cant.xlsx workbook and the redrawn-2026-12 cache. The verifier also compares r2, r3 and r4 when available. The scripts do not download these files. The SQLite database and CSVs in the ZIP can be used independently.

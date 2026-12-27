@@ -7,11 +7,17 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from library_accuracy import compare
+
 QUERIES = {
     "boundary_review": """SELECT c.id,l.name,l.council,l.seats,
           CASE WHEN c.route LIKE 'inferred scenario %' THEN 'sensitivity only' ELSE 'current' END AS inclusion,
           json_extract(r.record,'$.district_evidence.arm') AS arm,
           json_extract(r.record,'$.district_evidence.basis') AS finding,
+          json_extract(r.record,'$.district_evidence.prior_arm') AS prior_arm,
+          json_extract(r.record,'$.district_evidence.inferred_counts') AS inferred_counts,
+          json_extract(r.record,'$.district_evidence.electors') AS base_electorate,
+          json_extract(r.record,'$.district_evidence.omitted_electors') AS omitted_electors,
           json_extract(r.record,'$.district_evidence.draft_paragraphs') AS draft_paragraphs,
           json_extract(r.record,'$.district_evidence.final_paragraphs') AS final_paragraphs,
           json_extract(r.record,'$.district_evidence.input_ratio') AS input_ratio,
@@ -75,6 +81,9 @@ QUERIES = {
 }
 
 
+QUERIES["conditional_wards"] = "SELECT * FROM (" + QUERIES["boundary_review"] + ") WHERE inclusion='sensitivity only'"
+
+
 def export(folder):
     file = folder / "elections.sqlite"
     with sqlite3.connect(file.as_uri() + "?mode=ro", uri=True) as db:
@@ -122,7 +131,8 @@ def export(folder):
                 out.writerows(cursor)
         if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Database checks failed")
-    names = ["elections.sqlite", "model_inputs.csv", "coverage.json", "input-check.json", "redrawn-check.json",
+    compare(folder, folder)
+    names = ["elections.sqlite", "accuracy_2026.csv", "model_inputs.csv", "coverage.json", "input-check.json", "redrawn-check.json",
              *[k+".csv" for k in QUERIES]]
     with ZipFile(folder / "UK-Elections-research.zip", "w", compression=ZIP_DEFLATED, compresslevel=5) as z:
         for name in names:
