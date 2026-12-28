@@ -31,3 +31,7 @@ Added 28 December 2026 after rounds one and two were seen, and before any score 
 **May 2024 is not scored.** The code refuses it. Its results are used only as training or nearby evidence for later contests, as for every other model.
 
 **Picking.** As before: explore half first, then the confirm half. Wards in districts whose county voted the May before are reported apart, because 1,320 of the 2027 wards are in that position.
+
+## Round four: UKIP's old ward vote
+
+Added after round three's scores were seen, before any score below. `near` gained little. The weakest election is May 2025, Reform UK's first full contest. **Input:** UKIP's share in ward contests of 2013 to 2016 that it fought (Andrew Teale's LEAP files; top vote per party, over the sum of top votes), on the logit scale less that year's mean, averaged by distance at 3 km and 15 km as in round three with no age weighting. Added to all lanes of `w365g` and `etw`, without `near`. May 2025 and May 2026 only, both forms.
