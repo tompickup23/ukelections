@@ -176,3 +176,4 @@ Section D's first three points are done. Nothing here changes the models, the co
 - **The two southern Wilmslow wards** have their splits set from the council's scheme, which the Commission adopted, and the counts of electors by polling district.
 - **Burnham-on-Sea South and Highbridge North** is given two old divisions, 84% and 16%, in place of one. The 16% is what the published electorates leave over; no document names the streets. It is marked as inferred in the locked file, which makes 125 such wards.
 - **Hoylake and Meols** has 2 seats in the ward list, so the 4,405 wards elect 6,998 councillors.
+- **The files the run reads** are fixed, the fourth point of section D. There are 36, with a hash for each in `research/ward-model-2026-11/results/lock_files.json`. The run now stops if one has changed or is not in that record (`LOCK_FILES.md`). The polls, new contests and the ward list are still chosen on the lock date.
