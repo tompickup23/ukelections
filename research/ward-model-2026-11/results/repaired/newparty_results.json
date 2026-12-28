@@ -1,0 +1,917 @@
+{
+ "spec": "NEWPARTY_SPEC.md",
+ "corrections": {
+  "L, before 2026-01-31": {
+   "logit": {
+    "Reform UK": 0.186,
+    "Labour": 0.04,
+    "Conservative": -0.061,
+    "Liberal Democrats": -0.247,
+    "Green Party": -0.325,
+    "Others": -0.344
+   },
+   "contests": {
+    "Reform UK": 425,
+    "Labour": 407,
+    "Conservative": 419,
+    "Liberal Democrats": 379,
+    "Green Party": 360,
+    "Others": 197
+   }
+  },
+  "SL, before 2026-01-31": {
+   "logit": {
+    "Reform UK": 0.212,
+    "Labour": 0.016,
+    "Conservative": -0.058,
+    "Liberal Democrats": -0.246,
+    "Green Party": -0.35,
+    "Others": -0.327
+   },
+   "contests": {
+    "Reform UK": 425,
+    "Labour": 407,
+    "Conservative": 419,
+    "Liberal Democrats": 379,
+    "Green Party": 360,
+    "Others": 197
+   }
+  },
+  "L, all contests to 17 December 2026": {
+   "logit": {
+    "Reform UK": 0.135,
+    "Labour": 0.144,
+    "Conservative": -0.094,
+    "Liberal Democrats": -0.287,
+    "Green Party": -0.235,
+    "Others": -0.749
+   },
+   "contests": {
+    "Reform UK": 2669,
+    "Labour": 2558,
+    "Conservative": 2611,
+    "Liberal Democrats": 2309,
+    "Green Party": 2505,
+    "Others": 1122
+   }
+  },
+  "SL, all contests to 17 December 2026": {
+   "logit": {
+    "Reform UK": 0.15,
+    "Labour": 0.124,
+    "Conservative": -0.096,
+    "Liberal Democrats": -0.284,
+    "Green Party": -0.241,
+    "Others": -0.721
+   },
+   "contests": {
+    "Reform UK": 2669,
+    "Labour": 2558,
+    "Conservative": 2611,
+    "Liberal Democrats": 2309,
+    "Green Party": 2505,
+    "Others": 1122
+   }
+  }
+ },
+ "tests": {
+  "T1": {
+   "c2": {
+    "wards": 1123,
+    "called": 750,
+    "share_error": 5.462,
+    "mean_error_pp": {
+     "Reform UK": -2.31,
+     "Labour": -0.32,
+     "Conservative": 2.21,
+     "Liberal Democrats": 3.42,
+     "Green Party": -1.6,
+     "Others": -1.4
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      366,
+      438
+     ],
+     "Labour": [
+      201,
+      156
+     ],
+     "Conservative": [
+      128,
+      117
+     ],
+     "Liberal Democrats": [
+      260,
+      206
+     ],
+     "Green Party": [
+      104,
+      134
+     ],
+     "Others": [
+      64,
+      72
+     ]
+    },
+    "gap_all_lanes": 220
+   },
+   "s1": {
+    "wards": 1123,
+    "called": 771,
+    "share_error": 5.365,
+    "mean_error_pp": {
+     "Reform UK": -2.05,
+     "Labour": -0.4,
+     "Conservative": 2.24,
+     "Liberal Democrats": 3.56,
+     "Green Party": -1.72,
+     "Others": -1.65
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      372,
+      438
+     ],
+     "Labour": [
+      200,
+      156
+     ],
+     "Conservative": [
+      130,
+      117
+     ],
+     "Liberal Democrats": [
+      264,
+      206
+     ],
+     "Green Party": [
+      103,
+      134
+     ],
+     "Others": [
+      54,
+      72
+     ]
+    },
+    "gap_all_lanes": 230,
+    "against_c2": [
+     21,
+     3,
+     41
+    ],
+    "seeds": [
+     21,
+     13,
+     25,
+     21
+    ],
+    "by_type": {
+     "anchored": [
+      4,
+      -3,
+      10
+     ],
+     "metropolitan": [
+      12,
+      -2,
+      26
+     ],
+     "no_anchor": [
+      5,
+      -6,
+      16
+     ]
+    }
+   },
+   "L": {
+    "wards": 1123,
+    "called": 767,
+    "share_error": 5.419,
+    "mean_error_pp": {
+     "Reform UK": 2.32,
+     "Labour": 0.79,
+     "Conservative": 1.95,
+     "Liberal Democrats": 1.55,
+     "Green Party": -4.45,
+     "Others": -2.15
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      530,
+      438
+     ],
+     "Labour": [
+      163,
+      156
+     ],
+     "Conservative": [
+      83,
+      117
+     ],
+     "Liberal Democrats": [
+      229,
+      206
+     ],
+     "Green Party": [
+      85,
+      134
+     ],
+     "Others": [
+      33,
+      72
+     ]
+    },
+    "gap_all_lanes": 244,
+    "against_c2": [
+     17,
+     -5,
+     41
+    ],
+    "seeds": [
+     17,
+     26,
+     24,
+     18
+    ],
+    "by_type": {
+     "anchored": [
+      4,
+      -8,
+      17
+     ],
+     "metropolitan": [
+      9,
+      -3,
+      22
+     ],
+     "no_anchor": [
+      4,
+      -9,
+      19
+     ]
+    }
+   },
+   "SL": {
+    "wards": 1123,
+    "called": 772,
+    "share_error": 5.388,
+    "mean_error_pp": {
+     "Reform UK": 3.08,
+     "Labour": 0.37,
+     "Conservative": 1.99,
+     "Liberal Democrats": 1.67,
+     "Green Party": -4.78,
+     "Others": -2.33
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      554,
+      438
+     ],
+     "Labour": [
+      157,
+      156
+     ],
+     "Conservative": [
+      76,
+      117
+     ],
+     "Liberal Democrats": [
+      228,
+      206
+     ],
+     "Green Party": [
+      81,
+      134
+     ],
+     "Others": [
+      27,
+      72
+     ]
+    },
+    "gap_all_lanes": 278,
+    "against_c2": [
+     22,
+     -5,
+     50
+    ],
+    "seeds": [
+     22,
+     16,
+     21,
+     19
+    ],
+    "by_type": {
+     "anchored": [
+      4,
+      -8,
+      16
+     ],
+     "metropolitan": [
+      8,
+      -7,
+      24
+     ],
+     "no_anchor": [
+      10,
+      -7,
+      30
+     ]
+    }
+   }
+  },
+  "T2": {
+   "c2": {
+    "wards": 1940,
+    "called": 1345,
+    "share_error": 4.892,
+    "mean_error_pp": {
+     "Reform UK": -2.24,
+     "Labour": -0.32,
+     "Conservative": -0.02,
+     "Liberal Democrats": 2.73,
+     "Green Party": -0.44,
+     "Others": 0.29
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      738,
+      825
+     ],
+     "Labour": [
+      182,
+      203
+     ],
+     "Conservative": [
+      174,
+      232
+     ],
+     "Liberal Democrats": [
+      463,
+      360
+     ],
+     "Green Party": [
+      226,
+      200
+     ],
+     "Others": [
+      157,
+      120
+     ]
+    },
+    "gap_all_lanes": 332
+   },
+   "s1": {
+    "wards": 1940,
+    "called": 1363,
+    "share_error": 4.796,
+    "mean_error_pp": {
+     "Reform UK": -1.97,
+     "Labour": -0.43,
+     "Conservative": -0.11,
+     "Liberal Democrats": 3.01,
+     "Green Party": -0.59,
+     "Others": 0.09
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      749,
+      825
+     ],
+     "Labour": [
+      184,
+      203
+     ],
+     "Conservative": [
+      167,
+      232
+     ],
+     "Liberal Democrats": [
+      484,
+      360
+     ],
+     "Green Party": [
+      215,
+      200
+     ],
+     "Others": [
+      141,
+      120
+     ]
+    },
+    "gap_all_lanes": 320,
+    "against_c2": [
+     18,
+     -6,
+     42
+    ],
+    "seeds": [
+     18,
+     15,
+     22,
+     22
+    ],
+    "by_type": {
+     "anchored": [
+      -3,
+      -11,
+      4
+     ],
+     "metropolitan": [
+      20,
+      9,
+      31
+     ],
+     "no_anchor": [
+      1,
+      -18,
+      20
+     ]
+    }
+   },
+   "L": {
+    "wards": 1940,
+    "called": 1371,
+    "share_error": 4.906,
+    "mean_error_pp": {
+     "Reform UK": 1.76,
+     "Labour": 0.49,
+     "Conservative": -0.16,
+     "Liberal Democrats": 1.17,
+     "Green Party": -2.73,
+     "Others": -0.53
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      1016,
+      825
+     ],
+     "Labour": [
+      167,
+      203
+     ],
+     "Conservative": [
+      123,
+      232
+     ],
+     "Liberal Democrats": [
+      374,
+      360
+     ],
+     "Green Party": [
+      171,
+      200
+     ],
+     "Others": [
+      89,
+      120
+     ]
+    },
+    "gap_all_lanes": 410,
+    "against_c2": [
+     26,
+     -11,
+     65
+    ],
+    "seeds": [
+     26,
+     26,
+     27,
+     31
+    ],
+    "by_type": {
+     "anchored": [
+      2,
+      -11,
+      14
+     ],
+     "metropolitan": [
+      8,
+      -12,
+      29
+     ],
+     "no_anchor": [
+      16,
+      -14,
+      47
+     ]
+    }
+   },
+   "SL": {
+    "wards": 1940,
+    "called": 1366,
+    "share_error": 4.847,
+    "mean_error_pp": {
+     "Reform UK": 2.43,
+     "Labour": 0.13,
+     "Conservative": -0.25,
+     "Liberal Democrats": 1.43,
+     "Green Party": -3.07,
+     "Others": -0.67
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      1042,
+      825
+     ],
+     "Labour": [
+      156,
+      203
+     ],
+     "Conservative": [
+      108,
+      232
+     ],
+     "Liberal Democrats": [
+      388,
+      360
+     ],
+     "Green Party": [
+      161,
+      200
+     ],
+     "Others": [
+      85,
+      120
+     ]
+    },
+    "gap_all_lanes": 490,
+    "against_c2": [
+     21,
+     -20,
+     63
+    ],
+    "seeds": [
+     21,
+     18,
+     15,
+     19
+    ],
+    "by_type": {
+     "anchored": [
+      -1,
+      -13,
+      10
+     ],
+     "metropolitan": [
+      12,
+      -15,
+      40
+     ],
+     "no_anchor": [
+      10,
+      -19,
+      41
+     ]
+    }
+   }
+  },
+  "T3": {
+   "c2": {
+    "wards": 53,
+    "called": 30,
+    "share_error": 5.352,
+    "mean_error_pp": {
+     "Reform UK": -0.05,
+     "Labour": -0.78,
+     "Conservative": 0.38,
+     "Liberal Democrats": -2.45,
+     "Green Party": 1.6,
+     "Others": 1.31
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      8,
+      9
+     ],
+     "Labour": [
+      5,
+      6
+     ],
+     "Conservative": [
+      17,
+      20
+     ],
+     "Liberal Democrats": [
+      13,
+      12
+     ],
+     "Green Party": [
+      6,
+      5
+     ],
+     "Others": [
+      4,
+      1
+     ]
+    },
+    "gap_all_lanes": 10
+   },
+   "s1": {
+    "wards": 53,
+    "called": 31,
+    "share_error": 5.078,
+    "mean_error_pp": {
+     "Reform UK": 0.02,
+     "Labour": -0.58,
+     "Conservative": 0.49,
+     "Liberal Democrats": -2.54,
+     "Green Party": 1.45,
+     "Others": 1.15
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      10,
+      9
+     ],
+     "Labour": [
+      5,
+      6
+     ],
+     "Conservative": [
+      18,
+      20
+     ],
+     "Liberal Democrats": [
+      13,
+      12
+     ],
+     "Green Party": [
+      4,
+      5
+     ],
+     "Others": [
+      3,
+      1
+     ]
+    },
+    "gap_all_lanes": 8
+   },
+   "L": {
+    "wards": 53,
+    "called": 32,
+    "share_error": 5.436,
+    "mean_error_pp": {
+     "Reform UK": 3.88,
+     "Labour": 1.03,
+     "Conservative": 0.05,
+     "Liberal Democrats": -4.36,
+     "Green Party": 0.21,
+     "Others": -0.8
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      18,
+      9
+     ],
+     "Labour": [
+      7,
+      6
+     ],
+     "Conservative": [
+      13,
+      20
+     ],
+     "Liberal Democrats": [
+      12,
+      12
+     ],
+     "Green Party": [
+      3,
+      5
+     ],
+     "Others": [
+      0,
+      1
+     ]
+    },
+    "gap_all_lanes": 20
+   },
+   "SL": {
+    "wards": 53,
+    "called": 33,
+    "share_error": 5.26,
+    "mean_error_pp": {
+     "Reform UK": 4.22,
+     "Labour": 1.06,
+     "Conservative": 0.02,
+     "Liberal Democrats": -4.44,
+     "Green Party": -0.0,
+     "Others": -0.85
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      18,
+      9
+     ],
+     "Labour": [
+      6,
+      6
+     ],
+     "Conservative": [
+      14,
+      20
+     ],
+     "Liberal Democrats": [
+      12,
+      12
+     ],
+     "Green Party": [
+      3,
+      5
+     ],
+     "Others": [
+      0,
+      1
+     ]
+    },
+    "gap_all_lanes": 18
+   }
+  },
+  "T4": {
+   "c2": {
+    "wards": 146,
+    "called": 96,
+    "share_error": 5.413,
+    "mean_error_pp": {
+     "Reform UK": -2.04,
+     "Labour": -0.11,
+     "Conservative": 0.73,
+     "Liberal Democrats": -0.54,
+     "Green Party": 1.2,
+     "Others": 0.77
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      38,
+      47
+     ],
+     "Labour": [
+      13,
+      11
+     ],
+     "Conservative": [
+      23,
+      20
+     ],
+     "Liberal Democrats": [
+      43,
+      45
+     ],
+     "Green Party": [
+      16,
+      14
+     ],
+     "Others": [
+      13,
+      9
+     ]
+    },
+    "gap_all_lanes": 22
+   },
+   "s1": {
+    "wards": 146,
+    "called": 95,
+    "share_error": 5.212,
+    "mean_error_pp": {
+     "Reform UK": -2.25,
+     "Labour": -0.01,
+     "Conservative": 0.86,
+     "Liberal Democrats": -0.37,
+     "Green Party": 1.18,
+     "Others": 0.59
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      36,
+      47
+     ],
+     "Labour": [
+      13,
+      11
+     ],
+     "Conservative": [
+      25,
+      20
+     ],
+     "Liberal Democrats": [
+      44,
+      45
+     ],
+     "Green Party": [
+      16,
+      14
+     ],
+     "Others": [
+      12,
+      9
+     ]
+    },
+    "gap_all_lanes": 24
+   },
+   "L": {
+    "wards": 146,
+    "called": 91,
+    "share_error": 5.447,
+    "mean_error_pp": {
+     "Reform UK": 3.11,
+     "Labour": 0.75,
+     "Conservative": 0.64,
+     "Liberal Democrats": -3.03,
+     "Green Party": -0.86,
+     "Others": -0.6
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      58,
+      47
+     ],
+     "Labour": [
+      13,
+      11
+     ],
+     "Conservative": [
+      14,
+      20
+     ],
+     "Liberal Democrats": [
+      41,
+      45
+     ],
+     "Green Party": [
+      13,
+      14
+     ],
+     "Others": [
+      7,
+      9
+     ]
+    },
+    "gap_all_lanes": 26
+   },
+   "SL": {
+    "wards": 146,
+    "called": 90,
+    "share_error": 5.264,
+    "mean_error_pp": {
+     "Reform UK": 3.37,
+     "Labour": 0.56,
+     "Conservative": 0.82,
+     "Liberal Democrats": -2.93,
+     "Green Party": -1.1,
+     "Others": -0.73
+    },
+    "named_first_and_won": {
+     "Reform UK": [
+      61,
+      47
+     ],
+     "Labour": [
+      12,
+      11
+     ],
+     "Conservative": [
+      13,
+      20
+     ],
+     "Liberal Democrats": [
+      40,
+      45
+     ],
+     "Green Party": [
+      13,
+      14
+     ],
+     "Others": [
+      7,
+      9
+     ]
+    },
+    "gap_all_lanes": 30
+   }
+  }
+ },
+ "rules": {
+  "L": {
+   "1 T1 calls and error": false,
+   "2 T1 lean": false,
+   "3 T2": false,
+   "4 T3": false,
+   "5 T4": false,
+   "6 seeds": true
+  },
+  "SL": {
+   "1 T1 calls and error": false,
+   "2 T1 lean": false,
+   "3 T2": true,
+   "4 T3": true,
+   "5 T4": false,
+   "6 seeds": true
+  }
+ },
+ "passes": {
+  "L": false,
+  "SL": false
+ }
+}
