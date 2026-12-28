@@ -6,6 +6,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 from datetime import date
 
@@ -21,7 +22,7 @@ import v2027_forecast as v
 import v2027_rerun as rr
 import v2027_trial3 as t3
 from bridge_level_fit import KEYS
-from common import CACHE, LANE_KEY, LANES, MAY26, OUT, REPO, UNIVERSE, logit, read_json
+from common import CACHE, LANE_KEY, LANES, MAY26, OUT, MAY26_ACTUALS, REPO, UNIVERSE, logit, pool_party, read_json
 from explore_fit import BASE, DATA, GE24, WORK
 from explore_score import share, stat
 from local_level import km, places
@@ -31,9 +32,14 @@ from sealed_2024 import no_leak
 
 WARD, COUNCIL = places()
 FEATS = BASE + GE24 + en.NEAR
+RESULTS_COMMIT = "0f4d3b75763df17c85cac217b2e8f215c26b40b5"  # main, after the May 2026 corrections of PR 296
 DAY0 = date(1970, 1, 1)
 NEW_SHA = {"bridge_level_dataset.pkl": "0093a3e0b951ef84883e60ac58956e2dbed749e8ab1ff597cd5a2b5533291465", "bridge_level_predictions.pkl": "523daf591e246f18a447a13996a0008081f0ea73a99ffac96d6906069ff28ded"}
 L = lambda x: np.asarray(logit(x))
+
+
+def corrected_results():
+    return subprocess.run(["git", "show", f"{RESULTS_COMMIT}:{MAY26_ACTUALS.relative_to(REPO)}"], cwd=REPO, capture_output=True, check=True).stdout
 
 
 def midpoint(parts):
@@ -159,6 +165,9 @@ def check():
     arms["held"], F["held"] = o["g"][keep].reset_index(drop=True), en.shares_of(o)["mixN"][keep]
 
     truth = ds.set_index("ballot_paper_id")[[f"s_{k}" for k in KEYS]].fillna(0)
+    may = json.loads(corrected_results())["by_ballot"]
+    extra = pd.DataFrame({b: {f"s_{k}": sum(x or 0 for p, x in may[b]["vote_shares"].items() if LANE_KEY[pool_party(p)] == k) for k in KEYS} for b in T if b not in truth.index}).T
+    truth = pd.concat([truth, extra])
     R = OUT / "repaired"
     f1, f2, j1 = pd.read_csv(R / "filled_forecasts.csv", keep_default_na=False), pd.read_csv(R / "redrawn_backtest_forecasts.csv", dtype={"test": str}, keep_default_na=False), pd.read_csv(R / "january_c2_wards.csv")
     c2 = {"filled": f1[f1.test == "A"].set_index("ballot_paper_id")[[f"aged_{k}" for k in KEYS]], "redrawn": f2[f2.test == "1"].set_index("ballot_paper_id")[[f"parts_{k}" for k in KEYS]],
@@ -180,6 +189,8 @@ def run():
     # the third trial on repaired data, rerun in a private folder; only file names and hashes differ (repaired_guards.patch)
     tmp = rr.STORE / "trial4-2027-2026-12-28"
     tmp.mkdir(exist_ok=True)
+    (tmp / "may-2026-corrected.json").write_bytes(corrected_results())  # two Kirklees wards start from it
+    v.MAY26_ACTUALS = t3.agg.MAY26_ACTUALS = tmp / "may-2026-corrected.json"
     v.HASHES.pop(v.BASE)
     v.BASE = DATA
     v.HASHES[DATA] = NEW_SHA[DATA.name]
