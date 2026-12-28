@@ -105,7 +105,7 @@ Difference from C2g in January, with 95% intervals (councils resampled):
 
 **Polls 14 weeks out.** Tested on 138 dates from 2018 to 2026, with no ward results. Averages over 7, 14, 28 and 56 days miss the average 95 days later by 2.04, 2.04, 2.07 and 2.17 points. Carrying on a quarter of the recent trend gives 2.04. None is better than the 14 days now used. Labour moved 2.7 points on average and Reform UK 2.3; one time in ten they moved more than 5.6 and 4.8.
 
-**UKIP's 2013 to 2016 ward vote.** Added to the tree models, it moves wards called by between 7 fewer and 22 more in May 2025 and May 2026. Not worth its complexity. Only 2,209 of 7,907 old contests could be placed on the map, so this is a weak test of the idea.
+**UKIP's 2013 to 2016 ward vote.** Added to the tree models, it moves wards called by between 5 fewer and 22 more in May 2025 and May 2026. Not worth its complexity. Only 2,209 of 7,907 old contests could be placed on the map, so this is a weak test of the idea.
 
 **How much room is left?** The same ward voting twice within 400 days had the same party first in 79% to 87% of cases in 2019, 2022 and 2023 (May to May), and in 71% of 149 pairs in 2026, by-elections included. C2 calls 82% to 85% in those three years and 65% in 2026. Opinion also moves between two votes, so this is a rough guide, not a limit. It suggests little is left in ordinary years; May 2025, at about half, is the exception.
 
