@@ -21,6 +21,11 @@ const ctl = loadMay7Control();
 const pa = loadMay7Postaudit();
 const wardsLive = loadModelRecord().tests.find((t: any) => t.id === "council-wards").live;
 const head = loadMay7Headline();
+const rescored = pa.snapshot?.rescored;
+const corrections = JSON.parse(readFileSync(path.resolve("data/results/may-2026/council-corrections.json"), "utf8"));
+const correctedWards = Object.keys(corrections.corrections).length;
+const unresolved = corrections.unresolved.length;
+const rescoredOn = rescored && new Date(rescored.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const seatsWon = ctl.summary?.aggregate_seats?.won || {};
 const seatsWonTotal = Object.values(seatsWon).reduce(
@@ -157,10 +162,20 @@ const reformMajorities = (ctl.councils as any[])
       Two forecasts were live for 7 May 2026. The pre-registration (sha256-witnessed 11 days before polling day) and
       the as-served forecast, which added one extra step (a Reform realignment uplift) calibrated on the morning
       of polling day after we spotted a structural undershoot in northern unitaries.
-      The table is the first scoring, of 10 May 2026: {liveSummary.ballots_evaluated?.toLocaleString()} ballots, six of them
+      The table is the ballot by ballot scoring first published on 10 May 2026: {liveSummary.ballots_evaluated?.toLocaleString()} ballots, six of them
       mayoralties. The figures at the top of this page and on the <a href="/forecast-record/">forecast record</a> come from the
       later like-for-like scorecard, which scores only council wards and names the leading party by pooled vote share, so they differ slightly.
     </p>
+    {rescored && (
+      <p>
+        <strong>Corrected {rescoredOn}.</strong> Results in {correctedWards} of the wards we hold were wrong or incomplete and have been
+        checked against the councils' own published results or Democracy Club's current record. The forecasts are unchanged and have been scored again.
+        On this table's scoring the polling-day version first read {(rescored.first_published.live.winner_accuracy * 100).toFixed(1)}% and the locked
+        version {(rescored.first_published.prereg.winner_accuracy * 100).toFixed(1)}%. Each correction is dated on its ward page.
+        {" "}{unresolved} wards still have a figure we could not settle.
+        The full list is in <a href="https://github.com/tompickup23/ukelections/blob/main/data/results/may-2026/council-corrections.json">the corrections file</a>.
+      </p>
+    )}
     {preregRef && (
       <p class="caption">
         Check the witness yourself. The forecast file at the head of the repository is rebuilt nightly, so the

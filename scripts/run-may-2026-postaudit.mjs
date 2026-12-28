@@ -7,6 +7,10 @@
  *   node scripts/run-may-2026-postaudit.mjs                       # main audit
  *   node scripts/run-may-2026-postaudit.mjs --shadow              # also score shadow (no-Step-9b) forecast
  *   node scripts/run-may-2026-postaudit.mjs --manifest=preregistration-2026-04-26.json
+ *   node scripts/run-may-2026-postaudit.mjs --rescore --reason="..." --on=YYYY-MM-DD
+ *       scores the published audit again after a correction to the results.
+ *       The three forecasts are read from the commits in RESCORE_FORECASTS and
+ *       refused if a hash differs, so only the results can move the scores.
  *
  * Outputs:
  *   data/transparency/may-2026-postaudit-{run_date}.json  (full per-ballot deltas + summaries)
@@ -26,6 +30,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -343,6 +348,10 @@ function writeMarkdownSummary(out, mdPath) {
   const shadowS = out.shadow?.summary;
   const lines = [];
   lines.push(`# May 7 2026 Post-Audit\n`);
+  const re = out.snapshot.rescored;
+  if (re) {
+    lines.push(`**Rescored ${re.on}.** ${re.reason} First published scores: locked forecast ${(re.first_published.prereg.winner_accuracy * 100).toFixed(1)}%, polling-day version ${(re.first_published.live.winner_accuracy * 100).toFixed(1)}%.\n`);
+  }
   lines.push(`Generated: ${out.snapshot.generated_at}`);
   lines.push(`Election date: ${out.snapshot.election_date}`);
   lines.push(`Manifest: ${out.snapshot.manifest}\n`);
@@ -441,7 +450,66 @@ function writeMarkdownSummary(out, mdPath) {
   writeFileSync(mdPath, lines.join("\n") + "\n");
 }
 
+const PUBLISHED_AUDIT = "data/transparency/may-2026-postaudit-2026-05-10.json";
+const RESCORE_FORECASTS = {
+  prereg: { commit: "ab3d999", path: "data/predictions/may-2026/local-and-mayor.json" },
+  live: { commit: "5e85c84", path: "data/predictions/may-2026/local-and-mayor.json" },
+  shadow: { commit: "39c0b5b", path: "data/predictions/may-2026/local-and-mayor.shadow-no-step9b.json" },
+};
+
+function rescore() {
+  const published = readJson(PUBLISHED_AUDIT);
+  const bundle = readJson("data/results/may-2026/local-and-mayor.merged.json");
+  const forecasts = {};
+  const out = { ...published };
+  for (const [key, { commit, path }] of Object.entries(RESCORE_FORECASTS)) {
+    const buf = execFileSync("git", ["show", `${commit}:${path}`], { cwd: REPO, maxBuffer: 256 * 1024 * 1024 });
+    const sha = sha256(buf);
+    if (sha !== published[key].sha256_actual) throw new Error(`${key} forecast hash ${sha} is not the audited ${published[key].sha256_actual}`);
+    forecasts[key] = JSON.parse(buf.toString("utf8"));
+    out[key] = {
+      ...published[key],
+      ...audit({
+        predictions: forecasts[key].predictions,
+        actuals: bundle.by_ballot,
+        label: published[key].label,
+        manifestEntry: published[key].manifest_entry,
+        manifestSha: sha,
+      }),
+    };
+  }
+  const { cohort, detail } = reformCohortFromDiff(forecasts.live, forecasts.shadow);
+  out.step9b = step9bCohortAudit({ live: forecasts.live, shadow: forecasts.shadow, actuals: bundle.by_ballot, cohort, cohortDetail: detail });
+  if (bundle.snapshot.sha256 !== published.snapshot.actuals_sha256) {
+    if (!args.reason || !args.on) throw new Error("The results changed: say why with --reason and when with --on");
+    const brief = (a) => Object.fromEntries(["prereg", "live", "shadow"].map((k) => [k, a[k].summary]));
+    out.snapshot = {
+      ...published.snapshot,
+      target_ballots: bundle.coverage.target_ballots,
+      declared_ballots: bundle.coverage.declared_ballots,
+      coverage_pct: bundle.coverage.coverage_pct,
+      actuals_sha256: bundle.snapshot.sha256,
+      rescored: {
+        on: args.on,
+        reason: args.reason,
+        // The first published scores stay on the record through later rescores.
+        first_published: published.snapshot.rescored?.first_published || {
+          actuals_sha256: published.snapshot.actuals_sha256,
+          ...brief(published),
+        },
+      },
+    };
+  }
+  writeFileSync(join(REPO, PUBLISHED_AUDIT), JSON.stringify(out, null, 2));
+  writeMarkdownSummary(out, join(REPO, PUBLISHED_AUDIT.replace(/json$/, "md")));
+  for (const k of ["prereg", "live", "shadow"]) {
+    const s = out[k].summary;
+    console.log(`${k}: ${s.ballots_evaluated} ballots, winner ${(100 * s.winner_accuracy).toFixed(2)}%, MAE ${(100 * s.major_party_mae_avg).toFixed(3)}pp`);
+  }
+}
+
 function main() {
+  if (args.rescore) return rescore();
   const manifestFile = args.manifest || pickLatestManifest();
   if (!manifestFile) {
     console.error("No pre-registration manifest found in data/transparency/");
