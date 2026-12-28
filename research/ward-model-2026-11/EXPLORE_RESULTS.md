@@ -5,7 +5,7 @@
 ## The short version
 
 1. **Changing the method helps more than adding local corrections did.** Two leads stand out: `mix3`, the dependable one, and `et_w`, the big May 2026 gain with less behind it.
-2. **Most of what is left to gain is national or council-wide,** not ward detail.
+2. **Shared national and council misses are worth fixing, but they are not most of the error.** Corrected 28 December 2026: this line first said most of what is left to gain is national or council-wide. The figures below do not support that.
 
 ## Where the errors are
 
@@ -17,7 +17,19 @@ May 2026, 2,576 wards. C2 called 1,672. If it had been told, for every party:
 | The average miss in each region | 1,858 | +186 |
 | The average miss in each council | 1,953 | +281 |
 
-These use the results themselves, so they are ceilings, not methods. Of the wards C2 got wrong, 450 were led by Reform UK, half of the total. In 551 of the 2,576 wards the top two finished within 5 points.
+These use the results themselves, so they are ceilings, not methods. Even the council one would fix 281 of C2's 904 misses.
+
+C2's squared share error, split into the part every ward shares, the part a council's wards share, and the rest:
+
+| | 2019 | 2021 | 2022 | 2023 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| National | 7% | 11% | 5% | 7% | 9% | 13% |
+| Council | 19% | 19% | 25% | 19% | 16% | 27% |
+| Single wards | 74% | 71% | 70% | 74% | 75% | 59% |
+
+The single ward part includes local chance that no model could predict. How much is not known.
+
+ Of the wards C2 got wrong, 450 were led by Reform UK, half of the total. In 551 of the 2,576 wards the top two finished within 5 points.
 
 ## The leads
 
@@ -71,7 +83,7 @@ No variant is good at both. `mix3` does not fix Lancashire.
 
 1. **Write fixed rules for `mix3` as a replacement for C2,** including the January form (no candidate lists) and the filled 2027 history, neither tested here.
 2. **Lock `et_w` as a sealed side forecast** for May 2027. It costs nothing and a real election decides it.
-3. **Work on the council-wide error,** the largest part. Candidates: who runs the council, whether residents' or independent groups are standing, and each council's own past departure from national swing.
+3. **Work on the council-wide error,** the larger of the two shared parts. Candidates: who runs the council, whether residents' or independent groups are standing, and each council's own past departure from national swing.
 
 ## Limits
 
