@@ -1,8 +1,6 @@
 # Draft addendum to the May 2027 pre-registration
 
-**Draft only, sixth version, 28 December 2026. Not applied.** `docs/preregistration-2027.md` is unchanged, and only the owner can adopt one of these. Earlier versions are in the history of this file. The fifth named C2. **This one names `mixN`,** a mix of three methods that beat C2 in a test fixed in advance.
-
-**Decided by the owner on 28 December 2026: version C, with `mixN` named and C2 and U1 locked beside it.** Versions A and B stay here as the record of what else was considered. The addendum itself is still to be applied, once the two choices about the ward list under "What the owner decides" are made.
+**Superseded on 28 December 2026.** Version C and the common terms, with the owner's decisions on the ward list, the 124 inferred wards and the last results corrections, are now written into the addendum at the end of `docs/preregistration-2027.md`. **That text governs; this file is only the record of what was considered.** Everything below is the sixth version, as it stood before those decisions.
 
 ## What `mixN` is
 
