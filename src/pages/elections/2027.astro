@@ -19,6 +19,7 @@ const ocd: any = rec.open_council_data;
 const NATIONS: Array<[string, string]> = [["E", "England"], ["S", "Scotland"], ["W", "Wales"]];
 const conflicts = data.not_verified.filter((c: any) => c.conflict);
 const otherUnverified = data.not_verified.filter((c: any) => !c.conflict);
+const thanetSource = councils.find((c) => c.slug === "thanet")!.year_source;
 const n = (x: number) => x.toLocaleString("en-GB");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -73,8 +74,8 @@ const sources = (c: any) =>
   <section class="section">
     <h2>How this list is built</h2>
     <p>
-      A council is listed when its electoral change order, the statute or its own election page sets its next election
-      in 2027. The seats up, the council's current control and its last election are each read from the council's own
+      A council is listed when its electoral change order, the statute or its own website puts its next election
+      in 2027. For Thanet the source is the <a href={thanetSource.url}>Local Government Boundary Commission for England</a>, which reviewed the council's wards. The seats up, the council's current control and its last election are each read from the council's own
       page, its order or the statute, and every figure links to where we read it. Where we could not find a source, the
       cell is blank. We do not estimate. That matters most for councils that elect by thirds: their seats up are set by the
       notice of election, which councils publish in March, so most are blank for now.

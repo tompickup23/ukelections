@@ -151,7 +151,7 @@ export function councilNextElection(slug: string | null | undefined): NextElecti
       sources: [...source, ORDINARY_DAY_SOURCE[record.nation]],
       reason: [
         PATTERN_TEXT[record.pattern],
-        `The year is set by ${record.source_label}; polling day is the statutory first Thursday in May.`,
+        `The year comes from ${record.source_label}; polling day is the statutory first Thursday in May.`,
         "Check the council's notice of election nearer the time.",
       ].filter(Boolean).join(" "),
     };

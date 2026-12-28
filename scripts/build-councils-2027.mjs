@@ -38,8 +38,9 @@ const p = (rel) => path.join(ROOT, rel);
 const readJson = (rel) => JSON.parse(readFileSync(path.isAbsolute(rel) ? rel : p(rel), "utf8"));
 const OUT = "data/identity/councils-2027.json";
 
-// The four councils whose own pages contradict the MHCLG letter of 7 September 2026.
-export const CONFLICT_SLUGS = ["lichfield", "tewkesbury", "wychavon", "derbyshire-dales"];
+// Councils whose own pages contradict the MHCLG letter of 7 September 2026.
+// Lichfield and Tewkesbury left on 26 December 2026: their pages now confirm May 2027.
+export const CONFLICT_SLUGS = ["wychavon", "derbyshire-dales"];
 // Public counts used only to reconcile, never as a source.
 export const POLLCHECK_CHECK = { councils: 269, seats: 10018, note: "Pollcheck's public count for 6 May 2027, as reported to us; its robots.txt disallows our crawler, so we did not fetch it. Used as a check only." };
 
