@@ -1,6 +1,6 @@
 # Draft addendum to the May 2027 pre-registration
 
-**Draft only, fourth version, 27 December 2026. Not applied.** `docs/preregistration-2027.md` is unchanged, and only the owner can adopt one of these. The first version is of 25 December, the second of 26 December and the third of 27 December; all are in the history of this file. This one uses repaired data (`REPAIR.md`).
+**Draft only, fifth version, 28 December 2026. Not applied.** `docs/preregistration-2027.md` is unchanged, and only the owner can adopt one of these. The first version is of 25 December, the second of 26 December, the third and fourth of 27 December; all are in the history of this file. The fourth moved to repaired data (`REPAIR.md`). This one changes term 4: C2 is not given candidate lists at any vintage.
 
 **Recommended: version C, both models locked and C2 named.** The recommendation has not changed. The evidence behind it has.
 
@@ -17,7 +17,7 @@
 
 - **C2's lead is now clear of zero on the whole list:** 6.7 points, 95% interval 3.2 to 10.2. In the second version, with 323 wards blank, it was 2.6 points and could have been chance.
 - **65 results behind the tests had been copied wrongly.** Repairing them cost C2 0.8 points in January's test and changed no verdict (`REPAIR.md`).
-- **The repair exposed a fault in C2 that matters after nominations.** See the fourth weakness in version C.
+- **The repair exposed a fault in C2 that matters after nominations.** Three fixes were tested on 28 December and none passed (PR 297), so term 4 now keeps candidate lists out of C2. See the fourth weakness in version C.
 - **124 of the 430 redrawn wards rest on inferences from documents** (`V2027_TRIAL3.md`). The rate given to them comes from redrawn wards of May 2026, whose old parts were measured on the map, so it may be a little kind to them.
 - **These rates are arithmetic, not a forecast of the score.** They give each 2027 ward the rate at which each model called the May 2026 wards most like it. They were worked out after those scores were known.
 
@@ -60,7 +60,7 @@ To adopt one, paste the version's text and then the common terms at the end of `
 > - **Its forecasts for 430 redrawn wards rest on the old wards they are made of**, and for 124 of those the make-up is inferred from documents. Another 8 have no forecast. With those counted as misses, the same evidence puts C2 at 68.9% and U1 at 62.2%.
 > - **It gets more wards right but not the party totals.** In that test it named the Liberal Democrats first in 448 wards, and they won 360. It named the Conservatives first in 164, and they won 232. U1's totals were closer for three of the six party groups.
 > - **It has done worst when support moved sharply.** It called 49.6% of wards in May 2025.
-> - **It can jump when candidate lists arrive.** Given the lists for May 2026 it called 1,220 of the 1,940 wards, fewer than without them, because a small change in how many wards Labour contests moves every forecast at once. Vintage 1 assumes the five main parties stand everywhere and is not affected.
+> - **It cannot use candidate lists.** Given the lists for May 2026 it called 1,220 of the 1,940 wards, fewer than without them, because a small change in how many wards Labour contests moves every forecast at once. Three fixes were tested and none passed. So it assumes who stands at every vintage (term 4), and will give a share to some parties that have no candidate in a ward.
 >
 > Both models will be scored in full after the election, whichever does better.
 >
@@ -75,7 +75,10 @@ To adopt one, paste the version's text and then the common terms at the end of `
 > 1. **What was already known.** Runs of C2 for 2027 were made on 28 November, twice on 26 December and three times on 27 December 2026, and have been read. U1 has produced no 2027 forecast. This change is therefore not blind to C2's 2027 figures. No 2027 result exists.
 > 2. **Which wards.** The list is `data/identity/wards-2027.json` as at the lock, limited to councils whose 2027 election is verified: 194 councils and 4,405 wards on 26 December 2026. It replaces the 158 councils in section 1. The manifest records the list's hash. A council verified later joins at the next vintage and is scored from that vintage only.
 > 3. **C2 as locked** is the single fit tested in `JANUARY_RESULTS.md`: the inputs, settings and seed (20261127) of `V2027_SPEC.md`, trained on every contest before the lock date. The manifest records the hash of the code, data, settings and polls.
-> 4. **Who stands at vintage 1.** No candidate lists exist. Reform UK, Labour, the Conservatives, the Liberal Democrats and the Green Party are assumed to stand in every ward. Others are assumed where another candidate stood at the ward's last scheduled election. Every ward's page says this is an assumption. The statements of persons nominated replace it at vintage 2.
+> 4. **Who stands.** No candidate lists exist at vintage 1. Reform UK, Labour, the Conservatives, the Liberal Democrats and the Green Party are assumed to stand in every ward. Others are assumed where another candidate stood at the ward's last scheduled election. Every ward's page says this is an assumption.
+>    - **C2 keeps this assumption at vintages 2 and 3.** The statements of persons nominated are not given to it. From vintage 2, every ward's page also lists the parties that are standing, and says where the forecast assumed otherwise. No share is removed or shared out again by hand.
+>    - **This changes only if** a fix passes rules set before its scores are seen, and a dated addendum adopts it before vintage 2 is computed.
+>    - **U1 is not affected.** It uses the statements from vintage 2, as section 2 already says.
 > 5. **Ward history.** Where C2's data holds no earlier contest for a ward, its last scheduled result is given to C2 as that ward's own history. The training contests do not change. This was specified, tested and passed in `FILLED_RESULTS.md`: on 1,147 May 2026 wards with results at least three and a half years old, C2 called 766 with them and 661 without.
 > 6. **Redrawn wards** are forecast from the old wards they are made of, where council lists or published review documents give the parts, by the method that passed in `REDRAWN_RESULTS.md`: 320 of 459 called, against U1's 248. Wards whose split would have to be assumed stay blank. Each inferred ward is marked in the locked file.
 > 7. **Polls.** The site's 14 day average on the lock date, from Great Britain polls only, as the site's series now is. C2's past averages also included some United Kingdom samples.
@@ -100,4 +103,4 @@ To adopt one, paste the version's text and then the common terms at the end of `
 - Close the gaps in PR 249, or lock C2 alone.
 - Correct Hoylake and Meols in the ward list: the order gives it 2 seats, not 3 (SI 2026/1045, article 3(4)). PR 294 does this.
 - Lock on the repaired data (`REPAIR.md`), not the dataset named in `V2027_SPEC.md`.
-- Before vintage 2, test a fix for the jump described above, with its rules set first. Until one passes, using real candidate lists risks a worse forecast than assuming who stands.
+- Optional, before vintage 2: test another fix for the jump, with its rules set first and on contests not yet scored. Without one, term 4 stands and C2 is not given candidate lists.
