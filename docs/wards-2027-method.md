@@ -53,7 +53,7 @@ For each council:
    | Somerset | SI 2026/1047 | 93 divisions | 96 |
    | Stockton-on-Tees | SI 2023/1342 | 27 | 56 |
    | Westmorland and Furness | SI 2026/296 | 35 | 65 |
-   | Wirral | SI 2026/1045 | 22 | 66 |
+   | Wirral | SI 2026/1045 | 22 | 65 |
 
 2. **Small transfers in 2027.** Five orders made at a council's request move a parish-led area between named district wards from 2027: Teignbridge (SI 2024/1194), Uttlesford (SI 2024/597) and Wealden (SI 2024/435), and in the unverified block Mid Devon (SI 2024/1373) and Derbyshire Dales (SI 2024/484). The council keeps its May 2026 wards; the 11 named wards are marked `altered_2027`.
 
@@ -359,3 +359,9 @@ One source only, so left as they were: Brighton and Hove (Hanover and Elm Grove,
 - Of the 53 blanks, 24 now have a figure and 29 wards have no seat due. Ten of the 29 rest on LEAP alone (Eastleigh Botley, four in Hyndburn, two in Kingston upon Hull, Crawley Tilgate, two in Rugby); the rest on councillors' terms or an order.
 - Seven wards outside the ten redrawn councils had no past result of any kind. All seven were returned unopposed in 2023, so there are no votes to find. LEAP does hold a 2019 vote for Fulstow (East Lindsey), added as context.
 - Of the 34 wards still without a baseline, 29 were unopposed in 2023 and say so in their note. The other five are not proven: Kelsey Wold (West Lindsey) and Castle, Glen, Lincrest and Morton (South Kesteven).
+
+## 13. Wirral and Somerset, 28 December 2026
+
+- **Hoylake & Meols (Wirral) elects 2, not 3.** [The Wirral (Electoral Changes) Order 2026](https://www.legislation.gov.uk/uksi/2026/1045/made), article 3(4), gives every ward 3 councillors "save for the ward of Hoylake & Meols". Our reader of the orders missed the words "in relation to which"; it now catches them. The Commission's final report agrees: 65 councillors for the borough (para 9) and 2 for this ward. The 4,405 verified wards now have 6,998 seats up.
+- **Two councils' seats up were the size of the present council.** The public calendar had 66 for Wirral and 110 for Somerset. Their new wards elect 65 and 96. For Somerset, Schedule 1 of [SI 2026/1047](https://www.legislation.gov.uk/uksi/2026/1047/made) lists 93 divisions with 96 councillors, and the Commission's final report says 96 (para 10). The ward list already had 96.
+- `wards-2027-corrections.mjs` now carries a changed council total from the calendar to a council that was already verified.
