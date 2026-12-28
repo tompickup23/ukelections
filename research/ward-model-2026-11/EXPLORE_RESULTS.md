@@ -101,7 +101,7 @@ Difference from C2g in January, with 95% intervals (councils resampled):
 - **January halves the gain.** The mix is still better, but by less.
 - **`mixN` has the lower share error in all six Mays in both forms.** It is the best candidate, though nearby results add only a little to `mix`: 28 wards in January, 9 on polling day.
 - **`et_w` should not be used in January.** It is worse than C2g in five of the six years. The earlier suggestion to lock it as a January side forecast is withdrawn.
-- **Waiting for April is worth more than any of this.** Real candidate lists and fresh polls take `mixN` from 9,180 to 9,299 wards, and share error from 6.55 to 5.78. Part of the share error gap is parties assumed to stand that did not. May 2026 went the other way: January called more wards, because Reform UK's higher January polls offset the models' lean.
+- **Waiting for April is worth more than any of this.** Real candidate lists and fresh polls take `mixN` from 9,180 to 9,299 wards, and share error from 6.55 to 5.78. **Later the same day the two were separated (`V2027_TRIAL4.md`): fresh polls give the gain in wards called, 9,329 with no lists; lists lower only the share error.** Part of the share error gap is parties assumed to stand that did not. May 2026 went the other way: January called more wards, because Reform UK's higher January polls offset the models' lean.
 
 **Polls 14 weeks out.** Tested on 138 dates from 2018 to 2026, with no ward results. Averages over 7, 14, 28 and 56 days miss the average 95 days later by 2.04, 2.04, 2.07 and 2.17 points. Carrying on a quarter of the recent trend gives 2.04. None is better than the 14 days now used. Labour moved 2.7 points on average and Reform UK 2.3; one time in ten they moved more than 5.6 and 4.8.
 
