@@ -1,92 +1,61 @@
-# Ward model back-test on 2021 to 2023, stage A: specification
+# Two back-tests of `mixN`: rules
 
-Written 27 November 2026, before any forecast for these contests was produced or scored. Research only; nothing on the site reads it.
+Written 28 December 2026 and committed with the code before either back-test was run. **Research only.** No published forecast, page or calibration reads anything here, and nothing is adopted by it.
 
 ## Why
 
-The ward model has only been tested on by-elections since May 2024 and on the scheduled elections of 1 May 2025 and 7 May 2026. May 2026 has been scored by more than twenty versions. The 365 day recency weighting (W365, `RECENCY_SPEC.md`) missed its rule by one by-election but called 99 more wards at May 2026. This test asks the same questions of elections neither version has seen.
+1. The figure published for our own May 2026 forecast (1,634 of 2,897 wards, 56.4%) and the figures quoted for `mixN` were counted on different wards.
+2. The lock for 6 May 2027 has a last version between 26 and 30 April. No test has used polls from that point in the calendar.
 
-## Inputs
+## Which wards were contested on 7 May 2026
 
-**Contests.** `cache/dataset.pkl`, written by `prepare.py` in the earlier research worktree and copied unchanged. It holds DC candidate votes for English scheduled ward elections and council by-elections, with the 2021 Census and 2019 deprivation features from the Drive matrix.
+`data/identity/wards-may-2026.json` lists 2,951 scheduled council wards. Six polls were postponed to June 2026 (Bradford Idle and Thackley, Bury Moorside, Essex Chelmsford Springfield, Hillingdon West, St Helens Town Centre, Tamworth Wilnecote). **That leaves 2,945 wards that voted on 7 May 2026.**
 
-**National anchor before 4 July 2024.** Polls from Wikipedia, "Opinion polling for the 2024 United Kingdom general election", revision 1363820081, saved with `action=raw`. `scripts/extract-wikipedia-polls.mjs` is run unchanged on the wikitext cut before the line `==Non-geographical samples==` (sha256 of the full page `c632836c...579ce`, of the cut `c96a65ab...b82b50`). The extract is committed as `data/polling/wikipedia/westminster-2019-12-13-to-2024-07-04.json`.
+The published 2,897 is not that list. It is 2,877 of the 2,945, plus 20 by-elections held the same day. Results for 68 wards had never been filled in: Birmingham 26, Newham 22, Tower Hamlets 16, Brent 3, Kensington and Chelsea 1. They are added here from the Democracy Club archive, each checked against a second record (`results/backtest_added_results.json` names both).
 
-The cut is needed because run on the whole page the extractor also reads the subsample tables (ethnic minority, Muslim, Jewish, renter, young and GB News voters), whose rows carry Area GB or UK. Two further facts about the extract, found before any forecast:
+- **List A, the headline: the 2,945 scheduled wards that voted.**
+- **List B: the published 2,897,** so that 56.4% has a like for like figure beside it.
 
-- It holds 996 polls; the national section has 1,543 rows with a fieldwork date template. Rows whose Area cell is shared with the row above by `rowspan` lose a cell and fail the extractor's GB or UK test. They are dropped, not misread, as far as checked.
-- The 2020 table heads the Reform UK column `Brx`, which the extractor does not recognise, so no 2020 poll carries a Reform UK share. The first poll with one ends on 5 January 2021.
+## Model and forms
 
-`backtest_anchor.py` builds the anchor with `poll_anchor` from `prepare.py` unchanged: the mean of polls whose fieldwork ended in the 14 days to the contest date, needing at least 3 polls that carry each of the five parties, Others the remainder. GB and UK samples are pooled without distinction, which is how `prepare.py` treats the 2025 series. Exact duplicates are dropped. Where the rule finds too few polls the anchor is blank; none is estimated.
+`mixN` exactly as named in `SEALED_2024_SPEC.md`, no setting changed. C2 is shown beside it. Inputs: the lock dataset, sha256 `6ecd6d46…` (`results/lock_files.json`). Three forms, for seven Mays (2019, 2021, 2022, 2023, 2024, 2025, 2026):
 
-What that gives, from `cache/backtest_anchor_report.json`:
-
-- the first contest date with an anchor is 6 May 2021. No contest in 2020 has one;
-- 2,015 rows dated in 2024 before 4 July had the July 2024 general election result as anchor, a look ahead. All are replaced with the poll anchor; 4 of them are left blank because their dates (11, 16, 18 April 2024) have too few polls;
-- other dates after 1 January 2021 left blank: 10, 17 and 24 August 2023.
-
-Rows from 4 July 2024 on keep their existing anchor. No test row is dated after April 2024.
-
-## Test sets
-
-| Set | Rows | Note |
+| Form | Polls, results and training stop at | Matches |
 |---|---|---|
-| Scheduled, 6 May 2021 | 2,255 | Cannot be forecast: no contest before it has an anchor, so there is no training row. Reported as such. |
-| Scheduled, 5 May 2022 | 2,533 | |
-| Scheduled, 4 May 2023 | 1,734 | |
-| By-elections, 2020 | 12 | Cannot be forecast: no anchor. |
-| By-elections, 2021 | 116 | 67 on 6 May 2021 and any others in May 2021 cannot be forecast (no training row). |
-| By-elections, 2022 | 66 | |
-| By-elections, 2023 | 83 | 5 on unanchored August dates cannot be forecast. |
-| By-elections, January to April 2024 | 50 | 4 on unanchored April dates cannot be forecast. |
+| January | 31 January | the lock |
+| Late April | 26 April | the last version |
+| Polling day | the day before polling, with the day's poll average | nothing we will publish; for reference |
 
-Eight scheduled rows on June 2021, 2022 and 2023 dates (and one on 26 May 2022) are not in any set. A row that an arm cannot forecast counts as a miss in that arm's overall figures, as in `score.py`, and the count is reported.
+All three use the standing rule of `V2027_SPEC.md` and never the real candidate lists, because the plan gives `mixN` none. A poll counts by the date its fieldwork ended. Publication can follow a few days later, still inside the 26 to 30 April window. A ward's previous result is ignored if it is dated on or after the stop date.
 
-## Forward only fitting
+## Forecasts for wards outside the model's data, May 2026
 
-Every forecast uses only contests dated before it.
+- **The 68 added wards:** boundaries unchanged. Ward facts and past results come from the same ward's own earlier rows.
+- **459 redrawn wards:** built from their old wards, as in the 2027 run (`REDRAWN_SPEC.md`). For 239 of them the dataset holds the old ward matched by name; that row is not used. The count with those rows instead is reported once as a sensitivity.
+- **81 wards in East Surrey and West Surrey:** no boundary file we may use, so no forecast. **Counted as misses.** The same count without them is reported, for every forecast shown.
+- **The 20 by-elections (List B only):** forecast as by-elections, same rules.
 
-- **Scheduled elections:** one fit per election day, on every anchored contest dated before that day.
-- **By-elections:** one fit per calendar month, on every anchored contest dated before the first day of that month, used for every by-election in the month. A by-election held on a scheduled election day uses that day's fit instead.
-- A lane is fitted only with at least 50 training rows where it stood, as in `rolling_fit.py` and `recency_fit.py`.
+## Score
 
-## Arms
+- **Wards called:** the party with the most votes across its candidates, against the party forecast first. Five parties and everyone else pooled as Others, as in `scripts/score-may-2026-like-for-like.mjs`, which does the May 2026 count. Labour and Co-operative candidates count as Labour.
+- **Share error:** mean absolute error in points over parties with a forecast or an actual share, wards with a forecast only.
+- 95% intervals resample whole councils 10,000 times, seed 20261228.
+- On earlier Mays the wards are those in the model's data. The archive holds more: the number contested is shown beside the number tested. Wards not in the data are untested, not misses.
+- Beside `mixN` on earlier Mays: the party that won the ward last time, on wards with a usable previous result.
 
-Both arms are the pooled ward model unchanged: one `HistGradientBoostingRegressor` per lane, the inputs in `fit_predict.FEATURES`, target logit(share) minus logit(anchor), the settings in `cache/fit_meta.pkl` per lane, seed 20261127, forecast expit(logit(anchor) + offset) over the lanes standing, renormalised.
+The published forecasts compared are the locked file of 26 April 2026 and the polling day file, read from git with their hashes checked. **They knew the candidates. `mixN` here does not.**
 
-- **S1:** every training row weighted equally.
-- **W365:** each training row weighted 0.5 to the power (age in days / 365), age measured from the row's contest to the fit date (the election day, or the first of the month).
+## What is reported
 
-## Benchmarks
+Every number above, whichever way it falls, once. There is no pass mark, because neither test may change the choice of model, its settings or the standing rule. If a code fault forces a rerun, the fault and both results are given.
 
-On the same rows, from the ward's previous contest: the latest earlier contest in the dataset with the same GSS code, the rule `prepare.py` uses for its lag inputs.
+## Known before running
 
-- **Same party as last time (B1):** the leader is the party that led the previous contest. Share error uses the previous shares as they stand.
-- **Last time moved by the national change (B2):** for each lane standing now, logit(previous share) plus logit(anchor now) minus logit(anchor at the previous contest), back through expit, renormalised over the lanes standing now. Shares are floored at 0.3% before the logit, as in `common.logit`. Needs an anchor on both dates.
+- `mixN` was partly chosen on six of these Mays, May 2026 among them. **These figures flatter it.** May 2024 was scored once, fresh, in January and polling day form; its late April form is new but the election is no longer fresh.
+- Already seen: polling day polls with the standing rule, 1,811 of 2,576 wards in May 2026; January, 1,389 of 1,940 outside London; the published forecast, 1,634 of 2,897.
+- The live forecast is the only clean test. That is 6 May 2027.
+- Another forecaster's own accuracy claim is not on these rules and is not compared.
 
-Rows with no previous contest (B1 and B2) or no anchor at the previous contest (B2) are counted and reported separately, not dropped silently. Each comparison of an arm with a benchmark is made on the rows where both have a forecast.
+## Checks before the scores
 
-## Scoring
-
-The conventions of `score.py` and `recency_score.py`: leader by full slate share over the six pooled lanes; share error is the mean absolute error over lanes with a forecast or an actual share. One scoring script, `backtest_score.py`, run once, writing `results/backtest_summary.json`.
-
-## Questions and what counts as support
-
-**(a) Does W365 call more leaders than S1?** Supported if, on the scheduled elections pooled, W365 calls more leaders than S1 and its share error is no higher, and W365 calls more leaders than S1 in at least two of the three years. Because 2021 cannot be forecast, that means both 2022 and 2023. By-elections are reported beside this but are not part of the rule.
-
-**(b) Does each arm beat both benchmarks?** For each arm and each scheduled year, supported if it calls more leaders than B1 and more than B2, each on the rows both forecast. Reported per arm and year as holds or not. By-elections are reported by year but are not part of the rule.
-
-**(c) How often is a called leader right, by forecast lead?** Forecast lead is the gap in points between an arm's first and second lanes. For leads under 5, 5 or more, 10 or more and 15 or more, the number of rows and the share where the called leader won, per arm, benchmark and year. Descriptive; no rule.
-
-## Run rule
-
-One run of `backtest_fit.py`, which prints row counts and timings only, and one run of `backtest_score.py`. A fault that stops a run can be fixed without reading a score, and is reported. Any rerun after a score is seen is reported.
-
-## Limits known in advance
-
-- **Ward features are fixed in time.** Every year uses the 2021 Census and the 2019 deprivation index. The inputs `ge24_reform`, `ge24_labour`, `ge24_con`, `nb_ge24_reform`, `mrp_reform` and `mrp_labour` are July 2024 general election results and later MRP estimates, so for 2021 to 2023 they are a look ahead. The model is tested as it is; this flatters both arms against the benchmarks, not one arm against the other.
-- **Settings were selected on contests up to April 2026** (`fit_meta.pkl`), which includes nothing tested here but was chosen with knowledge of later elections.
-- **Training is thin.** The 2022 forecast learns from May 2021 and the by-elections after it; the 2023 forecast from 2021, 2022 and by-elections. Rows from 2016 to 2020 have no anchor and are not used.
-- **May 2021 included elections postponed from 2020**, so it is not in any case a typical year. It cannot be forecast here.
-- **The polling extract drops about a third of national rows** for a table format reason, which thins the anchor windows.
-- **The ward model alone,** not the blend with the candidate engine. **England only,** and only contests with a code in the Drive feature file.
+On the dataset used before, the new code must give the stored `mixN` counts exactly: January and polling day for May 2023 and January for May 2026. Afterwards the counts are worked out again by separate code from the saved ward forecasts.
