@@ -11,3 +11,7 @@
 **Variants, alone:** C2; `pts` (target is the share gap in points, not logit); `w365` and `w730` (training weight halves every 1 or 2 years); `ge24` (July 2024 general election shares as inputs from August 2024); `ridge` (linear model); `et` (extremely randomised trees); `swing` (last result plus national change on the logit scale; C2 where there is none).
 
 **Combinations (mean on the logit scale):** C2 with each of the others; `mix4` = C2, ridge, et, swing; `mix4g` = the same with general election inputs; `mix5` = mix4g plus w365.
+
+## Round two, added after round one's scores were seen
+
+Chosen because round one pointed to them, so more exposed to picking noise than round one: `et_w` (et_g with one-year weights), `et_n` (et_g without the 12 national standing rates that make C2 jump), `mix3` = et_g, w365_g, swing; `mix3n` = the same with et_n in place of et_g and w365_n (w365_g without the national rates) in place of w365_g. Also a 95% interval by council, three seeds, and a steadiness check: each party's national standing rate moved 0.6 points up or down, counting wards in May 2025 and May 2026 where the first party changes.
