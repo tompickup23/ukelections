@@ -1,10 +1,8 @@
 # 7 May 2026 Reform UK council control
 
-Generated: 2026-12-27T23:57:20.853Z
-Source: 2026-05-07 actuals (sha256 52a13530f2e0…)
+Generated: 2026-12-28T23:42:36.570Z
+Source: 2026-05-07 actuals (sha256 5119fa5cfa87…)
 Method: pre = OCD 2025 snapshot; up_held approximated as pre[party] * seats_up/total for non-all-up councils; post = pre - up_held + may7_wins; majority threshold = floor(total/2)+1.
-
-> ⚠ **4 councils are PROVISIONAL** (under 95% of seats declared at audit time). They are marked with ⚠ in the tables below. Re-run the pipeline once DC has full coverage.
 
 ## Headline
 
@@ -12,12 +10,12 @@ Method: pre = OCD 2025 snapshot; up_held approximated as pre[party] * seats_up/t
 |---|---|
 | Contesting councils analysed | 156 |
 | Reform majorities | **15** |
-| Reform largest-party NOC | 10 |
-| Reform breakthrough (won seats, not largest) | 80 |
+| Reform largest-party NOC | 11 |
+| Reform breakthrough (won seats, not largest) | 79 |
 | Councils with no Reform seats post-May-7 | 43 |
 | Reform seats pre-May-7 (across contesting councils) | 110 |
-| Reform seats won 7 May 2026 | **1449** |
-| Reform seats post-May-7 (across contesting councils) | **1536** |
+| Reform seats won 7 May 2026 | **1460** |
+| Reform seats post-May-7 (across contesting councils) | **1547** |
 
 ## Control by party (majorities only)
 
@@ -28,15 +26,16 @@ Method: pre = OCD 2025 snapshot; up_held approximated as pre[party] * seats_up/t
 | **Reform** | 15 |
 | Con | 10 |
 | Green | 4 |
-| (No overall control) | 74 |
+| Ind/Other | 1 |
+| (No overall control) | 77 |
 
 ## Change vs pre-May-7
 
 | Outcome | Count |
 |---|---|
 | Majorities gained | 21 |
-| Majorities held | 55 |
-| Majorities lost | 31 |
+| Majorities held | 56 |
+| Majorities lost | 34 |
 | NOC → NOC | 43 |
 
 ## 1. Reform majorities (15)
@@ -61,7 +60,7 @@ Councils where Reform UK alone holds ≥ floor(total/2)+1 of all seats post-May-
 | St. Helens | **34** | 48 | 2 | 34 | +9 | Lab | Ind/Other 7, Lab 3, LD 3, Con 1 |
 | Newcastle-under-Lyme | **27** | 44 | 1 | 27 | +4 | Con | Con 15, Lab 2 |
 
-## 2. Reform largest-party NOC (10)
+## 2. Reform largest-party NOC (11)
 
 Councils where Reform UK is the biggest single group but doesn't hold a majority. Coalition or minority administration territory.
 
@@ -70,6 +69,7 @@ Councils where Reform UK is the biggest single group but doesn't hold a majority
 | Norfolk | **40** | 84 | 3 | LD | 13 | Reform 40, LD 13, Green 12, Ind/Other 10, Con 8, Lab 1 (of 84) |
 | Bradford | **29** | 90 | 17 | Lab | 19 | Reform 29, Lab 19, Con 18, Ind/Other 14, Green 9, LD 1 (of 90) |
 | Kirklees | **29** | 69 | 6 | Ind/Other | 14 | Reform 29, Ind/Other 14, Green 12, Con 9, LD 5 (of 69) |
+| Birmingham | **23** | 101 | 28 | Green | 19 | Reform 23, Green 19, Lab 17, Con 16, Ind/Other 14, LD 12 (of 101) |
 | East Sussex | **22** | 50 | 4 | LD | 13 | Reform 22, LD 13, Green 11, Con 3, Ind/Other 1 (of 50) |
 | Isle of Wight | **19** | 39 | 1 | Ind/Other | 11 | Reform 19, Ind/Other 11, LD 4, Con 2, Green 2, Lab 1 (of 39) |
 | North East Lincolnshire | **15** | 42 | 7 | Con | 11 | Reform 15, Con 11, Lab 10, LD 3, Ind/Other 3 (of 42) |
@@ -78,7 +78,7 @@ Councils where Reform UK is the biggest single group but doesn't hold a majority
 | Burnley | **11** | 45 | 12 | Lab | 10 | Reform 11, Lab 10, Ind/Other 10, LD 6, Con 5, Green 3 (of 45) |
 | Havant | **10** | 36 | 9 | Con | 8 | Reform 10, Con 8, Lab 8, Green 6, LD 3, Ind/Other 1 (of 36) |
 
-## 3. Reform breakthrough: won seats, not largest (80)
+## 3. Reform breakthrough: won seats, not largest (79)
 
 Councils where Reform won at least one seat but isn't the largest group. The "one to watch in 2027/2028" cohort.
 
@@ -99,7 +99,6 @@ Councils where Reform won at least one seat but isn't the largest group. The "on
 | Oldham | 13 | 13 | 60 | Lab plur (NOC) | Lab 21, Ind/Other 16, Reform 13, LD 7, Con 3 (of 60) |
 | Rochdale | 13 | 14 | 60 | Lab maj | Lab 31, Reform 14, Con 7, Ind/Other 5, LD 3 (of 60) |
 | Salford City Council | 13 | 13 | 60 | Lab maj | Lab 35, Reform 13, Con 6, Green 3, Ind/Other 2, LD 1 (of 60) |
-| Birmingham ⚠ | 12 | 12 | 101 | - plur (NOC) | Green 14, Reform 12, Lab 10, Con 9, Ind/Other 9, LD 6 (of 101) |
 | Hartlepool | 12 | 13 | 36 | Lab plur (NOC) | Lab 15, Reform 13, Con 4, Ind/Other 4 (of 36) |
 | Sheffield | 12 | 12 | 84 | Lab plur (NOC) | Lab 26, LD 23, Green 19, Reform 12, Ind/Other 4 (of 84) |
 | Wolverhampton | 12 | 13 | 60 | Lab maj | Lab 35, Reform 13, Con 10, Ind/Other 2 (of 60) |
@@ -134,16 +133,8 @@ Councils where Reform won at least one seat but isn't the largest group. The "on
 | Cherwell | 6 | 6 | 48 | LD plur (NOC) | LD 19, Con 9, Lab 8, Reform 6, Green 4, Ind/Other 2 (of 48) |
 | Hastings | 6 | 6 | 32 | Green plur (NOC) | Green 16, Reform 6, Lab 4, Ind/Other 4, Con 2 (of 32) |
 | Rushmoor | 6 | 6 | 39 | Lab plur (NOC) | Lab 16, Con 14, Reform 6, LD 3 (of 39) |
-| _… 30 more (see CSV)_ | | | | | |
-
-## Provisional councils (under 95% declared)
-
-| Council | Declared | Seats up | Coverage | Reform won | Reform post (provisional) |
-|---|---|---|---|---|---|
-| London Borough of Newham | 5 | 66 | 7.6% | 0 | 0 |
-| London Borough of Tower Hamlets | 7 | 45 | 15.6% | 0 | 0 |
-| Birmingham | 60 | 101 | 59.4% | 12 | 12 |
-| Brent | 49 | 57 | 86.0% | 0 | 0 |
+| Bury | 5 | 5 | 51 | Lab maj | Lab 29, Ind/Other 10, Con 7, Reform 5 (of 51) |
+| _… 29 more (see CSV)_ | | | | | |
 
 ## Method notes & caveats
 

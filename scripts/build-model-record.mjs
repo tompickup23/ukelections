@@ -26,6 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ACTUALS_PATH, POSTAUDIT_PATH, scorePublishedVersion } from "./score-may-2026-like-for-like.mjs";
 import { UK_WESTMINSTER_2024_MAY_AVERAGE } from "../src/lib/nationalPolling.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,14 +56,14 @@ const SOURCES = {
     title: "May 2026 local elections, like-for-like scorecard",
     location: "data/transparency/may-2026-like-for-like.json",
     detail: "blocks prereg.vote_leader and live.vote_leader",
-    date: "24 October 2026, rescored 27 December 2026",
+    date: "24 October 2026, rescored 28 December 2026",
   },
   skill: {
     publisher: "UK Elections",
     title: "May 2026 forecast against the same party rule",
     location: "data/transparency/may-2026-skill.json",
     detail: "all_wards",
-    date: "27 November 2026, rescored 27 December 2026",
+    date: "27 November 2026, rescored 28 December 2026",
   },
   ward_model_research: {
     publisher: "UK Elections",
@@ -76,8 +77,8 @@ const SOURCES = {
     publisher: "UK Elections",
     title: "Council control on the May 2026 forecasts: results",
     location: `${RW}/CONTROL_RESULTS.md`,
-    detail: "results/corrected-2026-12-27/control_summary.json, results.common_set_primary",
-    date: "27 November 2026, rescored 27 December 2026",
+    detail: "results/corrected-2026-12-28/control_summary.json, results.common_set_primary",
+    date: "27 November 2026, rescored 28 December 2026",
     pr: 196,
   },
   rebuild: {
@@ -109,7 +110,7 @@ const SOURCES = {
     title: "May 2026 published forecast on other forecasters' measures",
     location: "data/transparency/may-2026-national-measures.json",
     detail: "seat_totals and council_vote_share; written by scripts/score-may-2026-national-measures.mjs",
-    date: "28 November 2026, rescored 27 December 2026",
+    date: "28 November 2026, rescored 28 December 2026",
   },
   ge_backtest: {
     publisher: "UK Elections",
@@ -387,7 +388,7 @@ export function build() {
   const lfl = readJson("data/transparency/may-2026-like-for-like.json");
   const skill = readJson("data/transparency/may-2026-skill.json");
   const wmr = readJson("data/transparency/ward-model-research-2026-11.json");
-  const control = readJson(`${RW}/results/corrected-2026-12-27/control_summary.json`);
+  const control = readJson(`${RW}/results/corrected-2026-12-28/control_summary.json`);
   const rebuild = readJson(`${RW}/results/rebuild_bridge_level_summary_corrected.json`);
   // Scheduled elections: C2 refitted after the results corrections of 27 December
   // 2026. By-elections stay on the run the later by-election arms were tested
@@ -407,7 +408,13 @@ export function build() {
   expectEqual("skill polling-day calls", skill.all_wards.polling_day_forecast_called, live.correct);
   expectEqual("skill locked calls", skill.all_wards.locked_forecast_called, locked.correct);
   const wm = corrected.may_2026.all_2897;
-  expectEqual("corrected research arms, published", wm.published.leader_correct, live.correct);
+  // The research arms never forecast the 68 wards added on 28 December 2026, so
+  // that comparison stays on the 2,897 scored before then. Check it still adds up.
+  const added = new Set(Object.keys(readJson("data/results/may-2026/missing-results.json").results));
+  const audit = readJson(POSTAUDIT_PATH);
+  const kept = scorePublishedVersion({ live: { rows: audit.live.rows.filter((r) => !added.has(r.ballot_paper_id)) } }, readJson(ACTUALS_PATH).by_ballot, "live", { shares: false });
+  expectEqual("corrected research arms, wards", wm.published.wards, kept.vote_leader.wards + kept.same_day_byelections.wards);
+  expectEqual("corrected research arms, published", wm.published.leader_correct, kept.vote_leader.correct + kept.same_day_byelections.correct);
 
   // Research ward model, six Mays.
   const c2 = (set) => repaired.sets[set].arms.c2;
@@ -457,7 +464,7 @@ export function build() {
       id: "council-wards",
       label: "Council wards",
       question: "Did the forecast name the party that topped the poll in each ward?",
-      live: { label: "Polling-day forecast, 7 May 2026", called: live.correct, of: live.wards, unit: "wards", source: "like_for_like", locked: { label: "Locked forecast, 26 April 2026", called: locked.correct, of: locked.wards }, note: `The version locked 11 days earlier named ${locked.correct.toLocaleString("en-GB")} of ${locked.wards.toLocaleString("en-GB")}.` },
+      live: { label: "Polling-day forecast, 7 May 2026", called: live.correct, of: live.wards, unit: "wards", source: "like_for_like", locked: { label: "Locked forecast, 26 April 2026", called: locked.correct, of: locked.wards }, note: `The version locked 11 days earlier named ${locked.correct.toLocaleString("en-GB")} of ${locked.wards.toLocaleString("en-GB")}. These are all the wards that voted in the scheduled elections. By-elections held the same day are scored apart.` },
       backtest: { label: "Research ward model (C2), back-test of May 2026", called: may26.leader_correct, of: may26.wards, unit: "wards", source: "rebuild", note: "On the 2,576 wards in the research dataset, scored after the count. Shown as 68.5% until 27 December 2026, when wrong results in the dataset were corrected and the model was fitted again." },
     },
     {
@@ -489,7 +496,7 @@ export function build() {
   ];
 
   const measures = [
-    { id: "may26_site", label: "May 2026 wards, the site's 2,897", of: live.wards, unit: "wards", note: "Wards a forecast does not cover count as misses." },
+    { id: "may26_site", label: "May 2026, the 2,897 contests with a result before 28 December", of: wm.published.wards, unit: "wards", note: "Wards a forecast does not cover count as misses. The research models never forecast the 68 wards added on 28 December 2026, so this comparison stays on the earlier set, which includes 20 by-elections held the same day. The published forecast's full score is at the top of the page." },
     { id: "may26_research", label: "May 2026 wards, the research dataset's 2,576", of: may26.wards, unit: "wards", note: "Wards in the research dataset only." },
     { id: "by_since_may26", label: "By-elections after 7 May 2026", of: byWmr.model.wards, unit: "contests", note: "Contests to 19 November 2026 with a result and a known ward code." },
     { id: "by_2018_2026", label: "By-elections, May 2018 to November 2026", of: c2By.wards, unit: "contests", note: "Every by-election in the research dataset." },
@@ -503,7 +510,7 @@ export function build() {
       date: "2026-05-07",
       changed: "The forecast on the site on polling day: each ward's previous result moved by national and local adjustments.",
       source: "like_for_like",
-      cells: [cell("may26_site", live.correct, "like_for_like", { kind: "live" }), cell("by_since_may26", byWmr.site.leader_correct, "ward_model_research", { kind: "backtest", word: "rebuilt after the poll", note: "Rebuilt after polling day, so not a live record. No published copy was kept, so most contest files were regenerated after the poll." })],
+      cells: [cell("may26_site", wm.published.leader_correct, "ward_model_research", { kind: "live" }), cell("by_since_may26", byWmr.site.leader_correct, "ward_model_research", { kind: "backtest", word: "rebuilt after the poll", note: "Rebuilt after polling day, so not a live record. No published copy was kept, so most contest files were regenerated after the poll." })],
     },
     {
       id: "candidate-autumn",
@@ -575,7 +582,7 @@ export function build() {
       higher_is_better: true,
       rows: [
         { forecaster: "PollCheck", kind: "rival", basis: "own", carried: CARRIED, value: 67.7, display: "67.7% (1,998 of 2,951)", coverage: "its own 2,951 wards", source: "pollcheck_postmortem" },
-        { forecaster: "UK Elections, published", kind: "site_live", value: pct(live.correct, live.wards), display: `${pct(live.correct, live.wards).toFixed(1)}% (${live.correct.toLocaleString("en-GB")} of ${live.wards.toLocaleString("en-GB")})`, coverage: "the site's 2,897 wards", source: "like_for_like" },
+        { forecaster: "UK Elections, published", kind: "site_live", value: pct(live.correct, live.wards), display: `${pct(live.correct, live.wards).toFixed(1)}% (${live.correct.toLocaleString("en-GB")} of ${live.wards.toLocaleString("en-GB")})`, coverage: `all ${live.wards.toLocaleString("en-GB")} wards that voted in the scheduled elections`, source: "like_for_like" },
         { forecaster: "UK Elections research model (C2)", kind: "site_backtest", value: pct(may26.leader_correct, may26.wards), display: `${pct(may26.leader_correct, may26.wards).toFixed(1)}% (${may26.leader_correct.toLocaleString("en-GB")} of ${may26.wards.toLocaleString("en-GB")})`, coverage: "the research dataset's 2,576 wards", source: "rebuild" },
       ],
     },
@@ -672,7 +679,7 @@ export function build() {
     about:
       "The record behind /forecast-record/: live forecasts, back-tests and other forecasters' own figures, kept apart. Written by scripts/build-model-record.mjs; do not edit by hand.",
     generated_by: "scripts/build-model-record.mjs",
-    figures_as_of: "27 December 2026",
+    figures_as_of: "28 December 2026",
     kinds: {
       live: "Published before the count and scored afterwards.",
       backtest: "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",

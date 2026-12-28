@@ -61,6 +61,38 @@ export function applyCorrection(row, correction, correctedOn) {
   return next;
 }
 
+/**
+ * Adds the wards no other source holds, from data/results/may-2026/missing-results.json.
+ * Mutates `merged`; returns the number of rows added. Throws if a ward already
+ * has a row, so a source that catches up is compared rather than overwritten.
+ */
+export function addMissingResults(merged, file) {
+  const entries = Object.entries(file.results);
+  for (const [id, r] of entries) {
+    if (merged[id]) throw new Error(`${id} is in missing-results.json but another source now holds it: compare the two, then remove it from that file`);
+    merged[id] = {
+      ballot_paper_id: id,
+      election_date: "2026-05-07",
+      tier: "local",
+      council_slug: r.council_slug,
+      ward_slug: r.ward_slug,
+      is_by_election: false,
+      winner_count: r.winner_count,
+      electorate: null,
+      turnout_votes: null,
+      turnout_pct: null,
+      spoilt_ballots: null,
+      candidates: r.candidates,
+      ...deriveFromCandidates(r.candidates, r.winner_count),
+      source: r.source,
+      ingested_at: `${file.added_on}T00:00:00.000Z`,
+      source_provider: r.provider,
+      added_on: file.added_on,
+    };
+  }
+  return entries.length;
+}
+
 /** Mutates `merged` (ballot id to row); returns the number of rows corrected. */
 export function applyCorrections(merged, file) {
   const entries = Object.entries(file.corrections);

@@ -144,7 +144,7 @@ file it cites, never from a number typed into a template.
 
 ## 3. What may and may not be said
 
-May: "On 7 May 2026 our polling-day forecast named the leading party in 1,634 of 2,897 wards (56.4%).
+May: "On 7 May 2026 our polling-day forecast named the leading party in 1,665 of 2,945 wards (56.5%).
 PollCheck's own figure for its projection is 67.7% of its 2,951 wards (carried from a reading on
 27 November 2026, not re-read). The figures are not on the same basis." That sentence belongs on
 `/forecast-record/`; R11 keeps it off the homepage until the owner re-reads the source.

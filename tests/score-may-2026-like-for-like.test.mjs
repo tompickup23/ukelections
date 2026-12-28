@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ACTUALS_PATH,
   POSTAUDIT_PATH,
+  localRows,
   poolParty,
   pooledShares,
   readJson,
@@ -15,29 +16,39 @@ const postaudit = readJson(POSTAUDIT_PATH);
 const actuals = readJson(ACTUALS_PATH).by_ballot;
 
 describe("May 2026 like-for-like score", () => {
-  it("reproduces 1,477 of 2,897 (51.0%) for the forecast locked on 26 April", () => {
+  it("reproduces 1,495 of 2,945 (50.8%) for the forecast locked on 26 April", () => {
     const r = scorePublishedVersion(postaudit, actuals, "prereg", { shares: false });
-    expect(r.vote_leader.wards).toBe(2897);
-    expect(r.vote_leader.correct).toBe(1477);
-    expect((100 * r.vote_leader.accuracy).toFixed(1)).toBe("51.0");
+    expect(r.vote_leader.wards).toBe(2945);
+    expect(r.vote_leader.correct).toBe(1495);
+    expect((100 * r.vote_leader.accuracy).toFixed(1)).toBe("50.8");
     expect(r.missing_actuals).toEqual([]);
   });
 
-  it("reproduces 1,634 of 2,897 (56.4%) for the polling-day version", () => {
+  it("reproduces 1,665 of 2,945 (56.5%) for the polling-day version", () => {
     const r = scorePublishedVersion(postaudit, actuals, "live", { shares: false });
-    expect(r.vote_leader.wards).toBe(2897);
-    expect(r.vote_leader.correct).toBe(1634);
-    expect((100 * r.vote_leader.accuracy).toFixed(1)).toBe("56.4");
-    expect(r.by_party["Reform UK"].predicted_wins).toBe(1251);
-    expect(r.by_party["Reform UK"].actual_wins).toBe(976);
-    expect(r.miss_matrix["Reform UK"]["Liberal Democrats"]).toBe(225);
+    expect(r.vote_leader.wards).toBe(2945);
+    expect(r.vote_leader.correct).toBe(1665);
+    expect((100 * r.vote_leader.accuracy).toFixed(1)).toBe("56.5");
+    expect(r.by_party["Reform UK"].predicted_wins).toBe(1240);
+    expect(r.by_party["Reform UK"].actual_wins).toBe(979);
+    expect(r.miss_matrix["Reform UK"]["Liberal Democrats"]).toBe(221);
   });
 
-  it("reproduces the seat-leader basis (1,433 and 1,600 of 2,810)", () => {
-    expect(scorePublishedVersion(postaudit, actuals, "prereg", { shares: false }).seat_leader.correct).toBe(1433);
+  it("scores every ward that voted, and the 20 by-elections apart", () => {
+    const voted = readJson("data/identity/wards-may-2026.json").wards
+      .filter((w) => w.tier === "local" && !w.cancelled && !w.ballot_paper_id.includes(".by."))
+      .map((w) => w.ballot_paper_id).sort();
+    for (const v of ["prereg", "live"]) expect(localRows(postaudit, v).map((r) => r.ballot_paper_id).sort()).toEqual(voted);
+    expect(voted.length).toBe(2945);
+    expect(scorePublishedVersion(postaudit, actuals, "prereg", { shares: false }).same_day_byelections).toMatchObject({ wards: 20, correct: 12 });
+    expect(scorePublishedVersion(postaudit, actuals, "live", { shares: false }).same_day_byelections).toMatchObject({ wards: 20, correct: 9 });
+  });
+
+  it("reproduces the seat-leader basis (1,450 and 1,629 of 2,849)", () => {
+    expect(scorePublishedVersion(postaudit, actuals, "prereg", { shares: false }).seat_leader.correct).toBe(1450);
     const live = scorePublishedVersion(postaudit, actuals, "live", { shares: false }).seat_leader;
-    expect(live.wards).toBe(2810);
-    expect(live.correct).toBe(1600);
+    expect(live.wards).toBe(2849);
+    expect(live.correct).toBe(1629);
   });
 
   // The label came from one Wikipedia table. The council lists these candidates

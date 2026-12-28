@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/score-may-2026-like-for-like.mjs",
   "conventions": {
-    "ballot_set": "local wards in the post-audit (ballot ids starting local.), mayoralties removed",
+    "ballot_set": "every ward that voted in the scheduled council elections of 7 May 2026; mayoralties removed, and the 20 council by-elections held the same day scored apart in same_day_byelections",
     "parties": "Reform UK, Labour, Conservative, Liberal Democrats, Green Party; every other party and independent pooled as Others",
     "leader": "top party by vote share, full-slate shares in multi-member wards; seat basis excludes wards with a tied seat split or no elected-candidate data",
     "labour_coop_normalised": false,
@@ -10,96 +10,97 @@
   },
   "reference": "Pollcheck's own published ward leader accuracy for its 6 May 2026 projection is 67.7% on 2,951 wards; that is its claim, not re-scored here.",
   "prereg": {
+    "if_forecast_pooled_before_leader": 1502,
     "label": "Locked forecast, 26 April 2026",
     "commit": "ab3d999cf537442f0514cb4c8ddd6823eeea2a75",
     "forecast_sha256": "e33e0ad72bc52ca438fbe81670632fff03c8f3bc9d181f5763f4e31fd80f5368",
     "shares_note": "shares from git show ab3d999cf537442f0514cb4c8ddd6823eeea2a75:data/predictions/may-2026/local-and-mayor.json, sha256 checked",
     "vote_leader": {
-      "wards": 2897,
-      "correct": 1477,
-      "accuracy": 0.5098377632033138
+      "wards": 2945,
+      "correct": 1495,
+      "accuracy": 0.5076400679117148
     },
     "seat_leader": {
-      "wards": 2810,
-      "correct": 1433,
-      "accuracy": 0.5099644128113879,
-      "excluded_tied": 73,
+      "wards": 2849,
+      "correct": 1450,
+      "accuracy": 0.508950508950509,
+      "excluded_tied": 82,
       "excluded_no_candidate_data": 14
     },
     "by_party": {
       "Reform UK": {
-        "actual_wins": 976,
-        "predicted_wins": 427,
-        "called": 225,
-        "recall": 0.2305327868852459,
-        "precision": 0.5269320843091335
+        "actual_wins": 979,
+        "predicted_wins": 424,
+        "called": 224,
+        "recall": 0.22880490296220635,
+        "precision": 0.5283018867924528
       },
       "Labour": {
-        "actual_wins": 490,
-        "predicted_wins": 1192,
-        "called": 455,
-        "recall": 0.9285714285714286,
-        "precision": 0.38171140939597314
+        "actual_wins": 505,
+        "predicted_wins": 1240,
+        "called": 470,
+        "recall": 0.9306930693069307,
+        "precision": 0.3790322580645161
       },
       "Conservative": {
-        "actual_wins": 441,
+        "actual_wins": 440,
         "predicted_wins": 642,
-        "called": 294,
-        "recall": 0.6666666666666666,
-        "precision": 0.45794392523364486
+        "called": 295,
+        "recall": 0.6704545454545454,
+        "precision": 0.45950155763239875
       },
       "Liberal Democrats": {
-        "actual_wins": 521,
-        "predicted_wins": 415,
-        "called": 348,
-        "recall": 0.6679462571976967,
-        "precision": 0.8385542168674699
+        "actual_wins": 517,
+        "predicted_wins": 412,
+        "called": 345,
+        "recall": 0.6673114119922631,
+        "precision": 0.837378640776699
       },
       "Green Party": {
-        "actual_wins": 314,
-        "predicted_wins": 85,
-        "called": 71,
-        "recall": 0.22611464968152867,
-        "precision": 0.8352941176470589
+        "actual_wins": 320,
+        "predicted_wins": 84,
+        "called": 70,
+        "recall": 0.21875,
+        "precision": 0.8333333333333334
       },
       "Others": {
-        "actual_wins": 155,
-        "predicted_wins": 136,
-        "called": 84,
-        "recall": 0.5419354838709678,
-        "precision": 0.6176470588235294
+        "actual_wins": 184,
+        "predicted_wins": 143,
+        "called": 91,
+        "recall": 0.4945652173913043,
+        "precision": 0.6363636363636364
       }
     },
     "miss_matrix": {
       "Reform UK": {
-        "Reform UK": 225,
+        "Reform UK": 224,
         "Labour": 20,
-        "Conservative": 57,
-        "Liberal Democrats": 75,
+        "Conservative": 56,
+        "Liberal Democrats": 74,
         "Green Party": 22,
         "Others": 28
       },
       "Labour": {
-        "Reform UK": 397,
-        "Labour": 455,
+        "Reform UK": 400,
+        "Labour": 470,
         "Conservative": 79,
         "Liberal Democrats": 40,
-        "Green Party": 193,
-        "Others": 28
+        "Green Party": 200,
+        "Others": 51
       },
       "Conservative": {
         "Reform UK": 255,
         "Labour": 6,
-        "Conservative": 294,
+        "Conservative": 295,
         "Liberal Democrats": 55,
         "Green Party": 21,
-        "Others": 11
+        "Others": 10
       },
       "Liberal Democrats": {
-        "Reform UK": 44,
+        "Reform UK": 45,
         "Labour": 3,
-        "Conservative": 11,
-        "Liberal Democrats": 348,
+        "Conservative": 10,
+        "Liberal Democrats": 345,
         "Green Party": 5,
         "Others": 4
       },
@@ -108,7 +109,7 @@
         "Labour": 1,
         "Conservative": 0,
         "Liberal Democrats": 2,
-        "Green Party": 71,
+        "Green Party": 70,
         "Others": 0
       },
       "Others": {
@@ -117,14 +118,14 @@
         "Conservative": 0,
         "Liberal Democrats": 1,
         "Green Party": 2,
-        "Others": 84
+        "Others": 91
       }
     },
     "largest_misses": [
       {
         "predicted": "Labour",
         "actual": "Reform UK",
-        "wards": 397
+        "wards": 400
       },
       {
         "predicted": "Conservative",
@@ -134,7 +135,7 @@
       {
         "predicted": "Labour",
         "actual": "Green Party",
-        "wards": 193
+        "wards": 200
       },
       {
         "predicted": "Labour",
@@ -144,12 +145,12 @@
       {
         "predicted": "Reform UK",
         "actual": "Liberal Democrats",
-        "wards": 75
+        "wards": 74
       },
       {
         "predicted": "Reform UK",
         "actual": "Conservative",
-        "wards": 57
+        "wards": 56
       },
       {
         "predicted": "Conservative",
@@ -157,143 +158,149 @@
         "wards": 55
       },
       {
+        "predicted": "Labour",
+        "actual": "Others",
+        "wards": 51
+      },
+      {
         "predicted": "Liberal Democrats",
         "actual": "Reform UK",
-        "wards": 44
+        "wards": 45
       },
       {
         "predicted": "Others",
         "actual": "Reform UK",
         "wards": 44
-      },
-      {
-        "predicted": "Labour",
-        "actual": "Liberal Democrats",
-        "wards": 40
       }
     ],
     "signed_bias": {
       "Reform UK": {
-        "n": 2895,
-        "signed_bias_pp": -10.817534457643475,
-        "mae_pp": 15.443418381198812
+        "n": 2943,
+        "signed_bias_pp": -10.679508939021419,
+        "mae_pp": 15.329985144128862
       },
       "Labour": {
-        "n": 2799,
-        "signed_bias_pp": 11.893061560698577,
-        "mae_pp": 12.616700104095889
+        "n": 2850,
+        "signed_bias_pp": 11.970250715968547,
+        "mae_pp": 12.682543956295872
       },
       "Conservative": {
-        "n": 2835,
-        "signed_bias_pp": 5.725262587258136,
-        "mae_pp": 9.955501137943537
+        "n": 2883,
+        "signed_bias_pp": 5.705768019616683,
+        "mae_pp": 9.877084324973953
       },
       "Liberal Democrats": {
-        "n": 2498,
-        "signed_bias_pp": 1.1225432575349203,
-        "mae_pp": 6.787030779856067
+        "n": 2542,
+        "signed_bias_pp": 1.2019670670561997,
+        "mae_pp": 6.740802858347621
       },
       "Green Party": {
-        "n": 2781,
-        "signed_bias_pp": -6.7256234819637974,
-        "mae_pp": 8.136915081497134
+        "n": 2829,
+        "signed_bias_pp": -6.861921754310335,
+        "mae_pp": 8.237879773306837
       },
       "Others": {
-        "n": 1182,
-        "signed_bias_pp": -1.9485538429569527,
-        "mae_pp": 8.28730429539949
+        "n": 1230,
+        "signed_bias_pp": -2.2586768902748626,
+        "mae_pp": 8.466585761761406
       }
     },
-    "missing_actuals": []
+    "missing_actuals": [],
+    "same_day_byelections": {
+      "wards": 20,
+      "correct": 12,
+      "accuracy": 0.6
+    }
   },
   "live": {
+    "if_forecast_pooled_before_leader": 1671,
     "label": "Polling-day version, 7 May 2026",
     "commit": "5e85c84",
     "forecast_sha256": "566868149ccbdf67015bcf8d70656f2f34a300b16bf3b964cd9835f8e00139e5",
     "shares_note": "shares from git show 5e85c84:data/predictions/may-2026/local-and-mayor.json, sha256 checked",
     "vote_leader": {
-      "wards": 2897,
-      "correct": 1634,
-      "accuracy": 0.5640317569899896
+      "wards": 2945,
+      "correct": 1665,
+      "accuracy": 0.565365025466893
     },
     "seat_leader": {
-      "wards": 2810,
-      "correct": 1600,
-      "accuracy": 0.5693950177935944,
-      "excluded_tied": 73,
+      "wards": 2849,
+      "correct": 1629,
+      "accuracy": 0.5717795717795717,
+      "excluded_tied": 82,
       "excluded_no_candidate_data": 14
     },
     "by_party": {
       "Reform UK": {
-        "actual_wins": 976,
-        "predicted_wins": 1251,
-        "called": 624,
-        "recall": 0.639344262295082,
-        "precision": 0.4988009592326139
+        "actual_wins": 979,
+        "predicted_wins": 1240,
+        "called": 622,
+        "recall": 0.6353421859039836,
+        "precision": 0.5016129032258064
       },
       "Labour": {
-        "actual_wins": 490,
-        "predicted_wins": 608,
-        "called": 307,
-        "recall": 0.6265306122448979,
-        "precision": 0.5049342105263158
+        "actual_wins": 505,
+        "predicted_wins": 641,
+        "called": 320,
+        "recall": 0.6336633663366337,
+        "precision": 0.49921996879875197
       },
       "Conservative": {
-        "actual_wins": 441,
-        "predicted_wins": 495,
-        "called": 272,
-        "recall": 0.6167800453514739,
-        "precision": 0.5494949494949495
+        "actual_wins": 440,
+        "predicted_wins": 500,
+        "called": 274,
+        "recall": 0.6227272727272727,
+        "precision": 0.548
       },
       "Liberal Democrats": {
-        "actual_wins": 521,
-        "predicted_wins": 275,
+        "actual_wins": 517,
+        "predicted_wins": 276,
         "called": 252,
-        "recall": 0.4836852207293666,
-        "precision": 0.9163636363636364
+        "recall": 0.4874274661508704,
+        "precision": 0.9130434782608695
       },
       "Green Party": {
-        "actual_wins": 314,
-        "predicted_wins": 148,
-        "called": 101,
-        "recall": 0.321656050955414,
-        "precision": 0.6824324324324325
+        "actual_wins": 320,
+        "predicted_wins": 153,
+        "called": 105,
+        "recall": 0.328125,
+        "precision": 0.6862745098039216
       },
       "Others": {
-        "actual_wins": 155,
-        "predicted_wins": 120,
-        "called": 78,
-        "recall": 0.5032258064516129,
-        "precision": 0.65
+        "actual_wins": 184,
+        "predicted_wins": 135,
+        "called": 92,
+        "recall": 0.5,
+        "precision": 0.6814814814814815
       }
     },
     "miss_matrix": {
       "Reform UK": {
-        "Reform UK": 624,
+        "Reform UK": 622,
         "Labour": 119,
-        "Conservative": 138,
-        "Liberal Democrats": 225,
+        "Conservative": 134,
+        "Liberal Democrats": 221,
         "Green Party": 96,
-        "Others": 49
+        "Others": 48
       },
       "Labour": {
-        "Reform UK": 142,
-        "Labour": 307,
-        "Conservative": 23,
+        "Reform UK": 144,
+        "Labour": 320,
+        "Conservative": 24,
         "Liberal Democrats": 8,
-        "Green Party": 110,
-        "Others": 18
+        "Green Party": 112,
+        "Others": 33
       },
       "Conservative": {
-        "Reform UK": 164,
-        "Labour": 18,
-        "Conservative": 272,
+        "Reform UK": 166,
+        "Labour": 19,
+        "Conservative": 274,
         "Liberal Democrats": 29,
         "Green Party": 5,
         "Others": 7
       },
       "Liberal Democrats": {
-        "Reform UK": 8,
+        "Reform UK": 9,
         "Labour": 7,
         "Conservative": 5,
         "Liberal Democrats": 252,
@@ -305,38 +312,38 @@
         "Labour": 27,
         "Conservative": 3,
         "Liberal Democrats": 6,
-        "Green Party": 101,
-        "Others": 0
+        "Green Party": 105,
+        "Others": 1
       },
       "Others": {
         "Reform UK": 27,
-        "Labour": 12,
+        "Labour": 13,
         "Conservative": 0,
         "Liberal Democrats": 1,
         "Green Party": 2,
-        "Others": 78
+        "Others": 92
       }
     },
     "largest_misses": [
       {
         "predicted": "Reform UK",
         "actual": "Liberal Democrats",
-        "wards": 225
+        "wards": 221
       },
       {
         "predicted": "Conservative",
         "actual": "Reform UK",
-        "wards": 164
+        "wards": 166
       },
       {
         "predicted": "Labour",
         "actual": "Reform UK",
-        "wards": 142
+        "wards": 144
       },
       {
         "predicted": "Reform UK",
         "actual": "Conservative",
-        "wards": 138
+        "wards": 134
       },
       {
         "predicted": "Reform UK",
@@ -346,7 +353,7 @@
       {
         "predicted": "Labour",
         "actual": "Green Party",
-        "wards": 110
+        "wards": 112
       },
       {
         "predicted": "Reform UK",
@@ -356,51 +363,56 @@
       {
         "predicted": "Reform UK",
         "actual": "Others",
-        "wards": 49
+        "wards": 48
+      },
+      {
+        "predicted": "Labour",
+        "actual": "Others",
+        "wards": 33
       },
       {
         "predicted": "Conservative",
         "actual": "Liberal Democrats",
         "wards": 29
-      },
-      {
-        "predicted": "Green Party",
-        "actual": "Labour",
-        "wards": 27
       }
     ],
     "signed_bias": {
       "Reform UK": {
-        "n": 2896,
-        "signed_bias_pp": 3.3623443028060924,
-        "mae_pp": 8.92271858242388
+        "n": 2944,
+        "signed_bias_pp": 3.381890466134662,
+        "mae_pp": 8.879361026641536
       },
       "Labour": {
-        "n": 2799,
-        "signed_bias_pp": 0.9349138798455806,
-        "mae_pp": 6.054932693261047
+        "n": 2850,
+        "signed_bias_pp": 0.9600829860465812,
+        "mae_pp": 6.069532031213309
       },
       "Conservative": {
-        "n": 2835,
-        "signed_bias_pp": 2.683740265065453,
-        "mae_pp": 7.4259258490563855
+        "n": 2883,
+        "signed_bias_pp": 2.7232124372020388,
+        "mae_pp": 7.393926714812811
       },
       "Liberal Democrats": {
-        "n": 2498,
-        "signed_bias_pp": -2.199785012098961,
-        "mae_pp": 6.454516211420881
+        "n": 2542,
+        "signed_bias_pp": -2.049160899710397,
+        "mae_pp": 6.391387664886729
       },
       "Green Party": {
-        "n": 2781,
-        "signed_bias_pp": -3.9715071960615087,
-        "mae_pp": 7.688871633434977
+        "n": 2829,
+        "signed_bias_pp": -4.046147569100156,
+        "mae_pp": 7.716484957465841
       },
       "Others": {
-        "n": 1182,
-        "signed_bias_pp": -2.895729466670469,
-        "mae_pp": 7.816892213595384
+        "n": 1230,
+        "signed_bias_pp": -3.1609959503564795,
+        "mae_pp": 7.996372008725938
       }
     },
-    "missing_actuals": []
+    "missing_actuals": [],
+    "same_day_byelections": {
+      "wards": 20,
+      "correct": 9,
+      "accuracy": 0.45
+    }
   }
 }

@@ -51,6 +51,7 @@ import {
   loadMay7Headline,
   loadUpcomingElections,
   shortPartyLabel,
+  controllingPartyName,
   partySlugToName,
 } from "./siteData";
 import { UK_WESTMINSTER_2026_APRIL_AVERAGE } from "./nationalPolling.js";
@@ -412,7 +413,7 @@ function buildEntries(): OgEntry[] {
     const ctlRow = ctlBySlug.get(w.council_slug);
     const controllingSlug: string | null = ctlRow?.control?.controlling_party || null;
     const controllingName = controllingSlug
-      ? partySlugToName(controllingSlug)
+      ? controllingPartyName(ctlRow.control)!
       : "No overall control";
 
     // Build seats-won-by-party shares from may7_wins.by_party (slug-keyed)
