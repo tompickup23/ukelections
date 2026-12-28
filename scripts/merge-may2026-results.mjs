@@ -7,6 +7,8 @@
  * Inputs:
  *   data/results/may-2026/local-and-mayor.json (DC API)
  *   data/results/may-2026/wikipedia-supplement.json (Wikipedia)
+ *   data/results/may-2026/council-corrections.json (rows checked on the
+ *     councils' own pages, applied last over every other source)
  *
  * Output:
  *   data/results/may-2026/local-and-mayor.merged.json
@@ -16,13 +18,17 @@
  * usually lacks). Wikipedia fills gaps where DC has no record.
  *
  * Provenance: every ballot in the merged file carries `source` (already on
- * each input record) plus `source_provider` ("dc-api" | "wikipedia") so
+ * each input record) plus `source_provider` ("dc-api" | "wikipedia" |
+ * "council-pdf-declaration" | "council-result") so
  * downstream consumers can filter by tier of trust.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync as fsExistsSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { applyCorrections } from "./lib/may-2026-corrections.mjs";
+
+const CORRECTIONS_PATH = "data/results/may-2026/council-corrections.json";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(__dirname, "..");
@@ -86,6 +92,10 @@ function main() {
     }
   }
 
+  // Corrections read on the councils' own pages, over every other source.
+  const corrections = readJson(CORRECTIONS_PATH);
+  const corrected = applyCorrections(merged, corrections);
+
   const mergedList = Object.values(merged);
 
   // Coverage diagnostics against the identity scope (locals + mayors only;
@@ -111,7 +121,7 @@ function main() {
   }
 
   // Per-source counts and per-council coverage
-  const bySource = { "dc-api": 0, "council-pdf-declaration": 0, "wikipedia": 0 };
+  const bySource = { "dc-api": 0, "council-pdf-declaration": 0, "wikipedia": 0, "council-result": 0 };
   for (const r of mergedList) bySource[r.source_provider] = (bySource[r.source_provider] || 0) + 1;
 
   const seatsUpByCouncil = {};
@@ -148,11 +158,12 @@ function main() {
         { provider: "dc-api", source: dc.snapshot.source_url, sha256: dc.snapshot.sha256, ballot_count: bySource["dc-api"] },
         pdf ? { provider: "council-pdf-declaration", source: pdf.snapshot.source_name, sha256: pdf.snapshot.sha256, ballot_count: bySource["council-pdf-declaration"] } : null,
         wiki ? { provider: "wikipedia", source: wiki.snapshot.source_pattern, sha256: wiki.snapshot.sha256, ballot_count: bySource["wikipedia"] } : null,
+        { provider: "council-result", source: CORRECTIONS_PATH, sha256: sha256(JSON.stringify(corrections)), ballot_count: bySource["council-result"] },
       ].filter(Boolean),
       election_date: dc.snapshot.election_date,
       merged_at: new Date().toISOString(),
       sha256: sha,
-      precedence: "council-pdf-declaration > dc-api > wikipedia",
+      precedence: "council-corrections > council-pdf-declaration > dc-api > wikipedia",
     },
     coverage: {
       target_ballots: targetBallots.size,
@@ -177,6 +188,8 @@ function main() {
   console.log(`    DC API:      ${bySource["dc-api"]}`);
   console.log(`    Council PDF: ${bySource["council-pdf-declaration"]}`);
   console.log(`    Wikipedia:   ${bySource["wikipedia"]}`);
+  console.log(`    Council result pages: ${bySource["council-result"]}`);
+  console.log(`  Corrections applied: ${corrected}`);
   console.log(`  Council PDF overrides of DC: ${pdfOverride}`);
   console.log(`  Wiki overlap (skipped, higher-tier source wins): ${wikiOverlap}`);
   console.log(``);

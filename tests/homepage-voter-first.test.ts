@@ -39,8 +39,8 @@ describe("homepage record section", () => {
     const wards = homeRecord().find((t) => t.id === "council-wards")!;
     const live = wards.record[0];
     expect(live.kind).toBe("live");
-    expect(live.note).toMatch(/^Polling-day forecast, 7 May 2026\. Locked forecast, 26 April 2026: 1,463 of 2,897/);
-    expect(live.display).toBe("1,623 of 2,897 (56.0%)");
+    expect(live.note).toMatch(/^Polling-day forecast, 7 May 2026\. Locked forecast, 26 April 2026: 1,477 of 2,897/);
+    expect(live.display).toBe("1,634 of 2,897 (56.4%)");
   });
 
   it("takes its counts from the scorecard and the results ledger", () => {

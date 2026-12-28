@@ -9,11 +9,11 @@ describe("May 2026 against the same party rule", () => {
   it("pins the counts so data drift fails loudly", () => {
     expect(doc.wards_scored).toBe(2897);
     expect(doc.wards_with_previous_result).toBe(2532);
-    expect(doc.kept_same_leader).toBe(1309);
-    expect(doc.changed_leader).toBe(1223);
-    expect(doc.same_party_rule_called).toBe(1309);
-    expect(doc.locked_forecast_called).toBe(1295);
-    expect(doc.polling_day_forecast_called).toBe(1462);
+    expect(doc.kept_same_leader).toBe(1321);
+    expect(doc.changed_leader).toBe(1211);
+    expect(doc.same_party_rule_called).toBe(1321);
+    expect(doc.locked_forecast_called).toBe(1309);
+    expect(doc.polling_day_forecast_called).toBe(1473);
   });
 
   it("agrees with the like for like yardstick on all wards", () => {

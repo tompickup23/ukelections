@@ -22,21 +22,21 @@ export interface AccuracyRecord {
 export const ACCURACY_OUT_OF_SAMPLE = {
   "label": "May 2026 locked forecast, leading party named in each ward",
   "wards": 2897,
-  "called": 1463,
-  "winnerAccuracyPct": 50.5
+  "called": 1477,
+  "winnerAccuracyPct": 51
 } as const;
 
 export const ACCURACY_POLLING_DAY = {
   "label": "May 2026 polling-day version, leading party named in each ward",
   "wards": 2897,
-  "called": 1623,
-  "winnerAccuracyPct": 56
+  "called": 1634,
+  "winnerAccuracyPct": 56.4
 } as const;
 
 export const ACCURACY_RUNNING = {
   "label": "Council by-elections since May 2025, retrospective back-test",
-  "contests": 331,
-  "winnerAccuracyPct": 59.5,
+  "contests": 347,
+  "winnerAccuracyPct": 59.7,
   "maePp": 7.5
 } as const;
 
@@ -48,4 +48,4 @@ export const ACCURACY_BACKTEST_2024 = {
 
 /** One line for the nav and meta descriptions. Leads with the hardest number. */
 export const ACCURACY_HEADLINE =
-  "May 2026 wards: leading party named in 50.5% by the locked forecast, 56.0% on polling day";
+  "May 2026 wards: leading party named in 51.0% by the locked forecast, 56.4% on polling day";
