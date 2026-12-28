@@ -81,6 +81,9 @@ def forecast(train, arms, run):
     tx, jobs = T[FEATS].astype(float).to_numpy(), []
     for k in KEYS:
         tr = np.flatnonzero(ok & train[f"stood_{k}"].to_numpy(bool) & train[f"a_{k}"].notna().to_numpy())
+        if len(tr) < 50:  # no model for a party with too few past contests, as in every earlier test
+            jobs.append(delayed(lambda n: {x: np.full(n, np.nan) for x in ("c2g", "w365gN", "etwN")})(int(T[f"stood_{k}"].sum())))
+            continue
         y = L(train[f"s_{k}"].to_numpy(float)[tr]) - L(train[f"a_{k}"].to_numpy(float)[tr])
         jobs.append(delayed(en.job)(params[k], X[tr], y, age[tr], tx[T[f"stood_{k}"].to_numpy(bool)], sets))
     res = Parallel(n_jobs=6)(jobs)
