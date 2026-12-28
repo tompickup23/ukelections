@@ -60,7 +60,7 @@ Put the old Labour rate back, leave every other repair in place, and C2 calls 1,
 
 - **Before nominations, C2 is not exposed to it.** It assumes all five main parties stand everywhere, so the rates are 100%. That is the January form tested above.
 - **After nominations it is.** With real candidate lists C2 called fewer wards (1,220) than when simply assuming the five parties stood (1,311).
-- **No fix has been tried.** One would need its own specification and test before a forecast that uses candidate lists.
+- **Three fixes were tried on 28 December 2026 and none passed** (`RATEFIX_RESULTS.md`). C2 should not be given candidate lists.
 
 ## The third 2027 trial
 
