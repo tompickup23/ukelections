@@ -166,3 +166,13 @@ This replaces the first three points of section 4. Scotland and Wales stay out o
 - Commit the ward history and redrawn ward files that the run reads, or record their hashes in the manifest.
 - Close the gaps that stop U1 running for 2027, or lock without it and say so.
 - Run `mixN` and C2 on the lock date's polls and contests, and record the manifest with `scripts/preregister-sealed.mjs`.
+
+## E. Done since, 28 December 2026
+
+Section D's first three points are done. Nothing here changes the models, the councils or the rules. Working: `research/ward-model-2026-11/LOCK_INPUTS.md`.
+
+- **North Richmond:** the two candidates count as independents, as in the site's results file. The statement of persons nominated leaves their description blank, and both Democracy Club and Wikipedia record no party. Only the council's results page calls them Reform UK.
+- **The 13 wards** in B3 are brought into line in the models' data.
+- **The two southern Wilmslow wards** have their splits set from the council's scheme, which the Commission adopted, and the counts of electors by polling district.
+- **Burnham-on-Sea South and Highbridge North** is given two old divisions, 84% and 16%, in place of one. The 16% is what the published electorates leave over; no document names the streets. It is marked as inferred in the locked file, which makes 125 such wards.
+- **Hoylake and Meols** has 2 seats in the ward list, so the 4,405 wards elect 6,998 councillors.
