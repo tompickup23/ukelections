@@ -154,14 +154,14 @@ def run(day, polls, practice):
     if not practice:
         if day != date.today().isoformat():
             stop("the lock is run on its own date")
-        if tmp.exists() or public.exists():
+        if (tmp / "report.json").exists() or public.exists():  # a run that failed part way may be repeated
             stop("this lock has already been run")
         if subprocess.run(["git", "status", "--porcelain"], cwd=lk.REPO, capture_output=True, text=True, check=True).stdout.strip():
             stop("the checkout has changes that are not committed")
     tmp.mkdir(exist_ok=True)
     copy = tmp / "polls.json"
     shutil.copyfile(polls, copy)
-    ALLOWED.update(map(lk.name, (copy, WARDS, COUNCILS)))
+    ALLOWED.update(map(lk.name, (copy, WARDS, COUNCILS, lk.RECORD)))
     lk.watch(guard)
     recs, mix, facts = forecast(day, copy, commit, tmp)
     docs = documents(day, copy, commit, last, recs, mix, facts, practice)
