@@ -2,7 +2,7 @@
 
 **Draft only, sixth version, 28 December 2026. Not applied.** `docs/preregistration-2027.md` is unchanged, and only the owner can adopt one of these. Earlier versions are in the history of this file. The fifth named C2. **This one names `mixN`,** a mix of three methods that beat C2 in a test fixed in advance.
 
-**Recommended: version C, three models locked and `mixN` named.**
+**Decided by the owner on 28 December 2026: version C, with `mixN` named and C2 and U1 locked beside it.** Versions A and B stay here as the record of what else was considered. The addendum itself is still to be applied, once the two choices about the ward list under "What the owner decides" are made.
 
 ## What `mixN` is
 
@@ -49,7 +49,7 @@ To adopt one, paste the version's text and then the common terms at the end of `
 
 **This goes against the rule fixed before C2 and U1 were scored, and the addendum would have to say so.** It also needs the gaps listed in PR 249 closed by 31 January.
 
-## Version C: `mixN` named, C2 and U1 locked beside it (recommended)
+## Version C: `mixN` named, C2 and U1 locked beside it (chosen)
 
 > ### Addendum, [date]: a new ward model is named, with two others locked beside it
 >
@@ -97,13 +97,14 @@ To adopt one, paste the version's text and then the common terms at the end of `
 
 ## What the owner decides
 
-1. **Which version.** Before 31 January 2027.
-2. **Whether the ward list widens** from 158 councils to 194 (term 2). If not, strike term 2 and rework the figures for the 158.
-3. **Whether the 124 inferred wards are good enough to lock.** If not, `mixN` and C2 cover 4,273 wards and the figures must be reworked. The evidence is in PR 294, not merged or reviewed ward by ward.
+1. **Which version.** Decided on 28 December 2026: version C.
+2. **Still open, before 31 January 2027: whether the ward list widens** from 158 councils to 194 (term 2). If not, strike term 2 and rework the figures for the 158.
+3. **Still open, before 31 January 2027: whether the 124 inferred wards are good enough to lock.** If not, `mixN` and C2 cover 4,273 wards and the figures must be reworked. The evidence is in PR 294, not merged or reviewed ward by ward.
 
 ## Still to do before a lock
 
-- Merge PRs 299 and 300, or keep C2 as the named model.
+- Merge PRs 299 and 300. They are built on PRs 297 and 298, which record tests that failed, so those go in with them.
+- Paste version C and the common terms into `docs/preregistration-2027.md`, dated.
 - Rerun `mixN` and C2 on the lock date's polls and contests, and record the manifest.
 - Close the gaps in PR 249, or lock without U1.
 - Correct Hoylake and Meols in the ward list: the order gives it 2 seats, not 3 (SI 2026/1045, article 3(4)). PR 294 does this.
