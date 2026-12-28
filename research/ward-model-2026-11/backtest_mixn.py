@@ -1,4 +1,4 @@
-"""Two back-tests of mixN (BACKTEST_SPEC.md).
+"""Two back-tests of mixN (BACKTEST_MIXN_SPEC.md).
 
     uv run python backtest_mixn.py check
     uv run python backtest_mixn.py run 2023-05-04     # one May, three forms; saves ward forecasts, prints no score
@@ -171,7 +171,7 @@ def check():
 
 
 def score():
-    res = {"spec": "BACKTEST_SPEC.md", "dataset_sha256": sha256(LOCK), "mays": {}}
+    res = {"spec": "BACKTEST_MIXN_SPEC.md", "dataset_sha256": sha256(LOCK), "mays": {}}
     ds = load(LOCK)
     keep = {}
     for day in MAYS:

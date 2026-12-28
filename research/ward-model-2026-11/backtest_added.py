@@ -1,4 +1,4 @@
-"""The 68 May 2026 ward results that were never filled in (BACKTEST_SPEC.md). Reads the archive and the
+"""The 68 May 2026 ward results that were never filled in (BACKTEST_MIXN_SPEC.md). Reads the archive and the
 council figures already fetched; writes results/backtest_added_results.json in the shape of council-corrections.json."""
 import json
 import sqlite3
@@ -38,7 +38,7 @@ def main():
                   "Democracy Club archive against the Wikipedia article for this council's 2026 election, read 28 December 2026; the council's ward pages could not be opened",
                   "what_was_wrong": "No result was recorded for this ward", "winner_count": n, "candidates": rows}
     assert len(out) == 68
-    (OUT / "backtest_added_results.json").write_text(json.dumps({"spec": "BACKTEST_SPEC.md", "read_on": "2026-12-28", "results": out}, indent=1, ensure_ascii=False) + "\n")
+    (OUT / "backtest_added_results.json").write_text(json.dumps({"spec": "BACKTEST_MIXN_SPEC.md", "read_on": "2026-12-28", "results": out}, indent=1, ensure_ascii=False) + "\n")
     print(len(out), "results written")
 
 

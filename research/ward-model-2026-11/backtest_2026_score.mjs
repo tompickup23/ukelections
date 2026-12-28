@@ -1,4 +1,4 @@
-/** The May 2026 count of BACKTEST_SPEC.md, on scripts/score-may-2026-like-for-like.mjs. Writes results/backtest_mixn_may26.json.
+/** The May 2026 count of BACKTEST_MIXN_SPEC.md, on scripts/score-may-2026-like-for-like.mjs. Writes results/backtest_mixn_may26.json.
  *    node research/ward-model-2026-11/backtest_2026_score.mjs */
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -61,7 +61,7 @@ const interval = (ids, x, y) => {
   return [d[249], d[9749]].map((v) => Math.round(v * 10) / 10);
 };
 const lists = { "A: 2,945 scheduled wards that voted": A, "A without Surrey": A.filter((id) => !noForecast(id)), "B: the published 2,897": B, "B without Surrey": B.filter((id) => !noForecast(id)) };
-const out = { spec: "BACKTEST_SPEC.md", forecast_hashes: Object.fromEntries(Object.entries(VERSIONS).map(([k, v]) => [k, v.sha256])), lists: {} };
+const out = { spec: "BACKTEST_MIXN_SPEC.md", forecast_hashes: Object.fromEntries(Object.entries(VERSIONS).map(([k, v]) => [k, v.sha256])), lists: {} };
 for (const [name, ids] of Object.entries(lists)) {
   const got = Object.fromEntries(Object.entries(forecasts).map(([n, f]) => [n, count(ids, f)]));
   const gap = (n, base) => { got[n].row[`points_above_${base.split(", ")[1].replaceAll(" ", "_")}_95`] = interval(ids, got[n].right, got[base].right); };
