@@ -37,7 +37,7 @@ export const LOCAL_ELECTIONS = {
     identity: "data/identity/wards-2027.json",
     identityFormat: "ward-list",
     history: "data/history/dc-historic-results-2027.json",
-    historyHint: "It is gitignored. node scripts/ingest-dc-historic-results.mjs --scope=2027 builds the council results, but not yet the indexes, the 2024 general election or the May 2025 county results the engine also reads.",
+    historyHint: "It is gitignored. node scripts/ingest-dc-historic-results.mjs --scope=2027 --model-inputs builds the indexed ward and reference results.",
     // No candidate data exists until the statements of persons nominated.
     rosterDir: null,
     candidateOverrides: null,
@@ -119,6 +119,10 @@ export function loadElectionIdentity(root, election) {
  */
 export function loadElectionHistory(root, election) {
   const history = readInput(root, election.history, election, "ward history", election.historyHint);
+  if (election.id === "may-2027" && history.references) {
+    if (history.election_date_target !== election.date) throw new ElectionInputError("Wrong history election date.");
+    history.results = [...history.results, ...history.references];
+  }
   const lacks = [
     [Object.keys(history.by_ballot || {}).length && Object.keys(history.by_ward_slug || {}).length, "the by_ballot and by_ward_slug indexes"],
     [(history.results || []).some((r) => r.tier === "parl" && r.election_date === "2024-07-04"), "the July 2024 general election results"],

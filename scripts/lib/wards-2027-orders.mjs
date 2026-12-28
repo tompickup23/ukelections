@@ -75,7 +75,7 @@ export function readOrder(xml) {
     }
     // "The number of councillors to be elected for each ward is three[, save
     // for the ward of X, in which the number of councillors to be elected is 2]."
-    const uni = body.match(/number of councillors to be elected for each (?:ward|electoral division) is (one|two|three|four|\d)(?:, save for the ward of ([^,]+), in (?:which|respect of which) the number of councillors to be elected is (one|two|three|\d))?/);
+    const uni = body.match(/number of councillors to be elected for each (?:ward|electoral division) is (one|two|three|four|\d)(?:, save for the ward of ([^,]+), in (?:which|respect of which|relation to which) the number of councillors to be elected is (one|two|three|\d))?/);
     if (wards && uni) {
       for (const w of wards) {
         if (w.councillors != null) continue;

@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { completeSlate, indexHistory, wardEditions } from "./lib/ward-history-2027.mjs";
 import { dcAuthHeaders } from "./lib/dc-auth.mjs";
 
 const API = "https://candidates.democracyclub.org.uk/api/next/results/";
@@ -82,6 +83,7 @@ async function fetchAll() {
   mkdirSync(CACHE_DIR, { recursive: true });
   let url = `${API}?page_size=${PAGE_SIZE}`;
   const all = [];
+  let expected;
   let page = 0;
   while (url) {
     page += 1;
@@ -96,6 +98,12 @@ async function fetchAll() {
       writeFileSync(cachePath, JSON.stringify(body));
       process.stderr.write(`page ${page}: +${body.results.length} (total ${all.length + body.results.length}/${body.count})\n`);
       await sleep(PAGE_DELAY_MS);
+    }
+    if (process.argv.includes("--model-inputs")) {
+      expected ??= body.count;
+      if (expected !== body.count || (!body.next && all.length + body.results.length !== expected)) {
+        throw Error("DC pagination changed during the snapshot. Retry with --fresh.");
+      }
     }
     all.push(...body.results);
     url = body.next ? body.next.replace(/^http:/, "https:") : null;
@@ -228,6 +236,42 @@ async function main2027() {
     quality_status: "imported_quarantined",
     review_notes: "Every local result, any year, for the councils in data/identity/councils-2027.json (councils and not_verified, Scotland excluded). Not read by the nightly models.",
   };
+  if (process.argv.includes("--model-inputs")) {
+    // Do not change the ward builder's local-only results array, hash or
+    // tracked council summary. The engine adds these reference polls on load.
+    const references = raw.map(compactResult).filter(r =>
+      (r.tier === "parl" && r.election_date === "2024-07-04") ||
+      (r.tier === "local" && r.election_date === "2025-05-01" && !r.is_by_election && !target.has(r.council_slug))
+    ).filter(completeSlate);
+    const ge = references.filter(r => r.tier === "parl");
+    if (new Set(ge.map(r => r.ballot_paper_id)).size !== 650 || ge.length !== 650) throw Error("Incomplete GE2024");
+    const read = name => JSON.parse(readFileSync(path.join(ROOT, "data/identity", name), "utf8")).wards;
+    const wards = read("wards-2027.json"), baselines = read("wards-2027-baselines.json");
+    const appends = JSON.parse(readFileSync(APPENDS_PATH, "utf8")).results;
+    const editions = wardEditions(ROOT);
+    const indexes = indexHistory(inScope, wards, baselines, editions, appends);
+    const codes = new Map(read("wards-may-2026.json").filter(w => w.tier === "local" && /^E58[0-9]{6}$/.test(w.gss_code))
+      .map(w => [w.ballot_paper_id, w.gss_code]));
+    for (const [code, ids] of Object.entries(indexes.by_code)) {
+      for (const id of ids) {
+        if (codes.has(id) && codes.get(id) !== code) throw Error("Inconsistent ward code " + id);
+        codes.set(id, code);
+      }
+    }
+    const archive = raw.map(compactResult).map(r => {
+      const code = r.tier === "local" && (codes.get(r.ballot_paper_id) ||
+        editions.get(r.year)?.(r.council_slug, r.ward_slug));
+      return { ...r, gss: code || null };
+    });
+    if (new Set(archive.map(r => r.ballot_paper_id)).size !== archive.length) throw Error("Duplicate DC ballot");
+    writeFileSync(path.join(ROOT, ".cache/dc-archive.json"), JSON.stringify(archive));
+    const model = { snapshot, election_date_target: "2027-05-06", raw_results_fetched: raw.length,
+      by_year: byYear, results: inScope, references, ...indexes };
+    writeFileSync(OUT, JSON.stringify(model));
+    console.log("Model history:", inScope.length, "local ballots,", references.length, "references,",
+      Object.keys(indexes.by_ward_slug).length, "current wards,", Object.keys(indexes.held).length, "held for review");
+    return;
+  }
   mkdirSync(path.dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify({ snapshot, election_date_target: "2027-05-06", raw_results_fetched: raw.length, by_year: byYear, results: inScope }));
 
@@ -257,6 +301,7 @@ async function main2027() {
 
 async function main() {
   if (SCOPE_2027) return main2027();
+  if (process.argv.includes("--model-inputs")) throw Error("--model-inputs requires --scope=2027");
   process.stderr.write(`Loading scope identity ...\n`);
   const identity = JSON.parse(readFileSync(SCOPE_PATH, "utf8"));
   const targetCouncils = new Set(identity.wards.map((w) => w.council_slug).filter(Boolean));

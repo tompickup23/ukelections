@@ -359,3 +359,11 @@ One source only, so left as they were: Brighton and Hove (Hanover and Elm Grove,
 - Of the 53 blanks, 24 now have a figure and 29 wards have no seat due. Ten of the 29 rest on LEAP alone (Eastleigh Botley, four in Hyndburn, two in Kingston upon Hull, Crawley Tilgate, two in Rugby); the rest on councillors' terms or an order.
 - Seven wards outside the ten redrawn councils had no past result of any kind. All seven were returned unopposed in 2023, so there are no votes to find. LEAP does hold a 2019 vote for Fulstow (East Lindsey), added as context.
 - Of the 34 wards still without a baseline, 29 were unopposed in 2023 and say so in their note. The other five are not proven: Kelsey Wold (West Lindsey) and Castle, Glen, Lincrest and Morton (South Kesteven).
+
+## 13. Archive recovery and Wirral, 26 December 2026
+
+The September server page cache still held all 37,871 Democracy Club records. Filtering those in the original order and restoring the metadata from the tracked council summary reproduced the November file's SHA-256 and the hash of its results array exactly. The original export and seven other files (Drive results, three ward lookups, centroids and two LEAP files) are back in the Mac's ignored `.cache/wards-2027`, checked against the eight hashes in the committed baseline inputs. This does not restore the whole archive of statutory instruments.
+
+The separate December model file is generated with `node scripts/ingest-dc-historic-results.mjs --scope=2027 --model-inputs`. Use the original cache for reproducing the seat list. See [the research library](../research/ward-model-2026-11/ELECTION_LIBRARY.md) for the current archive, inputs, exclusions and private local files.
+
+[Wirral's 2026 order, article 3](https://www.legislation.gov.uk/uksi/2026/1045/made) gives Hoylake & Meols two councillors. The parser missed the words “in relation to which” and gave it the general rule of three. The 22 wards therefore elect 65 councillors. The verified ward list now contains 6,998 seats in 4,405 wards. Earlier trial files and the public calendar remain as recorded.
