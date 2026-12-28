@@ -127,7 +127,7 @@ const sources = (c: any) =>
                 <tr>
                   <td>{covered.has(c.slug) ? <a href={`/seats/${c.slug}/`}>{c.name}</a> : c.name}</td>
                   <td>{c.cycle || ""}</td>
-                  <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted"> of {c.total_seats.value}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
+                  <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted">{c.cycle === "All out" ? ` (${c.total_seats.value} now)` : ` of ${c.total_seats.value}`}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
                   <td title={c.control?.basis || c.control?.note || ""}>{controlLabel(c.control) || <span class="muted">Not sourced</span>}</td>
                   <td>{dateLabel(c.last_election) || <span class="muted">Not sourced</span>}</td>
                   <td class="source-links">{sources(c).map(([k, s], i) => <>{i > 0 ? " · " : ""}<a href={s.url} title={s.label}>{k}</a></>)}</td>

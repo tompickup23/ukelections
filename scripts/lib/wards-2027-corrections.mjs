@@ -18,7 +18,7 @@ import { fullSlateShares, pooledShares } from "./wards-2027-lib.mjs";
 export const CORRECTIONS_FILE = "data/identity/wards-2027-corrections.json";
 
 export function applyCorrections({ wardsJson, baseJson, councils27, corrections }) {
-  const log = { verified_by_calendar: [], verified_by_council_page: [], baselines: [], seats: [], not_voting: [] };
+  const log = { council_totals: [], verified_by_calendar: [], verified_by_council_page: [], baselines: [], seats: [], not_voting: [] };
   const rows = new Map(wardsJson.councils.map((c) => [c.slug, c]));
   const calendar = new Map(councils27.councils.filter((c) => c.nation === "E").map((c) => [c.slug, c]));
 
@@ -26,7 +26,16 @@ export function applyCorrections({ wardsJson, baseJson, councils27, corrections 
   for (const [slug, src] of calendar) {
     const row = rows.get(slug);
     if (!row) throw new Error(`${slug} is verified in councils-2027.json but absent from wards-2027.json: its wards must be built`);
-    if (row.block === "verified" && row.verified_by?.file !== CORRECTIONS_FILE) continue;
+    if (row.block === "verified" && row.verified_by?.file !== CORRECTIONS_FILE) {
+      // Already verified: only a changed council total is carried across.
+      if (src.seats_up?.value != null && row.council_seats_up !== src.seats_up.value) {
+        row.council_seats_up = src.seats_up.value;
+        row.council_seats_up_source = `data/identity/councils-2027.json (${src.seats_up.source_label})`;
+        row.notes = row.notes.filter((n) => !/councils-2027\.json, which looks like the size of the council before the order/.test(n));
+        log.council_totals.push(slug);
+      }
+      continue;
+    }
     if (!row.wards_listed) throw new Error(`${slug} is verified in councils-2027.json but no wards are listed for it`);
     Object.assign(row, {
       block: "verified",
