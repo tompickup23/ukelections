@@ -98,7 +98,7 @@ describe("model-record.json", () => {
     const wards = record.tests.find((t: any) => t.id === "council-wards");
     expect(wards.live.called).toBe(lfl.live.vote_leader.correct);
     expect(wards.live.of).toBe(lfl.live.vote_leader.wards);
-    const rebuild = JSON.parse(readFileSync("research/ward-model-2026-11/results/rebuild_bridge_level_summary_corrected.json", "utf8"));
+    const rebuild = JSON.parse(readFileSync("research/ward-model-2026-11/results/repaired/bridge_level_summary.json", "utf8"));
     expect(wards.backtest.called).toBe(rebuild.sets.scheduled_2026.arms.c2.leader_correct);
     const ge = record.tests.find((t: any) => t.id === "westminster");
     expect(ge.live.called).toBeNull();
@@ -260,8 +260,8 @@ describe("opening summary", () => {
     );
     const text = forecastRecordSummary(tests).join(" ");
     expect(text).toContain("back-tests");
-    expect(text).not.toContain("68.5");
-    expect(text).toContain("1,623 of 2,897");
+    expect(text).not.toContain("64.9");
+    expect(text).toContain("1,665 of 2,945");
     expect(text).toContain("27 of 57");
     expect(DASHES.test(text)).toBe(false);
     expect(text).not.toMatch(/most accurate|best forecaster/i);

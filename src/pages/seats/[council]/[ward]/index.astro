@@ -371,6 +371,12 @@ const breadcrumbs: Crumb[] = [
         {resultSource!.captured && <>Captured into our results file on {resultSource!.captured}. </>}
         {resultSource!.href && <a href={resultSource!.href} rel="nofollow">View the source</a>}
       </p>
+      {result.addedOn && (
+        <p class="caption"><strong>Added {ukDate(result.addedOn)}.</strong> This page had no result for 7 May 2026 until then.</p>
+      )}
+      {result.correction && (
+        <p class="caption"><strong>Corrected {ukDate(result.correction.correctedOn)}.</strong> What this page had wrong: {result.correction.whatWasWrong}.</p>
+      )}
     </section>
   )}
 

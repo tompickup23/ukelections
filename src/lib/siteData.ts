@@ -514,6 +514,12 @@ function shortDate(iso: string): string {
  * keys its by_party tallies on slugs ("con", "lab", "ld", "ref", "green",
  * "snp", "pc", "nat", "ukip", "other") which we expand for display.
  */
+/** The party in control by its own name where the control record holds one ("other" pools every smaller party). */
+export function controllingPartyName(control: any): string | null {
+  if (!control?.controlling_party) return null;
+  return control.controlling_party_name || partySlugToName(control.controlling_party);
+}
+
 export function partySlugToName(slug: string): string {
   switch (slug) {
     case "con": return "Conservative";

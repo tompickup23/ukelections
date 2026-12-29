@@ -1,0 +1,807 @@
+{
+ "spec": "REDRAWN_SPEC.md",
+ "largest_gap_between_two_records_of_the_result": 0.0,
+ "test1": {
+  "wards": 459,
+  "councils": 20,
+  "scores": {
+   "parts": {
+    "called": 317,
+    "pct": 69.1,
+    "share_error": 5.852
+   },
+   "council": {
+    "called": 229,
+    "pct": 49.9,
+    "share_error": 7.813
+   },
+   "largest": {
+    "called": 310,
+    "pct": 67.5,
+    "share_error": 5.904
+   },
+   "equal": {
+    "called": 307,
+    "pct": 66.9,
+    "share_error": 5.956
+   },
+   "nopast": {
+    "called": 276,
+    "pct": 60.1,
+    "share_error": 7.139
+   },
+   "partsany": {
+    "called": 330,
+    "pct": 71.9,
+    "share_error": 5.028
+   },
+   "councilany": {
+    "called": 243,
+    "pct": 52.9,
+    "share_error": 7.504
+   },
+   "u1": {
+    "called": 249,
+    "pct": 54.2,
+    "share_error": 7.03
+   }
+  },
+  "parts_against_council": {
+   "gain_and_95_interval": [
+    88,
+    42,
+    138
+   ],
+   "share_error": [
+    5.852,
+    7.813
+   ],
+   "holds": true
+  },
+  "parts_against_u1": {
+   "gain_and_95_interval": [
+    68,
+    34,
+    103
+   ],
+   "share_error": [
+    5.852,
+    7.03
+   ],
+   "holds": true
+  },
+  "parts_against_no_past": {
+   "gain_and_95_interval": [
+    41,
+    7,
+    80
+   ],
+   "share_error": [
+    5.852,
+    7.139
+   ],
+   "holds": true
+  },
+  "weaker_arms_against_u1": {
+   "equal": {
+    "gain_and_95_interval": [
+     58,
+     24,
+     93
+    ],
+    "share_error": [
+     5.956,
+     7.03
+    ],
+    "holds": true
+   },
+   "largest": {
+    "gain_and_95_interval": [
+     61,
+     24,
+     98
+    ],
+    "share_error": [
+     5.904,
+     7.03
+    ],
+    "holds": true
+   },
+   "council": {
+    "gain_and_95_interval": [
+     -20,
+     -58,
+     16
+    ],
+    "share_error": [
+     7.813,
+     7.03
+    ],
+    "holds": false
+   }
+  },
+  "called_by_seed": {
+   "parts": [
+    317,
+    315,
+    316,
+    315,
+    312,
+    315,
+    317,
+    316
+   ],
+   "council": [
+    229,
+    229,
+    229,
+    229,
+    229,
+    229,
+    236,
+    229
+   ],
+   "largest": [
+    310,
+    310,
+    311,
+    309,
+    309,
+    313,
+    310,
+    312
+   ],
+   "equal": [
+    307,
+    305,
+    307,
+    304,
+    305,
+    310,
+    308,
+    305
+   ],
+   "nopast": [
+    276,
+    273,
+    274,
+    273,
+    275,
+    276,
+    276,
+    273
+   ],
+   "partsany": [
+    330,
+    331,
+    327,
+    338,
+    326,
+    330,
+    333,
+    328
+   ],
+   "councilany": [
+    243,
+    255,
+    255,
+    243,
+    255,
+    255,
+    243,
+    255
+   ],
+   "u1": [
+    249,
+    249,
+    249,
+    249,
+    249,
+    249,
+    249,
+    249
+   ]
+  },
+  "ordinary_wards": {
+   "by_type": {
+    "anchored": [
+     311,
+     70.1
+    ],
+    "metropolitan": [
+     223,
+     56.5
+    ],
+    "no_anchor": [
+     375,
+     68.5
+    ]
+   },
+   "weighted_pct": 60.6
+  },
+  "groups": {
+   "type metropolitan": {
+    "wards": 304,
+    "parts": {
+     "called": 219,
+     "pct": 72.0,
+     "share_error": 5.784
+    },
+    "council": {
+     "called": 152,
+     "pct": 50.0,
+     "share_error": 8.081
+    },
+    "largest": {
+     "called": 218,
+     "pct": 71.7,
+     "share_error": 5.796
+    },
+    "equal": {
+     "called": 213,
+     "pct": 70.1,
+     "share_error": 5.903
+    },
+    "u1": {
+     "called": 170,
+     "pct": 55.9,
+     "share_error": 6.634
+    },
+    "parts_less_council": [
+     67,
+     32,
+     107
+    ]
+   },
+   "type no_anchor": {
+    "wards": 155,
+    "parts": {
+     "called": 98,
+     "pct": 63.2,
+     "share_error": 5.986
+    },
+    "council": {
+     "called": 77,
+     "pct": 49.7,
+     "share_error": 7.286
+    },
+    "largest": {
+     "called": 92,
+     "pct": 59.4,
+     "share_error": 6.114
+    },
+    "equal": {
+     "called": 94,
+     "pct": 60.6,
+     "share_error": 6.06
+    },
+    "u1": {
+     "called": 79,
+     "pct": 51.0,
+     "share_error": 7.806
+    },
+    "parts_less_council": [
+     21,
+     -6,
+     51
+    ]
+   },
+   "one part": {
+    "wards": 270,
+    "parts": {
+     "called": 195,
+     "pct": 72.2,
+     "share_error": 5.797
+    },
+    "council": {
+     "called": 139,
+     "pct": 51.5,
+     "share_error": 7.881
+    },
+    "largest": {
+     "called": 195,
+     "pct": 72.2,
+     "share_error": 5.799
+    },
+    "equal": {
+     "called": 195,
+     "pct": 72.2,
+     "share_error": 5.805
+    },
+    "u1": {
+     "called": 151,
+     "pct": 55.9,
+     "share_error": 6.771
+    },
+    "parts_less_council": [
+     56,
+     23,
+     92
+    ]
+   },
+   "several parts": {
+    "wards": 189,
+    "parts": {
+     "called": 122,
+     "pct": 64.6,
+     "share_error": 5.931
+    },
+    "council": {
+     "called": 90,
+     "pct": 47.6,
+     "share_error": 7.714
+    },
+    "largest": {
+     "called": 115,
+     "pct": 60.8,
+     "share_error": 6.053
+    },
+    "equal": {
+     "called": 112,
+     "pct": 59.3,
+     "share_error": 6.173
+    },
+    "u1": {
+     "called": 98,
+     "pct": 51.9,
+     "share_error": 7.4
+    },
+    "parts_less_council": [
+     32,
+     15,
+     51
+    ]
+   },
+   "two parts": {
+    "wards": 152,
+    "parts": {
+     "called": 98,
+     "pct": 64.5,
+     "share_error": 5.843
+    },
+    "council": {
+     "called": 75,
+     "pct": 49.3,
+     "share_error": 7.644
+    },
+    "largest": {
+     "called": 94,
+     "pct": 61.8,
+     "share_error": 5.943
+    },
+    "equal": {
+     "called": 92,
+     "pct": 60.5,
+     "share_error": 6.052
+    },
+    "u1": {
+     "called": 81,
+     "pct": 53.3,
+     "share_error": 7.315
+    },
+    "parts_less_council": [
+     23,
+     9,
+     37
+    ]
+   },
+   "three or more parts": {
+    "wards": 37,
+    "parts": {
+     "called": 24,
+     "pct": 64.9,
+     "share_error": 6.296
+    },
+    "council": {
+     "called": 15,
+     "pct": 40.5,
+     "share_error": 8.004
+    },
+    "largest": {
+     "called": 21,
+     "pct": 56.8,
+     "share_error": 6.505
+    },
+    "equal": {
+     "called": 20,
+     "pct": 54.1,
+     "share_error": 6.671
+    },
+    "u1": {
+     "called": 17,
+     "pct": 45.9,
+     "share_error": 7.746
+    },
+    "parts_less_council": [
+     9,
+     2,
+     18
+    ]
+   },
+   "largest part under 60%": {
+    "wards": 38,
+    "parts": {
+     "called": 26,
+     "pct": 68.4,
+     "share_error": 6.414
+    },
+    "council": {
+     "called": 21,
+     "pct": 55.3,
+     "share_error": 7.821
+    },
+    "largest": {
+     "called": 20,
+     "pct": 52.6,
+     "share_error": 6.596
+    },
+    "equal": {
+     "called": 25,
+     "pct": 65.8,
+     "share_error": 6.508
+    },
+    "u1": {
+     "called": 22,
+     "pct": 57.9,
+     "share_error": 8.143
+    },
+    "parts_less_council": [
+     5,
+     0,
+     10
+    ]
+   },
+   "largest part 60% to 80%": {
+    "wards": 66,
+    "parts": {
+     "called": 41,
+     "pct": 62.1,
+     "share_error": 5.699
+    },
+    "council": {
+     "called": 24,
+     "pct": 36.4,
+     "share_error": 8.123
+    },
+    "largest": {
+     "called": 41,
+     "pct": 62.1,
+     "share_error": 5.66
+    },
+    "equal": {
+     "called": 35,
+     "pct": 53.0,
+     "share_error": 6.033
+    },
+    "u1": {
+     "called": 29,
+     "pct": 43.9,
+     "share_error": 7.393
+    },
+    "parts_less_council": [
+     17,
+     5,
+     29
+    ]
+   },
+   "largest part 80% or more, several parts": {
+    "wards": 85,
+    "parts": {
+     "called": 55,
+     "pct": 64.7,
+     "share_error": 5.896
+    },
+    "council": {
+     "called": 45,
+     "pct": 52.9,
+     "share_error": 7.349
+    },
+    "largest": {
+     "called": 54,
+     "pct": 63.5,
+     "share_error": 6.116
+    },
+    "equal": {
+     "called": 52,
+     "pct": 61.2,
+     "share_error": 6.132
+    },
+    "u1": {
+     "called": 47,
+     "pct": 55.3,
+     "share_error": 7.072
+    },
+    "parts_less_council": [
+     10,
+     -2,
+     23
+    ]
+   },
+   "matched to the old ward by name": {
+    "wards": 239,
+    "parts": {
+     "called": 175,
+     "pct": 73.2,
+     "share_error": 5.844
+    },
+    "council": {
+     "called": 126,
+     "pct": 52.7,
+     "share_error": 7.966
+    },
+    "largest": {
+     "called": 174,
+     "pct": 72.8,
+     "share_error": 5.858
+    },
+    "equal": {
+     "called": 168,
+     "pct": 70.3,
+     "share_error": 6.002
+    },
+    "u1": {
+     "called": 147,
+     "pct": 61.5,
+     "share_error": 5.858
+    },
+    "parts_less_council": [
+     49,
+     25,
+     75
+    ]
+   },
+   "no row in the dataset": {
+    "wards": 220,
+    "parts": {
+     "called": 142,
+     "pct": 64.5,
+     "share_error": 5.861
+    },
+    "council": {
+     "called": 103,
+     "pct": 46.8,
+     "share_error": 7.646
+    },
+    "largest": {
+     "called": 136,
+     "pct": 61.8,
+     "share_error": 5.953
+    },
+    "equal": {
+     "called": 139,
+     "pct": 63.2,
+     "share_error": 5.907
+    },
+    "u1": {
+     "called": 102,
+     "pct": 46.4,
+     "share_error": 8.303
+    },
+    "parts_less_council": [
+     39,
+     11,
+     69
+    ]
+   }
+  },
+  "by_council": {
+   "barnsley": {
+    "wards": 21,
+    "parts": 14,
+    "council": 14,
+    "u1": 14
+   },
+   "bradford": {
+    "wards": 29,
+    "parts": 20,
+    "council": 10,
+    "u1": 13
+   },
+   "calderdale": {
+    "wards": 18,
+    "parts": 13,
+    "council": 11,
+    "u1": 13
+   },
+   "coventry": {
+    "wards": 18,
+    "parts": 14,
+    "council": 8,
+    "u1": 15
+   },
+   "essex": {
+    "wards": 38,
+    "parts": 22,
+    "council": 24,
+    "u1": 24
+   },
+   "gateshead": {
+    "wards": 22,
+    "parts": 16,
+    "council": 13,
+    "u1": 13
+   },
+   "kirklees": {
+    "wards": 23,
+    "parts": 11,
+    "council": 10,
+    "u1": 14
+   },
+   "milton-keynes": {
+    "wards": 21,
+    "parts": 17,
+    "council": 3,
+    "u1": 8
+   },
+   "newcastle-upon-tyne": {
+    "wards": 26,
+    "parts": 17,
+    "council": 1,
+    "u1": 11
+   },
+   "norfolk": {
+    "wards": 18,
+    "parts": 10,
+    "council": 7,
+    "u1": 7
+   },
+   "sandwell": {
+    "wards": 24,
+    "parts": 17,
+    "council": 14,
+    "u1": 10
+   },
+   "sefton": {
+    "wards": 22,
+    "parts": 14,
+    "council": 1,
+    "u1": 6
+   },
+   "solihull": {
+    "wards": 17,
+    "parts": 10,
+    "council": 1,
+    "u1": 8
+   },
+   "south-tyneside": {
+    "wards": 18,
+    "parts": 17,
+    "council": 14,
+    "u1": 7
+   },
+   "suffolk": {
+    "wards": 33,
+    "parts": 22,
+    "council": 20,
+    "u1": 20
+   },
+   "sunderland": {
+    "wards": 25,
+    "parts": 22,
+    "council": 19,
+    "u1": 15
+   },
+   "swindon": {
+    "wards": 25,
+    "parts": 13,
+    "council": 5,
+    "u1": 5
+   },
+   "thurrock": {
+    "wards": 20,
+    "parts": 14,
+    "council": 18,
+    "u1": 15
+   },
+   "wakefield": {
+    "wards": 21,
+    "parts": 19,
+    "council": 21,
+    "u1": 19
+   },
+   "walsall": {
+    "wards": 20,
+    "parts": 15,
+    "council": 15,
+    "u1": 12
+   }
+  },
+  "named_first_against_won": {
+   "ref": {
+    "parts": 245,
+    "council": 398,
+    "u1": 300,
+    "won": 240
+   },
+   "lab": {
+    "parts": 61,
+    "council": 44,
+    "u1": 48,
+    "won": 68
+   },
+   "con": {
+    "parts": 40,
+    "council": 0,
+    "u1": 14,
+    "won": 54
+   },
+   "ld": {
+    "parts": 61,
+    "council": 0,
+    "u1": 17,
+    "won": 43
+   },
+   "grn": {
+    "parts": 34,
+    "council": 17,
+    "u1": 62,
+    "won": 31
+   },
+   "oth": {
+    "parts": 18,
+    "council": 0,
+    "u1": 18,
+    "won": 23
+   }
+  }
+ },
+ "test2": {
+  "wards": 178,
+  "councils": 12,
+  "scores": {
+   "parts": {
+    "called": 147,
+    "pct": 82.6,
+    "share_error": 3.679
+   },
+   "council": {
+    "called": 106,
+    "pct": 59.6,
+    "share_error": 6.433
+   },
+   "nopast": {
+    "called": 112,
+    "pct": 62.9,
+    "share_error": 6.909
+   }
+  },
+  "parts_against_council": {
+   "gain_and_95_interval": [
+    41,
+    22,
+    65
+   ],
+   "share_error": [
+    3.679,
+    6.433
+   ],
+   "holds": true
+  },
+  "parts_against_no_past": {
+   "gain_and_95_interval": [
+    35,
+    16,
+    56
+   ],
+   "share_error": [
+    3.679,
+    6.909
+   ],
+   "holds": true
+  }
+ },
+ "rules": {
+  "1 beats the fallback": true,
+  "2 beats U1": true,
+  "3 near an ordinary ward": true,
+  "4 no group harmed": true,
+  "5 every seed": true,
+  "6 May 2024 agrees": true
+ },
+ "passes": true,
+ "weaker_arms_usable": {
+  "equal": true,
+  "largest": true,
+  "council": false
+ }
+}

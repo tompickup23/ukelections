@@ -85,7 +85,7 @@ export function resolveSeatsUp({ wardsJson, councils27, evidence, leap, orders, 
     const src = c27.get(c.slug);
     let cycle = normaliseCycle(c.cycle);
     let cycle_source = null;
-    if (cycle && c.block === "verified") {
+    if (cycle && src?.year_source) {
       cycle_source = { file: "data/identity/councils-2027.json", label: src?.year_source?.label || null, url: src?.year_source?.url || null };
     } else if (cycle) {
       cycle_source = { file: "data/identity/councils-2027.json (not_verified block)", label: src?.note || null, url: null };

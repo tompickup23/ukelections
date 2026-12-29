@@ -940,10 +940,26 @@ export function partyAccuracy(rows, minN = 10) {
 export const OLDEST_USABLE_PRIOR = "2018-01-01";
 
 /**
+ * Every Scottish and Welsh council was elected whole on 5 May 2022, and the
+ * archives here hold few of those results. The newest result held for such a
+ * ward can therefore be older than its last ordinary election. Returns the
+ * date of the election we are missing, or null.
+ */
+export const LAST_WHOLE_COUNCIL_ELECTION = { SCT: "2022-05-05", WLS: "2022-05-05" };
+
+export function missingLaterElection(territory, priorDate, pollingDay) {
+  const last = LAST_WHOLE_COUNCIL_ELECTION[territory];
+  return last && priorDate && priorDate < last && (!pollingDay || last < pollingDay) ? last : null;
+}
+
+const longDate = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/**
  * Decide whether a contest gets a projection at all. The answer is no more
  * often than yes, and each no carries the reason that goes on the page.
  */
-export function assessBaseline({ prior, field, swing, votingSystem, boundaryChanged, fieldLocked = true }) {
+export function assessBaseline({ prior, field, swing, votingSystem, boundaryChanged, fieldLocked = true, territory = null, pollingDay = null }) {
   const blockers = [];
   if (votingSystem === "STV") {
     blockers.push("Scottish STV. Democracy Club does not publish a full per-candidate result for these, so neither the baseline nor the corpus can be built honestly.");
@@ -955,7 +971,12 @@ export function assessBaseline({ prior, field, swing, votingSystem, boundaryChan
     blockers.push("No prior ordinary result for this ward in either archive.");
   } else {
     if (prior.election_date < OLDEST_USABLE_PRIOR) {
-      blockers.push(`The last ordinary contest here was ${prior.election_date}, too far back to swing from.`);
+      const missing = missingLaterElection(territory, prior.election_date, pollingDay);
+      blockers.push(
+        missing
+          ? `This ward last had an ordinary election on ${longDate(missing)}, and we do not hold that result. The newest one we hold is from ${longDate(prior.election_date)}, too far back to swing from.`
+          : `The last ordinary contest here was ${longDate(prior.election_date)}, too far back to swing from.`,
+      );
     }
     const withVotes = (prior.candidates || []).filter((c) => Number.isFinite(Number(c.votes)));
     if (withVotes.length < 2) {

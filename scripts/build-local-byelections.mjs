@@ -645,7 +645,7 @@ export function assemble(ctx, corpus, demo, holders, published = {}, turnoutFact
   const era = prior ? baselineEra(prior.election_date) : null;
   const swing = estimateSwing(corpus, { asOf: ids.date, era, reformEntering });
 
-  const baseline = assessBaseline({ prior, field, swing, votingSystem, boundaryChanged, fieldLocked: dc?.candidates_locked ?? false });
+  const baseline = assessBaseline({ prior, field, swing, votingSystem, boundaryChanged, fieldLocked: dc?.candidates_locked ?? false, territory: division.territory_code || null, pollingDay: ids.date });
   if (fieldUnavailable) {
     baseline.forecastable = false;
     baseline.blockers = ["The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."];

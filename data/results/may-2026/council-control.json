@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "generated_at": "2026-08-30T19:35:08.480Z",
+    "generated_at": "2026-12-28T23:42:36.570Z",
     "election_date": "2026-05-07",
-    "actuals_sha256": "0c9fb4a44439009364b201101526062798456af4b743d076cf1cae1930a16316",
+    "actuals_sha256": "5119fa5cfa871eb0cadcca6ca7a23dfe055b40cc57a3468ac019fd58f9b89fa5",
     "method": "pre = OCD 2025 snapshot; up_held approximated as pre[party] * seats_up/total for non-all-up councils; post = pre - up_held + may7_wins; majority threshold = floor(total/2)+1."
   },
   "summary": {
@@ -10,25 +10,26 @@
     "unmatched_council_slugs": [],
     "reform_outcomes": {
       "majorities": 15,
-      "largest_party_noc": 10,
-      "breakthrough_minor": 80,
+      "largest_party_noc": 11,
+      "breakthrough_minor": 79,
       "no_seats": 43
     },
     "control_outcomes": {
-      "majority": 77,
-      "no_overall_control": 75
+      "majority": 79,
+      "no_overall_control": 77
     },
     "by_controlling_party": {
-      "lab": 29,
+      "lab": 30,
       "ref": 15,
       "con": 10,
       "ld": 19,
-      "green": 4
+      "green": 4,
+      "other": 1
     },
     "change_summary": {
       "majority_gained": 21,
-      "majority_held": 54,
-      "majority_lost": 32,
+      "majority_held": 56,
+      "majority_lost": 34,
       "noc_continued": 43
     },
     "aggregate_seats": {
@@ -45,28 +46,28 @@
         "other": 769
       },
       "won": {
-        "con": 799,
-        "lab": 996,
-        "ld": 843,
-        "green": 574,
-        "ref": 1453,
+        "con": 807,
+        "lab": 1067,
+        "ld": 852,
+        "green": 589,
+        "ref": 1460,
         "ukip": 0,
         "snp": 0,
         "pc": 0,
         "nat": 0,
-        "other": 241
+        "other": 283
       },
       "post": {
-        "con": 1544,
-        "lab": 2206,
-        "ld": 1603,
-        "green": 756,
-        "ref": 1540,
+        "con": 1552,
+        "lab": 2277,
+        "ld": 1612,
+        "green": 771,
+        "ref": 1547,
         "ukip": 0,
         "snp": 0,
         "pc": 4,
         "nat": 0,
-        "other": 590
+        "other": 632
       }
     }
   },
@@ -680,6 +681,7 @@
     {
       "council_slug": "birmingham",
       "council_name": "Birmingham",
+      "snapshotDate": "2026-12-28",
       "ocd_slug": "birmingham",
       "cycle": {
         "seats_up": 101,
@@ -707,63 +709,64 @@
       },
       "may7_wins": {
         "by_party": {
-          "con": 9,
-          "lab": 10,
-          "ld": 6,
-          "green": 14,
-          "ref": 12,
+          "con": 16,
+          "lab": 17,
+          "ld": 12,
+          "green": 19,
+          "ref": 23,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 9
+          "other": 14
         },
-        "seats_won_total": 60,
-        "evaluated_ballots": 43,
+        "seats_won_total": 101,
+        "evaluated_ballots": 69,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.594059405940594,
-        "undeclared_seats": 41,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
-        "provisional": true
+        "provisional": false
       },
       "post_may7": {
         "by_party": {
-          "con": 9,
-          "lab": 10,
-          "ld": 6,
-          "green": 14,
-          "ref": 12,
+          "con": 16,
+          "lab": 17,
+          "ld": 12,
+          "green": 19,
+          "ref": 23,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 9
+          "other": 14
         }
       },
       "control": {
-        "status": "undetermined",
+        "status": "no_overall_control",
         "controlling_party": null,
-        "plurality_party": null,
+        "plurality_party": "ref",
+        "plurality_seats": 23,
+        "plurality_certain": true,
+        "leading_party_so_far": "ref",
+        "leading_seats_so_far": 23,
         "threshold": 51,
-        "undeclared_seats": 41,
-        "leading_party_so_far": "green",
-        "leading_seats_so_far": 14,
-        "second_party": "ref",
-        "second_party_seats": 12,
-        "reason": "41 seats still to declare, and Green Party on 14 could still reach the 51 needed",
-        "change_status": "undetermined",
+        "seats_short_of_majority": 28,
+        "second_party": "green",
+        "second_party_seats": 19,
+        "undeclared_seats": 0,
+        "change_status": "majority_lost",
         "pre_control": "lab"
       },
       "reform": {
         "pre_seats": 0,
-        "won_seats": 12,
-        "post_seats": 12,
-        "post_share": 0.1188118811881188,
+        "won_seats": 23,
+        "post_seats": 23,
+        "post_share": 0.22772277227722773,
         "has_majority": false,
-        "is_largest": false,
-        "seats_short_of_majority": 39
-      },
-      "snapshotDate": "2026-08-30"
+        "is_largest": true,
+        "seats_short_of_majority": 28
+      }
     },
     {
       "council_slug": "blackburn-with-darwen",
@@ -1038,6 +1041,7 @@
     {
       "council_slug": "brent",
       "council_name": "Brent",
+      "snapshotDate": "2026-12-28",
       "ocd_slug": "brent",
       "cycle": {
         "seats_up": 57,
@@ -1066,9 +1070,9 @@
       "may7_wins": {
         "by_party": {
           "con": 11,
-          "lab": 21,
-          "ld": 9,
-          "green": 8,
+          "lab": 26,
+          "ld": 11,
+          "green": 9,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
@@ -1076,20 +1080,20 @@
           "nat": 0,
           "other": 0
         },
-        "seats_won_total": 49,
-        "evaluated_ballots": 19,
+        "seats_won_total": 57,
+        "evaluated_ballots": 22,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.8596491228070176,
-        "undeclared_seats": 8,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
-        "provisional": true
+        "provisional": false
       },
       "post_may7": {
         "by_party": {
           "con": 11,
-          "lab": 21,
-          "ld": 9,
-          "green": 8,
+          "lab": 26,
+          "ld": 11,
+          "green": 9,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
@@ -1099,17 +1103,19 @@
         }
       },
       "control": {
-        "status": "undetermined",
+        "status": "no_overall_control",
         "controlling_party": null,
-        "plurality_party": null,
-        "threshold": 29,
-        "undeclared_seats": 8,
+        "plurality_party": "lab",
+        "plurality_seats": 26,
+        "plurality_certain": true,
         "leading_party_so_far": "lab",
-        "leading_seats_so_far": 21,
+        "leading_seats_so_far": 26,
+        "threshold": 29,
+        "seats_short_of_majority": 3,
         "second_party": "con",
         "second_party_seats": 11,
-        "reason": "8 seats still to declare, and Labour on 21 could still reach the 29 needed",
-        "change_status": "undetermined",
+        "undeclared_seats": 0,
+        "change_status": "majority_lost",
         "pre_control": "lab"
       },
       "reform": {
@@ -1120,8 +1126,7 @@
         "has_majority": false,
         "is_largest": false,
         "seats_short_of_majority": 29
-      },
-      "snapshotDate": "2026-08-30"
+      }
     },
     {
       "council_slug": "brentwood",
@@ -4078,9 +4083,9 @@
       "may7_wins": {
         "by_party": {
           "con": 6,
-          "lab": 34,
+          "lab": 35,
           "ld": 0,
-          "green": 14,
+          "green": 13,
           "ref": 1,
           "ukip": 0,
           "snp": 0,
@@ -4099,9 +4104,9 @@
       "post_may7": {
         "by_party": {
           "con": 6,
-          "lab": 34,
+          "lab": 35,
           "ld": 0,
-          "green": 14,
+          "green": 13,
           "ref": 1,
           "ukip": 0,
           "snp": 0,
@@ -4114,7 +4119,7 @@
         "status": "majority",
         "controlling_party": "lab",
         "threshold": 28,
-        "lead_over_majority": 6,
+        "lead_over_majority": 7,
         "change_status": "majority_held",
         "pre_control": "lab"
       },
@@ -5109,16 +5114,16 @@
       },
       "may7_wins": {
         "by_party": {
-          "con": 3,
-          "lab": 4,
+          "con": 0,
+          "lab": 2,
           "ld": 0,
           "green": 0,
-          "ref": 35,
+          "ref": 39,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 13
+          "other": 14
         },
         "seats_won_total": 55,
         "evaluated_ballots": 20,
@@ -5130,31 +5135,31 @@
       },
       "post_may7": {
         "by_party": {
-          "con": 3,
-          "lab": 4,
+          "con": 0,
+          "lab": 2,
           "ld": 0,
           "green": 0,
-          "ref": 35,
+          "ref": 39,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 13
+          "other": 14
         }
       },
       "control": {
         "status": "majority",
         "controlling_party": "ref",
         "threshold": 28,
-        "lead_over_majority": 7,
+        "lead_over_majority": 11,
         "change_status": "majority_gained",
         "pre_control": "other"
       },
       "reform": {
         "pre_seats": 0,
-        "won_seats": 35,
-        "post_seats": 35,
-        "post_share": 0.6363636363636364,
+        "won_seats": 39,
+        "post_seats": 39,
+        "post_share": 0.7090909090909091,
         "has_majority": true,
         "is_largest": true,
         "seats_short_of_majority": 0
@@ -6024,6 +6029,7 @@
     {
       "council_slug": "kensington-and-chelsea",
       "council_name": "Kensington and Chelsea",
+      "snapshotDate": "2026-12-28",
       "ocd_slug": "kensington-and-chelsea",
       "cycle": {
         "seats_up": 50,
@@ -6052,7 +6058,7 @@
       "may7_wins": {
         "by_party": {
           "con": 34,
-          "lab": 11,
+          "lab": 13,
           "ld": 3,
           "green": 0,
           "ref": 0,
@@ -6062,18 +6068,18 @@
           "nat": 0,
           "other": 0
         },
-        "seats_won_total": 48,
-        "evaluated_ballots": 17,
+        "seats_won_total": 50,
+        "evaluated_ballots": 18,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.96,
-        "undeclared_seats": 2,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
         "provisional": false
       },
       "post_may7": {
         "by_party": {
           "con": 34,
-          "lab": 11,
+          "lab": 13,
           "ld": 3,
           "green": 0,
           "ref": 0,
@@ -6100,8 +6106,7 @@
         "has_majority": false,
         "is_largest": false,
         "seats_short_of_majority": 26
-      },
-      "snapshotDate": "2026-08-30"
+      }
     },
     {
       "council_slug": "kingston-upon-hull",
@@ -6305,7 +6310,7 @@
       },
       "may7_wins": {
         "by_party": {
-          "con": 8,
+          "con": 9,
           "lab": 0,
           "ld": 5,
           "green": 12,
@@ -6316,17 +6321,17 @@
           "nat": 0,
           "other": 14
         },
-        "seats_won_total": 68,
+        "seats_won_total": 69,
         "evaluated_ballots": 23,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.9855072463768116,
-        "undeclared_seats": 1,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
         "provisional": false
       },
       "post_may7": {
         "by_party": {
-          "con": 8,
+          "con": 9,
           "lab": 0,
           "ld": 5,
           "green": 12,
@@ -6350,7 +6355,7 @@
         "seats_short_of_majority": 6,
         "second_party": "other",
         "second_party_seats": 14,
-        "undeclared_seats": 1,
+        "undeclared_seats": 0,
         "change_status": "noc_continued",
         "pre_control": "ncc"
       },
@@ -6884,6 +6889,7 @@
     {
       "council_slug": "newham",
       "council_name": "London Borough of Newham",
+      "snapshotDate": "2026-12-28",
       "ocd_slug": "newham",
       "cycle": {
         "seats_up": 66,
@@ -6912,50 +6918,52 @@
       "may7_wins": {
         "by_party": {
           "con": 0,
-          "lab": 0,
+          "lab": 26,
           "ld": 0,
-          "green": 5,
+          "green": 16,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 0
+          "other": 24
         },
-        "seats_won_total": 5,
-        "evaluated_ballots": 2,
+        "seats_won_total": 66,
+        "evaluated_ballots": 24,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.07575757575757576,
-        "undeclared_seats": 61,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
-        "provisional": true
+        "provisional": false
       },
       "post_may7": {
         "by_party": {
           "con": 0,
-          "lab": 0,
+          "lab": 26,
           "ld": 0,
-          "green": 5,
+          "green": 16,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 0
+          "other": 24
         }
       },
       "control": {
-        "status": "undetermined",
+        "status": "no_overall_control",
         "controlling_party": null,
-        "plurality_party": null,
+        "plurality_party": "lab",
+        "plurality_seats": 26,
+        "plurality_certain": true,
+        "leading_party_so_far": "lab",
+        "leading_seats_so_far": 26,
         "threshold": 34,
-        "undeclared_seats": 61,
-        "leading_party_so_far": "green",
-        "leading_seats_so_far": 5,
-        "second_party": "con",
-        "second_party_seats": 0,
-        "reason": "61 seats still to declare, and Green Party on 5 could still reach the 34 needed",
-        "change_status": "undetermined",
+        "seats_short_of_majority": 8,
+        "second_party": "other",
+        "second_party_seats": 24,
+        "undeclared_seats": 0,
+        "change_status": "majority_lost",
         "pre_control": "lab"
       },
       "reform": {
@@ -6966,12 +6974,12 @@
         "has_majority": false,
         "is_largest": false,
         "seats_short_of_majority": 34
-      },
-      "snapshotDate": "2026-08-30"
+      }
     },
     {
       "council_slug": "tower-hamlets",
       "council_name": "London Borough of Tower Hamlets",
+      "snapshotDate": "2026-12-28",
       "ocd_slug": "tower-hamlets",
       "cycle": {
         "seats_up": 45,
@@ -6999,51 +7007,46 @@
       },
       "may7_wins": {
         "by_party": {
-          "con": 0,
-          "lab": 3,
-          "ld": 0,
-          "green": 0,
+          "con": 1,
+          "lab": 5,
+          "ld": 1,
+          "green": 5,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 4
+          "other": 33
         },
-        "seats_won_total": 7,
-        "evaluated_ballots": 4,
+        "seats_won_total": 45,
+        "evaluated_ballots": 20,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.15555555555555556,
-        "undeclared_seats": 38,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
-        "provisional": true
+        "provisional": false
       },
       "post_may7": {
         "by_party": {
-          "con": 0,
-          "lab": 3,
-          "ld": 0,
-          "green": 0,
+          "con": 1,
+          "lab": 5,
+          "ld": 1,
+          "green": 5,
           "ref": 0,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 4
+          "other": 33
         }
       },
       "control": {
-        "status": "undetermined",
-        "controlling_party": null,
-        "plurality_party": null,
+        "status": "majority",
+        "controlling_party": "other",
         "threshold": 23,
-        "undeclared_seats": 38,
-        "leading_party_so_far": "other",
-        "leading_seats_so_far": 4,
-        "second_party": "lab",
-        "second_party_seats": 3,
-        "reason": "38 seats still to declare, and Independent / Other on 4 could still reach the 23 needed",
-        "change_status": "undetermined",
+        "lead_over_majority": 10,
+        "controlling_party_name": "Aspire",
+        "change_status": "majority_held",
         "pre_control": "other"
       },
       "reform": {
@@ -7054,8 +7057,7 @@
         "has_majority": false,
         "is_largest": false,
         "seats_short_of_majority": 23
-      },
-      "snapshotDate": "2026-08-30"
+      }
     },
     {
       "council_slug": "manchester",
@@ -8913,16 +8915,16 @@
       },
       "may7_wins": {
         "by_party": {
-          "con": 3,
-          "lab": 16,
+          "con": 5,
+          "lab": 43,
           "ld": 0,
-          "green": 11,
-          "ref": 10,
+          "green": 5,
+          "ref": 1,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 23
+          "other": 9
         },
         "seats_won_total": 63,
         "evaluated_ballots": 22,
@@ -8934,42 +8936,34 @@
       },
       "post_may7": {
         "by_party": {
-          "con": 3,
-          "lab": 16,
+          "con": 5,
+          "lab": 43,
           "ld": 0,
-          "green": 11,
-          "ref": 10,
+          "green": 5,
+          "ref": 1,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 23
+          "other": 9
         }
       },
       "control": {
-        "status": "no_overall_control",
-        "controlling_party": null,
-        "plurality_party": "other",
-        "plurality_seats": 23,
-        "plurality_certain": true,
-        "leading_party_so_far": "other",
-        "leading_seats_so_far": 23,
+        "status": "majority",
+        "controlling_party": "lab",
         "threshold": 32,
-        "seats_short_of_majority": 9,
-        "second_party": "lab",
-        "second_party_seats": 16,
-        "undeclared_seats": 0,
-        "change_status": "majority_lost",
-        "pre_control": "lab"
+        "change_status": "majority_held",
+        "pre_control": "lab",
+        "lead_over_majority": 11
       },
       "reform": {
         "pre_seats": 0,
-        "won_seats": 10,
-        "post_seats": 10,
-        "post_share": 0.15873015873015872,
+        "won_seats": 1,
+        "post_seats": 1,
+        "post_share": 0.015873015873015872,
         "has_majority": false,
         "is_largest": false,
-        "seats_short_of_majority": 22
+        "seats_short_of_majority": 31
       },
       "snapshotDate": "2026-08-30"
     },
@@ -10724,10 +10718,10 @@
       "may7_wins": {
         "by_party": {
           "con": 1,
-          "lab": 3,
+          "lab": 2,
           "ld": 3,
           "green": 0,
-          "ref": 33,
+          "ref": 34,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
@@ -10745,10 +10739,10 @@
       "post_may7": {
         "by_party": {
           "con": 1,
-          "lab": 4,
+          "lab": 3,
           "ld": 3,
           "green": 0,
-          "ref": 33,
+          "ref": 34,
           "ukip": 0,
           "snp": 0,
           "pc": 0,
@@ -10760,15 +10754,15 @@
         "status": "majority",
         "controlling_party": "ref",
         "threshold": 25,
-        "lead_over_majority": 8,
+        "lead_over_majority": 9,
         "change_status": "majority_gained",
         "pre_control": "lab"
       },
       "reform": {
         "pre_seats": 2,
-        "won_seats": 33,
-        "post_seats": 33,
-        "post_share": 0.6875,
+        "won_seats": 34,
+        "post_seats": 34,
+        "post_share": 0.7083333333333334,
         "has_majority": true,
         "is_largest": true,
         "seats_short_of_majority": 0
@@ -12150,7 +12144,7 @@
       "may7_wins": {
         "by_party": {
           "con": 14,
-          "lab": 11,
+          "lab": 15,
           "ld": 0,
           "green": 31,
           "ref": 0,
@@ -12158,20 +12152,20 @@
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 3
+          "other": 0
         },
-        "seats_won_total": 59,
+        "seats_won_total": 60,
         "evaluated_ballots": 22,
         "pending_ballots": 0,
-        "declared_coverage_pct": 0.9833333333333333,
-        "undeclared_seats": 1,
+        "declared_coverage_pct": 1,
+        "undeclared_seats": 0,
         "vacant_seats": 0,
         "provisional": false
       },
       "post_may7": {
         "by_party": {
           "con": 14,
-          "lab": 11,
+          "lab": 15,
           "ld": 0,
           "green": 31,
           "ref": 0,
@@ -12179,7 +12173,7 @@
           "snp": 0,
           "pc": 0,
           "nat": 0,
-          "other": 3
+          "other": 0
         }
       },
       "control": {

@@ -48,7 +48,7 @@ const MAJOR_SET = new Set(MAJOR);
 // The two published versions. The locked file's commit and hash are recorded in
 // the post-audit itself; the polling-day file is the last commit to the forecast
 // before the audit ran (5e85c84, 7 May 2026 13:40 BST), whose Reform, Labour and
-// Conservative shares match all 2,903 "live" rows of the post-audit.
+// Conservative shares match every "live" row of the post-audit.
 export const VERSIONS = {
   prereg: {
     label: "Locked forecast, 26 April 2026",
@@ -194,8 +194,20 @@ export function scoreWards(wards, actualsByBallot, opts = {}) {
 
 export function readJson(p) { return JSON.parse(readFileSync(join(REPO, p), "utf8")); }
 
+// Same-day by-elections carry ".by." in the ballot id. They are council
+// contests held on 7 May 2026 outside the scheduled elections, so they are
+// scored apart from the wards that were due to vote.
+export const isByElectionBallot = (id) => id.includes(".by.");
+
 export function localRows(postaudit, version) {
-  return postaudit[version].rows.filter((r) => r.ballot_paper_id.startsWith("local."));
+  return postaudit[version].rows.filter((r) => r.ballot_paper_id.startsWith("local.") && !isByElectionBallot(r.ballot_paper_id));
+}
+
+function sameDayByElections(postaudit, version, actualsByBallot, opts) {
+  const wards = postaudit[version].rows
+    .filter((r) => r.ballot_paper_id.startsWith("local.") && isByElectionBallot(r.ballot_paper_id))
+    .map((r) => ({ ballot_paper_id: r.ballot_paper_id, predicted_leader: poolParty(r.predicted_winner, opts) }));
+  return scoreWards(wards, actualsByBallot, opts).vote_leader;
 }
 
 // The published versions: leaders from the post-audit rows (works in a shallow
@@ -219,12 +231,20 @@ export function scorePublishedVersion(postaudit, actualsByBallot, version, opts 
     predicted_leader: poolParty(r.predicted_winner, opts),
     predicted_shares: predictions ? forecastShares(predictions[r.ballot_paper_id]) : undefined,
   }));
-  return { label: VERSIONS[version].label, commit: VERSIONS[version].commit, forecast_sha256: VERSIONS[version].sha256, shares_note: sharesNote, ...scoreWards(wards, actualsByBallot, opts) };
+  // The published rule takes the forecast's top single party, then pools it. Pooling
+  // first instead can put Others ahead where several smaller parties stood, which
+  // is mostly Tower Hamlets. Kept beside the score so the choice is visible.
+  const ifPooledFirst = predictions
+    ? rows.filter((r) => actualsByBallot[r.ballot_paper_id]?.vote_shares
+      && topParty(pooledShares(forecastShares(predictions[r.ballot_paper_id]), opts)) === topParty(pooledShares(actualsByBallot[r.ballot_paper_id].vote_shares, opts))).length
+    : undefined;
+  return { if_forecast_pooled_before_leader: ifPooledFirst, label: VERSIONS[version].label, commit: VERSIONS[version].commit, forecast_sha256: VERSIONS[version].sha256, shares_note: sharesNote, ...scoreWards(wards, actualsByBallot, opts), same_day_byelections: sameDayByElections(postaudit, version, actualsByBallot, opts) };
 }
 
 // A candidate forecast: the leader is the top party after pooling its full shares.
-// On the polling-day file this moves 4 wards against the row-based leader but
-// leaves the total at 1,623, so the two definitions agree on the yardstick.
+// On the polling-day file this names a different leader from the row-based rule in
+// 10 wards and scores 6 more of them right (if_forecast_pooled_before_leader), so
+// compare a candidate with that figure and not with vote_leader.
 export function scoreCandidateForecast(predictions, postaudit, actualsByBallot, opts = {}) {
   const ids = localRows(postaudit, "prereg").map((r) => r.ballot_paper_id);
   const wards = [];
@@ -257,7 +277,7 @@ function main() {
   const postaudit = readJson(POSTAUDIT_PATH);
   const actuals = readJson(ACTUALS_PATH).by_ballot;
   const conventions = {
-    ballot_set: "local wards in the post-audit (ballot ids starting local.), mayoralties removed",
+    ballot_set: "every ward that voted in the scheduled council elections of 7 May 2026; mayoralties removed, and the 20 council by-elections held the same day scored apart in same_day_byelections",
     parties: `${MAJOR.join(", ")}; every other party and independent pooled as Others`,
     leader: "top party by vote share, full-slate shares in multi-member wards; seat basis excludes wards with a tied seat split or no elected-candidate data",
     labour_coop_normalised: opts.normaliseCoop,

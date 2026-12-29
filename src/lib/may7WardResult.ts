@@ -50,6 +50,10 @@ export interface RawWardResult {
   source_provider?: string | null;
   quality_caveat?: string | null;
   ingested_at?: string | null;
+  /** Set where data/results/may-2026/council-corrections.json changed the row. */
+  correction?: { corrected_on: string; what_was_wrong: string } | null;
+  /** Date this ward was first added, from data/results/may-2026/missing-results.json. */
+  added_on?: string | null;
 }
 
 export interface ResultCandidate {
@@ -89,6 +93,10 @@ export interface WardResultSummary {
   sourceUrl: string | null;
   sourceArticle: string | null;
   qualityCaveat: string | null;
+  /** Dated note of what an earlier version of this row had wrong. */
+  correction: { correctedOn: string; whatWasWrong: string } | null;
+  /** Set where this page had no result until that date. */
+  addedOn: string | null;
   /** When the row was captured into the results file: the edition the figures come from. */
   ingestedAt: string | null;
 }
@@ -226,6 +234,8 @@ export function summariseWardResult(
     sourceUrl: row.source || null,
     sourceArticle: row.source_article || null,
     qualityCaveat: row.quality_caveat || null,
+    correction: row.correction ? { correctedOn: row.correction.corrected_on, whatWasWrong: row.correction.what_was_wrong } : null,
+    addedOn: row.added_on || null,
     ingestedAt: row.ingested_at || null,
   };
 }
@@ -243,6 +253,8 @@ export function resultSourceLabel(summary: Pick<WardResultSummary, "provider" | 
 } {
   const labels: Record<string, [string, string]> = {
     "council-pdf-declaration": ["Council declaration", "Source: the returning officer's declaration of result."],
+    "democracy-club-archive": ["Democracy Club", "Source: Democracy Club's results database. Every count matches the Wikipedia article on this council's election. We could not open the council's own page to check it there."],
+    "council-result": ["Council result", "Source: the council's own published result."],
     wikipedia: ["Wikipedia (provisional)", "Source: a community-maintained Wikipedia mirror, not the council's own declaration. Treat it as provisional."],
     "dc-api": ["Democracy Club", "Source: Democracy Club's results database."],
     "dc-history": ["Democracy Club archive", "Source: Democracy Club's results archive. This declaration has not yet been added to our scored 7 May 2026 results, so the forecast is not graded against it here."],

@@ -77,7 +77,7 @@ const skillRows = skill ? [
         {controlTest?.live?.called != null && (
           <article>
             <span class="big-number">{n(controlTest.live.called)} of {n(controlTest.live.of)}</span>
-            <p class="big-number-label">councils where the polling-day forecast called who would control the council. Control could be scored in 87 of the 136 councils that voted</p>
+            <p class="big-number-label">councils where the polling-day forecast called who would control the council. Control could be scored in {n(controlTest.live.of)} of the 136 councils that voted</p>
           </article>
         )}
         <article>
@@ -87,7 +87,7 @@ const skillRows = skill ? [
       </div>
       <p class="caption">
         Half the wards called wrong is not a good number and we are not going to dress it up. Ward counts are the
-        like-for-like yardstick used everywhere on the site (local wards only, mayoralties removed). The full
+        like-for-like yardstick used everywhere on the site (every ward that voted in the scheduled elections; mayoralties and by-elections held the same day are left out). The full
         breakdown and what changed because of it are on <a href="/past-results/">past results</a>; every test, with
         the research model's back-test beside it, is on the <a href="/forecast-record/">forecast record</a>.
       </p>
