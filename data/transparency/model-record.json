@@ -1,7 +1,7 @@
 {
   "about": "The record behind /forecast-record/: live forecasts, back-tests and other forecasters' own figures, kept apart. Written by scripts/build-model-record.mjs; do not edit by hand.",
   "generated_by": "scripts/build-model-record.mjs",
-  "figures_as_of": "27 December 2026",
+  "figures_as_of": "28 December 2026",
   "kinds": {
     "live": "Published before the count and scored afterwards.",
     "backtest": "Scored after the fact. The model did not see these results when it was fitted, but its design was chosen after many of them were known.",
@@ -19,14 +19,14 @@
       "title": "May 2026 local elections, like-for-like scorecard",
       "location": "data/transparency/may-2026-like-for-like.json",
       "detail": "blocks prereg.vote_leader and live.vote_leader",
-      "date": "24 October 2026, rescored 27 December 2026"
+      "date": "24 October 2026, rescored 28 December 2026"
     },
     "skill": {
       "publisher": "UK Elections",
       "title": "May 2026 forecast against the same party rule",
       "location": "data/transparency/may-2026-skill.json",
       "detail": "all_wards",
-      "date": "27 November 2026, rescored 27 December 2026"
+      "date": "27 November 2026, rescored 28 December 2026"
     },
     "ward_model_research": {
       "publisher": "UK Elections",
@@ -40,8 +40,8 @@
       "publisher": "UK Elections",
       "title": "Council control on the May 2026 forecasts: results",
       "location": "research/ward-model-2026-11/CONTROL_RESULTS.md",
-      "detail": "results/corrected-2026-12-27/control_summary.json, results.common_set_primary",
-      "date": "27 November 2026, rescored 27 December 2026",
+      "detail": "results/corrected-2026-12-28/control_summary.json, results.common_set_primary",
+      "date": "27 November 2026, rescored 28 December 2026",
       "pr": 196
     },
     "rebuild": {
@@ -73,7 +73,7 @@
       "title": "May 2026 published forecast on other forecasters' measures",
       "location": "data/transparency/may-2026-national-measures.json",
       "detail": "seat_totals and council_vote_share; written by scripts/score-may-2026-national-measures.mjs",
-      "date": "28 November 2026, rescored 27 December 2026"
+      "date": "28 November 2026, rescored 28 December 2026"
     },
     "ge_backtest": {
       "publisher": "UK Elections",
@@ -203,16 +203,16 @@
       "question": "Did the forecast name the party that topped the poll in each ward?",
       "live": {
         "label": "Polling-day forecast, 7 May 2026",
-        "called": 1634,
-        "of": 2897,
+        "called": 1665,
+        "of": 2945,
         "unit": "wards",
         "source": "like_for_like",
         "locked": {
           "label": "Locked forecast, 26 April 2026",
-          "called": 1477,
-          "of": 2897
+          "called": 1495,
+          "of": 2945
         },
-        "note": "The version locked 11 days earlier named 1,477 of 2,897."
+        "note": "The version locked 11 days earlier named 1,495 of 2,945. These are all the wards that voted in the scheduled elections. By-elections held the same day are scored apart."
       },
       "backtest": {
         "label": "Research ward model (C2), back-test of May 2026",
@@ -229,8 +229,8 @@
       "question": "Did the forecast call who controls each council after the election?",
       "live": {
         "label": "Polling-day forecast, 7 May 2026",
-        "called": 60,
-        "of": 89,
+        "called": 62,
+        "of": 94,
         "unit": "councils",
         "source": "control",
         "note": "On the 69 councils the back-test also scores, it called 49."
@@ -241,7 +241,7 @@
         "of": 69,
         "unit": "councils",
         "source": "control",
-        "note": "Same 69 councils. Control could be scored in 89 of the 136 councils that voted."
+        "note": "Same 69 councils. Control could be scored in 94 of the 136 councils that voted."
       }
     },
     {
@@ -300,10 +300,10 @@
   "measures": [
     {
       "id": "may26_site",
-      "label": "May 2026 wards, the site's 2,897",
+      "label": "May 2026, the 2,897 contests with a result before 28 December",
       "of": 2897,
       "unit": "wards",
-      "note": "Wards a forecast does not cover count as misses."
+      "note": "Wards a forecast does not cover count as misses. The research models never forecast the 68 wards added on 28 December 2026, so this comparison stays on the earlier set, which includes 20 by-elections held the same day. The published forecast's full score is at the top of the page."
     },
     {
       "id": "may26_research",
@@ -339,7 +339,7 @@
         {
           "measure": "may26_site",
           "called": 1634,
-          "source": "like_for_like",
+          "source": "ward_model_research",
           "kind": "live"
         },
         {
@@ -843,9 +843,9 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
-          "value": 56.4,
-          "display": "56.4% (1,634 of 2,897)",
-          "coverage": "the site's 2,897 wards",
+          "value": 56.5,
+          "display": "56.5% (1,665 of 2,945)",
+          "coverage": "all 2,945 wards that voted in the scheduled elections",
           "source": "like_for_like"
         },
         {
@@ -877,9 +877,9 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
-          "value": 67.4,
-          "display": "60 of 89",
-          "coverage": "the 89 councils where control could be scored",
+          "value": 66,
+          "display": "62 of 94",
+          "coverage": "the 94 councils where control could be scored",
           "source": "control"
         },
         {
@@ -913,8 +913,8 @@
           "forecaster": "UK Elections, published",
           "kind": "site_live",
           "home": "council-wards",
-          "value": 5.52,
-          "display": "5.52",
+          "value": 5.37,
+          "display": "5.37",
           "coverage": "the same 45 councils",
           "source": "national_measures"
         },
@@ -931,8 +931,8 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
-          "value": 5.76,
-          "display": "5.76",
+          "value": 5.56,
+          "display": "5.56",
           "coverage": "the 32 London boroughs and Birmingham, 33 councils",
           "source": "national_measures"
         },
@@ -949,8 +949,8 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
-          "value": 4.93,
-          "display": "4.93",
+          "value": 4.88,
+          "display": "4.88",
           "coverage": "all 136 councils with results",
           "source": "national_measures"
         }
@@ -1047,9 +1047,9 @@
         {
           "forecaster": "UK Elections, published",
           "kind": "site_live",
-          "value": 309.2,
-          "display": "309.2",
-          "coverage": "4,886 seats; every seat in a ward to the forecast leader",
+          "value": 313.2,
+          "display": "313.2",
+          "coverage": "5,036 seats; every seat in a ward to the forecast leader",
           "source": "national_measures"
         },
         {

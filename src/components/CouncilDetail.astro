@@ -24,6 +24,7 @@ import { councilAreaNoun } from "../lib/councilAreaNoun";
 import {
   shortPartyLabel,
   formatNextElection,
+  controllingPartyName,
   partySlugToName,
   councilTypeLabel,
   getAidogeLink,
@@ -114,7 +115,7 @@ const controlHeadline = (() => {
   // it; the control record decides that and leaves both fields null when
   // they could.
   if (controlStatus === "undetermined") return "Result not yet decided";
-  if (controllingParty) return `${partySlugToName(controllingParty)} majority`;
+  if (controllingParty) return `${controllingPartyName(ctlRow.control)} majority`;
   if (pluralityParty) return `No overall control. ${partySlugToName(pluralityParty)} largest party`;
   return "No overall control";
 })();

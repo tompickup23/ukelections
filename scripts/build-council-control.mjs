@@ -136,6 +136,24 @@ function postMay7Composition(pre, wins, seatsUp, isAllUp, total) {
   return post;
 }
 
+/**
+ * The seat buckets pool every smaller party and independent as "other". Where
+ * that bucket holds an all-out council, name the party in it that has the
+ * majority by itself (Aspire in Tower Hamlets). If no one party does, the
+ * bucket's majority is several groups added together, so say nothing.
+ */
+function namedMajority(councilSlug, actuals, threshold) {
+  const seats = {};
+  for (const r of Object.values(actuals.by_ballot)) {
+    if (r.tier !== "local" || r.is_by_election || r.council_slug !== councilSlug) continue;
+    for (const w of r.winners || []) {
+      if (w.party_canonical === "Independent" || PARTY_TO_OCD[w.party_canonical]) continue;
+      seats[w.party_canonical] = (seats[w.party_canonical] || 0) + 1;
+    }
+  }
+  return Object.entries(seats).find(([, n]) => n >= threshold)?.[0] || null;
+}
+
 function classifyControl(post, total, undeclared = 0) {
   const label = (slug) => PARTY_LABEL[slug] || slug;
   const threshold = Math.floor(total / 2) + 1;
@@ -306,6 +324,10 @@ function main() {
     const vacantSeats = vacantByCouncil[slug] || 0;
     const post = postMay7Composition(pre, wins, seatsUp, isAllUp, total);
     const control = classifyControl(post, total, undeclaredSeats);
+    if (control.controlling_party === "other" && isAllUp) {
+      const name = namedMajority(slug, actuals, control.threshold);
+      if (name) control.controlling_party_name = name;
+    }
 
     // Pre-control classification for change-flag
     let preControl = "ncc";

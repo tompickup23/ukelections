@@ -12,7 +12,7 @@ import { resolve } from "node:path";
 import { geoMercator, geoPath } from "d3-geo";
 import { rewindFeatures } from "../lib/geoRewind";
 import { partyColour } from "../lib/predictions";
-import { partySlugToName } from "../lib/siteData";
+import { controllingPartyName, partySlugToName } from "../lib/siteData";
 
 interface Props {
   councils: any[];
@@ -49,7 +49,7 @@ const path = geoPath(projection);
 const labelFor = (council: any) => {
   const controlling = council?.control?.controlling_party;
   const plurality = council?.control?.plurality_party;
-  if (controlling) return `${partySlugToName(controlling)} majority`;
+  if (controlling) return `${controllingPartyName(council.control)} majority`;
   if (plurality) return `No overall control; ${partySlugToName(plurality)} largest party`;
   return "No overall control";
 };

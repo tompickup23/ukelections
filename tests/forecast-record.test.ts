@@ -261,7 +261,7 @@ describe("opening summary", () => {
     const text = forecastRecordSummary(tests).join(" ");
     expect(text).toContain("back-tests");
     expect(text).not.toContain("64.9");
-    expect(text).toContain("1,634 of 2,897");
+    expect(text).toContain("1,665 of 2,945");
     expect(text).toContain("27 of 57");
     expect(DASHES.test(text)).toBe(false);
     expect(text).not.toMatch(/most accurate|best forecaster/i);

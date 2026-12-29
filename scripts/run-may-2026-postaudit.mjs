@@ -497,6 +497,11 @@ function rescore() {
           actuals_sha256: published.snapshot.actuals_sha256,
           ...brief(published),
         },
+        // Every score published between the first and this one.
+        earlier: published.snapshot.rescored ? [
+          ...(published.snapshot.rescored.earlier || []),
+          { on: published.snapshot.rescored.on, reason: published.snapshot.rescored.reason, actuals_sha256: published.snapshot.actuals_sha256, ...brief(published) },
+        ] : [],
       },
     };
   }

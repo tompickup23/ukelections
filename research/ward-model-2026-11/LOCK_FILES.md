@@ -21,6 +21,10 @@ The record also gives the versions of Python and of the packages used.
 - The guard stopped each of four deliberate faults: one byte added to the ward make-up file, an attempt to record that changed file, a file missing from the record, and a file that changes after the first check.
 - The full guarded refit then ran to the end with the same figures as before.
 
+## One file replaced by name
+
+`data/results/may-2026/local-and-mayor.merged.json` was replaced in the record later on 28 December 2026, when 68 missing ward results were added to it. No result already in it changed. The build step reads only the corrected wards from it. Run again on the new file, it gave the same training data and the same ward make-up, byte for byte, so no forecast moves. Running `scripts/merge-may2026-results.mjs` again writes a new date into the file and so changes its hash.
+
 ## What stays open
 
 - **Three things are chosen on the lock date:** the polls, any contests held since the data was built, and the ward and council lists. The refit here still uses the trial's polls and ward list. The final run needs those swapped, and the new files added to the record by name.

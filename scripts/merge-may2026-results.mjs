@@ -26,8 +26,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync as fsExistsSync } fr
 import { dirname, resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { applyCorrections } from "./lib/may-2026-corrections.mjs";
+import { addMissingResults, applyCorrections } from "./lib/may-2026-corrections.mjs";
 
+const MISSING_PATH = "data/results/may-2026/missing-results.json";
 const CORRECTIONS_PATH = "data/results/may-2026/council-corrections.json";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -92,6 +93,10 @@ function main() {
     }
   }
 
+  // Wards no source above holds, each checked against a second record.
+  const missingFile = readJson(MISSING_PATH);
+  const filled = addMissingResults(merged, missingFile);
+
   // Corrections read on the councils' own pages, over every other source.
   const corrections = readJson(CORRECTIONS_PATH);
   const corrected = applyCorrections(merged, corrections);
@@ -121,7 +126,7 @@ function main() {
   }
 
   // Per-source counts and per-council coverage
-  const bySource = { "dc-api": 0, "council-pdf-declaration": 0, "wikipedia": 0, "council-result": 0 };
+  const bySource = { "dc-api": 0, "council-pdf-declaration": 0, "wikipedia": 0, "council-result": 0, "democracy-club-archive": 0 };
   for (const r of mergedList) bySource[r.source_provider] = (bySource[r.source_provider] || 0) + 1;
 
   const seatsUpByCouncil = {};
@@ -158,7 +163,8 @@ function main() {
         { provider: "dc-api", source: dc.snapshot.source_url, sha256: dc.snapshot.sha256, ballot_count: bySource["dc-api"] },
         pdf ? { provider: "council-pdf-declaration", source: pdf.snapshot.source_name, sha256: pdf.snapshot.sha256, ballot_count: bySource["council-pdf-declaration"] } : null,
         wiki ? { provider: "wikipedia", source: wiki.snapshot.source_pattern, sha256: wiki.snapshot.sha256, ballot_count: bySource["wikipedia"] } : null,
-        { provider: "council-result", source: CORRECTIONS_PATH, sha256: sha256(JSON.stringify(corrections)), ballot_count: bySource["council-result"] },
+        { provider: "council-result", source: CORRECTIONS_PATH, sha256: sha256(JSON.stringify(corrections)), ballot_count: corrected },
+        { provider: "missing-results", source: MISSING_PATH, sha256: sha256(JSON.stringify(missingFile)), ballot_count: filled },
       ].filter(Boolean),
       election_date: dc.snapshot.election_date,
       merged_at: new Date().toISOString(),
@@ -189,6 +195,7 @@ function main() {
   console.log(`    Council PDF: ${bySource["council-pdf-declaration"]}`);
   console.log(`    Wikipedia:   ${bySource["wikipedia"]}`);
   console.log(`    Council result pages: ${bySource["council-result"]}`);
+  console.log(`  Missing wards added: ${filled}`);
   console.log(`  Corrections applied: ${corrected}`);
   console.log(`  Council PDF overrides of DC: ${pdfOverride}`);
   console.log(`  Wiki overlap (skipped, higher-tier source wins): ${wikiOverlap}`);

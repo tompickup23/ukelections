@@ -39,13 +39,13 @@ describe("homepage record section", () => {
     const wards = homeRecord().find((t) => t.id === "council-wards")!;
     const live = wards.record[0];
     expect(live.kind).toBe("live");
-    expect(live.note).toMatch(/^Polling-day forecast, 7 May 2026\. Locked forecast, 26 April 2026: 1,477 of 2,897/);
-    expect(live.display).toBe("1,634 of 2,897 (56.4%)");
+    expect(live.note).toMatch(/^Polling-day forecast, 7 May 2026\. Locked forecast, 26 April 2026: 1,495 of 2,945/);
+    expect(live.display).toBe("1,665 of 2,945 (56.5%)");
   });
 
   it("takes its counts from the scorecard and the results ledger", () => {
     const may7 = loadMay7Headline();
-    expect(may7.ballots_evaluated).toBe(2903);
+    expect(may7.ballots_evaluated).toBe(2971);
     expect(may7.prereg_winner_accuracy).toBeLessThan(may7.live_winner_accuracy);
     expect(loadDeclarationCheckedCount()).toBeGreaterThanOrEqual(40);
   });

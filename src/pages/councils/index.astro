@@ -12,6 +12,7 @@ import {
 import {
   loadMay7Headline,
   formatNextElection,
+  controllingPartyName,
   partySlugToName,
   forecastStamp,
 } from "../../lib/siteData";
@@ -82,7 +83,7 @@ const rows: CouncilRow[] = Object.values(cycles.councils).map((cycle) => {
 
   const controlPartySlug = controlling || plurality || null;
   const controlLabel = (() => {
-    if (controlling) return `${partySlugToName(controlling)} majority`;
+    if (controlling) return `${controllingPartyName(ctlRow.control)} majority`;
     if (plurality) return `${partySlugToName(plurality)} largest (NOC)`;
     return "No overall control";
   })();

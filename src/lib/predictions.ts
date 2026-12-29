@@ -239,11 +239,9 @@ let _may7ResultsByBallot: Record<string, any> | null = null;
  *
  *   - the election in that ward was cancelled (6 wards, candidate-death
  *     postponements) so there is no result to show
- *   - the council declared but we never ingested the ballot (68 ballots,
- *     concentrated in Birmingham, Newham and Tower Hamlets)
+ *   - the council declared but we never ingested the ballot (none since 28
+ *     December 2026, when the last 68 were added)
  *   - the ward was not up for election in this cycle at all
- *
- * 2,903 of the 2,977 local and mayoral ward pages resolve to a row.
  */
 export function loadMay7ResultForWard(ballotPaperId: string): any | null {
   if (!_may7ResultsByBallot) {
