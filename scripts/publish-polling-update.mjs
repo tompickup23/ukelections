@@ -162,6 +162,11 @@ async function main() {
   softStep("Rebuild the by-election barometer", "node", ["scripts/nightly-byelection-barometer.mjs"], {
     onFail: "Continuing; the barometer shows the committed months tonight.",
   });
+  // Last of the three: it adds a chance of winning for each contest the tally
+  // has just counted, and never changes one already in the file.
+  softStep("Add new contests to expected seats", "node", ["scripts/build-expected-seats.mjs"], {
+    onFail: "Continuing; new contests have no expected seats tonight.",
+  });
   // This is a narrowly-scoped publisher. Its gate covers the refreshed
   // aggregate and model-input contract, plus the by-election contest freshness
   // this path now owns because nothing else runs often enough to. The separate

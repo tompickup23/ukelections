@@ -1,0 +1,32 @@
+---
+/** What the polls pointed to in one by-election, as a bar split by chance of winning. */
+import type { ContestChance } from "../lib/expectedSeats";
+import { prettyElectionDate } from "../lib/byElections";
+import { partyProse } from "../lib/pageSummaries";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+
+interface Props { rows: ContestChance[]; previous: string }
+const { rows, previous } = Astro.props;
+const words = (p: string) => (p === "Independent" ? "independents" : p === "Other" ? "other parties" : partyProse(p));
+const pct = (x: number) => (x < 0.01 ? "under 1%" : `${Math.round(x * 100)}%`);
+const won = rows.filter((r) => r.won);
+const list = won.map((r) => `${words(r.party)} had a ${pct(r.chance)} chance`);
+const sentence = `Going by the last result here and the national polls, ${list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]} of winning.`;
+---
+
+<div class="contest-chances" id="expected">
+  <h3>What the polls pointed to</h3>
+  <p>{sentence}</p>
+  <div class="split" aria-hidden="true">{rows.map((r) => <span style={`flex:${r.chance};background:${partyColour(r.party)}`}></span>)}</div>
+  <ul>{rows.map((r) => <li><span class="swatch" style={`background:${partyColour(r.party)}`}></span>{shortPartyLabel(r.party)} {pct(r.chance)}{r.won > 0 && <strong> won</strong>}</li>)}</ul>
+  <p class="note">Worked out afterwards from the ward's result on {prettyElectionDate(previous)} and the change in national polls since. It is not a forecast we published. <a href="/by-elections/tally/#expected">Expected seats for every party</a></p>
+</div>
+
+<style>
+  .contest-chances { border-top: 1px solid var(--border); margin-top: var(--space-md); padding-top: var(--space-sm); }
+  h3 { font-size: var(--text-body); }
+  .split { display: flex; gap: 2px; height: var(--space-lg); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); list-style: none; margin: var(--space-xs) 0; padding: 0; font-size: var(--text-small); }
+  .swatch { display: inline-block; width: var(--space-sm); height: var(--space-sm); margin-right: var(--space-2xs); border: 1px solid var(--border); }
+</style>

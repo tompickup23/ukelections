@@ -626,7 +626,7 @@ export function seatFlows(view: TallyView, data: TallyData = loadTallyData()): S
 /* ------------------------------------------------------------------ */
 
 /** A page lists every contest up to this many; above it, the latest ones and links to the year pages. */
-export const LIST_WHOLE = 200;
+export const LIST_WHOLE = 150;
 export const LIST_LATEST = 100;
 
 /** The contests a tally page lists, newest first, never splitting a polling day, and the years that hold the rest. */
