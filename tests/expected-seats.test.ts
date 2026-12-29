@@ -96,3 +96,11 @@ describe("expected seats on the pages", () => {
     expect(contestChances("local.none", c.winners)).toBeNull();
   });
 });
+
+describe("the method note", () => {
+  const page = readFileSync("src/components/ExpectedSeats.astro", "utf8");
+  it("says the favourites were adjusted after seeing results, and which gap is less certain", () => {
+    expect(page).toContain("after seeing the results");
+    expect(page).toContain("The Liberal Democrat gap is less certain");
+  });
+});
