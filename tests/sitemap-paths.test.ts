@@ -3,6 +3,7 @@ import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadIdentity } from "../src/lib/predictions";
 import { getIndexableSitePaths } from "../src/lib/site";
+import { lockedForecast } from "../src/lib/wardForecast2027";
 import {
   getAllSitemapPaths,
   getParliamentSeatPaths,
@@ -43,7 +44,10 @@ describe.skipIf(!hasCorpus)("sitemap paths", () => {
     const elected = identity.wards.filter(
       (ward) => ward.tier === "local" || ward.tier === "mayor"
     );
-    const councils = new Set(elected.map((ward) => ward.council_slug));
+    // A council with a locked 2027 forecast has a page worth listing too, even
+    // with no result of its own on file.
+    const forecast = (lockedForecast()?.wards ?? []).map((ward) => ward.council_slug);
+    const councils = new Set([...elected.map((ward) => ward.council_slug), ...forecast]);
 
     const seatPaths = getSeatPaths({ includeAllWards: true });
 

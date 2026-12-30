@@ -188,3 +188,11 @@ The models, the councils and the scoring rules do not change.
 - **What is shown** is each ward's vote shares and the party named first, with the assumption about who stands (term 4) and the model's record in each past May. Term 9 stands: no win chances, no expected seats and no chance of control.
 - **No seat range is shown.** One was tested for `mixN` on 30 December 2026 and failed: its 80% range held the result in 65.5% of cases in May 2025, against a limit of 70% set beforehand (`research/ward-model-2026-11/SEAT_RANGE_RESULTS.md`).
 - **One rule now covers every back-test** (`research/ward-model-2026-11/LOCK_RUN.md`).
+
+## G. Vintage 1 locked, 30 December 2026
+
+- **The manifest** is `data/transparency/preregistration-2027-v1.json`. It holds the hash of the published `mixN` file, of the sealed C2 file, and of the inputs, including the polls used (`data/forecasts/may-2027/polls-2026-12-30.json`).
+- **What went in:** polls to 23 December 2026, and 122 council by-elections held since May 2026, the last on 17 December.
+- **What came out:** 4,397 of 4,405 wards, in 194 English councils. The other 8 are blank, as in section A.
+- **The polls** were copied from the publishing server early on 30 December. The server rebuilt its file at 04:30 UTC that day, before the lock was run. Its polls and averages were compared and are the same; only the time stamp differs.
+- **Two rehearsals** came before it, on 28 and 30 December. Their figures were read, as term C1 says of the earlier runs.

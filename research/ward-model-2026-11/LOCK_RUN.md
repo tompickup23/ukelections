@@ -37,6 +37,7 @@ It also stops if a by-election held before the run has no result, if a fixed fil
 1. Bring the by-election results up to date and merge them.
 2. Copy `data/polling/timeseries.json` from the publisher's checkout.
 3. `uv run python lock_run.py lock --date <today> --polls <that file>`
+   Keep the Python environment outside this repository and outside the research cache, and call its `python` directly. The script counts any file inside either as an input, and stops at one that is not in the record.
 4. On the owner's yes, run the `preregister-sealed.mjs` command it prints, and commit the manifest, the `mixN` file and the polls.
 5. The site shows the forecast by itself once the manifest and the file are both committed and the hash matches (`src/lib/wardForecast2027.ts`). Read the pages in a local build before merging.
 
