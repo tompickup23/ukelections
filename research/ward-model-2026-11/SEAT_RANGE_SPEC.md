@@ -40,3 +40,11 @@ May 2022 is reported and does not decide.
 - If S fails, no seat range is shown. The display gives ward vote shares and the party named first, and nothing is retuned.
 - A pass does not permit ward win chances, a chance of control, or a sum of expected seats.
 - The scorer is first run on made-up results drawn from known settings. One scoring run follows. Anything looked at afterwards is labelled so.
+
+## Correction after the first run, written before the second
+
+The first run (`results/seat_range_results_run1_fit_fault.json`) failed rules 1 to 4, but its fit was broken. Between 17 and 106 wards in each May were won by Others where the forecast had assumed no such candidate. Their chance is nil under any factor, so the loss was infinite for every factor and the code took the first on its list, 0.50. The made-up results could not show this, because there only parties with a forecast could win.
+
+- **The one change:** those wards are left out when the factor is fitted. They still count, as misses where they are misses, when ranges are scored.
+- The rules, the Mays, the method and the seeds do not change. A factor at either end of the list now stops the run.
+- The first run's hold rates had been seen when this was written, so a pass is weaker evidence than a clean single run would have been. There is no third run.

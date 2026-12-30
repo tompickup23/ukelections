@@ -113,9 +113,16 @@ def summary(x, m):
     return {"cases": len(y), "holds": round(100 * h.mean(), 1), "won_fewer": int((y.won < lo).sum()), "won_more": int((y.won > hi).sum()), "mean_width": round((hi - lo).mean(), 2), "width_share_of_seats": round(((hi - lo) / y.up).mean(), 3)}
 
 
+def winnable(d):
+    """Without the wards won by a party that had no forecast share: see the correction in the specification."""
+    F = d[F_].to_numpy(float)
+    return d[F[np.arange(len(d)), d[S_].to_numpy(float).argmax(1)] > 0].reset_index(drop=True)
+
+
 def one(D, i, day):
     early = [D[x] for x in MAYS if x < day]
-    K, T = cs.fit(early), splits(early)
+    K, T = cs.fit([winnable(x) for x in early]), splits(early)
+    assert cs.GRID[0] < K["scale"] < cs.GRID[-1], K["scale"]
     fit = {k: K[k] for k in ("scale", "nat", "council", "contests")} | {"fitted_on": [x for x in MAYS if x < day], "splits": {f"{m} seats, band {b}": [round(float(v), 3) for v in p] for (m, b), p in T.items()}}
     return fit, cases(D[day], *simulate(D[day], K, T, np.random.default_rng(SEED + i)), day)
 
