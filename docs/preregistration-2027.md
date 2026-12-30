@@ -178,3 +178,13 @@ Section D's first three points are done. Nothing here changes the models, the co
 - **Hoylake and Meols** has 2 seats in the ward list, so the 4,405 wards elect 6,998 councillors.
 - **The files the run reads** are fixed, the fourth point of section D. There are 36, with a hash for each in `research/ward-model-2026-11/results/lock_files.json`. The run now stops if one has changed or is not in that record (`LOCK_FILES.md`). The polls, new contests and the ward list are still chosen on the lock date.
 - **The lock-day run** is one script, `lock_run.py`, rehearsed in full on 28 December 2026 with polls to 23 December (`LOCK_RUN.md`). `mixN` and C2 go to separate files, so C2 can stay sealed. This was another run of both models for 2027 before the lock, as in term C1; its files are private and nothing was locked.
+
+## F. Decided 30 December 2026, before any lock
+
+The models, the councils and the scoring rules do not change.
+
+- **U1 is not locked at vintage 1.** It still cannot be run for 2027: its engine stops at the first missing input, the 2027 ward history. `mixN` and C2 are locked without it, as section A allows. U2 is not locked either, because it runs on the same engine.
+- **The owner has agreed that vintage 1 of `mixN` may be published.** C2 stays sealed until the election is scored.
+- **What is shown** is each ward's vote shares and the party named first, with the assumption about who stands (term 4) and the model's record in each past May. Term 9 stands: no win chances, no expected seats and no chance of control.
+- **No seat range is shown.** One was tested for `mixN` on 30 December 2026 and failed: its 80% range held the result in 65.5% of cases in May 2025, against a limit of 70% set beforehand (`research/ward-model-2026-11/SEAT_RANGE_RESULTS.md`).
+- **One rule now covers every back-test** (`research/ward-model-2026-11/LOCK_RUN.md`).

@@ -39,11 +39,11 @@ It also stops if a by-election held before the run has no result, if a fixed fil
 3. `uv run python lock_run.py lock --date <today> --polls <that file>`
 4. On the owner's yes, run the `preregister-sealed.mjs` command it prints, and commit the manifest, the `mixN` file and the polls.
 
-If U1 is not run, the note must say why (addendum, A).
+U1 is not run: the owner decided on 30 December 2026 to lock without it (`docs/preregistration-2027.md`, F).
 
-## Proposed: one rule for every back-test
+## One rule for every back-test
 
-Not adopted. It would apply to tests from now on.
+Adopted by the owner on 30 December 2026. It applies to tests from that date.
 
 1. **Same wards.** Each test names its list of wards before scoring, and every model is scored on all of it. A ward a model cannot forecast is a miss. A second count covers the wards every model forecast.
 2. **Polls and results of the time.** Each election is run as at the plan's lock dates: 31 January, the day statements of persons nominated are published, and late April. A run sees only polls and results from before its date. Where only fieldwork dates are recorded, the end of fieldwork stands in for publication, and the test says so.
