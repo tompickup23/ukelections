@@ -55,7 +55,7 @@ import {
   partySlugToName,
 } from "./siteData";
 import { UK_WESTMINSTER_2026_APRIL_AVERAGE } from "./nationalPolling.js";
-import type { OgShare, OgPoint } from "./ogRenderer";
+import type { OgLeagueRow, OgShare, OgPoint } from "./ogRenderer";
 
 export const BUILD_OG = process.env.BUILD_OG === "1";
 
@@ -73,6 +73,7 @@ export interface OgEntry {
   footerNote?: string;
   /** A short series drawn as a line, in place of the share bar. */
   points?: OgPoint[];
+  league?: OgLeagueRow[];
 }
 
 // Helper: convert {party → number} into the top-N OgShare list with

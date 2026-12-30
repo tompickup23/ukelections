@@ -7,10 +7,13 @@
  * counted once by tallyPeriod() and seatChanges(), the functions behind every
  * other tally figure, and a range is the sum of its days.
  *
+ * The league table above the chart is in tallyLeague.ts and reads the same days.
+ *
  * To add a measure, add an entry to MEASURES. The switch, the lines, the
  * totals, the table and the shared address all read that list.
  */
 import { dayAfter, seatChanges, tallyPeriod } from "../../scripts/lib/byelection-tally.mjs";
+import type { LeagueSeries } from "./tallyLeague";
 import { cap, listAnd, tallySentence } from "./tallySentence";
 
 export interface SeriesParty {
@@ -29,6 +32,8 @@ export interface TallySeries {
   starts: SeriesStart[]; markRows: number;
   /** See encodeDays(). */
   days: string;
+  /** What the league table needs as well. Only on a tally page. */
+  league?: LeagueSeries;
 }
 
 /* ------------------------------------------------------------------ */
@@ -173,7 +178,7 @@ export function countRange(series: TallySeries, days: DayCount[], start: string,
 
 const num = (n: number) => n.toLocaleString("en-GB");
 const many = (n: number, one: string) => `${num(n)} ${n === 1 ? one : `${one}s`}`;
-const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : "0");
+export const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : "0");
 const percent = (v: number) => `${(100 * v).toFixed(1)}%`;
 const heldBefore = (known: number, contests: number) => `we know which party held the seat before in ${num(known)} of ${many(contests, "council by-election")}`;
 const TOO_FEW = "That is too few to compare parties, so they are listed in alphabetical order.";
@@ -263,7 +268,11 @@ export const measureOf = (id: string) => MEASURES.find((m) => m.id === id) ?? ME
 /* One view                                                            */
 /* ------------------------------------------------------------------ */
 
-export interface State { start: string; end: string; measure: string; hidden: string[] }
+export interface State {
+  start: string; end: string; measure: string; hidden: string[];
+  /** The league table's view, where it is not the first. */
+  table?: "polls";
+}
 export const slugOf = (p: SeriesParty) => p.key.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** A state the series can draw: both days inside the record, the start before the end, known names only. */
@@ -272,11 +281,11 @@ export function settle(series: TallySeries, s: State): State {
   const end = Math.min(last, Math.max(first + 1, dayNumber(s.end)));
   const start = Math.max(first, Math.min(end - 1, dayNumber(s.start)));
   const slugs = series.parties.map(slugOf);
-  return { start: isoOf(start), end: isoOf(end), measure: measureOf(s.measure).id, hidden: slugs.filter((x) => s.hidden.includes(x)) };
+  return { start: isoOf(start), end: isoOf(end), measure: measureOf(s.measure).id, hidden: slugs.filter((x) => s.hidden.includes(x)), ...(s.table === "polls" ? { table: "polls" as const } : {}) };
 }
 
 /** The address after "#". Always both days, so the same view opens when later results are in. */
-export const writeHash = (s: State) => `from=${s.start}&to=${s.end}&show=${s.measure}${s.hidden.length ? `&hide=${s.hidden.join(".")}` : ""}`;
+export const writeHash = (s: State) => `from=${s.start}&to=${s.end}&show=${s.measure}${s.hidden.length ? `&hide=${s.hidden.join(".")}` : ""}${s.table ? `&table=${s.table}` : ""}`;
 export function readHash(series: TallySeries, hash: string, fallback: State): State | null {
   const q = new URLSearchParams(hash.replace(/^#/, ""));
   if (!q.has("from")) return null;
@@ -284,7 +293,7 @@ export function readHash(series: TallySeries, hash: string, fallback: State): St
     const v = q.get(key) ?? "";
     return /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(`${v}T00:00:00Z`)) ? v : other;
   };
-  return settle(series, { start: day("from", fallback.start), end: day("to", series.last), measure: q.get("show") ?? "", hidden: (q.get("hide") ?? "").split(".") });
+  return settle(series, { start: day("from", fallback.start), end: day("to", series.last), measure: q.get("show") ?? "", hidden: (q.get("hide") ?? "").split("."), ...(q.get("table") === "polls" ? { table: "polls" as const } : {}) });
 }
 
 export interface Line { row: Row; segments: Array<Array<[number, number]>>; end: number }
@@ -392,7 +401,7 @@ export function viewOf(series: TallySeries, days: DayCount[], wanted: State): Vi
 
 const W = 1000;
 const H = 400;
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const at = (n: number) => String(Number(n.toFixed(2)));
 
 /** Rows for marks along one line, so that two closer than `gap` percent do not touch. */
@@ -511,4 +520,4 @@ export function renderTable(series: TallySeries, days: DayCount[], view: View): 
 export const captionOf = (series: TallySeries, view: View) => [view.measure.caption(series), view.coverage].filter(Boolean).join(" ");
 
 /** The named starting point a state matches, if any. */
-export const startOf = (series: TallySeries, s: State) => series.starts.find((p) => p.start === s.start && (p.end ?? series.last) === s.end) ?? null;
+export const startOf = (series: TallySeries, s: Pick<State, "start" | "end">) => series.starts.find((p) => p.start === s.start && (p.end ?? series.last) === s.end) ?? null;

@@ -6,7 +6,7 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ChartFooter from "./ChartFooter.astro";
-import ExpectedSeats from "./ExpectedSeats.astro";
+import ExpectedMethod from "./ExpectedMethod.astro";
 import ExploreNext from "./ExploreNext.astro";
 import LeaderByStart from "./LeaderByStart.astro";
 import SeatFlows from "./SeatFlows.astro";
@@ -19,7 +19,6 @@ import WinningShareChart from "./WinningShareChart.astro";
 import {
   OWN_ROW_CONTESTS, TALLY_PATH, tallySource, byCouncilType, count, listedContests, loadTallyViews, mainTally, pollsSince, seatFlows, votesCast, type TallyView,
 } from "../lib/byElectionTally";
-import { expectedFor } from "../lib/expectedSeats";
 import { loadTallySeries } from "../lib/tallyOverTimeData";
 import { PARTY_INDEX_PATH } from "../lib/tallyParties";
 import { archiveYears, prettyElectionDate } from "../lib/byElections";
@@ -31,7 +30,6 @@ const main = mainTally();
 const series = loadTallySeries();
 const waiting = view.period.end_date ? 0 : pollsSince(view.asAt);
 const types = byCouncilType(view);
-const expected = expectedFor(view);
 const flows = seatFlows(view);
 const votes = votesCast(view);
 const listed = listedContests(view);
@@ -67,42 +65,37 @@ const next = [
     <p class="lede">{view.sentence}</p>
     {!series && <TallyPresets views={views} current={view.id} />}
     <nav class="on-page" aria-label="On this page">
-      {expected && <a href="#expected">Expected seats</a>}
+      <a href="#seats">{view.changes ? "Seats gained and lost" : "Seats won"}</a>
+      {series && <a href="#expected">Against the polls</a>}
       {series && <a href="#over-time">Over time</a>}
-      <a href="#seats">Seats won</a>
       {votes && <a href="#votes">Votes cast</a>}
       {flows && <a href="#changes">{flowsHeading}</a>}
       <a href="#contests">Contests</a>
     </nav>
   </section>
 
-  {expected && (
-    <section class="over-time" aria-labelledby="expected">
-      <h2 id="expected">Who is beating the polls?</h2>
-      <ExpectedSeats expected={expected} method={view.main} />
-    </section>
-  )}
-
   {series && (
-    <section class="over-time" aria-labelledby="over-time">
-      <h2 id="over-time">Results over time, from the day you choose</h2>
+    <section class="over-time" aria-label="Results, from the day you choose">
       <TallyOverTime view={view} views={views} series={series} />
+      <p><a href={PARTY_INDEX_PATH}>Each party's own page, and every other name on a ballot paper</a>. <a href="#how">How this is counted</a>. <a href={`${TALLY_PATH}#expected-method`}>How "against the polls" is worked out</a>.</p>
     </section>
   )}
 
   <div class:list={["tally-grid", { "with-strip": view.main }]}>
-    <section aria-labelledby="seats">
-      <h2 id="seats">Seats won by party</h2>
-      <TallyTable rows={view.rows} caption={`Council by-elections in Great Britain, ${from} to ${to}. A win is one seat filled.`} />
-      {view.changes && (
-        <p class="caption">
-          Gained and lost compare the winner with the party the member sat for when the seat fell vacant. That is on our record for {view.changes.known} of the {view.contests} contests; the rest count as seats won only.
-        </p>
+    <section aria-label="Votes, nations and council types">
+      {!series && (
+        <>
+          <h2 id="seats">Seats won by party</h2>
+          <TallyTable rows={view.rows} caption={`Council by-elections in Great Britain, ${from} to ${to}. A win is one seat filled.`} />
+          <ChartFooter source={tallySource(view.from)} updated={view.to} cardPath={view.path} />
+        </>
       )}
-      <p><a href={PARTY_INDEX_PATH}>Each party's own page, and every other name on a ballot paper</a></p>
-      <ChartFooter source={tallySource(view.from)} updated={view.to} cardPath={view.path}>
-        <a href="#how">How this is counted</a>.
-      </ChartFooter>
+      {votes && (
+        <section aria-labelledby="votes">
+          <h2 id="votes">Votes cast by party</h2>
+          <VotesTable view={view} />
+        </section>
+      )}
       <details class="types" id="by-council-type">
         <summary>By nation and council type</summary>
         <p class="caption">Seats won, with the contests that party stood in beside them.</p>
@@ -117,12 +110,6 @@ const next = [
           </table>
         </div>
       </details>
-      {votes && (
-        <section class="tally-block" aria-labelledby="votes">
-          <h2 id="votes">Votes cast by party</h2>
-          <VotesTable view={view} />
-        </section>
-      )}
     </section>
 
     {view.main && (
@@ -185,6 +172,7 @@ const next = [
         ))}
       </details>
     )}
+    {view.main && <ExpectedMethod />}
     {main && !view.main && <p><a href={TALLY_PATH}>The count since the 2024 general election</a> shows how the answer moves with the start date.</p>}
   </section>
 

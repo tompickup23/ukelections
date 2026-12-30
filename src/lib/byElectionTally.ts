@@ -22,7 +22,7 @@ import type { OgEntry } from "./ogEntries";
 import { loadLocalContests, prettyElectionDate } from "./byElections";
 import { partyProse, tallySentence } from "./pageSummaries";
 import { partyColour } from "./predictions";
-import { shortPartyLabel } from "./siteData";
+import { hasRow, headingFor, inOrder, pictureName } from "./tallyLeague";
 
 export const TALLY_PATH = "/by-elections/tally/";
 /** Below this many contests the page draws no order between parties. */
@@ -71,6 +71,8 @@ export interface TallyView {
   id: string; path: string; indexed: boolean; main: boolean; period: Period;
   asAt: string; from: string; to: string;
   title: string; description: string; h1: string; crumb: string; short: string;
+  /** "since the May 2026 elections": how the start reads in a sentence or heading. */
+  ask: string;
   sentence: string;
   ranked: boolean; contests: number; seats: number; rows: TallyRow[];
   changes: { known: number; from: string } | null;
@@ -321,21 +323,14 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
         ? `Council by-elections held after ${start}: ${totals}. Seats won, contests fought, gains and losses for every party.`
         : `Council by-elections held after ${start}: ${totals}. Seats won and contests fought by every party, with each result.`;
 
-  const won = rows.filter((r) => r.seats > 0);
   const card: OgEntry = {
     slug: where.replace(/^\/|\/$/g, ""),
-    eyebrow: fixed ? "Council by-elections" : `Council by-elections since ${start}`,
-    headline: `${count(c.contests, "contest")} held, ${count(c.seats, "seat")} filled`,
-    // Every party with a win, by count. No accent or chip in a party's colour.
-    shares: won.map((r) => ({
-      party: r.party,
-      partyLabel: r.party === "Independent" ? "Independents" : r.party === "Other" ? "Others" : shortPartyLabel(r.party),
-      pct: r.seats / c.seats,
-      colour: partyColour(r.party),
-      valueLabel: `${r.seats} won`,
-      subLabel: `stood in ${r.contestsStood}`,
-    })),
-    sharesCaption: `Seats won, ${from} to ${to}`,
+    eyebrow: "",
+    headline: headingFor("net", hasChanges, fixed ? `${from} to ${to}` : copy.ask),
+    subline: `${count(c.contests, "council by-election")}, ${from} to ${to}. ${hasChanges ? "The figure is seats gained less seats lost." : "The figure is seats won."}`,
+    // The rows and the order of the table on the page.
+    league: inOrder(rows.map((r) => ({ key: r.party, stood: r.contestsStood, won: r.seats, gained: r.gained, lost: r.lost, net: r.net })).filter((r) => hasRow(r, c.contests)), hasChanges ? known >= MIN_CONTESTS : ranked)
+      .map((r) => ({ name: pictureName(r.key), colour: partyColour(r.key), won: r.won, gained: r.gained, lost: r.lost, net: r.net })),
     accentColour: "#e3d9c3",
     footerNote: cardSource(c.counts_from),
   };
@@ -343,7 +338,7 @@ export function tallyView(period: Period, data: TallyData = loadTallyData()): Ta
   return {
     id: period.id, path: where, indexed: period.indexed, main: period.default, period,
     asAt: data.asAt, from: c.counts_from, to: c.counts_to,
-    title: copy.title, description, h1: `Who ${fixed ? "won" : "has won"} the most council by-elections ${copy.ask}?`, crumb: copy.crumb, short: copy.short,
+    title: copy.title, description, h1: `Who ${fixed ? "won" : "has won"} the most council by-elections ${copy.ask}?`, crumb: copy.crumb, short: copy.short, ask: copy.ask,
     sentence: tallySentence({ span, contests: c.contests, seats: c.seats, rows, ranked }),
     ranked, contests: c.contests, seats: c.seats, rows,
     changes: hasChanges ? { known, from: holdersFrom! } : null,

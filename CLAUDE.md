@@ -259,8 +259,9 @@ Every detail page renders data as visual, not text. `/polling/` has a trend char
 ## Expected seats (Dec 2026)
 
 Football's expected goals for council by-elections: each party's chance of
-winning, added up and set beside seats won. Shown on tally pages where at least
-75% of the contests are covered (the main page uses the longest such count) and
+winning, added up and set beside what happened. Shown as "Against the polls" in
+the league table on tally pages, where at least 75% of the contests are covered
+(elsewhere the table says why not and offers the earliest start that works), and
 on each declared by-election page. Method and reasons:
 `scripts/lib/expected-seats.mjs`. It describes the past; no forecast reads it.
 
@@ -273,6 +274,23 @@ on each declared by-election page. Method and reasons:
 - A party that was not on the ward's last ballot starts from its national poll
   average, not from nothing. Starting it from nothing put Reform UK at 32
   expected seats since May 2026 instead of about 41, and reversed the finding.
+
+## Tally league table (Dec 2026)
+
+`src/lib/tallyLeague.ts` counts and draws the table on every tally page, at
+build and in the browser. One pair of dates drives the table, the chart, the
+shared address (`&table=polls`) and the saved picture (`tallyCard.ts`).
+
+- Both views share one scale, net seats: result is won less defended, polls is
+  expected less defended, on contests with a chance and a known holder.
+- **No verdict words on a party** ("unusually low", "could be luck"). One contest
+  can flip them. The grey band is the range nine in ten results would fall in.
+- Titles come from the dates by rule and never name a party. Parties go by net,
+  then seats won; under 30 contests the order is alphabetical.
+- A saved picture needs its fonts inside it, and a font name holding a digit
+  must be quoted in the SVG, or it falls back to Times.
+- Never add May election seats to by-election seats: the net figures count
+  different things.
 
 ## Public changelog (Dec 2026)
 
