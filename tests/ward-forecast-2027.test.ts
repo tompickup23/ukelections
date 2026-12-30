@@ -85,6 +85,9 @@ describe("what a council page says", () => {
     expect(r.map((x) => x.year)).toEqual(["2019", "2021", "2022", "2023", "2024", "2025", "2026"]);
     expect(r.find((x) => x.year === "2025")).toMatchObject({ called: 572, wards: 1399, pct: 40.9 });
     expect(r.find((x) => x.year === "2026")).toMatchObject({ called: 2076, wards: 2945, pct: 70.5 });
+    // A lock made late in the year before still uses the January record, not the kinder April one.
+    expect(modelRecord("2026-12-28")).toEqual(r);
+    expect(modelRecord("2027-04-28").find((x) => x.year === "2025")).toMatchObject({ called: 668 });
     for (const x of [...r, ...modelRecord("2027-04-28")]) expect(x.pct).toBeCloseTo((100 * x.called) / x.wards, 1);
   });
   it("gives no chance, seat total or control in the display", () => {

@@ -134,10 +134,11 @@ export function orderedShares(w: ForecastWard): Array<[string, number]> {
 
 /**
  * How often the model named the right party in each past May, run as at the
- * nearest of the back-test's dates. Read from the back-test's own files.
+ * back-test's date nearest this lock: 31 January, or 26 April. Read from the back-test's own files.
  */
+export const recordForm = (runDate: string) => (runDate < "2027-04-01" ? "january" : "april");
 export function modelRecord(runDate: string): Array<{ year: string; called: number; wards: number; pct: number }> {
-  const form = runDate.slice(5) < "04-01" ? "january" : "april";
+  const form = recordForm(runDate);
   const past = Object.entries((earlier as any).mays).map(([day, r]: [string, any]) => ({ year: day.slice(0, 4), called: r[form].mixN.called, wards: r[form].wards, pct: r[form].mixN.pct }));
   const list = (may2026 as any).lists["A: 2,945 scheduled wards that voted"][`mixN ${form}`];
   return [...past, { year: "2026", called: list.called, wards: list.wards, pct: list.pct }].sort((a, b) => a.year.localeCompare(b.year));

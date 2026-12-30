@@ -5,7 +5,7 @@
  * seat count or chance of control: docs/preregistration-2027.md, term 9 and F.
  */
 import PartyBars from "./PartyBars.astro";
-import { councilForecast2027, modelRecord, orderedShares, wardForecast2027 } from "../lib/wardForecast2027";
+import { councilForecast2027, modelRecord, orderedShares, recordForm, wardForecast2027, type ForecastWard } from "../lib/wardForecast2027";
 import { longDate } from "../lib/nextElections";
 import { formatPct, partyColour } from "../lib/predictions";
 import { shortPartyLabel } from "../lib/siteData";
@@ -25,6 +25,11 @@ const record = meta ? modelRecord(meta.run_date) : [];
 const worst = [...record].sort((a, b) => a.pct - b.pct)[0];
 const best = [...record].sort((a, b) => b.pct - a.pct)[0];
 const n = (x: number) => x.toLocaleString("en-GB");
+const isClose = (w: ForecastWard) => {
+  const s = orderedShares(w);
+  return s.length > 1 && s[0][1] - s[1][1] < 0.05;
+};
+const close = c ? c.wards.filter(isClose).length : 0;
 const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
 ---
 
@@ -39,7 +44,7 @@ const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
     <h3>{areaNoun.many.replace(/^./, (x) => x.toUpperCase())} where each party is named first</h3>
     <PartyBars rows={c.first.map((r) => ({ party: r.party, pct: r.wards / c.forecast, value: `${r.wards} of ${c.forecast}` }))} />
     <p class="caption">
-      This counts {areaNoun.many}, not seats, and is not a forecast of who will run the council. Many of these leads are small.
+      This counts {areaNoun.many}, not seats, and is not a forecast of who will run the council. In {close} of the {c.forecast} the first two are under 5 points apart.
       Made before anyone was nominated, from polls to {day(meta.last_poll)}.
     </p>
 
@@ -60,8 +65,7 @@ const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
                   {s.map(([p, x]) => <span style={`width:${(x * 100).toFixed(1)}%;background:${partyColour(p)}`}></span>)}
                 </div>
                 <p class="call">
-                  <strong>{shortPartyLabel(s[0][0])} {formatPct(s[0][1])}</strong>
-                  {s[1] && <>, {shortPartyLabel(s[1][0])} {formatPct(s[1][1])}{s[0][1] - s[1][1] < 0.05 && <span class="close">Under 5 points apart</span>}</>}
+                  <strong>{shortPartyLabel(s[0][0])} {formatPct(s[0][1])}</strong>{s[1] && `, ${shortPartyLabel(s[1][0])} ${formatPct(s[1][1])}`}{isClose(w) && <span class="close">Under 5 points apart</span>}
                 </p>
               </>
             ) : <p class="call muted">No forecast. The boundaries are new, and we could not establish which old {areaNoun.many} it is made from.</p>}
@@ -91,7 +95,7 @@ const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
     </p>
     <PartyBars rows={record.map((r) => ({ party: `May ${r.year}`, pct: r.pct / 100, value: `${r.pct}%` }))} colourOverride={() => "var(--accent-3)"} />
     <p class="caption">
-      Share of tested wards where the party named first won, with the model run on the polls of {meta.run_date.slice(5) < "04-01" ? "31 January" : "26 April"} each year.
+      Share of tested wards where the party named first won, with the model run on the polls of {recordForm(meta.run_date) === "january" ? "31 January" : "26 April"} each year.
       {" "}{record.map((r) => `${r.year}: ${n(r.called)} of ${n(r.wards)}`).join("; ")}.
       Before 2024 only part of the wards voting could be tested.
       Source: <a href="https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/BACKTEST_MIXN_RESULTS.md">UK Elections, Two back-tests of mixN, 28 December 2026</a>.
