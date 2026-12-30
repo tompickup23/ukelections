@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { addNew } from "../scripts/build-expected-seats.mjs";
 import { chances, movedShares, spread, usualRange } from "../scripts/lib/expected-seats.mjs";
 import { loadTallyViews } from "../src/lib/byElectionTally";
-import { MIN_COVERAGE, contestChances, expectedFor, expectedSeats } from "../src/lib/expectedSeats";
+import { contestChances } from "../src/lib/expectedSeats";
 
 const doc = JSON.parse(readFileSync("data/transparency/expected-seats.json", "utf8"));
 const views = loadTallyViews();
@@ -61,33 +61,7 @@ describe("the committed file", () => {
   });
 });
 
-describe("expected seats on the pages", () => {
-  const shown = views.map((v) => ({ v, e: expectedFor(v) })).filter((x) => x.e);
-
-  it("appear on the main tally page and only where enough contests are covered", () => {
-    expect(shown.some((x) => x.v.main)).toBe(true);
-    for (const { v, e } of shown.filter((x) => !x.v.main)) {
-      expect(e!.contests / v.contests).toBeGreaterThanOrEqual(MIN_COVERAGE);
-      expect(e!.contests + e!.leftOut).toBe(v.contests);
-    }
-  });
-
-  it("share out exactly the seats filled, won and expected, and print a difference that adds up", () => {
-    for (const { e } of shown) {
-      expect(add(e!.rows.map((r) => r.won))).toBe(e!.seats);
-      expect(add(e!.rows.map((r) => r.expected))).toBeCloseTo(e!.seats, 0);
-      for (const r of e!.rows) {
-        expect(r.difference).toBeCloseTo(r.won - r.expected, 6);
-        expect(r.verdict).toBe(r.won < r.low ? "low" : r.won > r.high ? "high" : "usual");
-        if (r.verdict !== "usual") expect(e!.sentence).toContain(`${r.won} won, ${r.expected.toFixed(1)} expected`);
-      }
-    }
-  });
-
-  it("are not drawn for a period with too few covered", () => {
-    expect(expectedSeats(views.find((v) => v.main)!.list)).toBeNull();
-  });
-
+describe("chances on a result page", () => {
   it("give one contest's chances with its winner marked, and nothing before a result", () => {
     const c = views.find((v) => v.main)!.list.find((x) => doc.contests.some((d: any) => d.ballot_paper_id === x.ballot_paper_id))!;
     const got = contestChances(c.ballot_paper_id, c.winners)!;
@@ -98,7 +72,7 @@ describe("expected seats on the pages", () => {
 });
 
 describe("the method note", () => {
-  const page = readFileSync("src/components/ExpectedSeats.astro", "utf8");
+  const page = readFileSync("src/components/ExpectedMethod.astro", "utf8");
   it("says the favourites were adjusted after seeing results, and which gap is less certain", () => {
     expect(page).toContain("after seeing the results");
     expect(page).toContain("The Liberal Democrat gap is less certain");

@@ -1,0 +1,30 @@
+---
+/** How "Against the polls" is worked out, set out once, on the main tally page. */
+import { count } from "../lib/byElectionTally";
+import { favourites } from "../lib/expectedSeats";
+const f = favourites();
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+---
+
+{f && (
+  <details id="expected-method">
+    <summary>How "against the polls" is worked out</summary>
+    <p>This is football's expected goals, for elections. A party with a 40% chance in a ward has 0.4 of an expected seat there. Add up every ward, take away the seats the party was defending, and that is the net change the polls pointed to.</p>
+    <ul>
+      <li><strong>The chance.</strong> Each party's share at the ward's last ordinary election is moved by the change in its national poll average since then. A party that did not stand last time starts from its national poll average. Past by-elections set how likely a lead of each size is to win.</li>
+      <li><strong>No result sets its own chance.</strong> Each contest's chance comes from by-elections in other months.</li>
+      <li><strong>The grey band.</strong> If the chances were right and the same contests were run again and again, nine in ten totals would fall inside it. With this many parties, one can fall outside by chance. A single contest can also move a result across the edge, so read how far a result is from the black line, not only which side of the edge it is on.</li>
+      <li><strong>Does it hold up?</strong> Parties given a 60% to 80% chance averaged {pct(f.given)} and won {pct(f.won)} of the time ({count(f.chances, "case")} since August 2024).</li>
+      <li><strong>Strong favourites were adjusted.</strong> The first version gave them too high a chance: 88% on average, when they won 78% of the time (117 cases). We lowered those chances on 26 December 2026, after seeing the results. By-elections from January 2027 are the first fair test of that change.</li>
+      <li><strong>How sure are the gaps?</strong> When we tested other versions of the method in December 2026, on by-elections since 7 May 2026, the Green Party won fewer seats than expected in every one. The Liberal Democrat gap is less certain. Some versions expected up to 26.7 seats for them, not 23.7, and the 30 they won would then be inside the band.</li>
+      <li><strong>What is left out.</strong> A contest needs a comparable earlier result in the ward and a known previous holder. No contest in Scotland has the first.</li>
+      <li><strong>Not our forecast.</strong> This looks back at how seats compare with national polls. It knows nothing about candidates or local issues.</li>
+    </ul>
+  </details>
+)}
+
+<style>
+  details { border-bottom: 1px solid var(--border); padding-block: var(--space-sm); }
+  summary { cursor: pointer; font-weight: 600; }
+  li { margin-block: var(--space-xs); }
+</style>

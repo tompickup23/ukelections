@@ -71,7 +71,7 @@ describe.skipIf(!built)("tally pages in the built site", () => {
   });
 
   it("links to every indexed page from the body text of at least five others", () => {
-    for (const { url, html } of pages.filter((p) => !noindex(p.html))) expect(inbound.get(url)?.size ?? 0, url).toBeGreaterThanOrEqual(5);
+    for (const { url } of pages.filter((p) => !noindex(p.html))) expect(inbound.get(url)?.size ?? 0, url).toBeGreaterThanOrEqual(5);
   });
 
   it("links to nothing while the count is incomplete, and never to an address with a query", () => {
@@ -95,9 +95,11 @@ describe.skipIf(!built)("tally pages in the built site", () => {
       .toEqual(url === ROOT ? ["over-time", "seat-flows", "votes-cast", "winning-share"] : ended.has(url) ? ["over-time", "votes-cast"] : ["over-time", "seat-flows", "votes-cast"]);
     if (!live) return;
     const html = pages.find((p) => p.url === ROOT)!.html;
-    const table = html.match(/<table[^>]*class="tally-table"[\s\S]*?<\/table>/)![0];
-    const seats = [...table.matchAll(/<span class="figure"[^>]*>([\d,]+)<\/span>\s*<span class="track"/g)].map((m) => Number(m[1].replace(",", "")));
-    const ends = [...html.matchAll(/data-final="(\d+)"/g)].map((m) => Number(m[1]));
+    const table = html.match(/<table class="tl-table[\s\S]*?<\/table>/)![0];
+    const most = (xs: number[]) => xs.filter(Boolean).sort((x, y) => y - x);
+    // The first figure in each row of the league table is seats won.
+    const seats = most([...table.matchAll(/<tr[^>]* data-key="[^"]*">.*?<td>([\d,]+)<\/td>/g)].map((m) => Number(m[1].replace(",", ""))));
+    const ends = most([...html.matchAll(/data-final="(\d+)"/g)].map((m) => Number(m[1])));
     expect(ends.length).toBeGreaterThan(0);
     expect(ends).toEqual(seats);
     expect(html).not.toMatch(/<script[^>]*>[^<]*winning-share/);
@@ -113,6 +115,25 @@ describe.skipIf(!built)("tally pages in the built site", () => {
       // The source is under the chart in plain sight, not inside the closed table.
       expect(chart.slice(chart.lastIndexOf("</details>")), url).toContain("Source: ");
     }
+  });
+
+  it("draws the league table and the polls view, or the reason there is none, in the page itself", () => {
+    if (!live) return;
+    let drawn = 0;
+    for (const { url, html } of periodPages) {
+      const league = html.match(/<section class="tl"[\s\S]*?<\/section>/)![0];
+      expect(league, url).toMatch(/<h2 id="seats"[^>]*>Council seats /);
+      expect(league, url).toContain('id="expected"');
+      const [net, polls] = league.split('data-panel="polls"');
+      expect(net, url).toMatch(/<table class="tl-table tl-(net|won)"/);
+      if (/<table class="tl-table tl-polls"/.test(polls)) drawn += 1;
+      else expect(polls, url).toMatch(/class="tl-note">(Only \d+% of these|This comparison needs)/);
+      // No verdict on a party: the band shows how far chance alone could reach.
+      expect(html, url).not.toMatch(/unusually (high|low)|could be luck|beating the polls/i);
+    }
+    expect(drawn).toBeGreaterThan(0);
+    expect(pages.find((p) => p.url === ROOT)!.html).toContain('id="expected-method"');
+    for (const { url, html } of partyPages) expect(html, url).not.toContain('class="tl"');
   });
 
   it("keeps every contest reachable: listed on its year's page, which each long count links to", () => {
@@ -162,9 +183,10 @@ describe.skipIf(!built)("tally pages in the built site", () => {
 
   // The chart over time adds about 43 kB to every page (its drawing, table and a 20 kB series
   // for the ten year record), so the limit is on what a phone downloads: the compressed page.
-  it("keeps every tally page under 40 kB compressed and 250 kB of HTML", () => {
+  // The limit was 40 kB until each contest's chances joined the series, for the league table's polls view.
+  it("keeps every tally page under 45 kB compressed and 250 kB of HTML", () => {
     if (live) for (const { url, html } of pages) {
-      expect(gzipSync(html).byteLength, url).toBeLessThan(40_000);
+      expect(gzipSync(html).byteLength, url).toBeLessThan(45_000);
       expect(Buffer.byteLength(html), url).toBeLessThan(250_000);
     }
   });

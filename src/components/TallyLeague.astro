@@ -1,0 +1,97 @@
+---
+/**
+ * The league table: seats won, lost and gained by every party, and the same net
+ * figure set against the polls. The build draws both views for the page's own
+ * dates, one under the other, so both read without script. The script in
+ * TallyOverTime.astro shows one at a time and redraws them for other dates.
+ *
+ * It sits inside the figure of TallyOverTime.astro and shares its dates.
+ */
+import { countDays, type State, type TallySeries } from "../lib/tallyOverTime";
+import { leagueContests, leagueOf, leagueSpan, leagueTitle, renderPanel } from "../lib/tallyLeague";
+
+interface Props { series: TallySeries; own: State }
+const { series, own } = Astro.props;
+const contests = leagueContests(series);
+const league = leagueOf(series, countDays(series), contests, own.start, own.end);
+const drawn = { live: false };
+---
+
+<section class="tl" data-tot="league" aria-labelledby="seats">
+  <div class="tl-band">
+    <h2 id="seats" data-tot="league-title">{leagueTitle(series, league, "net")}</h2>
+    <p data-tot="league-span">{leagueSpan(league, "net")}</p>
+    <div class="tot-live tl-views" role="group" aria-label="Show">
+      <button type="button" data-view="net" aria-pressed="true">{league.changes ? "Gained and lost" : "Won"}</button>
+      <button type="button" data-view="polls" aria-pressed="false">Against the polls</button>
+    </div>
+  </div>
+  <div class="tl-panel" data-panel="net" set:html={renderPanel(series, league, "net", contests, drawn)} />
+  <h3 class="tl-second" id="expected">{leagueTitle(series, league, "polls")}</h3>
+  <div class="tl-panel tl-second" data-panel="polls" set:html={renderPanel(series, league, "polls", contests, drawn)} />
+</section>
+
+<style is:global>
+  .tl { margin-top: var(--space-lg); scroll-margin-top: calc(var(--space-3xl) + var(--space-md)); font-variant-numeric: tabular-nums; }
+  .tl-band { padding: var(--space-md) var(--space-md) 0; border-top: 4px solid var(--accent-bright); background: var(--ground); color: var(--ground-ink); }
+  :root[data-theme="dark"] .tl-band { border-inline: 1px solid var(--border); }
+  .tl-band h2 { margin: 0; color: var(--ground-ink); font-size: var(--text-h2); line-height: 1.15; }
+  .tl-band p { margin: var(--space-xs) 0 0; padding-bottom: var(--space-md); color: var(--ground-muted); }
+  .tl-views { gap: var(--space-2xs); }
+  .tot .tl-views button { min-height: 2.75rem; padding: 0 var(--space-md); border: 0; border-bottom: 4px solid transparent; border-radius: 0; background: none; color: var(--ground-muted); font-weight: 600; }
+  .tot .tl-views button[aria-pressed="true"] { border-bottom-color: var(--accent-bright); color: var(--ground-ink); }
+  .tot .tl-views button:hover:not(:disabled) { border-color: transparent; color: var(--ground-ink); }
+  .tot .tl-views button[aria-pressed="true"]:hover:not(:disabled) { border-bottom-color: var(--accent-bright); }
+  .tot .tl-views button:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: -3px; }
+  /* Without script the two tables follow each other. With it, one shows at a time. */
+  h3.tl-second { margin: var(--space-xl) 0 var(--space-xs); font-size: var(--text-h3); }
+  @media (scripting: enabled) {
+    h3.tl-second { display: none; }
+    .tot:not([data-live]) .tl-second { display: none; }
+  }
+
+  .tl-note { margin: 0; padding: var(--space-sm) var(--space-md); background: var(--accent-wash); }
+  .tot .tl-offer { min-height: 2.75rem; padding-inline: var(--space-sm); margin-left: var(--space-xs); font-weight: 600; }
+  .tot .tl-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--text-body); }
+  .tot .tl-table th, .tot .tl-table td { padding: 0; border-bottom: 1px solid var(--border); text-align: right; white-space: normal; vertical-align: middle; }
+  .tot .tl-table th:first-child { width: 28%; text-align: left; }
+  .tot .tl-table thead > tr > * { padding-block: var(--space-sm) var(--space-2xs); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+  .tot .tl-table .tl-chart { width: 36%; padding-left: var(--space-lg); }
+  .tot .tl-table .tl-group > * { border-top: 2px solid var(--ink); }
+  .tot .tl-table td.tl-net { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 600; }
+  .tot .tl-name { display: flex; align-items: center; gap: var(--space-xs); width: 100%; min-height: 3.25rem; padding: var(--space-2xs) 0; border: 0; border-radius: 0; background: none; font-weight: 600; line-height: 1.2; text-align: left; }
+  .tl-name small { display: block; color: var(--muted); font-size: var(--text-eyebrow); font-weight: 400; }
+  .tl-name > i { flex: none; width: 6px; height: var(--space-xl); box-shadow: 0 0 0 1px var(--muted); }
+  .tot button.tl-name:hover > span { text-decoration: underline; }
+  .tl-chart > span { display: block; position: relative; height: var(--space-xl); }
+  .tl-chart i { position: absolute; box-sizing: border-box; }
+  .tl-gain, .tl-loss { inset-block: 15%; box-shadow: inset 0 0 0 1px var(--muted); }
+  .tl-nought { inset-block: -35%; width: 1px; background: var(--ink-soft); }
+  .tl-band-mark { inset-block: 18%; border-radius: var(--space-2xs); background: var(--border); }
+  .tl-tick { inset-block: 0; width: 4px; margin-left: -2px; background: var(--ink); }
+  .tl-dot { top: 50%; width: var(--space-md); height: var(--space-md); margin: calc(var(--space-md) / -2); border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--muted); }
+  .tot .tl-table .tl-more td { padding: 0 0 var(--space-sm) var(--space-md); text-align: left; }
+  .tl-more p { margin: var(--space-2xs) 0 0; }
+  .tl-foot, .tl-key { margin: var(--space-sm) 0 0; color: var(--ink-soft); font-size: var(--text-small); }
+  .tl-key { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding: 0; list-style: none; }
+  .tl-key li { display: flex; align-items: center; gap: var(--space-xs); }
+  .tl-key i { display: inline-block; position: static; flex: none; margin: 0; }
+  .tl-key .tl-dot { background: var(--muted); }
+  .tl-key .tl-tick { height: var(--space-md); }
+  .tl-key .tl-band-mark { width: var(--space-lg); height: var(--space-md); }
+  .tl-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 40rem) {
+    .tl-band { margin-inline: calc(-1 * var(--space-2xs)); padding-inline: var(--space-sm); }
+    .tl-views button { flex: 1; }
+    .tot .tl-table .tl-chart { padding-left: var(--space-xs); }
+    /* Four numbers leave no room for the drawing on a phone, and it only repeats two of them. */
+    .tot .tl-table.tl-net .tl-chart { width: 0; padding: 0; }
+    .tl-table.tl-net .tl-chart > * { display: none; }
+    .tot .tl-table.tl-net th:first-child { width: 38%; }
+    .tot .tl-table.tl-net thead th:last-child { width: 21%; }
+    .tot .tl-table.tl-polls th:first-child { width: 34%; }
+    .tot .tl-table.tl-polls .tl-chart { width: 32%; }
+    .tot .tl-table td.tl-net { font-size: var(--text-h3); }
+  }
+</style>

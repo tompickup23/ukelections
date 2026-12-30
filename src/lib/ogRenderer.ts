@@ -117,6 +117,54 @@ function pointsChart(points: OgPoint[], colour: string, caption?: string): any {
   };
 }
 
+/** One party's line on a tally card. `net` is null where the previous holders are not on record. */
+export interface OgLeagueRow { name: string; colour: string; won: number; gained: number | null; lost: number | null; net: number | null }
+
+/**
+ * The league table of a tally page in two columns, read down and then across:
+ * party, a bar for seats lost and gained, and the net figure. Where the holders
+ * are not on record the bar and the figure are seats won.
+ */
+function leagueChart(rows: OgLeagueRow[], caption?: string): any {
+  const width = OG_WIDTH - 140;
+  const each = Math.ceil(rows.length / 2);
+  const height = Math.min(52, Math.floor(290 / each));
+  const wins = rows.every((r) => r.net === null);
+  const top = Math.max(1, ...rows.flatMap((r) => (wins ? [r.won] : [r.gained ?? 0, r.lost ?? 0])));
+  const [bw, bh] = [150, Math.round(height * 0.46)];
+  const mid = wins ? 0 : bw / 2;
+  const unit = (bw - mid) / top;
+  const box = (x: number, w: number, colour: string, opacity: number) => (w ? `<rect x="${x}" y="1" width="${w}" height="${bh - 2}" fill="${colour}" fill-opacity="${opacity}" stroke="#f4f6f7" stroke-opacity=".55" stroke-width="1"/>` : "");
+  const svg = (r: OgLeagueRow) => `<svg xmlns="http://www.w3.org/2000/svg" width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}">`
+    + (wins ? box(0, r.won * unit, r.colour, 1) : box(mid - (r.lost ?? 0) * unit, (r.lost ?? 0) * unit, r.colour, 0.35) + box(mid, (r.gained ?? 0) * unit, r.colour, 1))
+    + `<rect x="${Math.max(0, mid - 1)}" y="0" width="2" height="${bh}" fill="#98a3ac"/></svg>`;
+  const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+  const size = Math.min(28, Math.round(height * 0.6));
+  const line = (r: OgLeagueRow) => ({
+    type: "div",
+    props: {
+      style: { display: "flex", alignItems: "center", height, borderTop: "1px solid #2b333b", fontSize: size },
+      children: [
+        { type: "div", props: { style: { display: "flex", width: 8, height: Math.round(height * 0.55), background: r.colour, border: "1px solid #98a3ac", marginRight: 12 } } },
+        { type: "div", props: { style: { display: "flex", flex: 1, fontWeight: 600 }, children: r.name } },
+        { type: "img", props: { src: `data:image/svg+xml;base64,${Buffer.from(svg(r)).toString("base64")}`, width: bw, height: bh } },
+        { type: "div", props: { style: { display: "flex", justifyContent: "flex-end", width: 98, fontFamily: "Source Serif 4", fontWeight: 600, fontSize: Math.min(36, Math.round(height * 0.74)) }, children: wins ? String(r.won) : signed(r.net ?? 0) } },
+      ],
+    },
+  });
+  const column = (list: OgLeagueRow[]) => ({ type: "div", props: { style: { display: "flex", flexDirection: "column", width: (width - 50) / 2 }, children: list.map(line) } });
+  return {
+    type: "div",
+    props: {
+      style: { display: "flex", flexDirection: "column", width },
+      children: [
+        caption ? { type: "div", props: { style: { display: "flex", fontSize: 22, color: COLORS.muted, marginBottom: 14 }, children: caption } } : null,
+        { type: "div", props: { style: { display: "flex", justifyContent: "space-between" }, children: [column(rows.slice(0, each)), column(rows.slice(each))] } },
+      ].filter(Boolean),
+    },
+  };
+}
+
 export interface OgCardOpts {
   /** Big top-line eyebrow text (e.g. "GENERAL ELECTION FORECAST") */
   eyebrow: string;
@@ -146,6 +194,8 @@ export interface OgCardOpts {
   footerNote?: string;
   /** A short series drawn as a line, in place of the share bar. */
   points?: OgPoint[];
+  /** Every party's seats in a table, in place of the share bar. */
+  league?: OgLeagueRow[];
 }
 
 /**
@@ -164,6 +214,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
     partyChipColour = null,
     footerNote = "Every forecast backtested.",
     points,
+    league,
   } = opts;
 
   // Each share segment is sized by pct relative to the sum of all
@@ -195,7 +246,7 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
         // Satori sizes boxes content-box by default, so without this the padding is
         // added to the canvas size and the footer is laid out below the visible edge.
         boxSizing: "border-box",
-        padding: "60px 70px",
+        padding: league?.length ? "36px 70px" : "60px 70px",
         background: COLORS.bg,
         fontFamily: "Source Sans 3",
         color: COLORS.text,
@@ -264,10 +315,10 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
               flexDirection: "column",
               flex: 1,
               justifyContent: "center",
-              maxWidth: OG_WIDTH - 200,
+              maxWidth: league?.length ? OG_WIDTH - 140 : OG_WIDTH - 200,
             },
             children: [
-              {
+              !eyebrow ? null : {
                 type: "div",
                 props: {
                   style: {
@@ -288,7 +339,9 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                   style: {
                     display: "flex",
                     fontFamily: "Source Serif 4",
-                    fontSize: points?.length
+                    fontSize: league?.length
+                      ? 44
+                      : points?.length
                       ? 48
                       : hasShares
                       ? headline.length > 22 ? 64 : 84
@@ -302,8 +355,10 @@ export async function renderOgCard(opts: OgCardOpts): Promise<Buffer> {
                   children: headline,
                 },
               },
-              // A line of points, else the shares bar, else the subline text.
-              points?.length
+              // A league table, else a line of points, else the shares bar, else the subline text.
+              league?.length
+                ? leagueChart(league, subline)
+                : points?.length
                 ? pointsChart(points, accentColour, subline)
                 : hasShares
                 ? {

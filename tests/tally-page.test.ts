@@ -51,9 +51,10 @@ describe("one count behind every part of a tally page", () => {
     expect(view.sentence).toBe("After 4 July 2024, 40 council by-elections filled 40 seats. Labour won 20, the Conservatives 15 and the Green Party 5.");
     expect(view.rows.map((r) => [r.party, r.seats, r.contestsStood])).toEqual([["Labour", 20, 40], ["Conservative", 15, 40], ["Green Party", 5, 40], ["Other", 0, 40]]);
     expect(view.description).toContain("40 contests, 40 seats");
-    expect(view.card.headline).toBe("40 contests held, 40 seats filled");
-    expect(view.card.shares!.map((s: any) => [s.party, s.valueLabel, s.subLabel])).toEqual(
-      view.rows.filter((r) => r.seats).map((r) => [r.party, `${r.seats} won`, `stood in ${r.contestsStood}`]));
+    expect(view.card.headline).toBe("Council seats won since the 2024 general election");
+    expect(view.card.subline).toContain("40 council by-elections, 5 July 2024 to ");
+    // Every row of the count, in the table's names, with independents and pooled groups last.
+    expect(view.card.league!.map((r: any) => [r.name, r.won, r.net])).toEqual([["Labour", 20, null], ["Conservatives", 15, null], ["Green Party", 5, null], ["Other parties", 0, null]]);
   });
 
   it("lists every party that stood, with or without a win", () => {
@@ -174,7 +175,7 @@ describe("the committed record", () => {
     for (const v of views) {
       expect(v.title.length, v.title).toBeLessThanOrEqual(60);
       expect(v.description.length, v.description).toBeLessThanOrEqual(155);
-      const copy = [v.title, v.description, v.h1, v.sentence, v.short, v.crumb, v.card.headline, v.card.eyebrow].join(" ");
+      const copy = [v.title, v.description, v.h1, v.sentence, v.short, v.crumb, v.card.headline, v.card.subline].join(" ");
       expect(copy).not.toMatch(/[\u2013\u2014]| - /);
       expect(copy).not.toMatch(/Starmer|Sunak|Burnham|Farage|Badenoch|Davey|Polanski/);
       if (v.changes) expect(v.rows.reduce((n, r) => n + r.net!, 0), v.id).toBe(0);
@@ -211,7 +212,7 @@ describe("menu and page source", () => {
   });
 
   it("uses no literal colour in the tally components, and script only in the chart over time", () => {
-    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter", "SeatFlows", "VotesTable", "TallyContests", "TallyOverTime"]) {
+    for (const file of ["TallyPage", "TallyTable", "TallyPresets", "LeaderByStart", "ChartFooter", "SeatFlows", "VotesTable", "TallyContests", "TallyLeague", "ExpectedMethod", "TallyOverTime"]) {
       const s = readFileSync(path.join("src/components", `${file}.astro`), "utf8");
       if (file !== "TallyOverTime") expect(s, file).not.toMatch(/<script/);
       expect(s, file).not.toMatch(/#[0-9a-f]{3,8}\b(?=[;\s"])/i);
