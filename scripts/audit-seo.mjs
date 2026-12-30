@@ -42,6 +42,7 @@ export const BUDGETS = {
 };
 
 const HARD = [
+  "rehearsalForecast",
   "staleByElectionMetadata",
   "noTitle",
   "noDesc",
@@ -81,6 +82,8 @@ export function auditDir(distDir) {
       const dataFile = path.join(process.cwd(), "data/contests/local-byelections", `${localContestSlug}.json`);
       if (existsSync(dataFile)) for (const issue of auditByElectionMetadata(html, JSON.parse(readFileSync(dataFile, "utf8")))) bump("staleByElectionMetadata", `${url} :: ${issue}`);
     }
+    // A rehearsal of the 2027 forecast is for local viewing only (src/lib/wardForecast2027.ts).
+    if (html.includes("data-forecast-rehearsal")) bump("rehearsalForecast", url);
     // Inline SVG carries its own <title>, and scripts carry markup in strings.
     const body = html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<script[\s\S]*?<\/script>/g, "");
     const isNoIndex = /<meta name="robots" content="noindex/.test(html);

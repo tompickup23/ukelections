@@ -21,6 +21,8 @@ export interface DistrictEntry {
   name: string;
   href: string;
   covered: boolean;
+  /** Set only where a locked 6 May 2027 forecast exists. */
+  forecast_2027?: boolean;
   /** "scheduled" (date verified), "abolished", or "unknown". */
   status: string;
   next_label: string;
@@ -89,7 +91,9 @@ export function councilNoticeForPostcode(
   const district = (districts || []).find((d) => cleanCode(d.code) === code);
   if (!district) return null;
 
-  const forecast = district.covered
+  const forecast = district.forecast_2027
+    ? "Our forecast for each ward is on its page."
+    : district.covered
     ? "Its 7 May 2026 results and forecast record are on its page."
     : "We have not published a forecast for it yet.";
   let message: string;

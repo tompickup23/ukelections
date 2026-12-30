@@ -10,6 +10,8 @@ import { loadIdentity, loadGePredictions } from "./predictions";
 import { getIndexableSitePaths } from "./site";
 import { getParliamentRegionPaths } from "./parliamentRegions";
 import { wardIsIndexable } from "./wardIndexing";
+import { uncoveredCouncils } from "./nextElections";
+import { councilForecast2027, wardForecast2027 } from "./wardForecast2027";
 
 /**
  * Every URL the sitemap should carry.
@@ -72,6 +74,11 @@ export function getSeatPaths({ includeAllWards = false }: { includeAllWards?: bo
     if (!slug) continue;
     if (!includeAllWards && !wardIsIndexable(ward).index) continue;
     paths.add(`/seats/${ward.council_slug}/${slug}/`);
+  }
+  // A council outside the 7 May 2026 set is indexed only once it has a locked 2027 forecast (CouncilStub.astro).
+  const next = wardForecast2027();
+  if (next && !next.rehearsal) {
+    for (const record of uncoveredCouncils(councils)) if (councilForecast2027(record.slug)?.forecast) councils.add(record.slug);
   }
   for (const council of councils) {
     paths.add(`/seats/${council}/`);

@@ -58,6 +58,11 @@ describe("the gate passes a clean site", () => {
 });
 
 describe("every hard check can fail", () => {
+  it("rehearsalForecast, a 2027 test run that must not be published", () => {
+    write("page/index.html", GOOD("Page", '<p data-forecast-rehearsal>REHEARSAL.</p>'));
+    fire("rehearsalForecast");
+  });
+
   it("noTitle", () => {
     write("page/index.html", GOOD("Page", "").replace(/<title>.*<\/title>/, ""));
     fire("noTitle");

@@ -1,0 +1,124 @@
+---
+/**
+ * The 6 May 2027 ward forecast for one council. Draws nothing until the
+ * forecast is locked (src/lib/wardForecast2027.ts). It gives no win chance,
+ * seat count or chance of control: docs/preregistration-2027.md, term 9 and F.
+ */
+import PartyBars from "./PartyBars.astro";
+import { councilForecast2027, modelRecord, orderedShares, wardForecast2027 } from "../lib/wardForecast2027";
+import { longDate } from "../lib/nextElections";
+import { formatPct, partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+
+interface Props {
+  council: string;
+  areaNoun?: { one: string; many: string };
+  /** ONS code to ward page, where one exists. */
+  hrefs?: Record<string, string>;
+}
+const { council, areaNoun = { one: "ward", many: "wards" }, hrefs = {} } = Astro.props;
+const meta = wardForecast2027();
+const c = councilForecast2027(council);
+const day = (iso: string) => longDate(iso).replace(/^\w+ /, "");
+const lanes = ["Conservative", "Green Party", "Labour", "Liberal Democrats", "Reform UK", "Others"];
+const record = meta ? modelRecord(meta.run_date) : [];
+const worst = [...record].sort((a, b) => a.pct - b.pct)[0];
+const best = [...record].sort((a, b) => b.pct - a.pct)[0];
+const n = (x: number) => x.toLocaleString("en-GB");
+const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
+---
+
+{meta && c && c.forecast > 0 && (
+  <section class="section" id="forecast-2027">
+    <div class="section-head">
+      <p class="eyebrow">Forecast · Locked {day(meta.run_date)}</p>
+      <h2>{c.name}: forecast for 6 May 2027</h2>
+    </div>
+    {meta.rehearsal && <p class="rehearsal" data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
+
+    <h3>{areaNoun.many.replace(/^./, (x) => x.toUpperCase())} where each party is named first</h3>
+    <PartyBars rows={c.first.map((r) => ({ party: r.party, pct: r.wards / c.forecast, value: `${r.wards} of ${c.forecast}` }))} />
+    <p class="caption">
+      This counts {areaNoun.many}, not seats, and is not a forecast of who will run the council. Many of these leads are small.
+      Made before anyone was nominated, from polls to {day(meta.last_poll)}.
+    </p>
+
+    <h3>Vote share in each {areaNoun.one}</h3>
+    <ul class="wards">
+      {c.wards.map((w) => {
+        const s = orderedShares(w);
+        const href = w.gss_code ? hrefs[w.gss_code] : undefined;
+        return (
+          <li>
+            <p class="name">
+              {href ? <a href={href}>{w.ward_name}</a> : w.ward_name}
+              <span class="muted"> · {w.seats_up} {w.seats_up === 1 ? "seat" : "seats"}{w.redrawn_from && " · new boundaries"}</span>
+            </p>
+            {s.length > 0 ? (
+              <>
+                <div class="strip" aria-hidden="true">
+                  {s.map(([p, x]) => <span style={`width:${(x * 100).toFixed(1)}%;background:${partyColour(p)}`}></span>)}
+                </div>
+                <p class="call">
+                  <strong>{shortPartyLabel(s[0][0])} {formatPct(s[0][1])}</strong>
+                  {s[1] && <>, {shortPartyLabel(s[1][0])} {formatPct(s[1][1])}{s[0][1] - s[1][1] < 0.05 && <span class="close">Under 5 points apart</span>}</>}
+                </p>
+              </>
+            ) : <p class="call muted">No forecast. The boundaries are new, and we could not establish which old {areaNoun.many} it is made from.</p>}
+          </li>
+        );
+      })}
+    </ul>
+
+    <details>
+      <summary>Every party's share in every {areaNoun.one}</summary>
+      <div class="table-scroll" role="region" aria-label={`Forecast shares in ${c.name}`} tabindex="0">
+        <table class="seat-table">
+          <thead><tr><th>{areaNoun.one.replace(/^./, (x) => x.toUpperCase())}</th>{lanes.map((p) => <th>{shortPartyLabel(p)}</th>)}</tr></thead>
+          <tbody>
+            {c.wards.filter((w) => w.forecast).map((w) => (
+              <tr><td>{w.ward_name}</td>{lanes.map((p) => <td>{w.forecast!.shares[p] > 0 ? formatPct(w.forecast!.shares[p]) : <span class="muted">Not assumed to stand</span>}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <h3>How far to trust it</h3>
+    <p>
+      Tested on past elections, this model named the right party in between {worst.pct}% ({worst.year}) and {best.pct}% ({best.year}) of wards.
+      It did worst when support moved sharply. It was partly chosen using these elections, so expect it to do less well in 2027.
+    </p>
+    <PartyBars rows={record.map((r) => ({ party: `May ${r.year}`, pct: r.pct / 100, value: `${r.pct}%` }))} colourOverride={() => "var(--accent-3)"} />
+    <p class="caption">
+      Share of tested wards where the party named first won, with the model run on the polls of {meta.run_date.slice(5) < "04-01" ? "31 January" : "26 April"} each year.
+      {" "}{record.map((r) => `${r.year}: ${n(r.called)} of ${n(r.wards)}`).join("; ")}.
+      Before 2024 only part of the wards voting could be tested.
+      Source: <a href="https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11/BACKTEST_MIXN_RESULTS.md">UK Elections, Two back-tests of mixN, 28 December 2026</a>.
+    </p>
+    <ul class="notes">
+      <li><strong>Who stands is an assumption.</strong> The Conservatives, the Green Party, Labour, the Liberal Democrats and Reform UK are assumed to stand everywhere. "Others" covers independents and all other parties, and is included where one stood last time.</li>
+      <li><strong>Independents and smaller parties tend to be put too low.</strong></li>
+      <li><strong>What it uses.</strong> Past results in the {areaNoun.one} and nearby, national polls, the 2024 general election, the area's population from the 2021 Census and its deprivation from the 2019 index.</li>
+      {c.redrawn > 0 && <li><strong>New boundaries.</strong> {c.redrawn} {noun(c.redrawn)} here {c.redrawn === 1 ? "is" : "are"} new and forecast from the old {areaNoun.many} they replace.{c.inferred > 0 && ` For ${c.inferred}, we worked out the make-up from council and boundary review documents.`}</li>}
+      <li><strong>No chances of winning are given,</strong> and no seat range, because the methods we tested were not reliable enough.</li>
+      <li>Model {meta.model_version}{meta.vintage && `, version ${meta.vintage}`}. It cannot be changed after it is locked, and we will publish its score after the election. <a href="https://github.com/tompickup23/ukelections/blob/main/docs/preregistration-2027.md">How it is made and will be judged</a>{meta.file && <>; <a href={`https://github.com/tompickup23/ukelections/blob/main/${meta.file}`}>the locked file</a></>}.</li>
+    </ul>
+  </section>
+)}
+
+<style>
+  .wards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-md) var(--space-lg); }
+  .wards p { margin: 0; }
+  .name { font-weight: 600; }
+  .name .muted { font-weight: 400; }
+  .strip { display: flex; height: var(--space-sm); margin-block: var(--space-xs); border-radius: var(--space-xs); overflow: hidden; background: var(--border); }
+  .strip span { box-shadow: inset -1px 0 0 var(--surface); }
+  .call { font-size: var(--text-small); }
+  .close { margin-left: var(--space-xs); color: var(--muted); }
+  .close::before { content: "· "; }
+  details { margin-block: var(--space-md); }
+  summary { cursor: pointer; font-weight: 600; }
+  .notes li { margin-block: var(--space-xs); }
+  .rehearsal { border: 2px solid var(--status-bad-text); color: var(--status-bad-text); padding: var(--space-sm); }
+</style>

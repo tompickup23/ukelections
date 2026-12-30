@@ -20,6 +20,8 @@ import { shortPartyLabel } from "../../../../lib/siteData";
 import { externalHref, placeResultTitle, type Crumb } from "../../../../lib/seo";
 import { wardSummary } from "../../../../lib/pageSummaries";
 import { councilAreaNoun } from "../../../../lib/councilAreaNoun";
+import PartyBars from "../../../../components/PartyBars.astro";
+import { orderedShares, wardForecast2027, wardForecastByCode } from "../../../../lib/wardForecast2027";
 import HistoryStrip from "../../../../components/HistoryStrip.astro";
 import { contestFromCandidates, orderContests } from "../../../../lib/wardHistory";
 
@@ -33,6 +35,7 @@ export async function getStaticPaths() {
 }
 
 const { ward } = Astro.props;
+const next2027 = ward.tier === "local" ? wardForecastByCode(ward.gss_code) : null;
 const predictions = loadPredictions().predictions;
 const history = loadHistory();
 const laProj = loadLaProj();
@@ -231,6 +234,21 @@ const breadcrumbs: Crumb[] = [
   {summary.length > 0 && (
     <section class="section seat-summary">
       <p>{summary.join(" ")}</p>
+    </section>
+  )}
+
+  {next2027 && (
+    <section class="section prose-block" id="forecast-2027">
+      <div class="section-head">
+        <p class="eyebrow">Forecast · Locked {ukDate(wardForecast2027()!.run_date)}</p>
+        <h2>{ward.ward_name}: forecast for 6 May 2027</h2>
+      </div>
+      {wardForecast2027()!.rehearsal && <p data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
+      <PartyBars rows={orderedShares(next2027).map(([party, pct]) => ({ party, pct }))} />
+      <p class="caption">
+        Vote shares for {next2027.seats_up === 1 ? "one seat" : `${next2027.seats_up} seats`}, made before anyone was nominated. The parties shown are assumed to stand.
+        We give no chance of winning. <a href={`/seats/${ward.council_slug}/#forecast-2027`}>How it was made, how often it has been right, and the other {area.many}</a>.
+      </p>
     </section>
   )}
 

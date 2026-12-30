@@ -38,6 +38,7 @@ It also stops if a by-election held before the run has no result, if a fixed fil
 2. Copy `data/polling/timeseries.json` from the publisher's checkout.
 3. `uv run python lock_run.py lock --date <today> --polls <that file>`
 4. On the owner's yes, run the `preregister-sealed.mjs` command it prints, and commit the manifest, the `mixN` file and the polls.
+5. The site shows the forecast by itself once the manifest and the file are both committed and the hash matches (`src/lib/wardForecast2027.ts`). Read the pages in a local build before merging.
 
 U1 is not run: the owner decided on 30 December 2026 to lock without it (`docs/preregistration-2027.md`, F).
 

@@ -31,6 +31,8 @@ import {
 } from "../lib/siteData";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
+import WardForecast2027 from "./WardForecast2027.astro";
+import { wardSlug } from "../lib/sitemapPaths";
 import CouncilByElections from "./CouncilByElections.astro";
 import { councilRecord } from "../lib/councilByElections";
 import { tallyLinkGroup, contestPages } from "../lib/byElectionTally";
@@ -49,6 +51,7 @@ const cycles = loadCouncilCycles();
 const wards = identity.wards
   .filter((w: any) => w.council_slug === council && (w.tier === "local" || w.tier === "mayor"))
   .sort((a: any, b: any) => (a.ward_name || "").localeCompare(b.ward_name || ""));
+const wardHrefs = Object.fromEntries(wards.filter((w: any) => w.gss_code && wardSlug(w)).map((w: any) => [w.gss_code, `/seats/${council}/${wardSlug(w)}/`]));
 const tier = wards[0]?.tier || "local";
 const councilName = wards[0]?.council_name || council;
 // County councils elect by division; the map uses the same rule for its label.
@@ -307,6 +310,8 @@ const breadcrumbs: Crumb[] = [
       <p><a href="https://www.gov.uk/find-local-council">Check the council’s official election notices</a>, or see the <a href="/elections/">election calendar</a>.</p>
     </section>
   )}
+
+  <WardForecast2027 council={council!} areaNoun={area} hrefs={wardHrefs} />
 
   {ballotsScored > 0 && (
     <section class="section">
