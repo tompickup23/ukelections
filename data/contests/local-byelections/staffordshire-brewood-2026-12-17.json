@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T03:06:38.780Z",
+  "generated_at": "2026-12-30T09:34:11.268Z",
   "slug": "staffordshire-brewood-2026-12-17",
   "status": "concluded",
   "contest": {
@@ -37,9 +37,9 @@
   },
   "field": {
     "candidate_count": 4,
-    "locked": false,
-    "sopn_published": false,
-    "sopn_url": null,
+    "locked": true,
+    "sopn_published": true,
+    "sopn_url": "https://candidates.democracyclub.org.uk/media/official_documents/local.staffordshire.brewood.by.2026-12-17/sopn/2026-11-20T16%3A23%3A12.150220%2B00%3A00/Brewood.pdf",
     "parties": [
       "Conservative",
       "Labour",
@@ -47,24 +47,6 @@
       "Reform UK"
     ],
     "candidates": [
-      {
-        "name": "Jan Jeffries",
-        "party_name": "Labour Party",
-        "votes": 271,
-        "elected": false,
-        "party": "Labour",
-        "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
-        "accessed_at": "2026-12-23"
-      },
-      {
-        "name": "Mark Ronald Middleton",
-        "party_name": "Liberal Democrats",
-        "votes": 47,
-        "elected": false,
-        "party": "Liberal Democrats",
-        "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
-        "accessed_at": "2026-12-23"
-      },
       {
         "name": "Mark Edward Sutton",
         "party_name": "Conservative and Unionist Party",
@@ -80,6 +62,24 @@
         "votes": 899,
         "elected": false,
         "party": "Reform UK",
+        "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Jan Jeffries",
+        "party_name": "Labour Party",
+        "votes": 271,
+        "elected": false,
+        "party": "Labour",
+        "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Mark Ronald Middleton",
+        "party_name": "Liberal Democrats",
+        "votes": 47,
+        "elected": false,
+        "party": "Liberal Democrats",
         "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
         "accessed_at": "2026-12-23"
       }
@@ -164,10 +164,136 @@
     "source": "https://staffordshire.moderngov.co.uk/mgElectionElectionAreaResults.aspx?Page=all&EID=38",
     "usable_as_baseline": true
   },
-  "forecast": null,
-  "no_forecast_reason": [
-    "The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."
-  ],
+  "forecast": {
+    "method": "ward_prior_plus_byelection_swing",
+    "method_label": "2025-05-01 ward result plus measured by-election swing",
+    "never_blended": true,
+    "baseline": {
+      "election_date": "2025-05-01",
+      "seats_contested": 1,
+      "notional_single_seat": false,
+      "shares": {
+        "Reform UK": 0.4475795297372061,
+        "Labour": 0.10345781466113416,
+        "Conservative": 0.3681881051175657,
+        "Liberal Democrats": 0.046473029045643155,
+        "Green Party": 0.0343015214384509,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0,
+        "Other": 0
+      },
+      "source_label": "Democracy Club",
+      "source": "https://staffordshire.moderngov.co.uk/mgElectionElectionAreaResults.aspx?Page=all&EID=38"
+    },
+    "swing": {
+      "stratum": "post_may_2025|reform_already_stood",
+      "stratum_used": true,
+      "contests_used": 81,
+      "window_days": 365,
+      "logodds_shifts": {
+        "Reform UK": -0.30668895344447766,
+        "Labour": 0.35667494393873245,
+        "Conservative": -0.2575644486260775,
+        "Liberal Democrats": -0.23221085186501894,
+        "Green Party": -0.49848234141556125,
+        "Independent": -0.08168707662164554
+      },
+      "ratio_at_25pct": {
+        "Reform UK": 0.7879049271691546,
+        "Labour": 1.2903225806451613,
+        "Conservative": 0.8194495412844036,
+        "Liberal Democrats": 0.8360929628547713,
+        "Green Party": 0.6735522887203413,
+        "Independent": 0.9399934953193264
+      },
+      "entry_shares": {
+        "Green Party": 0.12803530947860844,
+        "Restore Britain": 0.06527033609352167,
+        "Independent": 0.051112943116240726
+      },
+      "entry_counts": {
+        "Reform UK": 0,
+        "Labour": 4,
+        "Conservative": 3,
+        "Liberal Democrats": 4,
+        "Green Party": 6,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 25,
+        "Independent": 13,
+        "Other": 1
+      },
+      "party_counts": {
+        "Reform UK": 80,
+        "Labour": 69,
+        "Conservative": 73,
+        "Liberal Democrats": 50,
+        "Green Party": 61,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 7,
+        "Other": 2
+      }
+    },
+    "central": {
+      "Reform UK": 0.43292115014141463,
+      "Labour": 0.16402814670536708,
+      "Conservative": 0.3599335244352811,
+      "Liberal Democrats": 0.043117178717937195,
+      "Green Party": 0,
+      "SNP": 0,
+      "Plaid Cymru": 0,
+      "Restore Britain": 0,
+      "Independent": 0,
+      "Other": 0
+    },
+    "win_probability": {
+      "Reform UK": 0.568,
+      "Labour": 0.0625,
+      "Conservative": 0.3595,
+      "Liberal Democrats": 0.01
+    },
+    "bands": {
+      "Reform UK": {
+        "p10": 0.278098262392532,
+        "p50": 0.40635778103684955,
+        "p90": 0.5733343490851182
+      },
+      "Labour": {
+        "p10": 0.06048499941849043,
+        "p50": 0.16117775463764256,
+        "p90": 0.3256495148369161
+      },
+      "Conservative": {
+        "p10": 0.16296892359614049,
+        "p50": 0.3387997374261106,
+        "p90": 0.5116522615428621
+      },
+      "Liberal Democrats": {
+        "p10": 0.008838007670913115,
+        "p50": 0.040952378418792186,
+        "p90": 0.15669803318824596
+      }
+    },
+    "winner": "Reform UK",
+    "runner_up": "Conservative",
+    "margin_pp": 7.298762570613354,
+    "leader_probability": 0.568,
+    "too_close_to_call": false,
+    "sigma_inflation": 1.75,
+    "caveats": [],
+    "unpriced_parties": [],
+    "entry_priced_parties": [],
+    "cannot_see": [
+      "Candidate quality and local name recognition, which decide more local by-elections than national swing does.",
+      "Any ward-level campaign, and which parties actually knocked on doors.",
+      "Turnout, which across the 1145 council by-elections we hold a figure for has run from 5% to 78%, median 28%. A small electorate moves fast and nothing here has a view on who turns out."
+    ]
+  },
+  "no_forecast_reason": null,
   "result": {
     "declared": true,
     "seats_contested": 1,
@@ -192,7 +318,13 @@
     "total_votes": 2582,
     "source": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
     "outcome": "Conservative gain from Independent",
-    "grading": null,
+    "grading": {
+      "graded_against": "current_rebuild",
+      "note": "No snapshot of the projection as published exists for this contest, so it is graded against the current rebuild. That grade can move as older by-elections are ingested into the swing corpus.",
+      "projected_winner": "Reform UK",
+      "call_correct": false,
+      "mae_pp": 8.436321454455928
+    },
     "checked_at": "2026-12-23",
     "accessed_at": "2026-12-23",
     "review_status": "hand_verified_declaration",
@@ -202,8 +334,7 @@
   "sources": [
     {
       "label": "Returning officer declaration (verified)",
-      "url": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf",
-      "accessed_at": "2026-12-23"
+      "url": "https://www.sstaffs.gov.uk/sites/default/files/2026-12/Dec%20Results-%20Brewood.pdf"
     },
     {
       "label": "Democracy Club, EveryElection",
@@ -213,7 +344,5 @@
       "label": "Democracy Club, candidates",
       "url": "https://candidates.democracyclub.org.uk/elections/local.staffordshire.brewood.by.2026-12-17/"
     }
-  ],
-  "result_updated_at": "2026-12-23",
-  "results_updated_at": "2026-12-23"
+  ]
 }
