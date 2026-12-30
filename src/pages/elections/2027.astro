@@ -2,11 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CALENDAR, longDate } from "../../lib/nextElections";
 import { loadIdentity } from "../../lib/predictions";
+import { councilForecast2027, wardForecast2027 } from "../../lib/wardForecast2027";
 import data from "../../../data/identity/councils-2027.json";
 
 const covered = new Set<string>(
   loadIdentity().wards.filter((w: any) => w.tier === "local" || w.tier === "mayor").map((w: any) => w.council_slug),
 );
+const live = wardForecast2027();
+const forecasts = new Map((data.councils as any[]).map((c) => [c.slug, councilForecast2027(c.slug)] as const).filter(([, f]) => f?.forecast));
 const england = CALENDAR.find((r) => r.id === "local-council-2027")!;
 const niAssembly = CALENDAR.find(r => r.id === "ni-assembly")!;
 const unverifiedCount = data.not_verified.length;
@@ -51,7 +54,9 @@ const sources = (c: any) =>
 ---
 <BaseLayout
   title="Local elections 2027: which councils vote on 6 May"
-  description="Councils in Great Britain we have verified as voting on Thursday 6 May 2027, with seats up, current control and a source for each. No forecasts yet."
+  description={live
+    ? "Councils in Great Britain we have verified as voting on Thursday 6 May 2027, with seats up, current control and our ward forecasts for England."
+    : "Councils in Great Britain we have verified as voting on Thursday 6 May 2027, with seats up, current control and a source for each. No forecasts yet."}
   breadcrumbs={[{ name: "Next elections", href: "/elections/" }, { name: "Local elections 2027", href: "/elections/2027/" }]}
 >
   <section class="page-hero">
@@ -60,9 +65,26 @@ const sources = (c: any) =>
     <p class="lede">
       We have verified <strong>{councils.length} councils</strong> voting that day: {councils.filter(c => c.nation === "E").length} in England,
       {councils.filter(c => c.nation === "S").length} in Scotland and {councils.filter(c => c.nation === "W").length} in Wales.
-      <strong>{unverifiedCount} English councils remain unverified</strong> in this Great Britain list. <strong>We have not published forecasts for them.</strong>
+      <strong>{unverifiedCount} English councils remain unverified</strong> in this Great Britain list. {live
+        ? <strong>We have a ward by ward forecast for {forecasts.size} of the English councils.</strong>
+        : <strong>We have not published forecasts for them.</strong>}
     </p>
   </section>
+
+  {live && (
+    <section class="section" id="forecasts">
+      <h2>Our forecast, council by council</h2>
+      {live.rehearsal && <p data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
+      <p>
+        Locked on {longDate(live.run_date)}, from polls to {longDate(live.last_poll)}. Each council's page gives every party's vote share in every ward and how often the model has been right.
+        We give no seat totals and no chance of control, because the methods we tested were not reliable enough.
+        There is no forecast for Scotland or Wales, or for the English councils whose election we have not verified.
+      </p>
+      <ul class="columns">
+        {[...forecasts].map(([slug, f]) => <li><a href={`/seats/${slug}/#forecast-2027`}>{f!.name}</a></li>)}
+      </ul>
+    </section>
+  )}
 
   <section class="section" id="northern-ireland">
     <h2>Northern Ireland councils and Assembly</h2>
@@ -125,7 +147,7 @@ const sources = (c: any) =>
             <tbody>
               {rows.map((c) => (
                 <tr>
-                  <td>{covered.has(c.slug) ? <a href={`/seats/${c.slug}/`}>{c.name}</a> : c.name}</td>
+                  <td>{covered.has(c.slug) || forecasts.has(c.slug) ? <a href={`/seats/${c.slug}/`}>{c.name}</a> : c.name}</td>
                   <td>{c.cycle || ""}</td>
                   <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted">{c.cycle === "All out" ? ` (${c.total_seats.value} now)` : ` of ${c.total_seats.value}`}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
                   <td title={c.control?.basis || c.control?.note || ""}>{controlLabel(c.control) || <span class="muted">Not sourced</span>}</td>

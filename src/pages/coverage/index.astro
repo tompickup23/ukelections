@@ -1,4 +1,5 @@
 ---
+import { wardForecast2027 } from "../../lib/wardForecast2027";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadIdentity, loadWardDemographics } from "../../lib/predictions";
 
@@ -59,7 +60,7 @@ const n = (x: number) => x.toLocaleString("en-GB");
           </tr>
           <tr>
             <td>May 2027 council elections</td>
-            <td>Which councils vote, with sources. No forecast yet; how it will be judged is published in advance</td>
+            <td>{wardForecast2027() ? "Which councils vote, with sources, and a ward forecast for the verified English councils, locked in advance" : "Which councils vote, with sources. No forecast yet; how it will be judged is published in advance"}</td>
             <td><a href="/elections/2027/">Local elections 2027</a></td>
           </tr>
         </tbody>

@@ -1,4 +1,5 @@
 ---
+import { wardForecast2027 } from "../lib/wardForecast2027";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { loadMayHeadline, loadGeHeadline, shortPartyLabel } from "../lib/siteData";
 import { CALENDAR } from "../lib/nextElections";
@@ -52,8 +53,9 @@ const holyroodRow = CALENDAR.find((r) => r.id === "holyrood")!;
       <article>
         <h3>6 May 2027 council elections</h3>
         <p>
-          No forecasts published yet. We list the councils whose 2027 election we have verified, with the source for
-          each.
+          {wardForecast2027()
+            ? "Every party's vote share in each ward of the English councils we have verified as voting, locked in advance and scored afterwards."
+            : "No forecasts published yet. We list the councils whose 2027 election we have verified, with the source for each."}
         </p>
         <p><a href="/elections/2027/">See who votes on 6 May 2027 →</a></p>
       </article>

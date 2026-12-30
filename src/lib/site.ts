@@ -71,7 +71,7 @@ export const NAV_GROUPS: ReadonlyArray<NavGroup> = [
     items: [
       { href: "/seats/parliament/", label: "650 Constituencies", desc: "Every UK parliamentary seat, with its projection" },
       { href: "/councils/", label: "Councils", desc: "Browse the councils covered by our results and forecasts" },
-      { href: "/elections/2027/", label: "Local elections 2027", desc: "Councils whose next election we have verified for 6 May 2027; no forecasts yet" },
+      { href: "/elections/2027/", label: "Local elections 2027", desc: "Councils we have verified as voting on 6 May 2027, each with its source" },
       { href: "/your-area/", label: "Election Lookup", desc: "Constituency and ward" },
     ],
   },

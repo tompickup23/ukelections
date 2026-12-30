@@ -1,0 +1,489 @@
+{
+ "spec": "SEAT_RANGE_SPEC.md",
+ "dry": false,
+ "inputs_sha256": {
+  "bridge_level_dataset.pkl": "6ecd6d46d7bf6f4d6adb87cfc369e2fbfa9c51183b2d4a12149a180398a59f91",
+  "seats_actual_wards.csv": "b8e777ebbcc8a169ce5aba4cd667a7c35151969bf5a512386e7087caef5f033d",
+  "2019-05-02.pkl": "3248f62b678952d30dca3878979e8ad1e7bdbea7ffaa4bbaf9a8cf8b6e568642",
+  "2021-05-06.pkl": "f0ecb02e0024072677b5517b0c6ea6f87b8a432094552c1002eed535d0804589",
+  "2022-05-05.pkl": "4f86437b4ce0f61e92a98ca4ad4e4dbabeb1f7a03c871dffba9653c13507a0db",
+  "2023-05-04.pkl": "55cc20b0e41746250b0dc71e5ae9ab1d46f135c9dbdb17c10bb0545097bc9d10",
+  "2024-05-02.pkl": "227461887a5f9336ed3c9c598635128fd3bb77fd57cf5a2a31e5f7bef3ce3287",
+  "2025-05-01.pkl": "720bb02e649731d20301416e39d429112f0cf122bfa163fa16c3d7807a671c80",
+  "2026-05-07.pkl": "de4a7b3b136dcf3e6325db13e26b69417b753b357d57a67552d577e537d28841"
+ },
+ "wards": {
+  "2019-05-02": 1678,
+  "2021-05-06": 2106,
+  "2022-05-05": 2533,
+  "2023-05-04": 1734,
+  "2024-05-02": 1901,
+  "2025-05-01": 1399,
+  "2026-05-07": 2576
+ },
+ "left_out": {
+  "2019-05-02": 0,
+  "2021-05-06": 149,
+  "2022-05-05": 0,
+  "2023-05-04": 0,
+  "2024-05-02": 0,
+  "2025-05-01": 0,
+  "2026-05-07": 288
+ },
+ "fits": {
+  "2022-05-05": {
+   "scale": 0.5,
+   "nat": 0.2695,
+   "council": 0.1561,
+   "contests": 3784,
+   "fitted_on": [
+    "2019-05-02",
+    "2021-05-06"
+   ],
+   "splits": {
+    "2 seats, band 0": [
+     0.038,
+     0.885,
+     0.077
+    ],
+    "2 seats, band 1": [
+     0.032,
+     0.323,
+     0.645
+    ],
+    "2 seats, band 2": [
+     0.0,
+     0.266,
+     0.734
+    ],
+    "2 seats, band 3": [
+     0.0,
+     0.043,
+     0.957
+    ],
+    "3 seats, band 0": [
+     0.043,
+     0.174,
+     0.783,
+     0.0
+    ],
+    "3 seats, band 1": [
+     0.0,
+     0.0,
+     0.533,
+     0.467
+    ],
+    "3 seats, band 2": [
+     0.0,
+     0.02,
+     0.22,
+     0.76
+    ],
+    "3 seats, band 3": [
+     0.0,
+     0.013,
+     0.045,
+     0.943
+    ]
+   }
+  },
+  "2023-05-04": {
+   "scale": 0.5,
+   "nat": 0.2129,
+   "council": 0.181,
+   "contests": 6317,
+   "fitted_on": [
+    "2019-05-02",
+    "2021-05-06",
+    "2022-05-05"
+   ],
+   "splits": {
+    "2 seats, band 0": [
+     0.029,
+     0.765,
+     0.206
+    ],
+    "2 seats, band 1": [
+     0.037,
+     0.244,
+     0.72
+    ],
+    "2 seats, band 2": [
+     0.0,
+     0.16,
+     0.84
+    ],
+    "2 seats, band 3": [
+     0.0,
+     0.028,
+     0.972
+    ],
+    "3 seats, band 0": [
+     0.013,
+     0.132,
+     0.803,
+     0.053
+    ],
+    "3 seats, band 1": [
+     0.0,
+     0.039,
+     0.299,
+     0.662
+    ],
+    "3 seats, band 2": [
+     0.0,
+     0.007,
+     0.087,
+     0.906
+    ],
+    "3 seats, band 3": [
+     0.0,
+     0.004,
+     0.023,
+     0.973
+    ]
+   }
+  },
+  "2025-05-01": {
+   "scale": 0.5,
+   "nat": 0.1945,
+   "council": 0.2136,
+   "contests": 9952,
+   "fitted_on": [
+    "2019-05-02",
+    "2021-05-06",
+    "2022-05-05",
+    "2023-05-04",
+    "2024-05-02"
+   ],
+   "splits": {
+    "2 seats, band 0": [
+     0.023,
+     0.784,
+     0.193
+    ],
+    "2 seats, band 1": [
+     0.05,
+     0.248,
+     0.703
+    ],
+    "2 seats, band 2": [
+     0.006,
+     0.143,
+     0.851
+    ],
+    "2 seats, band 3": [
+     0.0,
+     0.04,
+     0.96
+    ],
+    "3 seats, band 0": [
+     0.01,
+     0.168,
+     0.772,
+     0.05
+    ],
+    "3 seats, band 1": [
+     0.0,
+     0.045,
+     0.279,
+     0.676
+    ],
+    "3 seats, band 2": [
+     0.0,
+     0.005,
+     0.106,
+     0.889
+    ],
+    "3 seats, band 3": [
+     0.0,
+     0.003,
+     0.026,
+     0.971
+    ]
+   }
+  },
+  "2026-05-07": {
+   "scale": 0.5,
+   "nat": 0.2397,
+   "council": 0.1775,
+   "contests": 11351,
+   "fitted_on": [
+    "2019-05-02",
+    "2021-05-06",
+    "2022-05-05",
+    "2023-05-04",
+    "2024-05-02",
+    "2025-05-01"
+   ],
+   "splits": {
+    "2 seats, band 0": [
+     0.016,
+     0.797,
+     0.187
+    ],
+    "2 seats, band 1": [
+     0.04,
+     0.226,
+     0.734
+    ],
+    "2 seats, band 2": [
+     0.005,
+     0.121,
+     0.874
+    ],
+    "2 seats, band 3": [
+     0.0,
+     0.037,
+     0.963
+    ],
+    "3 seats, band 0": [
+     0.009,
+     0.168,
+     0.77,
+     0.053
+    ],
+    "3 seats, band 1": [
+     0.0,
+     0.047,
+     0.289,
+     0.664
+    ],
+    "3 seats, band 2": [
+     0.0,
+     0.01,
+     0.102,
+     0.888
+    ],
+    "3 seats, band 3": [
+     0.0,
+     0.003,
+     0.026,
+     0.971
+    ]
+   }
+  }
+ },
+ "methods": {
+  "S": {
+   "by_may": {
+    "2022-05-05": {
+     "cases": 354,
+     "holds": 74.0,
+     "won_fewer": 44,
+     "won_more": 48,
+     "mean_width": 4.68,
+     "width_share_of_seats": 0.165
+    },
+    "2023-05-04": {
+     "cases": 254,
+     "holds": 67.7,
+     "won_fewer": 41,
+     "won_more": 41,
+     "mean_width": 3.91,
+     "width_share_of_seats": 0.16
+    },
+    "2025-05-01": {
+     "cases": 95,
+     "holds": 34.7,
+     "won_fewer": 33,
+     "won_more": 29,
+     "mean_width": 12.21,
+     "width_share_of_seats": 0.17
+    },
+    "2026-05-07": {
+     "cases": 477,
+     "holds": 76.3,
+     "won_fewer": 57,
+     "won_more": 56,
+     "mean_width": 6.43,
+     "width_share_of_seats": 0.204
+    }
+   },
+   "deciding_together": {
+    "cases": 826,
+    "holds": 68.9,
+    "won_fewer": 131,
+    "won_more": 126,
+    "mean_width": 6.32,
+    "width_share_of_seats": 0.187
+   },
+   "by_party": {
+    "ref": {
+     "cases": 123,
+     "holds": 62.6,
+     "won_fewer": 3,
+     "won_more": 43,
+     "mean_width": 8.51,
+     "width_share_of_seats": 0.268
+    },
+    "lab": {
+     "cases": 187,
+     "holds": 64.7,
+     "won_fewer": 56,
+     "won_more": 10,
+     "mean_width": 6.72,
+     "width_share_of_seats": 0.198
+    },
+    "con": {
+     "cases": 185,
+     "holds": 70.3,
+     "won_fewer": 40,
+     "won_more": 15,
+     "mean_width": 7.1,
+     "width_share_of_seats": 0.205
+    },
+    "ld": {
+     "cases": 160,
+     "holds": 76.9,
+     "won_fewer": 13,
+     "won_more": 24,
+     "mean_width": 4.81,
+     "width_share_of_seats": 0.139
+    },
+    "grn": {
+     "cases": 104,
+     "holds": 68.3,
+     "won_fewer": 8,
+     "won_more": 25,
+     "mean_width": 5.14,
+     "width_share_of_seats": 0.134
+    },
+    "oth": {
+     "cases": 67,
+     "holds": 70.1,
+     "won_fewer": 11,
+     "won_more": 9,
+     "mean_width": 4.45,
+     "width_share_of_seats": 0.147
+    }
+   },
+   "councils_1_5_seats_a_ward": {
+    "cases": 278,
+    "holds": 63.7,
+    "won_fewer": 51,
+    "won_more": 50,
+    "mean_width": 8.92,
+    "width_share_of_seats": 0.165
+   },
+   "rules": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true
+   },
+   "passes": false
+  },
+  "L": {
+   "by_may": {
+    "2022-05-05": {
+     "cases": 341,
+     "holds": 73.0,
+     "won_fewer": 46,
+     "won_more": 46,
+     "mean_width": 4.77,
+     "width_share_of_seats": 0.169
+    },
+    "2023-05-04": {
+     "cases": 253,
+     "holds": 66.8,
+     "won_fewer": 42,
+     "won_more": 42,
+     "mean_width": 3.88,
+     "width_share_of_seats": 0.16
+    },
+    "2025-05-01": {
+     "cases": 92,
+     "holds": 32.6,
+     "won_fewer": 33,
+     "won_more": 29,
+     "mean_width": 13.03,
+     "width_share_of_seats": 0.18
+    },
+    "2026-05-07": {
+     "cases": 461,
+     "holds": 77.2,
+     "won_fewer": 55,
+     "won_more": 50,
+     "mean_width": 6.79,
+     "width_share_of_seats": 0.215
+    }
+   },
+   "deciding_together": {
+    "cases": 806,
+    "holds": 68.9,
+    "won_fewer": 130,
+    "won_more": 121,
+    "mean_width": 6.59,
+    "width_share_of_seats": 0.194
+   },
+   "by_party": {
+    "ref": {
+     "cases": 116,
+     "holds": 63.8,
+     "won_fewer": 2,
+     "won_more": 40,
+     "mean_width": 9.25,
+     "width_share_of_seats": 0.291
+    },
+    "lab": {
+     "cases": 186,
+     "holds": 65.6,
+     "won_fewer": 56,
+     "won_more": 8,
+     "mean_width": 7.02,
+     "width_share_of_seats": 0.204
+    },
+    "con": {
+     "cases": 181,
+     "holds": 70.7,
+     "won_fewer": 38,
+     "won_more": 15,
+     "mean_width": 7.38,
+     "width_share_of_seats": 0.211
+    },
+    "ld": {
+     "cases": 157,
+     "holds": 73.9,
+     "won_fewer": 16,
+     "won_more": 25,
+     "mean_width": 4.78,
+     "width_share_of_seats": 0.139
+    },
+    "grn": {
+     "cases": 100,
+     "holds": 67.0,
+     "won_fewer": 9,
+     "won_more": 24,
+     "mean_width": 5.39,
+     "width_share_of_seats": 0.141
+    },
+    "oth": {
+     "cases": 66,
+     "holds": 72.7,
+     "won_fewer": 9,
+     "won_more": 9,
+     "mean_width": 4.7,
+     "width_share_of_seats": 0.154
+    }
+   },
+   "councils_1_5_seats_a_ward": {
+    "cases": 260,
+    "holds": 63.8,
+    "won_fewer": 49,
+    "won_more": 45,
+    "mean_width": 9.83,
+    "width_share_of_seats": 0.181
+   },
+   "rules": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true
+   },
+   "passes": false
+  }
+ }
+}
