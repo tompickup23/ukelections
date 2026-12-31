@@ -111,6 +111,24 @@ function scoreOne(predicted, actual, parties) {
   return { perParty, mae };
 }
 
+/**
+ * One name per party. The results file files local groups under "Local", and the
+ * forecasts say "Workers Party" where the results say "Workers Party of
+ * Britain", so a right call was scored as a miss. "Local" takes the name its
+ * candidates stood under, unless two groups in the ward share the label.
+ */
+const partyName = (party) => (party === "Workers Party" ? "Workers Party of Britain" : party);
+export function namedShares(shares, candidates = []) {
+  if (!shares) return shares;
+  const groups = [...new Set(candidates.filter((c) => c.party_canonical === "Local" && c.party_name).map((c) => c.party_name))];
+  const out = {};
+  for (const [party, share] of Object.entries(shares)) {
+    const name = party === "Local" && groups.length === 1 ? groups[0] : partyName(party);
+    out[name] = (out[name] || 0) + share;
+  }
+  return out;
+}
+
 function audit({ predictions, actuals, label, manifestEntry, manifestSha }) {
   const rows = [];
   let evaluated = 0;
@@ -139,8 +157,8 @@ function audit({ predictions, actuals, label, manifestEntry, manifestSha }) {
   // cohort set in via the per-ballot rows.
 
   for (const [ballotId, predEntry] of Object.entries(predictions)) {
-    const predicted = predictionShares(predEntry);
-    const actual = actuals[ballotId]?.vote_shares;
+    const predicted = namedShares(predictionShares(predEntry));
+    const actual = namedShares(actuals[ballotId]?.vote_shares, actuals[ballotId]?.candidates);
     if (!predicted || !actual) continue;
 
     evaluated += 1;
@@ -480,8 +498,9 @@ function rescore() {
   }
   const { cohort, detail } = reformCohortFromDiff(forecasts.live, forecasts.shadow);
   out.step9b = step9bCohortAudit({ live: forecasts.live, shadow: forecasts.shadow, actuals: bundle.by_ballot, cohort, cohortDetail: detail });
-  if (bundle.snapshot.sha256 !== published.snapshot.actuals_sha256) {
-    if (!args.reason || !args.on) throw new Error("The results changed: say why with --reason and when with --on");
+  const winnersMoved = ["prereg", "live", "shadow"].some((k) => out[k].summary.winner_accuracy !== published[k].summary.winner_accuracy);
+  if (winnersMoved || bundle.snapshot.sha256 !== published.snapshot.actuals_sha256) {
+    if (!args.reason || !args.on) throw new Error("The scores changed: say why with --reason and when with --on");
     const brief = (a) => Object.fromEntries(["prereg", "live", "shadow"].map((k) => [k, a[k].summary]));
     out.snapshot = {
       ...published.snapshot,
@@ -647,4 +666,4 @@ function main() {
   console.log(`Wrote ${mdPath}`);
 }
 
-main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

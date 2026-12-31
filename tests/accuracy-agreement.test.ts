@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { headlineProblems, headlineRecord } from "../scripts/check-accuracy-agreement.mjs";
+import { namedShares } from "../scripts/run-may-2026-postaudit.mjs";
 import { ACCURACY_OUT_OF_SAMPLE, ACCURACY_POLLING_DAY } from "../src/lib/accuracy-headline";
 import { loadMay7Headline, loadMay7ScheduledCouncils, loadMayHeadline } from "../src/lib/siteData";
 
@@ -68,5 +69,24 @@ describe("the May 2026 council totals", () => {
   it("do not give the May 2026 ward list as the size of the May 2024 back-test", () => {
     const { totals } = read("data/backtests/may-2024-summary.json");
     expect(loadMayHeadline().backtest_contests).toBe(totals.with_actual);
+  });
+});
+
+describe("the ballot by ballot scoring", () => {
+  it("gives a party one name, so a right call is not scored as a miss", () => {
+    const local = (party_name: string) => ({ party_canonical: "Local", party_name });
+    expect(namedShares({ "Workers Party": 0.4, Labour: 0.3 })).toEqual({ "Workers Party of Britain": 0.4, Labour: 0.3 });
+    expect(namedShares({ Local: 0.5 }, [local("Local Alliance")])).toEqual({ "Local Alliance": 0.5 });
+    expect(namedShares({ Local: 0.5 }, [local("One Group"), local("Another Group")])).toEqual({ Local: 0.5 });
+    expect(namedShares({ Independent: 0.5 }, [])).toEqual({ Independent: 0.5 });
+  });
+
+  it("holds no miss where the two names are the same party", () => {
+    const audit = read("data/transparency/may-2026-postaudit-2026-05-10.json");
+    for (const version of ["prereg", "live"]) {
+      const rows = audit[version].rows as Array<{ winner_match: boolean; predicted_winner: string; actual_winner: string }>;
+      expect(rows.filter((r) => /^Workers Party$|^Local$/.test(r.actual_winner))).toEqual([]);
+      expect(rows.filter((r) => r.winner_match).length / rows.length).toBe(audit[version].summary.winner_accuracy);
+    }
   });
 });

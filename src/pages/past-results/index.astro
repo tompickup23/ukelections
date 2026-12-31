@@ -200,6 +200,15 @@ const reformMajorities = loadMay7ScheduledCouncils()
         {" "}{unresolved} wards still have a figure we could not settle.
         The full list is in <a href="https://github.com/tompickup23/ukelections/blob/main/data/results/may-2026/council-corrections.json">the corrections file</a>.
       </p>
+      {rescored.on === "2026-12-31" && (
+        <p>
+          <strong>Scoring corrected {longDate(rescored.on)}.</strong> In nine wards the polling-day version named the winner but was marked wrong, because the
+          forecast and the result used different names for the same party: the Workers Party in three wards in Bury and Rochdale, and
+          local groups in five Havering wards and Selsey. They now count as right, as do seven of them in the locked version.
+          On this table only, the polling-day version goes from {(rescored.earlier.at(-1).live.winner_accuracy * 100).toFixed(1)}% to {(liveSummary.winner_accuracy * 100).toFixed(1)}% and
+          the locked version from {(rescored.earlier.at(-1).prereg.winner_accuracy * 100).toFixed(1)}% to {(preregSummary.winner_accuracy * 100).toFixed(1)}%.
+        </p>
+      )}
       </>
     )}
     {preregRef && (
