@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import { addNew } from "../scripts/build-expected-seats.mjs";
 import { chances, movedShares, spread, usualRange } from "../scripts/lib/expected-seats.mjs";
 import { loadTallyViews } from "../src/lib/byElectionTally";
-import { contestChances } from "../src/lib/expectedSeats";
+import { calibration, contestChances } from "../src/lib/expectedSeats";
 
 const doc = JSON.parse(readFileSync("data/transparency/expected-seats.json", "utf8"));
 const views = loadTallyViews();
+/** Chances given since the last fit, which its record does not hold. */
+const later = doc.contests.slice(doc.fitted_on).reduce((n: number, c: any) => n + Object.keys(c.chances).length, 0);
 const add = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const polls = (shares: Record<string, number>) => ({ shares });
 
@@ -73,8 +75,16 @@ describe("chances on a result page", () => {
 
 describe("the method note", () => {
   const page = readFileSync("src/components/ExpectedMethod.astro", "utf8");
-  it("says the favourites were adjusted after seeing results, and which gap is less certain", () => {
+  it("says the favourites were adjusted after seeing results, and that a gap can come from the method", () => {
     expect(page).toContain("after seeing the results");
-    expect(page).toContain("The Liberal Democrat gap is less certain");
+    expect(page).toContain("can come from the choice of method alone");
+  });
+  it("gives the record of every size of chance, not only one that fits well", () => {
+    expect(calibration()).toEqual(doc.calibration);
+    expect(add(calibration()!.map((b) => b.chances))).toBe(add(doc.contests.map((c: any) => Object.keys(c.chances).length))  - later);
+    expect(page).toContain("bands.map(");
+  });
+  it("goes with the chances on every result page that has them", () => {
+    expect(readFileSync("src/components/ContestChances.astro", "utf8")).toContain("{ADJUSTED}");
   });
 });

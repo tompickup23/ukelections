@@ -7,7 +7,7 @@ import { loadTallyData, loadTallyViews } from "../src/lib/byElectionTally";
 import { chancesById, MIN_COVERAGE } from "../src/lib/expectedSeats";
 import { cardFile, cardSvg } from "../src/lib/tallyCard";
 import {
-  decodeChances, encodeChances, inOrder, leagueBasis, leagueContests, leagueNote, leagueOf, leagueTitle, pollsFrom, renderLeague, renderPanel, type League,
+  decodeChances, encodeChances, inOrder, ADJUSTED, leagueBasis, leagueContests, leagueNote, leagueOf, leagueSpan, leagueTitle, pollsFrom, renderLeague, renderPanel, type League,
 } from "../src/lib/tallyLeague";
 import { MEASURES, countDays, dayNumber, isoOf, readHash, settle, writeHash, type State } from "../src/lib/tallyOverTime";
 import { initTallyOverTime } from "../src/lib/tallyOverTimeClient";
@@ -79,7 +79,24 @@ describe("gained and lost", () => {
     expect(early.rows.every((r) => r.net === null)).toBe(true);
     expect(leagueBasis(series, early, "net")).toContain("Our record of who held each seat before begins on");
     expect(leagueTitle(series, early, "net")).toMatch(/^Council seats won /);
+    // Nor does it say a party lost none.
+    expect(early.rest.length).toBeGreaterThan(0);
+    expect(leagueBasis(series, early, "net")).toContain("Also stood, without winning a seat:");
     expect(league(isoOf(dayNumber(series.league!.holdersFrom!) - 1)).changes).toBe(true);
+  });
+
+  it("does not blame the start of the record for a later contest whose holder is not known", () => {
+    const l = { ...league(series.league!.holdersFrom!), changes: false, known: 0 };
+    expect(leagueBasis(series, l, "net")).toContain("We do not know who held these seats before");
+    expect(leagueBasis(series, l, "net")).not.toContain("begins on");
+  });
+
+  it("states the order it is in, and none where it draws none", () => {
+    const drawn = { live: false };
+    expect(renderPanel(series, league(usable()), "net", contests, drawn)).toContain("listed by net, then seats won, with independents and other parties last");
+    expect(renderPanel(series, league(usable()), "polls", contests, drawn)).toContain("listed by result, with");
+    expect(renderPanel(series, league(series.first), "net", contests, drawn)).toContain("listed by seats won, with");
+    expect(renderPanel(series, { ...league(usable()), ranked: false }, "net", contests, drawn)).not.toContain("Parties are listed by");
   });
 
   it("puts parties by net, then seats won, then name, with independents and pooled groups after them", () => {
@@ -141,6 +158,18 @@ describe("against the polls", () => {
     }
   });
 
+  it("says how many of the contests held it covers, which parties are pooled and that favourites were adjusted, on the page and the picture", () => {
+    for (const { v, l } of withPolls) {
+      const of = l.used < l.contests ? `${l.used} of ${l.contests} council by-elections, ` : `${l.contests} council by-elections, `;
+      expect(leagueSpan(l, "polls").startsWith(of), v.id).toBe(true);
+      expect(renderPanel(series, l, "polls", contests, { live: false }), v.id).toContain(ADJUSTED);
+      expect(renderPanel(series, l, "polls", contests, { live: false }), v.id).toContain("won and expected, is counted with other parties");
+      const svg = new JSDOM(cardSvg(series, l, "polls"), { contentType: "image/svg+xml" }).window.document.documentElement.textContent;
+      expect(svg, v.id).toContain(ADJUSTED);
+      expect(svg, v.id).toContain(of);
+    }
+  });
+
   it("offers the earliest start that works, and none earlier does", () => {
     const from = usable();
     expect(league(from).polls).not.toBeNull();
@@ -181,6 +210,8 @@ describe("the title and the picture", () => {
         expect(words, id).toContain("Democracy Club");
         expect(words, id).toMatch(/council by-elections?, \d+ \w+ \d{4} to \d+ \w+ \d{4}/);
         if (l.start < series.league!.archiveTo && view === "net") expect(words, id).toContain("Local Elections Archive Project");
+        // A line at the foot has 968 pixels, about 13.5 for each character.
+        for (const t of texts.filter((x) => x.getAttribute("x") === "56" && x.getAttribute("font-size") === "30")) expect(t.textContent!.length, `${id} ${t.textContent}`).toBeLessThanOrEqual(71);
         for (const t of texts) expect(Number(t.getAttribute("font-size")), `${id} ${t.textContent}`).toBeGreaterThanOrEqual(30);
         expect(texts.filter((t) => t.getAttribute("x") === "84").length, id).toBe((view === "polls" ? l.polls! : l.rows).length);
       }
@@ -267,6 +298,28 @@ describe("the controls", () => {
     expect(q('[data-panel="polls"] table')).not.toBeNull();
     expect(find("save").hidden).toBe(false);
     expect(find("start-date").value).toBe(usable());
+  });
+
+  it("shows the new start in the date box when it moves the focus there, though the page is drawn a frame later", () => {
+    const { w, find } = mount(usable());
+    let frame = () => {};
+    vi.stubGlobal("requestAnimationFrame", (f: () => void) => { frame = f; return 1; });
+    find("start-date").value = viewOf("since-may-2026").period.start_date;
+    find("start-date").dispatchEvent(new w.Event("change", { bubbles: true }));
+    frame();
+    find("reset").click();
+    frame();
+    expect(w.document.activeElement).toBe(find("start-date"));
+    expect(find("start-date").value).toBe(usable());
+  });
+
+  it("goes back to seats gained and lost from the page's own link to them", () => {
+    const { w, q } = mount(usable(), "#expected");
+    expect(q('[data-panel="net"]').hidden).toBe(true);
+    w.history.replaceState(null, "", "#seats");
+    w.dispatchEvent(new w.Event("hashchange"));
+    expect(q('[data-panel="net"]').hidden).toBe(false);
+    expect(q('[data-panel="polls"]').hidden).toBe(true);
   });
 
   it("recounts the table when the dates change", () => {

@@ -58,6 +58,7 @@ export async function saveCard(series: TallySeries, l: League, view: TableView):
   }
   const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
   link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+  // Long enough to answer the question Safari on a phone asks before it downloads.
+  setTimeout(() => URL.revokeObjectURL(link.href), 120_000);
   return "saved";
 }

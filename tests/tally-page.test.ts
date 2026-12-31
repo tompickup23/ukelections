@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
   MIN_CONTESTS, OWN_ROW_CONTESTS, byCouncilType, daysInTally, leaderRanges, loadTallyData, mainTally, nameSmallerParties, getTallyPaths, pollsSince, tallyData, tallyLinkGroup,
-  tallyView, tallyViews, yearTally, runningTotals, winningShare,
+  tallyView, tallyViews, yearTally, winningShare,
   LIST_LATEST, LIST_WHOLE, MIN_SHARE_CONTESTS, contestsInYear, listedContests, seatFlows, seatOutcome, votesCast, winningShareCard, type Period, type TallyData,
 } from "../src/lib/byElectionTally";
 import { seatChanges, voteFigures } from "../scripts/lib/byelection-tally.mjs";
@@ -265,41 +265,10 @@ describe("the share it takes to win", () => {
     for (const row of view.rows) expect(words).not.toContain(row.party);
     expect(words).not.toMatch(/Reform|Labour|Conservative|Liberal|Green|Plaid|SNP/);
   });
-});
 
-describe("the running total", () => {
-  const view = mainTally()!;
-  const chart = runningTotals(view)!;
-
-  it("draws every party with a seat, in the table's order, and ends on its figure", () => {
-    const won = view.rows.filter((r) => r.seats > 0);
-    expect(chart.series.map((s) => [s.party, s.total])).toEqual(won.map((r) => [r.party, r.seats]));
-    for (const s of chart.series) {
-      expect(s.steps.at(-1)!.total, s.party).toBe(s.total);
-      expect(s.total, s.party).toBeLessThanOrEqual(chart.top);
-    }
-  });
-
-  it("marks the May election days inside the period", () => {
-    expect(chart.elections).toEqual(["2025-05-01", "2026-05-07"]);
-  });
-
-  it("names no party as ahead when the top two are level", () => {
-    const data = made([...Array(20).fill("Labour"), ...Array(20).fill("Conservative")]);
-    const { summary } = runningTotals(tallyView(main(data), data), data)!;
-    expect(summary).toContain("end level: the Conservatives and Labour, on 20 seats each");
-    expect(summary).not.toContain("followed by");
-  });
-
-  it("names no party below the minimum number of contests", () => {
-    const data = made(["Labour", "Labour", "Conservative"]);
-    expect(runningTotals(tallyView(main(data), data), data)!.summary).not.toMatch(/Labour|Conservative/);
-  });
-
-  it("is drawn, with the share chart, for no period that starts before the record", () => {
-    const early = { ...view, period: { ...view.period, start_date: "2015-05-07" } };
-    expect(() => runningTotals(early)).toThrow("before the record");
-    expect(() => winningShare(early)).toThrow("before the record");
+  it("is drawn for no period that starts before the record", () => {
+    const view = mainTally()!;
+    expect(() => winningShare({ ...view, period: { ...view.period, start_date: "2015-05-07" } })).toThrow("before the record");
   });
 });
 

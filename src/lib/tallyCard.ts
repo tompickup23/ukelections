@@ -6,7 +6,7 @@
  * the source, because it leaves the page behind. No text is under 30 pixels.
  * Colours are fixed here: a picture has no light or dark theme of its own.
  */
-import { NET_KEY, barTop, isGroup, leagueSpan, leagueTitle, pictureName, pollsScale, signedTenth, type League, type LeagueRow, type PollsRow, type TableView } from "./tallyLeague";
+import { ADJUSTED, NET_KEY, barTop, isGroup, leagueSpan, leagueTitle, pictureName, pollsScale, signedTenth, type League, type LeagueRow, type PollsRow, type TableView } from "./tallyLeague";
 import { dayAfter } from "../../scripts/lib/byelection-tally.mjs";
 import { esc, signed, type TallySeries } from "./tallyOverTime";
 
@@ -44,7 +44,7 @@ export function cardSvg(series: TallySeries, l: League, view: TableView, fonts =
   const archive = dayAfter(l.start) <= series.league!.archiveTo;
   const source = archive ? "Democracy Club, Local Elections Archive Project" : "Democracy Club, councils' declarations";
   const foot = view === "polls"
-    ? ["Coloured dot: the result. Black line: what national polls pointed to.", "Grey band: if the polls were right, nine in ten results fall here.", "Sources: Democracy Club, councils; polls listed on Wikipedia."]
+    ? ["Coloured dot: the result. Black line: what national polls pointed to.", "Grey band: if the polls were right, nine in ten results fall here.", ADJUSTED, "Sources: Democracy Club, councils; polls listed on Wikipedia."]
     : [...(l.ranked ? [] : ["Too few contests to compare parties: alphabetical order."]),
       ...(wins ? ["A win is one seat filled at a by-election."] : [`${NET_KEY.slice(0, -1)}, against the party holding`, `the seat when it fell vacant${l.known < l.contests ? ` (known for ${l.known} of ${l.contests})` : ""}.`]),
       `Source: ${source}.`];

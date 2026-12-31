@@ -233,8 +233,9 @@ export function leagueTitle(series: TallySeries, l: League, view: TableView): st
   return headingFor(view, l.changes, ask || (l.end === series.last ? `from ${first}` : `${first} to ${longDate(l.end)}`));
 }
 export const leagueSpan = (l: League, view: TableView) => {
-  const n = view === "polls" && l.polls ? l.used : l.contests;
-  return `${num(n)} council ${n === 1 ? "by-election" : "by-elections"}, ${longDate(dayAfter(l.start))} to ${longDate(l.end)}`;
+  // The polls view leaves some contests out, so it never gives its own number as all that were held.
+  const part = view === "polls" && l.polls && l.used < l.contests ? `${num(l.used)} of ` : "";
+  return `${part}${num(l.contests)} council ${l.contests === 1 ? "by-election" : "by-elections"}, ${longDate(dayAfter(l.start))} to ${longDate(l.end)}`;
 };
 
 /** Anything a reader must know before reading the order. */
@@ -254,6 +255,10 @@ export function pollsReason(series: TallySeries, l: League): string {
   return `This comparison needs at least ${series.minContests} by-elections where we know who held the seat, and these dates have ${num(l.used)}.`;
 }
 export const NET_KEY = "Net is seats gained less seats lost.";
+/** The rule in inOrder(), said wherever an order is drawn. */
+const orderKey = (by: string) => `Parties are listed by ${by}, with independents and other parties last.`;
+/** Goes with expected seats wherever they are shown: the page, the picture and each contest. One line of the picture holds about 70 characters. */
+export const ADJUSTED = "We cut strong favourites' chances in December 2026, after the results.";
 export const POLLS_KEY: Array<[mark: "dot" | "tick" | "band", text: string]> = [
   ["dot", "Result: seats gained less seats lost."],
   ["tick", "What national polls pointed to."],
@@ -262,12 +267,16 @@ export const POLLS_KEY: Array<[mark: "dot" | "tick" | "band", text: string]> = [
 /** What the figures rest on. */
 export function leagueBasis(series: TallySeries, l: League, view: TableView): string {
   if (view === "polls") {
-    return `Covers the ${num(l.used)} of ${num(l.contests)} by-elections with a comparable earlier result and a known previous holder, so net figures can differ from the other table. Polls: Great Britain polls listed on Wikipedia.`;
+    return `Covers the ${num(l.used)} of ${num(l.contests)} by-elections with a comparable earlier result and a known previous holder, so net figures can differ from the other table. A party with fewer than ${series.league!.polls!.ownRow} seats, won and expected, is counted with other parties. ${ADJUSTED} Polls: Great Britain polls listed on Wikipedia.`;
   }
+  const { holdersFrom } = series.league!;
+  const early = holdersFrom && dayAfter(l.start) < holdersFrom;
   const said = [
     l.changes && `Gains and losses are against the party the member sat for when the seat fell vacant, known for ${num(l.known)} of ${num(l.contests)} contests.`,
-    !l.changes && l.contests && series.league!.holdersFrom && `Our record of who held each seat before begins on ${longDate(series.league!.holdersFrom)}, so gains and losses are not given for these dates.`,
-    l.rest.length && `Also stood, without winning or losing a seat: ${l.rest.join(", ")}.`,
+    !l.changes && l.contests && (early
+      ? `Our record of who held each seat before begins on ${longDate(holdersFrom)}, so gains and losses are not given for these dates.`
+      : "We do not know who held these seats before, so gains and losses are not given."),
+    l.rest.length && `Also stood, without winning ${l.changes ? "or losing " : ""}a seat: ${l.rest.join(", ")}.`,
   ];
   return said.filter(Boolean).join(" ");
 }
@@ -319,7 +328,7 @@ export function renderLeague(series: TallySeries, l: League, view: TableView, { 
   const chart = (inner: string) => `<td class="tl-chart" aria-hidden="true"><span>${inner}</span></td>`;
   const heads = head.map((h) => `<th scope="col">${h}</th>`);
   // The drawing sits between what was lost and what was gained.
-  heads.splice(view === "net" && !wins ? 2 : 0, 0, `<td class="tl-chart"></td>`);
+  heads.splice(view === "net" && !wins ? 2 : 0, 0, `<td class="tl-chart" aria-hidden="true"></td>`);
   const body = rows.map((r, i) => {
     const isOpen = live && open === r.key;
     const note = "stood" in r && !wins ? `<small>stood in ${num(r.stood)}</small>` : "";
@@ -353,8 +362,12 @@ export function renderPanel(series: TallySeries, l: League, view: TableView, con
     return `<p class="tl-note">${pollsReason(series, l)}${offer}</p>`;
   }
   const note = view === "net" ? leagueNote(series, l) : "";
+  const said = [
+    l.changes && NET_KEY, l.ranked && orderKey(l.changes ? "net, then seats won" : "seats won"),
+    drawn.live && l.changes && "Press a party to see who its seats came from and went to.",
+  ].filter(Boolean);
   const key = view === "polls"
-    ? `<ul class="tl-key">${POLLS_KEY.map(([mark, text]) => `<li><i class="tl-${mark === "band" ? "band-mark" : mark}" aria-hidden="true"></i>${text}</li>`).join("")}</ul>`
-    : l.changes ? `<p class="tl-foot">${NET_KEY}${drawn.live ? " Press a party to see who its seats came from and went to." : ""}</p>` : "";
+    ? `<ul class="tl-key">${POLLS_KEY.map(([mark, text]) => `<li><i class="tl-${mark === "band" ? "band-mark" : mark}" aria-hidden="true"></i>${text}</li>`).join("")}</ul><p class="tl-foot">${orderKey("result")}</p>`
+    : said.length ? `<p class="tl-foot">${said.join(" ")}</p>` : "";
   return `${note ? `<p class="tl-note">${note}</p>` : ""}${renderLeague(series, l, view, drawn)}${l.contests ? `${key}<p class="tl-foot">${esc(leagueBasis(series, l, view))}</p>` : ""}`;
 }

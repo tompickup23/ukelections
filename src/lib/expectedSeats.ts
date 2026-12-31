@@ -27,8 +27,8 @@ function loadDoc(): Doc | null {
 let _byId: Map<string, Doc["contests"][number]> | null = null;
 export const chancesById = () => (_byId ??= new Map((loadDoc()?.contests ?? []).map((c) => [c.ballot_paper_id, c])));
 
-/** How parties given a 60% to 80% chance have done, or null where no chance is on file. */
-export const favourites = () => loadDoc()?.calibration.find((b) => b.from === 0.6) ?? null;
+/** How parties given each size of chance have done, or null where no chance is on file. */
+export const calibration = () => loadDoc()?.calibration ?? null;
 
 export interface ContestChance { party: string; chance: number; won: number }
 /** Chances for one by-election and who won, or null where there is none or no result yet. */

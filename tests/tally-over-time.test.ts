@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  loadTallyData, loadTallyViews, runningTotals, seatFlows, tallyData, tallyPartyName, type TallyContest, type TallyData,
+  loadTallyData, loadTallyViews, seatFlows, tallyData, tallyPartyName, type TallyContest, type TallyData,
 } from "../src/lib/byElectionTally";
 import { prettyElectionDate } from "../src/lib/byElections";
 import {
@@ -96,14 +96,20 @@ describe("the chart counts as the tables do", () => {
     for (const [start, end] of randomPairs(series, 400, 7)) agrees(data.contests, series, days, start, end);
   });
 
-  it("and draws each line to the library's running total, day by day", () => {
+  it("and draws each line to the running total of the record, day by day", () => {
     for (const v of views) {
       const lines = viewOf(series, days, own(v.period.start_date, v.to)).lines;
-      for (const s of runningTotals(v, data)!.series) {
-        const points = lines.find((l) => l.row.party.key === s.party)!.segments.flat();
+      const list = [...v.list].sort((a, b) => a.date.localeCompare(b.date));
+      for (const r of v.rows.filter((x) => x.seats > 0)) {
+        const points = lines.find((l) => l.row.party.key === r.party)!.segments.flat();
         const drawn = new Map(points.map(([day, total]) => [day, total]));
-        for (const step of s.steps) expect(drawn.get(dayNumber(step.date)), `${v.id} ${s.party} ${step.date}`).toBe(step.total);
-        expect(points.at(-1)).toEqual([dayNumber(v.to), s.total]);
+        let total = 0;
+        list.forEach((c, i) => {
+          const won = c.winners.filter((w) => w.party === r.party).length;
+          total += won;
+          if (won && list[i + 1]?.date !== c.date) expect(drawn.get(dayNumber(c.date)), `${v.id} ${r.party} ${c.date}`).toBe(total);
+        });
+        expect(points.at(-1)).toEqual([dayNumber(v.to), r.seats]);
       }
     }
   });
