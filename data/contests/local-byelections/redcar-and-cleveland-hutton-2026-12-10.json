@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T20:59:51.056Z",
+  "generated_at": "2026-12-30T09:34:11.125Z",
   "slug": "redcar-and-cleveland-hutton-2026-12-10",
   "status": "concluded",
   "contest": {
@@ -37,9 +37,9 @@
   },
   "field": {
     "candidate_count": 6,
-    "locked": false,
-    "sopn_published": false,
-    "sopn_url": null,
+    "locked": true,
+    "sopn_published": true,
+    "sopn_url": "https://candidates.democracyclub.org.uk/media/official_documents/local.redcar-and-cleveland.hutton.by.2026-12-10/sopn/2026-11-13T18%3A26%3A26.266577%2B00%3A00/Hutton.pdf",
     "parties": [
       "Conservative",
       "Independent",
@@ -49,6 +49,15 @@
       "Restore Britain"
     ],
     "candidates": [
+      {
+        "name": "Don Thynne",
+        "party_name": "Liberal Democrats",
+        "votes": 679,
+        "elected": true,
+        "party": "Liberal Democrats",
+        "source": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
+        "accessed_at": "2026-12-23"
+      },
       {
         "name": "Nick Fardon",
         "party_name": "Conservative and Unionist Party",
@@ -64,15 +73,6 @@
         "votes": 384,
         "elected": false,
         "party": "Reform UK",
-        "source": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
-        "accessed_at": "2026-12-23"
-      },
-      {
-        "name": "Robin King",
-        "party_name": "Independent",
-        "votes": 25,
-        "elected": false,
-        "party": "Independent",
         "source": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
         "accessed_at": "2026-12-23"
       },
@@ -95,11 +95,11 @@
         "accessed_at": "2026-12-23"
       },
       {
-        "name": "Don Thynne",
-        "party_name": "Liberal Democrats",
-        "votes": 679,
-        "elected": true,
-        "party": "Liberal Democrats",
+        "name": "Robin King",
+        "party_name": "Independent",
+        "votes": 25,
+        "elected": false,
+        "party": "Independent",
         "source": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
         "accessed_at": "2026-12-23"
       }
@@ -270,10 +270,158 @@
     "source": "https://candidates.democracyclub.org.uk/elections/local.redcar-and-cleveland.hutton.2023-05-04/",
     "usable_as_baseline": true
   },
-  "forecast": null,
-  "no_forecast_reason": [
-    "The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."
-  ],
+  "forecast": {
+    "method": "ward_prior_plus_byelection_swing",
+    "method_label": "2023-05-04 ward result plus measured by-election swing",
+    "never_blended": true,
+    "baseline": {
+      "election_date": "2023-05-04",
+      "seats_contested": null,
+      "notional_single_seat": false,
+      "shares": {
+        "Reform UK": 0.046948356807511735,
+        "Labour": 0.13732394366197184,
+        "Conservative": 0.33098591549295775,
+        "Liberal Democrats": 0.4029733959311424,
+        "Green Party": 0,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0.08176838810641628,
+        "Other": 0
+      },
+      "source_label": "Democracy Club",
+      "source": "https://candidates.democracyclub.org.uk/elections/local.redcar-and-cleveland.hutton.2023-05-04/"
+    },
+    "swing": {
+      "stratum": "pre_realignment",
+      "stratum_used": true,
+      "contests_used": 97,
+      "window_days": 365,
+      "logodds_shifts": {
+        "Labour": -0.9759022800664856,
+        "Conservative": -0.6138545925527298,
+        "Liberal Democrats": -0.43510937318522636,
+        "Green Party": -0.18319837470854572,
+        "Plaid Cymru": 0.07650247048720554,
+        "Independent": -1.1691184232671072
+      },
+      "ratio_at_25pct": {
+        "Labour": 0.4463946356009455,
+        "Conservative": 0.6113760945397595,
+        "Liberal Democrats": 0.7097992585857174,
+        "Green Party": 0.8689686649709051,
+        "Plaid Cymru": 1.058466549264506,
+        "Independent": 0.37532393847852424
+      },
+      "entry_shares": {
+        "Reform UK": 0.2738328756375049,
+        "Labour": 0.04702627939142462,
+        "Conservative": 0.046639489352572006,
+        "Liberal Democrats": 0.12292817679558012,
+        "Green Party": 0.05218477932492928,
+        "Plaid Cymru": 0.15343627194875406,
+        "Restore Britain": 0.05076510092223656,
+        "Independent": 0.05188679245283019
+      },
+      "entry_counts": {
+        "Reform UK": 93,
+        "Labour": 5,
+        "Conservative": 8,
+        "Liberal Democrats": 15,
+        "Green Party": 42,
+        "SNP": 0,
+        "Plaid Cymru": 6,
+        "Restore Britain": 10,
+        "Independent": 9,
+        "Other": 3
+      },
+      "party_counts": {
+        "Reform UK": 4,
+        "Labour": 73,
+        "Conservative": 85,
+        "Liberal Democrats": 47,
+        "Green Party": 30,
+        "SNP": 0,
+        "Plaid Cymru": 17,
+        "Restore Britain": 0,
+        "Independent": 15,
+        "Other": 1
+      }
+    },
+    "central": {
+      "Reform UK": 0.06740888670092192,
+      "Labour": 0.08125780086869286,
+      "Conservative": 0.30327243203191323,
+      "Liberal Democrats": 0.43652292141459437,
+      "Green Party": 0,
+      "SNP": 0,
+      "Plaid Cymru": 0,
+      "Restore Britain": 0.0728890033459145,
+      "Independent": 0.03864895563796323,
+      "Other": 0
+    },
+    "win_probability": {
+      "Reform UK": 0.02675,
+      "Labour": 0.018,
+      "Conservative": 0.3065,
+      "Liberal Democrats": 0.55825,
+      "Restore Britain": 0.028,
+      "Independent": 0.0625
+    },
+    "bands": {
+      "Reform UK": {
+        "p10": 0.012678259913348552,
+        "p50": 0.05833174095916192,
+        "p90": 0.204456717183435
+      },
+      "Labour": {
+        "p10": 0.02093260660237288,
+        "p50": 0.07092640942915124,
+        "p90": 0.19161997879779416
+      },
+      "Conservative": {
+        "p10": 0.09573209903020753,
+        "p50": 0.2612330465436564,
+        "p90": 0.4760341228428382
+      },
+      "Liberal Democrats": {
+        "p10": 0.15473683775029642,
+        "p50": 0.36440981473292955,
+        "p90": 0.5779326986495718
+      },
+      "Restore Britain": {
+        "p10": 0.01365819152795024,
+        "p50": 0.06268331588034798,
+        "p90": 0.21174061113720963
+      },
+      "Independent": {
+        "p10": 0.002715245554788161,
+        "p50": 0.03572802017208161,
+        "p90": 0.25462849641328955
+      }
+    },
+    "winner": "Liberal Democrats",
+    "runner_up": "Conservative",
+    "margin_pp": 13.325048938268115,
+    "leader_probability": 0.55825,
+    "too_close_to_call": false,
+    "sigma_inflation": 1.75,
+    "caveats": [
+      "Reform UK carried unswung: fewer than 5 comparable contests in the window.",
+      "Priced from an entry prior, not from this ward: Restore Britain (median of 10). A party with no prior result here is given the median share it took where it first entered a comparable contest. That median carries the era and the entry pattern and nothing about this ward, so it is the weakest number on this page."
+    ],
+    "unpriced_parties": [],
+    "entry_priced_parties": [
+      "Restore Britain"
+    ],
+    "cannot_see": [
+      "Candidate quality and local name recognition, which decide more local by-elections than national swing does.",
+      "Any ward-level campaign, and which parties actually knocked on doors.",
+      "Turnout, which across the 1145 council by-elections we hold a figure for has run from 5% to 78%, median 28%. A small electorate moves fast and nothing here has a view on who turns out."
+    ]
+  },
+  "no_forecast_reason": null,
   "result": {
     "declared": true,
     "seats_contested": 1,
@@ -298,7 +446,13 @@
     "total_votes": 2010,
     "source": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
     "outcome": "Liberal Democrats hold",
-    "grading": null,
+    "grading": {
+      "graded_against": "current_rebuild",
+      "note": "No snapshot of the projection as published exists for this contest, so it is graded against the current rebuild. That grade can move as older by-elections are ingested into the swing corpus.",
+      "projected_winner": "Liberal Democrats",
+      "call_correct": true,
+      "mae_pp": 4.816312647126257
+    },
     "checked_at": "2026-12-23",
     "accessed_at": "2026-12-23",
     "review_status": "hand_verified_declaration",
@@ -308,8 +462,7 @@
   "sources": [
     {
       "label": "Returning officer declaration (verified)",
-      "url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results",
-      "accessed_at": "2026-12-23"
+      "url": "https://www.redcar-cleveland.gov.uk/voting-and-elections/voting-and-elections/election-results"
     },
     {
       "label": "Democracy Club, EveryElection",
@@ -319,7 +472,5 @@
       "label": "Democracy Club, candidates",
       "url": "https://candidates.democracyclub.org.uk/elections/local.redcar-and-cleveland.hutton.by.2026-12-10/"
     }
-  ],
-  "result_updated_at": "2026-12-23",
-  "results_updated_at": "2026-12-23"
+  ]
 }

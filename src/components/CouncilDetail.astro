@@ -20,6 +20,7 @@ import {
 import { wardResultFor } from "../lib/wardResults";
 import { seatsWonLabel, resultSourceLabel } from "../lib/may7WardResult";
 import { councilTitle, councilDescription, wardTableRow } from "../lib/councilPage";
+import { councilForecast2027 } from "../lib/wardForecast2027";
 import { councilAreaNoun } from "../lib/councilAreaNoun";
 import {
   shortPartyLabel,
@@ -183,7 +184,10 @@ const nextKnown = nextElection.status !== "unknown";
 // "[Council] election results 2026 and next election" since the quality reset
 // (register T13); the "next election" half only where the date is verified.
 // The one-off Essex and Colchester titles of 24 October are folded into it.
-const title = councilTitle(councilName, nextKnown);
+// Where the page carries the locked May 2027 forecast, the title and snippet
+// lead with it. Both conditions are read from the records the page renders.
+const has2027Forecast = (councilForecast2027(council)?.forecast ?? 0) > 0 && nextKnown && nextElection.label.includes("6 May 2027");
+const title = councilTitle(councilName, nextKnown, has2027Forecast);
 // Leads with the council name: the previous form started with the control
 // headline and seat counts, which are identical across small councils and
 // collided on 20 pages. The next-election clause is stated only when it is
@@ -194,6 +198,7 @@ const description = councilDescription({
   seatsUp,
   nextLabel: nextKnown ? nextElection.label : null,
   areaNoun: area.one,
+  forecast2027: has2027Forecast,
 });
 
 // One row per ward, from the same result helper the ward pages use, so the

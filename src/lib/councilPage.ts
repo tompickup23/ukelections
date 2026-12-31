@@ -9,7 +9,10 @@ import type { WardResultSummary } from "./may7WardResult";
  * verified; an unverified council gets the results half alone, as PR 141 made
  * the snippet do.
  */
-export function councilTitle(councilName: string, nextKnown: boolean): string {
+export function councilTitle(councilName: string, nextKnown: boolean, forecast2027 = false): string {
+  // A council with a locked May 2027 forecast leads with it: that is the
+  // question people search for between now and polling day.
+  if (nextKnown && forecast2027) return `${councilName} council election 2027: forecast and 2026 results`;
   return nextKnown
     ? `${councilName} election results 2026 and next election`
     : `${councilName} election results 2026`;
@@ -23,7 +26,16 @@ export function councilDescription(input: {
   nextLabel: string | null;
   /** "ward", or "division" on a county council (councilAreaNoun). */
   areaNoun?: string;
+  /** True only where the page shows the locked May 2027 forecast. */
+  forecast2027?: boolean;
 }): string {
+  if (input.forecast2027 && input.nextLabel) {
+    const area = input.areaNoun ?? "ward";
+    const lead = `${input.councilName} votes on ${input.nextLabel}. See our locked forecast of each party's vote share, ${area} by ${area}`;
+    for (const candidate of [`${lead}, and the 7 May 2026 results.`, `${lead}.`]) {
+      if (candidate.length < 160) return candidate;
+    }
+  }
   const base = `${input.councilName}, 7 May 2026: ${input.controlHeadline}.`;
   const seats = ` ${input.seatsUp} seats contested, with each ${input.areaNoun ?? "ward"}'s result.`;
   const next = input.nextLabel ? ` Next: ${input.nextLabel}.` : "";

@@ -95,9 +95,22 @@ describe("council page title and snippet", () => {
     expect(long.length).toBeLessThan(160);
     expect(long).not.toContain("Next:");
   });
+  it("leads with the May 2027 forecast only where the page shows one", () => {
+    expect(councilTitle("Burnley", true, true)).toBe("Burnley council election 2027: forecast and 2026 results");
+    expect(councilTitle("Burnley", false, true)).toBe("Burnley election results 2026");
+    const input = { controlHeadline: "No overall control. Labour largest party", seatsUp: 15, nextLabel: "Thursday 6 May 2027", forecast2027: true };
+    const d = councilDescription({ councilName: "Burnley", ...input });
+    expect(d).toBe("Burnley votes on Thursday 6 May 2027. See our locked forecast of each party's vote share, ward by ward, and the 7 May 2026 results.");
+    for (const councilName of ["Bournemouth, Christchurch and Poole", "Royal Borough of Windsor and Maidenhead"]) {
+      const long = councilDescription({ councilName, ...input });
+      expect(long.length).toBeLessThan(160);
+      expect(long).toContain(`${councilName} votes on Thursday 6 May 2027.`);
+    }
+    expect(councilDescription({ councilName: "Burnley", ...input, nextLabel: null })).not.toContain("forecast");
+  });
   it("is the only council title the component writes", () => {
     const src = read("src/components/CouncilDetail.astro");
-    expect(src).toContain("const title = councilTitle(councilName, nextKnown);");
+    expect(src).toContain("const title = councilTitle(councilName, nextKnown, has2027Forecast);");
     expect(src).not.toContain("council seats and results, 2026");
     expect(src).not.toMatch(/May 7 2026 (result|council election)/);
   });
