@@ -1,33 +1,34 @@
 {
   "generated_by": "scripts/build-byelection-barometer.mjs",
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-31",
   "method": "For each council by-election paired with the ward's previous ordinary result, the change in each party's share, beside the change in the unweighted 14 day mean of Great Britain Westminster polls between the same two dates. Changes and counts only.",
-  "poll_source": "Great Britain Westminster polls, each row naming its pollster, parsed from Wikipedia's opinion polling tables (CC BY-SA 4.0); United Kingdom samples left out.",
+  "poll_source": "Great Britain Westminster polls, each row naming its pollster, parsed from Wikipedia's opinion polling tables (CC BY-SA 4.0); United Kingdom, Wales and London samples left out.",
   "uk_sample_rows_left_out": 487,
+  "rows_with_no_sample_area_left_out": 11,
   "counts_from": "2024-07-05",
   "window_days": 14,
   "min_polls": 3,
   "min_contests": 5,
   "polls": {
-    "count": 1662,
+    "count": 1651,
     "first": "2020-01-10",
     "last": "2026-12-23"
   },
   "by_elections": {
     "paired": 451,
-    "compared": 430,
+    "compared": 425,
     "first": "2024-08-15",
     "last": "2026-12-17",
     "left_out": {
       "after_last_poll": 0,
-      "too_few_polls_at_the_by_election": 21,
+      "too_few_polls_at_the_by_election": 26,
       "too_few_polls_at_the_previous_election": 0
     },
     "previous_election_years": {
       "2021": 32,
-      "2022": 85,
+      "2022": 82,
       "2023": 83,
-      "2024": 140,
+      "2024": 138,
       "2025": 31,
       "2026": 59
     },
@@ -36,57 +37,57 @@
   "table": [
     {
       "party": "Conservative",
-      "contests": 403,
+      "contests": 399,
       "blank_because": null,
       "by_election_mean": -5.4,
-      "by_election_median": -4.6,
-      "polls_mean": -6.4,
-      "polls_median": -5.5,
-      "difference_mean": 1,
-      "difference_lower_quartile": -5,
-      "difference_upper_quartile": 7.6,
+      "by_election_median": -4.7,
+      "polls_mean": -6.2,
+      "polls_median": -5.4,
+      "difference_mean": 0.7,
+      "difference_lower_quartile": -5.2,
+      "difference_upper_quartile": 7.1,
       "months_compared": 21,
       "months_above_polls": 9
     },
     {
       "party": "Green Party",
-      "contests": 249,
+      "contests": 247,
       "blank_because": null,
-      "by_election_mean": -2,
+      "by_election_mean": -1.9,
       "by_election_median": -2.4,
       "polls_mean": 2.7,
       "polls_median": 3.7,
       "difference_mean": -4.7,
-      "difference_lower_quartile": -9.5,
+      "difference_lower_quartile": -9.4,
       "difference_upper_quartile": -1.5,
       "months_compared": 18,
       "months_above_polls": 2
     },
     {
       "party": "Labour",
-      "contests": 371,
+      "contests": 367,
       "blank_because": null,
       "by_election_mean": -10.6,
       "by_election_median": -10.5,
-      "polls_mean": -13.6,
+      "polls_mean": -13.5,
       "polls_median": -16.3,
-      "difference_mean": 3,
-      "difference_lower_quartile": -3.5,
+      "difference_mean": 2.9,
+      "difference_lower_quartile": -3.7,
       "difference_upper_quartile": 9.6,
       "months_compared": 21,
-      "months_above_polls": 16
+      "months_above_polls": 15
     },
     {
       "party": "Liberal Democrats",
-      "contests": 283,
+      "contests": 279,
       "blank_because": null,
       "by_election_mean": -0.5,
       "by_election_median": -1.4,
-      "polls_mean": 1.9,
-      "polls_median": 2,
-      "difference_mean": -2.4,
-      "difference_lower_quartile": -8.6,
-      "difference_upper_quartile": 2.8,
+      "polls_mean": 2.1,
+      "polls_median": 2.3,
+      "difference_mean": -2.5,
+      "difference_lower_quartile": -8.7,
+      "difference_upper_quartile": 2.7,
       "months_compared": 20,
       "months_above_polls": 7
     },
@@ -106,15 +107,15 @@
     },
     {
       "party": "Reform UK",
-      "contests": 117,
+      "contests": 116,
       "blank_because": null,
-      "by_election_mean": 0.5,
+      "by_election_mean": 0.3,
       "by_election_median": -2.9,
       "polls_mean": 2.3,
       "polls_median": -0.8,
-      "difference_mean": -1.9,
+      "difference_mean": -2,
       "difference_lower_quartile": -6.1,
-      "difference_upper_quartile": 0.7,
+      "difference_upper_quartile": 0.6,
       "months_compared": 10,
       "months_above_polls": 2
     },
@@ -242,22 +243,22 @@
       "month": "2024-09",
       "parties": {
         "Conservative": {
-          "contests": 4,
+          "contests": 0,
           "by_election_median": null,
           "polls_median": null
         },
         "Green Party": {
-          "contests": 2,
+          "contests": 0,
           "by_election_median": null,
           "polls_median": null
         },
         "Labour": {
-          "contests": 4,
+          "contests": 0,
           "by_election_median": null,
           "polls_median": null
         },
         "Liberal Democrats": {
-          "contests": 4,
+          "contests": 0,
           "by_election_median": null,
           "polls_median": null
         },
@@ -267,7 +268,7 @@
           "polls_median": null
         },
         "Reform UK": {
-          "contests": 1,
+          "contests": 0,
           "by_election_median": null,
           "polls_median": null
         },
@@ -289,22 +290,22 @@
         "Conservative": {
           "contests": 26,
           "by_election_median": 0.3,
-          "polls_median": 0.9
+          "polls_median": 2.5
         },
         "Green Party": {
           "contests": 20,
           "by_election_median": -1.6,
-          "polls_median": 1.7
+          "polls_median": 1.5
         },
         "Labour": {
           "contests": 24,
           "by_election_median": -11.9,
-          "polls_median": -14.4
+          "polls_median": -14.2
         },
         "Liberal Democrats": {
           "contests": 20,
           "by_election_median": -1.2,
-          "polls_median": 1.8
+          "polls_median": 2.8
         },
         "Plaid Cymru": {
           "contests": 0,
@@ -339,17 +340,17 @@
         "Green Party": {
           "contests": 11,
           "by_election_median": -2.4,
-          "polls_median": 2.2
+          "polls_median": 2.1
         },
         "Labour": {
           "contests": 14,
           "by_election_median": -12.1,
-          "polls_median": -12.7
+          "polls_median": -13.8
         },
         "Liberal Democrats": {
           "contests": 12,
           "by_election_median": 1.3,
-          "polls_median": 1.6
+          "polls_median": 1.7
         },
         "Plaid Cymru": {
           "contests": 0,
@@ -379,22 +380,22 @@
         "Conservative": {
           "contests": 9,
           "by_election_median": -6.8,
-          "polls_median": -1.8
+          "polls_median": 1
         },
         "Green Party": {
           "contests": 5,
           "by_election_median": -8.3,
-          "polls_median": 3.3
+          "polls_median": 2.5
         },
         "Labour": {
           "contests": 9,
           "by_election_median": -18.4,
-          "polls_median": -18.7
+          "polls_median": -16.9
         },
         "Liberal Democrats": {
           "contests": 6,
           "by_election_median": 1.3,
-          "polls_median": 1.7
+          "polls_median": 2.2
         },
         "Plaid Cymru": {
           "contests": 0,

@@ -116,6 +116,9 @@ export function initTallyOverTime(root: HTMLElement): void {
     manual.hidden = true;
   }
 
+  /** draw() leaves the box in use alone, so it is given its new date before it takes the focus. */
+  const focusStart = () => { startDate.value = state.start; startDate.focus(); };
+
   startRange.addEventListener("input", () => move({ start: isoOf(Math.min(Number(startRange.value), dayNumber(state.end) - 1)) }));
   endRange.addEventListener("input", () => move({ end: isoOf(Math.max(Number(endRange.value), dayNumber(state.start) + 1)) }));
   // A date typed part way is not a date yet: wait for one inside the record.
@@ -152,7 +155,7 @@ export function initTallyOverTime(root: HTMLElement): void {
     const view = target.closest<HTMLElement>("[data-view]")?.dataset.view;
     if (view) { open = null; move({ table: view === "polls" ? "polls" : undefined }, false); return; }
     const from = target.closest<HTMLElement>(".tl-offer")?.dataset.from;
-    if (from) { move({ start: from }); startDate.focus(); return; }
+    if (from) { move({ start: from }); focusStart(); return; }
     const row = target.closest<HTMLElement>("[data-row]")?.dataset.row;
     if (!row) return;
     open = open === row ? null : row;
@@ -165,9 +168,12 @@ export function initTallyOverTime(root: HTMLElement): void {
     // Fetched as the reader reaches for the button: a phone's share sheet must open soon after the press.
     const ready = () => { maker().then((m) => m.loadFonts()).catch(() => {}); };
     for (const type of ["pointerenter", "touchstart", "focus"]) save.addEventListener(type, ready, { once: true, passive: true });
+    // Never disabled: a button that is loses the keyboard's place on the page.
+    let making = false;
     save.addEventListener("click", async () => {
+      if (making) return;
+      making = true;
       const [l, view] = [league!, tableView()];
-      save.disabled = true;
       copied.textContent = "Making the image";
       try {
         const done = await (await maker()).saveCard(series, l, view);
@@ -175,7 +181,7 @@ export function initTallyOverTime(root: HTMLElement): void {
       } catch {
         copied.textContent = "The image could not be made. Please try again.";
       }
-      save.disabled = false;
+      making = false;
     });
   }
   find("all").addEventListener("click", () => move({ hidden: [] }, false));
@@ -184,7 +190,7 @@ export function initTallyOverTime(root: HTMLElement): void {
     move({ start: (e.currentTarget as HTMLElement).dataset.start! });
     startRange.focus();
   });
-  find("reset").addEventListener("click", () => { open = null; move(own); startDate.focus(); });
+  find("reset").addEventListener("click", () => { open = null; move(own); focusStart(); });
   find("copy").addEventListener("click", async () => {
     const address = `${location.origin}${root.dataset.home}#${writeHash(state)}`;
     try {
@@ -201,7 +207,9 @@ export function initTallyOverTime(root: HTMLElement): void {
   /** "#expected" is the polls view: links to it are older than the switch between the two. */
   const anchored = () => Boolean(table) && location.hash === "#expected";
   window.addEventListener("hashchange", () => {
-    const next = anchored() ? { ...state, table: "polls" as const } : readHash(series, location.hash, own);
+    // The page's own links to the two views.
+    const next = anchored() ? { ...state, table: "polls" as const }
+      : table && location.hash === "#seats" ? { ...state, table: undefined } : readHash(series, location.hash, own);
     if (next) { state = next; draw(); }
     if (anchored()) table!.scrollIntoView();
   });

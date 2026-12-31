@@ -6,6 +6,7 @@ import { partyProse } from "../lib/pageSummaries";
 import { partyColour } from "../lib/predictions";
 import { shortPartyLabel } from "../lib/siteData";
 import { TALLY_PATH } from "../lib/byElectionTally";
+import { ADJUSTED } from "../lib/tallyLeague";
 import { pollsPagePath } from "../lib/tallyOverTimeData";
 
 interface Props { rows: ContestChance[]; previous: string }
@@ -22,7 +23,7 @@ const sentence = `Going by the last result here and the national polls, ${list.l
   <p>{sentence}</p>
   <div class="split" aria-hidden="true">{rows.map((r) => <span style={`flex:${r.chance};background:${partyColour(r.party)}`}></span>)}</div>
   <ul>{rows.map((r) => <li><span class="swatch" style={`background:${partyColour(r.party)}`}></span>{shortPartyLabel(r.party)} {pct(r.chance)}{r.won > 0 && <strong> won</strong>}</li>)}</ul>
-  <p class="note">Worked out afterwards from the ward's result on {prettyElectionDate(previous)} and the change in national polls since. It is not a forecast we published. <a href={`${pollsPagePath() ?? TALLY_PATH}#expected`}>Every party against the polls</a></p>
+  <p class="note">Worked out afterwards from the ward's result on {prettyElectionDate(previous)} and the change in national polls since. {ADJUSTED} It is not a forecast we published. <a href={`${pollsPagePath() ?? TALLY_PATH}#expected`}>Every party against the polls</a>. <a href={`${TALLY_PATH}#expected-method`}>How this is worked out</a>.</p>
 </div>
 
 <style>

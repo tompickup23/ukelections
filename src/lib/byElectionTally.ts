@@ -362,7 +362,7 @@ export const loadTallyViews = () => (_views ??= tallyViews());
 export const mainTally = () => loadTallyViews().find((v) => v.main) ?? null;
 
 /* ------------------------------------------------------------------ */
-/* The two charts under the main table                                 */
+/* The share it takes to win                                           */
 /* ------------------------------------------------------------------ */
 
 export const WINNING_SHARE_CARD = `${TALLY_PATH}winning-share`;
@@ -454,62 +454,6 @@ export function winningShareCard(chart: WinningShare, view: TallyView): OgEntry 
     subline: `Contests for one seat with a full count, ${prettyElectionDate(view.from)} to ${prettyElectionDate(view.to)}`,
     accentColour: "#e3d9c3",
     footerNote: "Source: Democracy Club and council declarations",
-  };
-}
-
-export interface RunningSeries {
-  party: string; name: string; total: number;
-  /** One step for each day the party won: the day and its total from then. */
-  steps: Array<{ date: string; total: number }>;
-}
-export interface RunningTotal {
-  from: string; to: string; top: number; series: RunningSeries[];
-  elections: string[]; summary: string;
-}
-
-/** Seats won by each party as the period goes on. Every party in the table with a seat, in the table's order. */
-export function runningTotals(view: TallyView, data: TallyData = loadTallyData()): RunningTotal | null {
-  insideRecord(view);
-  const byDate = [...view.list].sort((a, b) => byText(a.date, b.date));
-  const series: RunningSeries[] = view.rows.filter((r) => r.seats > 0).map((r) => {
-    const steps: RunningSeries["steps"] = [];
-    let total = 0;
-    for (const c of byDate) {
-      const won = c.winners.filter((w) => w.party === r.party).length;
-      if (!won) continue;
-      total += won;
-      if (steps.at(-1)?.date === c.date) steps.at(-1)!.total = total;
-      else steps.push({ date: c.date, total });
-    }
-    return { party: r.party, name: r.name, total, steps };
-  });
-  if (!series.length) return null;
-
-  const max = Math.max(...series.map((s) => s.total));
-  const unit = max > 100 ? 50 : 10;
-  const top = Math.ceil(max / unit) * unit;
-  const elections = data.periods
-    .filter((p) => p.id.startsWith("since-may-") && p.start_date >= view.from && p.start_date <= view.to)
-    .map((p) => p.start_date).sort();
-
-  // Independents and pooled groups are not a party, so the sentence does not rank them.
-  const parties = series.filter((s) => s.party !== "Independent" && s.party !== "Other").sort((a, b) => b.total - a.total || byText(a.party, b.party));
-  const span = `From ${prettyElectionDate(view.from)} to ${prettyElectionDate(view.to)}`;
-  const at = (total: number) => parties.filter((s) => s.total === total).map((s) => partyProse(s.party));
-  let ending = "";
-  if (parties.length && view.ranked) {
-    const first = at(parties[0].total);
-    const next = parties.find((s) => s.total < parties[0].total);
-    const then = next ? at(next.total) : [];
-    ending = first.length > 1
-      ? ` The highest party lines end level: ${listAnd(first)}, on ${num(parties[0].total)} seats each.`
-      : ` The highest party line ends on ${num(parties[0].total)} seats, for ${first[0]}`
-        + (next ? `, followed by ${listAnd(then)} on ${num(next.total)}${then.length > 1 ? " each" : ""}.` : ".");
-  }
-  const summary = `${span}, each line adds up the council by-election seats won by one party or group.${ending}`;
-
-  return {
-    from: view.from, to: view.to, top, series, elections, summary,
   };
 }
 

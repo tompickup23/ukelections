@@ -67,7 +67,7 @@ const drawn = { live: false };
   .tl-chart i { position: absolute; box-sizing: border-box; }
   .tl-gain, .tl-loss { inset-block: 15%; box-shadow: inset 0 0 0 1px var(--muted); }
   .tl-nought { inset-block: -35%; width: 1px; background: var(--ink-soft); }
-  .tl-band-mark { inset-block: 18%; border-radius: var(--space-2xs); background: var(--border); }
+  .tl-band-mark { inset-block: 18%; border-radius: var(--space-2xs); background: var(--border); box-shadow: inset 0 0 0 1px var(--muted); }
   .tl-tick { inset-block: 0; width: 4px; margin-left: -2px; background: var(--ink); }
   .tl-dot { top: 50%; width: var(--space-md); height: var(--space-md); margin: calc(var(--space-md) / -2); border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--muted); }
   .tot .tl-table .tl-more td { padding: 0 0 var(--space-sm) var(--space-md); text-align: left; }
@@ -90,8 +90,9 @@ const drawn = { live: false };
     .tl-table.tl-net .tl-chart > * { display: none; }
     .tot .tl-table.tl-net th:first-child { width: 38%; }
     .tot .tl-table.tl-net thead th:last-child { width: 21%; }
-    .tot .tl-table.tl-polls th:first-child { width: 34%; }
-    .tot .tl-table.tl-polls .tl-chart { width: 32%; }
+    /* Room for "Independents" on the narrowest phone, or the drawing covers the end of the name. */
+    .tot .tl-table:is(.tl-polls, .tl-won) th:first-child { width: 39%; }
+    .tot .tl-table:is(.tl-polls, .tl-won) .tl-chart { width: 26%; }
     .tot .tl-table td.tl-net { font-size: var(--text-h3); }
   }
 </style>

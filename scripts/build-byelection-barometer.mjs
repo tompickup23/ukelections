@@ -61,15 +61,16 @@ function main() {
     periods: buildPeriodSummaries(corpus, readJson("data/tally/periods.json").periods),
   };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
-  const { polls, ukRows } = loadPolls(readJson);
+  const { polls, ukRows, noAreaRows } = loadPolls(readJson);
   const against = {
     generated_by: "scripts/build-byelection-barometer.mjs",
     generated_at: out.generated_at,
     method:
       "For each council by-election paired with the ward's previous ordinary result, the change in each party's share, beside the change in the unweighted 14 day mean of Great Britain Westminster polls between the same two dates. Changes and counts only.",
     poll_source:
-      "Great Britain Westminster polls, each row naming its pollster, parsed from Wikipedia's opinion polling tables (CC BY-SA 4.0); United Kingdom samples left out.",
+      "Great Britain Westminster polls, each row naming its pollster, parsed from Wikipedia's opinion polling tables (CC BY-SA 4.0); United Kingdom, Wales and London samples left out.",
     uk_sample_rows_left_out: ukRows,
+    rows_with_no_sample_area_left_out: noAreaRows,
     ...buildPollsAgainst(corpus, polls),
   };
   writeFileSync(POLLS_OUT, JSON.stringify(against, null, 2) + "\n");
