@@ -198,7 +198,7 @@ const by = doc.by_elections;
   <p class="caption">
     <strong>Polls:</strong> {doc.polls.count.toLocaleString("en-GB")} Great Britain Westminster polls with fieldwork ending
     {" "}{longDate(doc.polls.first)} to {longDate(doc.polls.last)}, from <a href="/polling/">the polling record</a> and
-    Wikipedia's opinion polling tables (CC BY-SA 4.0), each naming its pollster; United Kingdom samples are left out.
+    Wikipedia's opinion polling tables (CC BY-SA 4.0), each naming its pollster; samples of the United Kingdom, Wales or London are left out.
     The average is the unweighted mean of polls ending in the {doc.window_days} days to a date, at least {doc.min_polls} of them.
     <strong> By-elections:</strong> {by.compared} of {by.paired} paired council by-elections from {longDate(doc.counts_from)},
     compared to {longDate(by.last)}, from Democracy Club and councils' declarations where checked.
@@ -206,6 +206,11 @@ const by = doc.by_elections;
     {" "}{by.left_out.too_few_polls_at_the_by_election + by.left_out.too_few_polls_at_the_previous_election} with fewer than
     {" "}{doc.min_polls} polls in a window.
     Data: <a href="https://github.com/tompickup23/ukelections/blob/main/data/transparency/polls-against-byelections.json">polls-against-byelections.json</a>.
+  </p>
+  <p class="caption">
+    <strong>Correction, 31 December 2026.</strong> Eleven polls of Wales or London had been averaged in as polls of Great
+    Britain. Without them, average changes in the table moved by up to 0.3 points, and five contests from September 2024
+    no longer have enough polls to compare.
   </p>
 </section>
 

@@ -16,7 +16,7 @@
 //
 // No share LEVEL ever leaves this file: the output holds changes and counts.
 
-import { isUnitedKingdomSample } from "./poll-sample-area.mjs";
+import { isGreatBritainSample, isUnitedKingdomSample } from "./poll-sample-area.mjs";
 import { median, stoodBoth, partyInProse, SHOWN_LANES } from "./byelection-barometer.mjs";
 
 export const WINDOW_DAYS = 14;
@@ -51,28 +51,34 @@ const sameShares = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])
 
 /**
  * @param {(file: string) => {polls: any[]}} read
- * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number}}
+ * Only rows marked as Great Britain samples count. United Kingdom samples are
+ * left out, as on the site's GB series, and so is any row with no stated area:
+ * the eleven of those held are Wales or London polls the first extract picked
+ * up by mistake (data/polling/polls-against/regional-samples-left-out.json).
+ *
+ * @returns {{polls: Array<{date: string, pollster: string, shares: object}>, ukRows: number, noAreaRows: number}}
  */
 export function loadPolls(read) {
   const polls = [];
   let ukRows = 0;
+  let noAreaRows = 0;
+  const counts = (p) => {
+    if (isGreatBritainSample(p.area)) return true;
+    if (isUnitedKingdomSample(p.area)) ukRows += 1;
+    else noAreaRows += 1;
+    return false;
+  };
   for (const file of POLL_FILES) {
     for (const p of read(file).polls) {
-      // United Kingdom samples are left out, as on the site's GB series.
-      if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
-      polls.push({ date: p.fieldwork_end, pollster: p.pollster, shares: p.shares });
+      if (counts(p)) polls.push({ date: p.fieldwork_end, pollster: p.pollster, shares: p.shares });
     }
   }
-  const held = [];
-  for (const p of read(LEDGER_FILE).polls) {
-    if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
-    held.push(p);
-  }
+  const held = read(LEDGER_FILE).polls.filter(counts);
   for (const p of held) polls.push({ date: p.date, pollster: p.pollster, shares: p.shares });
   const later = [];
   for (const p of read(AFTER_JOIN_FILE).polls) {
     if (p.fieldwork_end <= JOIN_DATE) continue;
-    if (isUnitedKingdomSample(p.area)) { ukRows += 1; continue; }
+    if (!counts(p)) continue;
     const row = { date: p.fieldwork_end, pollster: p.pollster, shares: p.shares };
     const sameAs = (q) => q.pollster === row.pollster && sameShares(q.shares, row.shares);
     const redated = held.some((q) => sameAs(q) && q.date >= addDays(row.date, -REDATE_DAYS));
@@ -81,7 +87,7 @@ export function loadPolls(read) {
   }
   polls.push(...later);
   polls.sort((a, b) => a.date.localeCompare(b.date));
-  return { polls, ukRows };
+  return { polls, ukRows, noAreaRows };
 }
 
 const addDays = (iso, n) => {
