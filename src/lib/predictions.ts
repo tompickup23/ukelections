@@ -44,7 +44,6 @@ let _cached: {
   backtest: any;
   senedd: any;
   holyrood: any;
-  history: { results: Array<any>; by_ballot: Record<string, any>; by_ward_slug: Record<string, string[]> };
   laProj: any;
   laImd: any;
 } | null = null;
@@ -57,10 +56,9 @@ function load() {
   const backtest = JSON.parse(readFileSync(path.join(ROOT, "data/backtests/may-2024-summary.json"), "utf8"));
   const senedd = JSON.parse(readFileSync(path.join(ROOT, "data/predictions/may-2026/senedd.json"), "utf8"));
   const holyrood = JSON.parse(readFileSync(path.join(ROOT, "data/predictions/may-2026/holyrood.json"), "utf8"));
-  const history = JSON.parse(readFileSync(path.join(ROOT, "data/history/dc-historic-results.json"), "utf8"));
   const laProj = JSON.parse(readFileSync(path.join(ROOT, "data/features/la-ethnic-projections.json"), "utf8"));
   const laImd = JSON.parse(readFileSync(path.join(ROOT, "data/features/la-imd.json"), "utf8"));
-  _cached = { identity, predictions, summary, backtest, senedd, holyrood, history, laProj, laImd };
+  _cached = { identity, predictions, summary, backtest, senedd, holyrood, laProj, laImd };
   return _cached;
 }
 
@@ -70,7 +68,13 @@ export function loadSummary() { return load().summary; }
 export function loadBacktest() { return load().backtest; }
 export function loadSenedd() { return load().senedd; }
 export function loadHolyrood() { return load().holyrood; }
-export function loadHistory() { return load().history; }
+
+/** Read on its own: the archive is gitignored, and most callers never need it. */
+let _history: { results: Array<any>; by_ballot: Record<string, any>; by_ward_slug: Record<string, string[]> } | null = null;
+export function loadHistory() {
+  return (_history ??= JSON.parse(readFileSync(path.join(ROOT, "data/history/dc-historic-results.json"), "utf8")) as NonNullable<typeof _history>);
+}
+
 export function loadLaProj() { return load().laProj; }
 export function loadLaImd() { return load().laImd; }
 
