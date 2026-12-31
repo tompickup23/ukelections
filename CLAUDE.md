@@ -7,10 +7,13 @@ Astro static site for UK-wide election intelligence — `ukelections.co.uk`.
 ```bash
 npm test
 npm run check
-npm run build                          # iteration build, ~25s
-BUILD_OG=1 npm run build               # full build with all 812 OG cards (slow — see timing note below)
+npm run build                          # build without OG cards, about 4 min for 4,328 pages (31 Dec 2026)
+BUILD_OG=1 npm run build               # full build with every OG card, 1,077 on 31 Dec 2026 (slow, see timing note below)
 npm run ge:refresh                     # one-command polling refresh → GE pipeline rerun → Restore Britain overlay
 ```
+
+A build needs `data/history/dc-historic-results.json`, which is gitignored. In a
+new worktree, link it from the main checkout or the build stops with `ENOENT`.
 
 ## Build pipeline (production cron, vps-main)
 
@@ -99,7 +102,7 @@ ssh vps-main
 cd /root/ukelections && git pull --ff-only --autostash && git log --oneline -1   # see the pull-fights-output note under Deployment
 npm ci                                                                          # the nightly installs only its own checkout
 npm test --silent
-rm -rf dist .astro node_modules/.vite && npm run build                          # ~5 min, 3,820 pages
+rm -rf dist .astro node_modules/.vite && npm run build                          # ~4 min on the Mac, 4,328 pages
 rm -rf /tmp/uke-deploy-x && cp -a dist /tmp/uke-deploy-x                        # never deploy the shared dist
 set -a; . /opt/dashboard/.env; set +a
 wrangler pages deploy /tmp/uke-deploy-x --project-name ukelections --branch main --commit-dirty=true
@@ -158,7 +161,7 @@ curl -s https://ukelections.co.uk/ | grep -o 'og:image" content="[^"]*"'
 That line is what the build itself decided, so it cannot be fooled the way a
 card URL can. **If per-page cards matter for a launch, deploy from the publisher
 path or pass `BUILD_OG=1` to whatever you deploy with — a plain `npm run build`
-silently drops all 811.**
+silently drops all of them.**
 
 The paragraph this replaces said cards were off, citing "step 9 runs a plain
 `npm run build`". Step 9 is in `refresh-pipeline.mjs`, which runs on no cron, so
@@ -193,12 +196,12 @@ first and every page falls back to the committed `/og-default.png`.
 
 ```bash
 npm run ge:refresh                                          # ~30s
-BUILD_OG=1 npx astro build                                  # ~3 min (Pagefind index + 812 OG cards + 3,810 HTML pages)
+BUILD_OG=1 npx astro build                                  # Pagefind index, every OG card and HTML page; see the timings above
 rsync -az --delete dist/ vps-main:/tmp/ukelections-dist/    # ~5s
 ssh vps-main 'set -a; . /opt/dashboard/.env; set +a; wrangler pages deploy /tmp/ukelections-dist --project-name ukelections --branch main'   # ~40s
 ```
 
-Total ≈ 4 min wall-clock end-to-end.
+The card pass dominates the wall-clock time; without `BUILD_OG` the whole run is a few minutes.
 
 **Never `wrangler pages deploy dist` against `/root/ukelections/dist` directly.**
 Cron and other sessions build in that same checkout; a concurrent build empties
@@ -208,11 +211,11 @@ deploying: `cp -a dist /tmp/uke-deploy-$$ && wrangler pages deploy /tmp/uke-depl
 
 **Cross-repo data dependency (10 Aug 2026):** `scripts/aggregate-lsoa-to-ward-demographics.py` and `src/lib/lancashireLcc2025.js` read `/Users/tompickup/clawd/burnley-council/data` directly off disk — a hardcoded absolute path, not an API. Local-only (not in CI); output gets committed. Only works on this Mac with `clawd` present at that exact path.
 
-## Architecture (19 May 2026 state)
+## Architecture (first written 19 May 2026, checked against the build 31 December 2026)
 
 **Design system**
 - Token-driven CSS in `src/styles/global.css` — spacing scale (`--space-*`), type scale (`--text-*`), party-aligned accents (`--accent`, `--accent-2`, `--accent-3`, `--accent-teal`), status palette (`--status-warn-*`, `--status-good-text`, `--status-bad-text`), tooltip surfaces.
-- System-preference dark mode via `@media (prefers-color-scheme: dark)`. Header + footer + tooltips + status callouts all flip cleanly.
+- Dark mode follows the system preference, and the header button saves a choice (`uke-theme` in localStorage, set as `data-theme` on `<html>`). Header + footer + tooltips + status callouts all flip cleanly.
 - Tailwind has been removed (was dead weight); no utility framework in use.
 
 **Shared components (`src/components/`)**
@@ -224,23 +227,23 @@ deploying: `cp -a dist /tmp/uke-deploy-$$ && wrangler pages deploy /tmp/uke-depl
 - `CommonsHorseshoe.astro` — 650-dot Parliament composition diagram, pure SVG, ideological left-to-right ordering.
 - `ConstituencyChoropleth.astro` — interactive UK map (650 constituencies, ONS PCS24 BUC simplified to 218KB) with click-through to seat pages, tooltip with party strip, clickable legend filter.
 - `MiniMap.astro` — per-place thumbnail SVG, supports `pcon | lad | ward`. Boundary cache shared at module load, keyed by kind **and fidelity**. `detail="full"` reads a more detailed boundary than the simplified default; the component renders at build time and ships no JS, so the cost is one parse per Astro process. For constituencies "full" is `data/geography/pcon24-bgc.geojson` (Nov 2026): the ONS BGC layer, thinned by `scripts/fetch-pcon24-bgc.mjs` with a shared-border Douglas-Peucker (`scripts/lib/simplify-shared-borders.mjs`) at 1/400 of the smallest adjoining seat's size, which is under a pixel at map scale. The old "full" file, BUC, kept Holborn and St Pancras to 8 vertices and the median seat to 31; BGC gives 77 and about 200. Every seat page uses it, and paths are clipped to the frame and written to 0.1px, so a seat map costs about 8 KB of HTML (median). Councils use BGC as "full" too (`data/geography/lad24-bgc.geojson`, used by the uncovered-council stub pages); wards still use BSC as "full". 77 GE model records carry no `pcon24cd`; the seat page falls back to `data/identity/parliament-lookup-codes.json` for the map code, the same fallback `/your-area/` uses. `pcon24-buc-raw.geojson` stays for geometry tests (region hubs, the Holborn ward aggregation).
-- `WardResultsMap.astro`: a council's wards coloured by who topped the poll on 7 May 2026. It reads `data/geography/wd26-bgc.geojson` (Nov 2026): the ONS May 2026 ward layer at BGC, thinned to about a pixel by `scripts/fetch-council-boundaries-bgc.mjs`, which also writes the council file. The BSC file it read before kept the median ward to 14 vertices and the median Camden ward to 8; BGC gives 41 and 24. A map is drawn for 132 councils. `src/lib/wardBoundaryJoin.ts` does the matching: by ONS ward code first; then, for the 17 councils whose wards were redrawn for 2026 and carry Democracy Club slugs in `wards-may-2026.json`, by ward name inside that council; then, for six county councils, to `data/geography/ced26-bgc.geojson` (ONS county electoral divisions, May 2026, each tagged with its county by the fetch script) by code or by name inside the county. A name only matches when it is unique in that council or county, and the one spelling that differs between Democracy Club and ONS is an explicit alias. East Surrey and West Surrey draw no map: ONS holds only the old Surrey County Council divisions, and 11 of the 81 new unitary wards have no division of the same name. The LGBCE or Ordnance Survey boundaries for those wards are open work.
+- `WardResultsMap.astro`: a council's wards coloured by who topped the poll on 7 May 2026. It reads `data/geography/wd26-bgc.geojson` (Nov 2026): the ONS May 2026 ward layer at BGC, thinned to about a pixel by `scripts/fetch-council-boundaries-bgc.mjs`, which also writes the council file. The BSC file it read before kept the median ward to 14 vertices and the median Camden ward to 8; BGC gives 41 and 24. A map was drawn on 134 council pages on 31 December 2026. `src/lib/wardBoundaryJoin.ts` does the matching: by ONS ward code first; then, for the 17 councils whose wards were redrawn for 2026 and carry Democracy Club slugs in `wards-may-2026.json`, by ward name inside that council; then, for six county councils, to `data/geography/ced26-bgc.geojson` (ONS county electoral divisions, May 2026, each tagged with its county by the fetch script) by code or by name inside the county. A name only matches when it is unique in that council or county, and the one spelling that differs between Democracy Club and ONS is an explicit alias. East Surrey and West Surrey draw no map: ONS holds only the old Surrey County Council divisions, and 11 of the 81 new unitary wards have no division of the same name. The LGBCE or Ordnance Survey boundaries for those wards are open work.
 - `Search.astro` — Pagefind UI mount, `/` hotkey, native `<dialog>` modal.
 
 **Per-page elevation (Tier B)**
-Every detail page renders data as visual, not text. `/polling/` has a trend chart; `/by-elections/makerfield/` has race-bar hero + Scenario A/B side-by-side; `/councils/` has composition `<PartyBars />`; `/past-results/` has per-party MAE chart; `/seats/[council]/` has accuracy `<StatCard />` row + LAD mini-map; `/seats/parliament/[slug]/` has side-by-side predicted-vs-actual bars + PCON mini-map.
+Every detail page renders data as visual, not text. `/polling/` has a trend chart; `/by-elections/makerfield/` has race-bar hero + Scenario A/B side-by-side; `/councils/` has composition `<PartyBars />`; `/past-results/` has per-party MAE chart; `/seats/[council]/` has accuracy `<StatCard />` row + `<WardResultsMap />` (stub pages for uncovered councils have a LAD mini-map); `/seats/parliament/[slug]/` has side-by-side predicted-vs-actual bars + PCON mini-map.
 
 **OG cards (Tier C)**
-- Card list: `src/lib/ogEntries.ts` — the single source of truth for which pages get a card and what's on it. 812 entries (homepage, GE forecast hub, by-elections, polling, past-results, councils, 650 parliament seats, 156 councils). Returns `[]` when `BUILD_OG` is unset.
+- Card list: `src/lib/ogEntries.ts` — the single source of truth for which pages get a card and what's on it. 1,077 entries on 31 December 2026: 650 parliament seats, 156 councils, 182 council by-elections, 38 polling days, 36 tally cards and 15 hub and other pages. The by-election and tally counts grow with the data. Returns `[]` when `BUILD_OG` is unset.
 - Endpoint: `src/pages/og/[...slug].png.ts` — renders one 1200×630 PNG per entry.
 - Renderer: `src/lib/ogRenderer.ts` — Satori → SVG → Resvg → PNG.
 - Each card embeds a mini stacked race bar with real per-page party shares + candidate sub-labels.
-- Gated behind `BUILD_OG=1` so iteration builds stay <30s.
+- Gated behind `BUILD_OG=1` so iteration builds skip the card pass.
 - Fonts: Sora-ExtraBold + Manrope-SemiBold/Regular static TTFs in `data/fonts/`.
 - Fallback: `public/og-default.png` for the ~3,000 ward pages and every page on a `BUILD_OG=0` build. Regenerate with `npm run build:og-default` (needs Node ≥ 23); the output is committed. It must stay a **PNG** — the old `/og-card.svg` fallback was inert, since no major social platform renders an SVG `og:image`.
 
 **Search (Tier C)**
-- Pagefind via `astro-pagefind` integration. Indexes 3,810 dist/ HTML pages.
+- Pagefind via `astro-pagefind` integration. Indexed 4,328 pages on 31 December 2026.
 - `<main data-pagefind-body>` scopes the index.
 - Lazy-loaded UI via dynamic `<script>` injection — dodges Vite's static analyser.
 
@@ -292,6 +295,42 @@ shared address (`&table=polls`) and the saved picture (`tallyCard.ts`).
 - Never add May election seats to by-election seats: the net figures count
   different things.
 
+## Tally pages (Dec 2026)
+
+Every count comes from `data/tally/` (see "By-election tally record" above). The routes are
+`/by-elections/tally/` (since the July 2024 general election),
+`/by-elections/tally/<start>/` for each starting point in `periods.json`,
+`/by-elections/tally/party/` and `/by-elections/tally/party/<party>/`. Year
+lists are `/by-elections/archive/<year>/`. Only some are offered to search
+engines: the rule is in `data/tally/README.md`.
+
+## The locked May 2027 forecast (30 Dec 2026)
+
+Vintage 1 of the ward forecast for 6 May 2027 is locked and published.
+`data/transparency/preregistration-2027-v1.json` is its manifest, with a sha256
+for every file. The published model is `mixN`
+(`data/forecasts/may-2027/wards-2026-12-30-mixn.json`), with its polls beside
+it: 4,397 of 4,405 wards in 194 English councils. A second model, C2, is sealed
+and is not in this repository.
+
+- **Never edit the files in `data/forecasts/may-2027/` or the manifest.** A
+  forecast file that no longer matches its hash stops every build
+  (`src/lib/wardForecast2027.ts`).
+- A later vintage is a new file and a new manifest
+  (`scripts/preregister-sealed.mjs` refuses to overwrite one). The pages show
+  the newest.
+- **Any change to the models or to who is assumed to stand needs a dated
+  addendum to `docs/preregistration-2027.md` before vintage 2 is computed**,
+  with its rules set before its scores are seen.
+- Vintage 2 follows the statements of persons nominated (computed as 9 April
+  2027, not yet verified) and vintage 3 is 26 to 30 April. Scoring follows
+  section 3 of the protocol. Each vintage needs Tom's yes to publish.
+- Ward shares and the party named first are shown, on council and ward pages
+  and `/elections/2027/`. No win chances, seat counts or seat ranges: each was
+  tested and failed (addendum, terms 9 and F).
+- To preview an unlocked run, point `UKE_FORECAST_PREVIEW` at a file outside
+  the repository. `scripts/audit-seo.mjs` rejects a build that holds one.
+
 ## Public changelog (Dec 2026)
 
 **Every PR adds one file** saying what readers will see, at
@@ -339,7 +378,7 @@ renders it.
 
 ## Model calibration (21 Aug 2026)
 
-Three fitted corrections sit between the raw model and the published forecast. Each lives in `data/calibration/`, each carries its own hold-out validation, and each is fitted by a script you re-run after every real election.
+Four fitted corrections sit between the raw model and the published May 2026 forecast. They do not touch the locked May 2027 forecast below. `data/calibration/` also holds the general election win probability, regional dampening and by-election reliability fits. Each lives in `data/calibration/`, each carries its own hold-out validation, and each is fitted by a script you re-run after every real election.
 
 | File | What it does | Fitted by | Held-out effect |
 |---|---|---|---|
@@ -465,7 +504,7 @@ from a named source only; never fill it from the ward's last election.
 1. **Don't render text where a chart can render the data.** The homepage hero + ConstituencyChoropleth + CommonsHorseshoe are the gold standard. Apply the same treatment to any new page.
 2. **Use design tokens** — `--space-*`, `--text-*`, `--accent-*`, `--status-*`. Never hardcode hex literals in component CSS.
 3. **Every component renders in both light + dark mode** — verify with `@media (prefers-color-scheme: dark)` in your reload cycle.
-4. **`BUILD_OG=1` is opt-in for local builds, and the nightly publisher sets it.** So production has per-page cards and your `npm run build` does not. Builds without it skip the 811-card Satori pass and fall back to the committed `/og-default.png`. That is a supported state, not a broken one — the fallback is a real 1200×630 PNG and every page points at it.
+4. **`BUILD_OG=1` is opt-in for local builds, and the nightly publisher sets it.** So production has per-page cards and your `npm run build` does not. Builds without it skip the Satori card pass and fall back to the committed `/og-default.png`. That is a supported state, not a broken one — the fallback is a real 1200×630 PNG and every page points at it.
 4b. **Only advertise an OG card the build actually rendered.** `BaseLayout` asks `hasOgCard()` (from `ogEntries.ts`) before pointing `og:image` at `/og/<slug>.png`. Cloudflare Pages serves a missing path as the HTML 404 body under a **200**, so a dangling card URL doesn't 404 — it silently hands crawlers `text/html` and kills the preview. Add a page to `ogEntries.ts` if you want it to have a card; never hand-write the meta path.
 5. **Party colours are saturated by design** — they look fine in both modes; don't dark-mode them.
 6. **Boundaries are committed.** `data/geography/*.geojson` files are checked in (raw + simplified). Re-download via the ArcGIS REST pattern at `services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/...`.
