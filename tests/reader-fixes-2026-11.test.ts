@@ -80,10 +80,10 @@ describe("ward or division", () => {
   const councils = new Map<string, string>();
   for (const w of identity.wards) if (w.tier === "local") councils.set(w.council_slug, w.council_name);
 
-  it("calls every county council's areas divisions, and every other council's wards", () => {
+  it("calls the areas of every county council, and of Somerset (SI 2026/1047, article 3), divisions, and every other council's wards", () => {
     const divisionCouncils = [...councils.values()].filter((n) => councilAreaNoun(n).kind === "division").sort();
     expect(divisionCouncils).toEqual([
-      "East Sussex", "Essex", "Gloucestershire", "Hampshire", "Hertfordshire", "Norfolk", "Suffolk", "Surrey", "West Sussex",
+      "East Sussex", "Essex", "Gloucestershire", "Hampshire", "Hertfordshire", "Norfolk", "Somerset", "Suffolk", "Surrey", "West Sussex",
     ]);
     for (const name of ["East Surrey", "West Surrey", "East Hertfordshire", "Burnley", "Camden"]) {
       expect(councilAreaNoun(name).one, name).toBe("ward");

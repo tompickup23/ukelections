@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 // Guards the two by-election feeds that a silent failure hid for four months:
@@ -33,19 +33,32 @@ describe("by-election sidecar", () => {
   });
 });
 
+/** Every polling day the contest files hold, from the date each file name ends in. */
+const contestDays = () => [...new Set(readdirSync("data/contests/local-byelections").flatMap((f) => f.match(/-(\d{4}-\d{2}-\d{2})\.json$/)?.[1] ?? []))].sort();
+/** Polling days after the scorecard's window that are more than 14 days past. */
+const overdueRounds = (days, windowTo, now = Date.now()) => days.filter((day) => day > windowTo && (now - Date.parse(`${day}T00:00:00Z`)) / 86_400_000 > 14);
+
 describe("local by-election scorecard", () => {
   const doc = read("data/results/local-byelections.json");
 
   it("does not silently fall more than a fortnight behind live results", () => {
     // This is deliberately a window check, rather than trusting generated_at:
-    // rewriting an old scorecard must not look like a refresh. Council
-    // by-elections happen most weeks, and a two-week allowance leaves room for
-    // declarations to arrive while making the previous months-long freeze fail.
-    const ageDays = (Date.now() - Date.parse(`${doc.window.to}T00:00:00Z`)) / 86_400_000;
-    expect(
-      ageDays,
-      `scorecard ends on ${doc.window.to}; add the declared rounds before publishing`,
-    ).toBeLessThanOrEqual(14);
+    // rewriting an old scorecard must not look like a refresh. The two-week
+    // allowance leaves room for declarations to arrive. It counts from polling
+    // days that happened, not from today: no council voted between 17 December
+    // 2026 and 12 January 2027, and a plain age limit turned every pull request
+    // red over Christmas with no round to add. The contest files are held to
+    // their own freshness limit in local-byelection-contests.test.mjs.
+    expect(overdueRounds(contestDays(), doc.window.to), `scorecard ends on ${doc.window.to}; add the declared rounds before publishing`).toEqual([]);
+  });
+
+  it("still fails when a round that polled over a fortnight ago is missing", () => {
+    const now = Date.parse("2026-12-31T13:00:00Z");
+    expect(overdueRounds(["2026-12-10", "2026-12-17", "2027-01-12"], "2026-12-17", now)).toEqual([]);
+    expect(overdueRounds(["2026-12-10", "2026-12-17", "2027-01-12"], "2026-12-10", now)).toEqual(["2026-12-17"]);
+    expect(overdueRounds(["2027-01-12"], "2026-12-17", Date.parse("2027-01-26T00:00:00Z"))).toEqual([]);
+    expect(overdueRounds(["2027-01-12"], "2026-12-17", Date.parse("2027-01-27T00:00:00Z"))).toEqual(["2027-01-12"]);
+    expect(contestDays().length).toBeGreaterThan(20);
   });
 
   it("declares a window that contains every round it holds, ending on the last one", () => {

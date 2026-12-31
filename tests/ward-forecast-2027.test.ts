@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { lockedForecast, modelRecord, orderedShares, previewForecast, summariseCouncil } from "../src/lib/wardForecast2027";
+import { normaliseAreaName } from "../src/lib/wardBoundaryJoin";
+import { isClose, lockedForecast, matchWardForecast, modelRecord, orderedShares, previewForecast, summariseCouncil } from "../src/lib/wardForecast2027";
 
 // Made-up shares for a made-up council: no figure here comes from the model.
 const ward = (id: string, shares: Record<string, number> | null, extra = {}) => ({
@@ -80,6 +81,24 @@ describe("what a council page says", () => {
     expect(orderedShares(c.wards[1])).toEqual([["Labour", 0.5], ["Conservative", 0.3], ["Green Party", 0.2]]);
     expect(summariseCouncil("elsewhere", doc().wards as any)).toBeNull();
   });
+  it("names the locked file's leader first where two shares are equal", () => {
+    const tied = ward("T", { "Reform UK": 0.253, Conservative: 0.2162, Others: 0.253 }, {}) as any;
+    tied.forecast.leader = "Others";
+    expect(orderedShares(tied).map(([p]) => p)).toEqual(["Others", "Reform UK", "Conservative"]);
+    tied.forecast.leader = "Reform UK";
+    expect(orderedShares(tied)[0][0]).toBe("Reform UK");
+  });
+  it("counts exactly 5 points apart as not under 5", () => {
+    expect(isClose(ward("A", { Labour: 0.2658, Conservative: 0.2158 }) as any)).toBe(false);
+    expect(isClose(ward("A", { Labour: 0.2657, Conservative: 0.2158 }) as any)).toBe(true);
+    expect(isClose(ward("A", null) as any)).toBe(false);
+  });
+  it("shows the locked file's own leader first in every ward", () => {
+    const f = lockedForecast()!;
+    const wrong = f.wards.filter((w) => w.forecast && orderedShares(w)[0][0] !== w.forecast.leader).map((w) => w.id);
+    expect(wrong).toEqual([]);
+    for (const w of f.wards) if (w.forecast) expect(Object.values(w.forecast.shares).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 3);
+  });
   it("gives the record in every past May, the worst included", () => {
     const r = modelRecord("2027-01-30");
     expect(r.map((x) => x.year)).toEqual(["2019", "2021", "2022", "2023", "2024", "2025", "2026"]);
@@ -88,6 +107,8 @@ describe("what a council page says", () => {
     // A lock made late in the year before still uses the January record, not the kinder April one.
     expect(modelRecord("2026-12-28")).toEqual(r);
     expect(modelRecord("2027-04-28").find((x) => x.year === "2025")).toMatchObject({ called: 668 });
+    expect(r.find((x) => x.year === "2025")!.error).toBe(9.17);
+    expect(r.find((x) => x.year === "2026")!.error).toBe(5.28);
     for (const x of [...r, ...modelRecord("2027-04-28")]) expect(x.pct).toBeCloseTo((100 * x.called) / x.wards, 1);
   });
   it("gives no chance, seat total or control in the display", () => {
@@ -95,5 +116,39 @@ describe("what a council page says", () => {
     expect(text).toContain("not seats");
     expect(text).toContain("No chances of winning are given");
     expect(text).not.toMatch(/seat range of|expected seats|% chance|likely to win/i);
+  });
+});
+
+describe("which forecast a ward page shows", () => {
+  const all = [
+    ward("Cudworth", { Labour: 0.6, Conservative: 0.4 }, { gss_code: "E05000001" }),
+    ward("Moor & Vale", { Labour: 0.6, Conservative: 0.4 }, { gss_code: "E05000002" }),
+    ward("Redrawn", { Labour: 0.6, Conservative: 0.4 }, { boundaries: "new" }),
+    ward("Empty", null, { gss_code: "E05000003" }),
+  ] as any[];
+  const page = (ward_name: string, gss_code: string | null, council_slug = "testshire") => ({ ward_name, gss_code, council_slug });
+  it("uses the ONS code, whatever the page's spelling", () => {
+    expect(matchWardForecast(page("Moor and Vale Ward", "E05000002"), all)?.ward_name).toBe("Moor & Vale");
+    expect(matchWardForecast(page("Empty", "E05000003"), all)).toBeNull();
+  });
+  it("never falls back to a name when the page has a code: the old ward may have different boundaries", () => {
+    expect(matchWardForecast(page("Cudworth", "E05999999"), all)).toBeNull();
+  });
+  it("matches by name inside the council only where the page has no code", () => {
+    expect(matchWardForecast(page("Moor and Vale", "TST:moor-and-vale"), all)?.gss_code).toBe("E05000002");
+    expect(matchWardForecast(page("Cudworth", null, "elsewhere"), all)).toBeNull();
+    expect(matchWardForecast(page("Redrawn", null), all)).toBeNull();
+    expect(matchWardForecast(page("Cudworth", null), [...all, all[0]])).toBeNull();
+  });
+  it("agrees with the ONS May 2026 ward layer wherever a real page is matched by name", () => {
+    const layer = JSON.parse(readFileSync("data/geography/wd26-bgc.geojson", "utf8")).features;
+    const names = new Map(layer.map((f: any) => [f.properties.WD26CD, normaliseAreaName(f.properties.WD26NM)]));
+    const pages = JSON.parse(readFileSync("data/identity/wards-may-2026.json", "utf8")).wards
+      .filter((w: any) => w.tier === "local" && !/^[EW]\d{8}$/.test(w.gss_code ?? ""));
+    const { wards } = lockedForecast()!;
+    const matched = pages.map((p: any) => [p, matchWardForecast(p, wards)] as const).filter(([, w]: any) => w);
+    // Barnsley, Bradford and the other councils redrawn for May 2026: these pages showed no forecast at all.
+    expect(matched.length).toBeGreaterThan(300);
+    for (const [p, w] of matched) expect([p.ward_slug, names.get(w.gss_code)]).toEqual([p.ward_slug, normaliseAreaName(p.ward_name)]);
   });
 });

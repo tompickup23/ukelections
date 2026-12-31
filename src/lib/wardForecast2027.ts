@@ -16,6 +16,7 @@ import path from "node:path";
 import councils2027 from "../../data/identity/councils-2027.json";
 import earlier from "../../research/ward-model-2026-11/results/backtest_mixn_earlier.json";
 import may2026 from "../../research/ward-model-2026-11/results/backtest_mixn_may26.json";
+import { normaliseAreaName } from "./wardBoundaryJoin";
 
 export interface ForecastWard {
   id: string;
@@ -123,23 +124,51 @@ export function councilForecast2027(slug: string): CouncilForecast | null {
   return f && summariseCouncil(slug, f.wards);
 }
 
-/** The forecast for one existing ward, matched by ONS code only. */
-export function wardForecastByCode(gss: string | null | undefined): ForecastWard | null {
-  return (gss && wardForecast2027()?.wards.find((w) => w.gss_code === gss && w.forecast)) || null;
-}
-
-export function orderedShares(w: ForecastWard): Array<[string, number]> {
-  return Object.entries(w.forecast?.shares ?? {}).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
+export interface WardPage {
+  council_slug?: string | null;
+  ward_name?: string | null;
+  gss_code?: string | null;
 }
 
 /**
- * How often the model named the right party in each past May, run as at the
+ * The forecast for one existing ward page, by ONS code. Councils whose wards
+ * were redrawn for May 2026 have page records with a Democracy Club slug where
+ * the code should be ("BNS:cudworth"), so those are matched by name inside the
+ * council, only where the name is unique there and the 2027 boundaries are the
+ * present ones. A page with an ONS code is never matched by name.
+ */
+export function matchWardForecast(page: WardPage, all: ForecastWard[]): ForecastWard | null {
+  if (/^[EW]\d{8}$/.test(page.gss_code ?? "")) return all.find((w) => w.gss_code === page.gss_code && w.forecast) ?? null;
+  const name = normaliseAreaName(page.ward_name ?? "");
+  const same = all.filter((w) => w.council_slug === page.council_slug && normaliseAreaName(w.ward_name) === name);
+  return name && same.length === 1 && same[0].boundaries === "current" && same[0].forecast ? same[0] : null;
+}
+
+export function wardForecastForPage(page: WardPage): ForecastWard | null {
+  return matchWardForecast(page, wardForecast2027()?.wards ?? []);
+}
+
+/** Largest first. Where two shares are equal to four places, the party the locked file names as leader comes first. */
+export function orderedShares(w: ForecastWard): Array<[string, number]> {
+  const lead = (party: string) => (party === w.forecast?.leader ? 1 : 0);
+  return Object.entries(w.forecast?.shares ?? {}).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1] || lead(b[0]) - lead(a[0]));
+}
+
+/** First two under 5 points apart. The file holds four decimal places, so compare in those units: 0.2658 less 0.2158 is not under 0.05. */
+export function isClose(w: ForecastWard): boolean {
+  const s = orderedShares(w);
+  return s.length > 1 && Math.round((s[0][1] - s[1][1]) * 10_000) < 500;
+}
+
+/**
+ * How often the model named the right party in each past May, and how many points
+ * its shares were out by on average (the back-test's "share error"), run as at the
  * back-test's date nearest this lock: 31 January, or 26 April. Read from the back-test's own files.
  */
 export const recordForm = (runDate: string) => (runDate < "2027-04-01" ? "january" : "april");
-export function modelRecord(runDate: string): Array<{ year: string; called: number; wards: number; pct: number }> {
+export function modelRecord(runDate: string): Array<{ year: string; called: number; wards: number; pct: number; error: number }> {
   const form = recordForm(runDate);
-  const past = Object.entries((earlier as any).mays).map(([day, r]: [string, any]) => ({ year: day.slice(0, 4), called: r[form].mixN.called, wards: r[form].wards, pct: r[form].mixN.pct }));
+  const past = Object.entries((earlier as any).mays).map(([day, r]: [string, any]) => ({ year: day.slice(0, 4), called: r[form].mixN.called, wards: r[form].wards, pct: r[form].mixN.pct, error: r[form].mixN.error }));
   const list = (may2026 as any).lists["A: 2,945 scheduled wards that voted"][`mixN ${form}`];
-  return [...past, { year: "2026", called: list.called, wards: list.wards, pct: list.pct }].sort((a, b) => a.year.localeCompare(b.year));
+  return [...past, { year: "2026", called: list.called, wards: list.wards, pct: list.pct, error: list.share_error }].sort((a, b) => a.year.localeCompare(b.year));
 }

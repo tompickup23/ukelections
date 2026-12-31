@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T03:06:38.780Z",
+  "generated_at": "2026-12-30T09:34:11.255Z",
   "slug": "north-hertfordshire-royston-palace-2026-12-17",
   "status": "concluded",
   "contest": {
@@ -37,9 +37,9 @@
   },
   "field": {
     "candidate_count": 6,
-    "locked": false,
-    "sopn_published": false,
-    "sopn_url": null,
+    "locked": true,
+    "sopn_published": true,
+    "sopn_url": "https://candidates.democracyclub.org.uk/media/official_documents/local.north-hertfordshire.royston-palace.by.2026-12-17/sopn/2026-11-20T16%3A30%3A58.732521%2B00%3A00/Royston_Palace.pdf",
     "parties": [
       "Conservative",
       "Green Party",
@@ -49,42 +49,6 @@
       "Restore Britain"
     ],
     "candidates": [
-      {
-        "name": "Neil Almond",
-        "party_name": "Restore Britain",
-        "votes": 114,
-        "elected": false,
-        "party": "Restore Britain",
-        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
-        "accessed_at": "2026-12-23"
-      },
-      {
-        "name": "Callum Lachlan Bartram-Bell",
-        "party_name": "Conservative and Unionist Party",
-        "votes": 190,
-        "elected": false,
-        "party": "Conservative",
-        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
-        "accessed_at": "2026-12-23"
-      },
-      {
-        "name": "Ruby Clachan",
-        "party_name": "Green Party",
-        "votes": 62,
-        "elected": false,
-        "party": "Green Party",
-        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
-        "accessed_at": "2026-12-23"
-      },
-      {
-        "name": "Harrison Edwards",
-        "party_name": "Reform UK",
-        "votes": 162,
-        "elected": false,
-        "party": "Reform UK",
-        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
-        "accessed_at": "2026-12-23"
-      },
       {
         "name": "Alex Prosser-Snelling",
         "party_name": "Liberal Democrats",
@@ -100,6 +64,42 @@
         "votes": 253,
         "elected": false,
         "party": "Labour",
+        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Callum Lachlan Bartram-Bell",
+        "party_name": "Conservative and Unionist Party",
+        "votes": 190,
+        "elected": false,
+        "party": "Conservative",
+        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Harrison Edwards",
+        "party_name": "Reform UK",
+        "votes": 162,
+        "elected": false,
+        "party": "Reform UK",
+        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Neil Almond",
+        "party_name": "Restore Britain",
+        "votes": 114,
+        "elected": false,
+        "party": "Restore Britain",
+        "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "name": "Ruby Clachan",
+        "party_name": "Green Party",
+        "votes": 62,
+        "elected": false,
+        "party": "Green Party",
         "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
         "accessed_at": "2026-12-23"
       }
@@ -271,10 +271,139 @@
     "source": "https://democracy.north-herts.gov.uk/mgElectionAreaResults.aspx?XXR=0&ID=500000112&RPID=504933582",
     "usable_as_baseline": true
   },
-  "forecast": null,
-  "no_forecast_reason": [
-    "The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."
-  ],
+  "forecast": {
+    "method": "ward_prior_plus_byelection_swing",
+    "method_label": "2024-05-02 ward result plus measured by-election swing",
+    "never_blended": true,
+    "baseline": {
+      "election_date": "2024-05-02",
+      "seats_contested": 2,
+      "notional_single_seat": false,
+      "shares": {
+        "Reform UK": 0,
+        "Labour": 0.38375165125495375,
+        "Conservative": 0.24834874504623514,
+        "Liberal Democrats": 0.23910171730515192,
+        "Green Party": 0,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0.1287978863936592,
+        "Other": 0
+      },
+      "source_label": "Democracy Club",
+      "source": "https://democracy.north-herts.gov.uk/mgElectionAreaResults.aspx?XXR=0&ID=500000112&RPID=504933582"
+    },
+    "swing": {
+      "stratum": "ge2024_era|reform_entering",
+      "stratum_used": true,
+      "contests_used": 15,
+      "window_days": 365,
+      "logodds_shifts": {
+        "Labour": -1.2016010112437718,
+        "Conservative": -0.5966409457726061,
+        "Liberal Democrats": -0.4301127557553184,
+        "Green Party": 0.10314924082937671
+      },
+      "ratio_at_25pct": {
+        "Labour": 0.3644211885964334,
+        "Conservative": 0.6203449491222287,
+        "Liberal Democrats": 0.7127212143656431,
+        "Green Party": 1.0793374994336566
+      },
+      "entry_shares": {
+        "Reform UK": 0.26095617529880477
+      },
+      "entry_counts": {
+        "Reform UK": 15,
+        "Labour": 0,
+        "Conservative": 0,
+        "Liberal Democrats": 1,
+        "Green Party": 4,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 2,
+        "Independent": 1,
+        "Other": 1
+      },
+      "party_counts": {
+        "Reform UK": 0,
+        "Labour": 13,
+        "Conservative": 15,
+        "Liberal Democrats": 10,
+        "Green Party": 10,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0,
+        "Other": 0
+      }
+    },
+    "central": {
+      "Reform UK": 0.35154202059615736,
+      "Labour": 0.21247581646083158,
+      "Conservative": 0.2073681348910657,
+      "Liberal Democrats": 0.2286140280519454,
+      "Green Party": 0,
+      "SNP": 0,
+      "Plaid Cymru": 0,
+      "Restore Britain": 0,
+      "Independent": 0,
+      "Other": 0
+    },
+    "win_probability": {
+      "Reform UK": 0.493,
+      "Labour": 0.17675,
+      "Conservative": 0.18175,
+      "Liberal Democrats": 0.1485
+    },
+    "bands": {
+      "Reform UK": {
+        "p10": 0.12118057734146141,
+        "p50": 0.3280668612546007,
+        "p90": 0.5355956339623927
+      },
+      "Labour": {
+        "p10": 0.08477173050915934,
+        "p50": 0.20356330649582882,
+        "p90": 0.3829219835870238
+      },
+      "Conservative": {
+        "p10": 0.07778337784051591,
+        "p50": 0.1988498503704501,
+        "p90": 0.38447593914129685
+      },
+      "Liberal Democrats": {
+        "p10": 0.11201557106410133,
+        "p50": 0.21690591184556948,
+        "p90": 0.37403508855981543
+      }
+    },
+    "winner": "Reform UK",
+    "runner_up": "Conservative",
+    "margin_pp": 12.292799254421197,
+    "leader_probability": 0.493,
+    "too_close_to_call": true,
+    "sigma_inflation": 1.75,
+    "caveats": [
+      "Green Party is standing where it has no prior ward result and the corpus holds too few comparable entries to price one.",
+      "Restore Britain is standing where it has no prior ward result and the corpus holds too few comparable entries to price one.",
+      "Priced from an entry prior, not from this ward: Reform UK (median of 15). A party with no prior result here is given the median share it took where it first entered a comparable contest. That median carries the era and the entry pattern and nothing about this ward, so it is the weakest number on this page."
+    ],
+    "unpriced_parties": [
+      "Green Party",
+      "Restore Britain"
+    ],
+    "entry_priced_parties": [
+      "Reform UK"
+    ],
+    "cannot_see": [
+      "Candidate quality and local name recognition, which decide more local by-elections than national swing does.",
+      "Any ward-level campaign, and which parties actually knocked on doors.",
+      "Turnout, which across the 1145 council by-elections we hold a figure for has run from 5% to 78%, median 28%. A small electorate moves fast and nothing here has a view on who turns out."
+    ]
+  },
+  "no_forecast_reason": null,
   "result": {
     "declared": true,
     "seats_contested": 1,
@@ -299,7 +428,13 @@
     "total_votes": 1142,
     "source": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
     "outcome": "Liberal Democrats gain from Labour",
-    "grading": null,
+    "grading": {
+      "graded_against": "current_rebuild",
+      "note": "No snapshot of the projection as published exists for this contest, so it is graded against the current rebuild. That grade can move as older by-elections are ingested into the swing corpus.",
+      "projected_winner": "Reform UK",
+      "call_correct": false,
+      "mae_pp": 8.355966070239601
+    },
     "checked_at": "2026-12-23",
     "accessed_at": "2026-12-23",
     "review_status": "hand_verified_declaration",
@@ -309,8 +444,7 @@
   "sources": [
     {
       "label": "Returning officer declaration (verified)",
-      "url": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf",
-      "accessed_at": "2026-12-23"
+      "url": "https://www.north-herts.gov.uk/sites/default/files/2026-12/20261216%20-%20Declaration%20of%20results.pdf"
     },
     {
       "label": "Democracy Club, EveryElection",
@@ -320,7 +454,5 @@
       "label": "Democracy Club, candidates",
       "url": "https://candidates.democracyclub.org.uk/elections/local.north-hertfordshire.royston-palace.by.2026-12-17/"
     }
-  ],
-  "result_updated_at": "2026-12-23",
-  "results_updated_at": "2026-12-23"
+  ]
 }

@@ -5,7 +5,7 @@
  * seat count or chance of control: docs/preregistration-2027.md, term 9 and F.
  */
 import PartyBars from "./PartyBars.astro";
-import { councilForecast2027, modelRecord, orderedShares, recordForm, wardForecast2027, type ForecastWard } from "../lib/wardForecast2027";
+import { councilForecast2027, isClose, modelRecord, orderedShares, recordForm, wardForecast2027 } from "../lib/wardForecast2027";
 import { longDate } from "../lib/nextElections";
 import { formatPct, partyColour } from "../lib/predictions";
 import { shortPartyLabel } from "../lib/siteData";
@@ -25,10 +25,7 @@ const record = meta ? modelRecord(meta.run_date) : [];
 const worst = [...record].sort((a, b) => a.pct - b.pct)[0];
 const best = [...record].sort((a, b) => b.pct - a.pct)[0];
 const n = (x: number) => x.toLocaleString("en-GB");
-const isClose = (w: ForecastWard) => {
-  const s = orderedShares(w);
-  return s.length > 1 && s[0][1] - s[1][1] < 0.05;
-};
+const errors = record.map((r) => r.error).sort((a, b) => a - b);
 const close = c ? c.wards.filter(isClose).length : 0;
 const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
 ---
@@ -92,6 +89,7 @@ const noun = (x: number) => (x === 1 ? areaNoun.one : areaNoun.many);
     <p>
       Tested on past elections, this model named the right party in between {worst.pct}% ({worst.year}) and {best.pct}% ({best.year}) of wards.
       It did worst when support moved sharply. It was partly chosen using these elections, so expect it to do less well in 2027.
+      Its vote shares were out by an average of {errors[0].toFixed(1)} to {errors[errors.length - 1].toFixed(1)} points a party, depending on the year.
     </p>
     <PartyBars rows={record.map((r) => ({ party: `May ${r.year}`, pct: r.pct / 100, value: `${r.pct}%` }))} colourOverride={() => "var(--accent-3)"} />
     <p class="caption">

@@ -2,6 +2,12 @@
 // kept out of CouncilDetail.astro so the rules can be tested.
 
 import type { WardResultSummary } from "./may7WardResult";
+import { TITLE_LIMIT } from "./seo";
+
+/** "Burnley council", but "Watford Borough Council" as it stands, not "Watford Borough Council council". */
+export function councilPhrase(councilName: string): string {
+  return / council$/i.test(councilName) ? councilName : `${councilName} council`;
+}
 
 /**
  * "[Council] election results 2026 and next election" (quality reset,
@@ -9,7 +15,18 @@ import type { WardResultSummary } from "./may7WardResult";
  * verified; an unverified council gets the results half alone, as PR 141 made
  * the snippet do.
  */
-export function councilTitle(councilName: string, nextKnown: boolean): string {
+export function councilTitle(councilName: string, nextKnown: boolean, forecast2027 = false, byElectionOnly = false): string {
+  // A council with a locked May 2027 forecast leads with it: that is the
+  // question people search for between now and polling day.
+  // The longest form that fits in a search result; a council that held only a
+  // by-election in May 2026 is not said to have 2026 results.
+  if (nextKnown && forecast2027) {
+    const forms = byElectionOnly
+      ? [`${councilPhrase(councilName)} election 2027: ward by ward forecast`, `${councilPhrase(councilName)} election 2027 forecast`]
+      : [`${councilPhrase(councilName)} election 2027: forecast and 2026 results`, `${councilName} election 2027: forecast and 2026 results`];
+    forms.push(`${councilName} election 2027 forecast`);
+    return forms.find((form) => form.length <= TITLE_LIMIT) ?? forms[forms.length - 1];
+  }
   return nextKnown
     ? `${councilName} election results 2026 and next election`
     : `${councilName} election results 2026`;
@@ -23,7 +40,18 @@ export function councilDescription(input: {
   nextLabel: string | null;
   /** "ward", or "division" on a county council (councilAreaNoun). */
   areaNoun?: string;
+  /** True only where the page shows the locked May 2027 forecast. */
+  forecast2027?: boolean;
+  /** True where the council's only May 2026 contest was a by-election. */
+  byElectionOnly?: boolean;
 }): string {
+  if (input.forecast2027 && input.nextLabel) {
+    const area = input.areaNoun ?? "ward";
+    const lead = `${input.councilName} votes on ${input.nextLabel}. See our locked forecast of each party's vote share, ${area} by ${area}`;
+    for (const candidate of [...(input.byElectionOnly ? [] : [`${lead}, and the 7 May 2026 results.`]), `${lead}.`]) {
+      if (candidate.length < 160) return candidate;
+    }
+  }
   const base = `${input.councilName}, 7 May 2026: ${input.controlHeadline}.`;
   const seats = ` ${input.seatsUp} seats contested, with each ${input.areaNoun ?? "ward"}'s result.`;
   const next = input.nextLabel ? ` Next: ${input.nextLabel}.` : "";
