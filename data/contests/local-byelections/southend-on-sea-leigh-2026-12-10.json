@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T03:06:38.775Z",
+  "generated_at": "2026-12-30T09:34:11.216Z",
   "slug": "southend-on-sea-leigh-2026-12-10",
   "status": "concluded",
   "contest": {
@@ -37,9 +37,9 @@
   },
   "field": {
     "candidate_count": 8,
-    "locked": false,
-    "sopn_published": false,
-    "sopn_url": null,
+    "locked": true,
+    "sopn_published": true,
+    "sopn_url": "https://candidates.democracyclub.org.uk/media/official_documents/local.southend-on-sea.leigh.by.2026-12-10/sopn/2026-11-16T14%3A42%3A07.170411%2B00%3A00/Leigh.pdf",
     "parties": [
       "Conservative",
       "Green Party",
@@ -51,20 +51,11 @@
     ],
     "candidates": [
       {
-        "name": "Frank Thomas Bird",
-        "party_name": "Reform UK",
-        "votes": 359,
-        "elected": false,
-        "party": "Reform UK",
-        "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
-        "accessed_at": "2026-12-13"
-      },
-      {
-        "name": "Stephen Joseph Cummins",
-        "party_name": "Liberal Democrats",
-        "votes": 130,
-        "elected": false,
-        "party": "Liberal Democrats",
+        "name": "Simon Gittus",
+        "party_name": "Green Party",
+        "votes": 1101,
+        "elected": true,
+        "party": "Green Party",
         "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
         "accessed_at": "2026-12-13"
       },
@@ -78,20 +69,11 @@
         "accessed_at": "2026-12-13"
       },
       {
-        "name": "Simon Gittus",
-        "party_name": "Green Party",
-        "votes": 1101,
-        "elected": true,
-        "party": "Green Party",
-        "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
-        "accessed_at": "2026-12-13"
-      },
-      {
-        "name": "Rio Holder",
-        "party_name": "Restore Britain",
-        "votes": 74,
+        "name": "Frank Thomas Bird",
+        "party_name": "Reform UK",
+        "votes": 359,
         "elected": false,
-        "party": "Restore Britain",
+        "party": "Reform UK",
         "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
         "accessed_at": "2026-12-13"
       },
@@ -105,11 +87,20 @@
         "accessed_at": "2026-12-13"
       },
       {
-        "name": "Jason Stephen Pilley",
-        "party_name": "The Moon And Serpent Party",
-        "votes": 3,
+        "name": "Stephen Joseph Cummins",
+        "party_name": "Liberal Democrats",
+        "votes": 130,
         "elected": false,
-        "party": "Other",
+        "party": "Liberal Democrats",
+        "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "name": "Rio Holder",
+        "party_name": "Restore Britain",
+        "votes": 74,
+        "elected": false,
+        "party": "Restore Britain",
         "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
         "accessed_at": "2026-12-13"
       },
@@ -117,6 +108,15 @@
         "name": "Tyler Christian Tobin",
         "party_name": "Confelicity",
         "votes": 15,
+        "elected": false,
+        "party": "Other",
+        "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "name": "Jason Stephen Pilley",
+        "party_name": "The Moon And Serpent Party",
+        "votes": 3,
         "elected": false,
         "party": "Other",
         "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
@@ -290,10 +290,155 @@
     "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
     "usable_as_baseline": true
   },
-  "forecast": null,
-  "no_forecast_reason": [
-    "The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."
-  ],
+  "forecast": {
+    "method": "ward_prior_plus_byelection_swing",
+    "method_label": "2026-05-07 ward result plus measured by-election swing",
+    "never_blended": true,
+    "baseline": {
+      "election_date": "2026-05-07",
+      "seats_contested": 1,
+      "notional_single_seat": false,
+      "shares": {
+        "Reform UK": 0.21112028626479493,
+        "Labour": 0.04514175612441508,
+        "Conservative": 0.08945774841728599,
+        "Liberal Democrats": 0.21249655931736858,
+        "Green Party": 0.3581062482796587,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0.0789980732177264,
+        "Other": 0.004679328378750344
+      },
+      "source_label": "Democracy Club",
+      "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1"
+    },
+    "swing": {
+      "stratum": "post_may_2025|reform_already_stood",
+      "stratum_used": true,
+      "contests_used": 76,
+      "window_days": 365,
+      "logodds_shifts": {
+        "Reform UK": -0.3094399094176372,
+        "Labour": 0.3160499468893786,
+        "Conservative": -0.22997260982568646,
+        "Liberal Democrats": -0.24783735763989279,
+        "Green Party": -0.4786098283007022,
+        "Independent": -0.11652273000901092
+      },
+      "ratio_at_25pct": {
+        "Reform UK": 0.7861658305803664,
+        "Labour": 1.2550716226554461,
+        "Conservative": 0.8375741437312504,
+        "Liberal Democrats": 0.8258056693376834,
+        "Green Party": 0.6847570314028307,
+        "Independent": 0.9151749196392648
+      },
+      "entry_shares": {
+        "Green Party": 0.12803530947860844,
+        "Restore Britain": 0.06623375336948409,
+        "Independent": 0.07269494881923431
+      },
+      "entry_counts": {
+        "Reform UK": 0,
+        "Labour": 4,
+        "Conservative": 3,
+        "Liberal Democrats": 4,
+        "Green Party": 6,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 22,
+        "Independent": 12,
+        "Other": 1
+      },
+      "party_counts": {
+        "Reform UK": 75,
+        "Labour": 65,
+        "Conservative": 68,
+        "Liberal Democrats": 47,
+        "Green Party": 58,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 6,
+        "Other": 2
+      }
+    },
+    "central": {
+      "Reform UK": 0.20660157958693118,
+      "Labour": 0.07664569781567589,
+      "Conservative": 0.09113292853232752,
+      "Liberal Democrats": 0.2189477186293424,
+      "Green Party": 0.32331229219514074,
+      "SNP": 0,
+      "Plaid Cymru": 0,
+      "Restore Britain": 0.08335978324058226,
+      "Independent": 0,
+      "Other": 0
+    },
+    "win_probability": {
+      "Reform UK": 0.12075,
+      "Labour": 0.018,
+      "Conservative": 0.03725,
+      "Liberal Democrats": 0.289,
+      "Green Party": 0.4775,
+      "Restore Britain": 0.0575
+    },
+    "bands": {
+      "Reform UK": {
+        "p10": 0.09671449495829415,
+        "p50": 0.1764874650957187,
+        "p90": 0.3105903206191038
+      },
+      "Labour": {
+        "p10": 0.023020053060094383,
+        "p50": 0.06872857417204042,
+        "p90": 0.17782434821100476
+      },
+      "Conservative": {
+        "p10": 0.024698384145725682,
+        "p50": 0.07978951853587354,
+        "p90": 0.21029612331156913
+      },
+      "Liberal Democrats": {
+        "p10": 0.05142327318942839,
+        "p50": 0.19923919498496528,
+        "p90": 0.43064302654011843
+      },
+      "Green Party": {
+        "p10": 0.07574578000369882,
+        "p50": 0.2867240857982942,
+        "p90": 0.5102487412453951
+      },
+      "Restore Britain": {
+        "p10": 0.016405211816325253,
+        "p50": 0.07234384435873653,
+        "p90": 0.2409247174952044
+      }
+    },
+    "winner": "Green Party",
+    "runner_up": "Liberal Democrats",
+    "margin_pp": 10.436457356579835,
+    "leader_probability": 0.4775,
+    "too_close_to_call": true,
+    "sigma_inflation": 1.75,
+    "caveats": [
+      "Other is standing where it has no prior ward result and the corpus holds too few comparable entries to price one.",
+      "Priced from an entry prior, not from this ward: Restore Britain (median of 22). A party with no prior result here is given the median share it took where it first entered a comparable contest. That median carries the era and the entry pattern and nothing about this ward, so it is the weakest number on this page."
+    ],
+    "unpriced_parties": [
+      "Other"
+    ],
+    "entry_priced_parties": [
+      "Restore Britain"
+    ],
+    "cannot_see": [
+      "Candidate quality and local name recognition, which decide more local by-elections than national swing does.",
+      "Any ward-level campaign, and which parties actually knocked on doors.",
+      "Turnout, which across the 1145 council by-elections we hold a figure for has run from 5% to 78%, median 28%. A small electorate moves fast and nothing here has a view on who turns out."
+    ]
+  },
+  "no_forecast_reason": null,
   "result": {
     "declared": true,
     "seats_contested": 1,
@@ -318,7 +463,13 @@
     "total_votes": 2389,
     "source": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
     "outcome": "Green Party hold",
-    "grading": null,
+    "grading": {
+      "graded_against": "current_rebuild",
+      "note": "No snapshot of the projection as published exists for this contest, so it is graded against the current rebuild. That grade can move as older by-elections are ingested into the swing corpus.",
+      "projected_winner": "Green Party",
+      "call_correct": true,
+      "mae_pp": 7.807017826950051
+    },
     "checked_at": "2026-12-13",
     "accessed_at": "2026-12-13",
     "review_status": "hand_verified_declaration",
@@ -328,8 +479,7 @@
   "sources": [
     {
       "label": "Returning officer declaration (verified)",
-      "url": "https://www.southend.gov.uk/elections-registering-vote/election-results-1",
-      "accessed_at": "2026-12-13"
+      "url": "https://www.southend.gov.uk/elections-registering-vote/election-results-1"
     },
     {
       "label": "Democracy Club, EveryElection",
@@ -339,7 +489,5 @@
       "label": "Democracy Club, candidates",
       "url": "https://candidates.democracyclub.org.uk/elections/local.southend-on-sea.leigh.by.2026-12-10/"
     }
-  ],
-  "result_updated_at": "2026-12-13",
-  "results_updated_at": "2026-12-13"
+  ]
 }

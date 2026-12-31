@@ -3,6 +3,10 @@
  * electoral division layer the results map draws from, once per build, and
  * applies the map's own rule (councilAreaKind in wardBoundaryJoin.ts).
  * Routes and data fields keep the word "ward"; only reader-facing text moves.
+ *
+ * That layer holds counties only. Somerset is a unitary council that elects by
+ * division (The Somerset (Electoral Changes) Order 2026, SI 2026/1047, article
+ * 3), so it is named here.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -20,5 +24,6 @@ function divisionFeatures(): BoundaryFeature[] {
 }
 
 export function councilAreaNoun(councilName: string | null | undefined): AreaNoun {
+  if (councilName === "Somerset") return areaNoun("division");
   return areaNoun(councilAreaKind(councilName, divisionFeatures()));
 }
