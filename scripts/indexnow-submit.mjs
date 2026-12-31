@@ -96,9 +96,17 @@ async function urlsForArgs({ args, siteUrl, cutoff, fetchImpl }) {
  * Waits between checks of the pages still serving the previous release. A new
  * release takes a minute or two to reach every page. The check used to run
  * once and stop at the first old page, so nothing was sent after 6 of the 14
- * releases to 30 December 2026, including both that day. Four minutes at most.
+ * releases to 30 December 2026, including both that day. The waits add up to
+ * four minutes; CHECK_LIMIT_MS bounds the waits and the reads together.
  */
 export const RELEASE_WAITS_MS = [20_000, 40_000, 60_000, 120_000];
+/**
+ * A batch is up to 1,000 pages, each read allowed 15 seconds and tried five
+ * times, so a site that hangs could hold the nightly for hours. No read starts
+ * after this; whatever has not been read live stays queued.
+ */
+export const CHECK_LIMIT_MS = 10 * 60_000;
+const READERS = 8;
 
 /** Null when the live page is the released one, otherwise why it is not. */
 async function notReady({ url, fetchImpl, expectedHashes }) {
@@ -113,18 +121,22 @@ async function notReady({ url, fetchImpl, expectedHashes }) {
 }
 
 /** Splits the URLs into those live as released and those still not, with the reason. */
-export async function releasedUrls({ urls, fetchImpl, expectedHashes = null, waits = RELEASE_WAITS_MS, sleep = (ms) => new Promise((done) => setTimeout(done, ms)) }) {
+export async function releasedUrls({ urls, fetchImpl, expectedHashes = null, waits = RELEASE_WAITS_MS, limitMs = CHECK_LIMIT_MS, now = Date.now, sleep = (ms) => new Promise((done) => setTimeout(done, ms)) }) {
+  const end = now() + limitMs;
   const live = new Set();
-  let late = new Map(urls.map((url) => [url, null]));
+  const late = new Map(urls.map((url) => [url, `Not checked within the time limit: ${url}`]));
   for (const wait of [0, ...waits]) {
+    if (now() + wait >= end) break;
     if (wait) await sleep(wait);
-    const still = new Map();
-    for (const url of late.keys()) {
-      const reason = await notReady({ url, fetchImpl, expectedHashes });
-      if (reason) still.set(url, reason);
-      else live.add(url);
-    }
-    late = still;
+    const queue = [...late.keys()];
+    await Promise.all(Array.from({ length: READERS }, async () => {
+      while (queue.length && now() < end) {
+        const url = queue.shift();
+        const reason = await notReady({ url, fetchImpl, expectedHashes });
+        if (reason) late.set(url, reason);
+        else { late.delete(url); live.add(url); }
+      }
+    }));
     if (!late.size) break;
   }
   return { live: urls.filter((url) => live.has(url)), late };
