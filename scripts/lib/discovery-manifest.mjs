@@ -210,7 +210,9 @@ export async function finishDiscovery({ plan, stateFile, enabled = false, submit
   try {
     const result = await submit(batch, plan.pages);
     if (result.submitted) {
-      const sent = new Set(batch);
+      // Only what was sent leaves the queue: a page still serving the previous
+      // release is held back by the submitter and stays pending.
+      const sent = new Set(result.urls ?? batch);
       atomicJson(stateFile, { ...state, pending: urls.filter(u => !sent.has(u)) });
     }
     return result;

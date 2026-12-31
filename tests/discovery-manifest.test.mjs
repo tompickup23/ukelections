@@ -46,13 +46,38 @@ describe('page discovery manifest', () => {
     try {const result=await finishDiscovery({plan:{pages:Object.fromEntries(urls.map(u=>[u,'hash'])),changed:urls},stateFile:join(root,'state.json'),enabled:true,submit});expect(result.reason).toMatch(/review/);expect(submit).not.toHaveBeenCalled();}
     finally{rmSync(root,{recursive:true,force:true});}
   });
+  it('waits for a slow page, then sends only the pages that are live as released', async () => {
+    const previous=process.env.INDEXNOW_SUBMIT; process.env.INDEXNOW_SUBMIT='1';
+    const {KEY}=await import('../scripts/indexnow-submit.mjs');
+    const urls=['/a/','/b/','/c/'].map(r=>origin+r);
+    const expectedHashes=Object.fromEntries(urls.map(u=>[u,pageFingerprint(html(new URL(u).pathname),u)]));
+    const reads={}; const posted=[];
+    // /a/ is live at once, /b/ on the second look, /c/ never.
+    const fetchImpl=vi.fn(async (url,opts)=>{
+      if(opts?.method==='POST'){posted.push(...JSON.parse(opts.body).urlList);return new Response('',{status:200});}
+      if(String(url).endsWith('.txt'))return new Response(KEY);
+      const route=new URL(url).pathname; reads[route]=(reads[route]||0)+1;
+      const old=route==='/c/'||(route==='/b/'&&reads[route]===1);
+      return new Response(html(route,old?'Old result':undefined),{headers:{'content-type':'text/html'}});
+    });
+    const sleep=vi.fn(async()=>{});
+    const root=mkdtempSync(join(tmpdir(),'uke-discovery-'));const stateFile=join(root,'state.json');
+    try {
+      await finishDiscovery({plan:{pages:expectedHashes,changed:urls},stateFile,enabled:true,
+        submit:(batch,hashes)=>submitIndexNow({args:batch.flatMap(u=>['--url',u]),fetchImpl,expectedHashes:hashes,waits:[1,2],sleep})});
+      expect(posted).toEqual([origin+'/a/',origin+'/b/']);
+      expect(sleep.mock.calls.map(([ms])=>ms)).toEqual([1,2]);
+      expect(reads).toEqual({'/a/':1,'/b/':2,'/c/':3});
+      expect(JSON.parse(readFileSync(stateFile)).pending).toEqual([origin+'/c/']);
+    } finally { rmSync(root,{recursive:true,force:true}); if(previous===undefined)delete process.env.INDEXNOW_SUBMIT;else process.env.INDEXNOW_SUBMIT=previous; }
+  });
   it('does not POST when production has a soft 404 or has not caught up', async () => {
     const previous=process.env.INDEXNOW_SUBMIT; process.env.INDEXNOW_SUBMIT='1';
     const {KEY}=await import('../scripts/indexnow-submit.mjs');
     try {
       for(const body of [html('/wrong/'),html('/a/','Old result')]) {
         const fetchImpl=vi.fn(async url=>String(url).endsWith('.txt')?new Response(KEY):new Response(body,{headers:{'content-type':'text/html'}}));
-        await expect(submitIndexNow({args:['--url',origin+'/a/'],fetchImpl,expectedHashes:{[origin+'/a/']:pageFingerprint(html('/a/'),origin+'/a/')}})).rejects.toThrow();
+        await expect(submitIndexNow({args:['--url',origin+'/a/'],fetchImpl,waits:[],expectedHashes:{[origin+'/a/']:pageFingerprint(html('/a/'),origin+'/a/')}})).rejects.toThrow();
         expect(fetchImpl.mock.calls.some(([,opts])=>opts?.method==='POST')).toBe(false);
       }
     } finally { if(previous===undefined)delete process.env.INDEXNOW_SUBMIT;else process.env.INDEXNOW_SUBMIT=previous; }

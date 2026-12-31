@@ -19,7 +19,8 @@ import {
 } from "../lib/predictions";
 import { wardResultFor } from "../lib/wardResults";
 import { seatsWonLabel, resultSourceLabel } from "../lib/may7WardResult";
-import { councilTitle, councilDescription, wardTableRow } from "../lib/councilPage";
+import { councilTitle, councilDescription, councilPhrase, wardTableRow } from "../lib/councilPage";
+import { councilForecast2027, wardForecastForPage } from "../lib/wardForecast2027";
 import { councilAreaNoun } from "../lib/councilAreaNoun";
 import {
   shortPartyLabel,
@@ -51,7 +52,11 @@ const cycles = loadCouncilCycles();
 const wards = identity.wards
   .filter((w: any) => w.council_slug === council && (w.tier === "local" || w.tier === "mayor"))
   .sort((a: any, b: any) => (a.ward_name || "").localeCompare(b.ward_name || ""));
-const wardHrefs = Object.fromEntries(wards.filter((w: any) => w.gss_code && wardSlug(w)).map((w: any) => [w.gss_code, `/seats/${council}/${wardSlug(w)}/`]));
+// Keyed by the forecast's own code: some page records hold no ONS code (matchWardForecast).
+const wardHrefs = Object.fromEntries(wards.flatMap((w: any) => {
+  const code = w.tier === "local" && wardSlug(w) ? wardForecastForPage(w)?.gss_code : null;
+  return code ? [[code, `/seats/${council}/${wardSlug(w)}/`]] : [];
+}));
 const tier = wards[0]?.tier || "local";
 const councilName = wards[0]?.council_name || council;
 // County councils elect by division; the map uses the same rule for its label.
@@ -183,7 +188,12 @@ const nextKnown = nextElection.status !== "unknown";
 // "[Council] election results 2026 and next election" since the quality reset
 // (register T13); the "next election" half only where the date is verified.
 // The one-off Essex and Colchester titles of 24 October are folded into it.
-const title = councilTitle(councilName, nextKnown);
+// Where the page carries the locked May 2027 forecast, the title and snippet
+// lead with it. Both conditions are read from the records the page renders.
+const has2027Forecast = (councilForecast2027(council)?.forecast ?? 0) > 0 && nextKnown && nextElection.label.includes("6 May 2027");
+// Ten councils are here for one by-election held that day, not a round of council elections.
+const byElectionOnly = wards.every((w: any) => /\.by\.2026-05-07$/.test(w.ballot_paper_id || ""));
+const title = councilTitle(councilName, nextKnown, has2027Forecast, byElectionOnly);
 // Leads with the council name: the previous form started with the control
 // headline and seat counts, which are identical across small councils and
 // collided on 20 pages. The next-election clause is stated only when it is
@@ -194,6 +204,8 @@ const description = councilDescription({
   seatsUp,
   nextLabel: nextKnown ? nextElection.label : null,
   areaNoun: area.one,
+  forecast2027: has2027Forecast,
+  byElectionOnly,
 });
 
 // One row per ward, from the same result helper the ward pages use, so the
@@ -223,16 +235,17 @@ const breadcrumbs: Crumb[] = [
 <BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
   <section class="page-hero">
     <p class="eyebrow">{tier === "mayor" ? "Mayoralty" : "Council"} · {councilTypeLabel(cycle?.type)}</p>
-    <h1>{councilName} council seats and election results</h1>
+    <h1>{councilPhrase(councilName)} seats and election results</h1>
     <p class="lede">
       <strong>{controlHeadline}</strong> after 7 May 2026.{" "}
       {changeLabel && <span class="muted">({changeLabel}{previousLabel})</span>}
     </p>
     <p class="meta-row">
-      This page covers seats on {councilName} council, not seats in the House of Commons.
+      This page covers seats on {councilPhrase(councilName)}, not seats in the House of Commons.
       {relatedConstituency && <> For the Westminster seat, see the <a href={`/seats/parliament/${relatedConstituency.slug}/`}>{relatedConstituency.name} constituency forecast</a>.</>}
     </p>
     <div class="action-row">
+      {has2027Forecast && <a class="button" href="#forecast-2027">Forecast for 6 May 2027</a>}
       <a class="button" href="/councils/">← All councils</a>
       <a class="button" href="/your-area/">Find a {area.one}</a>
     </div>
@@ -268,7 +281,8 @@ const breadcrumbs: Crumb[] = [
     </div>
   </section>
 
-  {tier === "local" && (
+  {/* The map draws nothing for fewer than three wards; no empty heading then. */}
+  {tier === "local" && wards.length >= 3 && (
     <section class="section" id="how-close">
       <div class="section-head">
         <p class="eyebrow">{area.One} by {area.one}</p>

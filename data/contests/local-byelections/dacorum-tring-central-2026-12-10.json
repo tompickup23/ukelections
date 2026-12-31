@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T03:06:38.777Z",
+  "generated_at": "2026-12-30T09:34:11.020Z",
   "slug": "dacorum-tring-central-2026-12-10",
   "status": "concluded",
   "contest": {
@@ -37,9 +37,9 @@
   },
   "field": {
     "candidate_count": 4,
-    "locked": false,
-    "sopn_published": false,
-    "sopn_url": null,
+    "locked": true,
+    "sopn_published": true,
+    "sopn_url": "https://candidates.democracyclub.org.uk/media/official_documents/local.dacorum.tring-central.by.2026-12-10/sopn/2026-11-16T14%3A46%3A57.834023%2B00%3A00/Tring_Central.pdf",
     "parties": [
       "Conservative",
       "Green Party",
@@ -47,6 +47,15 @@
       "Reform UK"
     ],
     "candidates": [
+      {
+        "name": "Christopher Townsend",
+        "party_name": "Liberal Democrats",
+        "votes": 528,
+        "elected": true,
+        "party": "Liberal Democrats",
+        "source": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
+        "accessed_at": "2026-12-13"
+      },
       {
         "name": "Julia Clare Raven",
         "party_name": "Conservative and Unionist Party",
@@ -71,15 +80,6 @@
         "votes": 79,
         "elected": false,
         "party": "Green Party",
-        "source": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
-        "accessed_at": "2026-12-13"
-      },
-      {
-        "name": "Christopher Townsend",
-        "party_name": "Liberal Democrats",
-        "votes": 528,
-        "elected": true,
-        "party": "Liberal Democrats",
         "source": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
         "accessed_at": "2026-12-13"
       }
@@ -242,10 +242,145 @@
     "source": "https://candidates.democracyclub.org.uk/elections/local.dacorum.tring-central.2023-05-04/",
     "usable_as_baseline": true
   },
-  "forecast": null,
-  "no_forecast_reason": [
-    "The candidate list could not be read from Democracy Club when this page was built, so we do not know who is standing."
-  ],
+  "forecast": {
+    "method": "ward_prior_plus_byelection_swing",
+    "method_label": "2023-05-04 ward result plus measured by-election swing",
+    "never_blended": true,
+    "baseline": {
+      "election_date": "2023-05-04",
+      "seats_contested": null,
+      "notional_single_seat": false,
+      "shares": {
+        "Reform UK": 0,
+        "Labour": 0.10119047619047619,
+        "Conservative": 0.20965608465608465,
+        "Liberal Democrats": 0.5965608465608465,
+        "Green Party": 0.09259259259259259,
+        "SNP": 0,
+        "Plaid Cymru": 0,
+        "Restore Britain": 0,
+        "Independent": 0,
+        "Other": 0
+      },
+      "source_label": "Democracy Club",
+      "source": "https://candidates.democracyclub.org.uk/elections/local.dacorum.tring-central.2023-05-04/"
+    },
+    "swing": {
+      "stratum": "pre_realignment|reform_entering",
+      "stratum_used": true,
+      "contests_used": 93,
+      "window_days": 365,
+      "logodds_shifts": {
+        "Labour": -0.9723130728025009,
+        "Conservative": -0.6138545925527298,
+        "Liberal Democrats": -0.4192421802506563,
+        "Green Party": -0.20147603344172738,
+        "Plaid Cymru": 0.07650247048720554,
+        "Independent": -1.1691184232671072
+      },
+      "ratio_at_25pct": {
+        "Labour": 0.4478200203097242,
+        "Conservative": 0.6113760945397595,
+        "Liberal Democrats": 0.7191107082877933,
+        "Green Party": 0.856600611464991,
+        "Plaid Cymru": 1.058466549264506,
+        "Independent": 0.37532393847852424
+      },
+      "entry_shares": {
+        "Reform UK": 0.2738328756375049,
+        "Labour": 0.04702627939142462,
+        "Conservative": 0.046639489352572006,
+        "Liberal Democrats": 0.09870898635697373,
+        "Green Party": 0.05218477932492928,
+        "Plaid Cymru": 0.15343627194875406,
+        "Restore Britain": 0.04854368932038835,
+        "Independent": 0.05188679245283019
+      },
+      "entry_counts": {
+        "Reform UK": 93,
+        "Labour": 5,
+        "Conservative": 8,
+        "Liberal Democrats": 14,
+        "Green Party": 42,
+        "SNP": 0,
+        "Plaid Cymru": 6,
+        "Restore Britain": 9,
+        "Independent": 9,
+        "Other": 3
+      },
+      "party_counts": {
+        "Reform UK": 0,
+        "Labour": 70,
+        "Conservative": 81,
+        "Liberal Democrats": 45,
+        "Green Party": 28,
+        "SNP": 0,
+        "Plaid Cymru": 17,
+        "Restore Britain": 0,
+        "Independent": 15,
+        "Other": 1
+      }
+    },
+    "central": {
+      "Reform UK": 0.2824873682688616,
+      "Labour": 0,
+      "Conservative": 0.12952217195766705,
+      "Liberal Democrats": 0.5085594106931511,
+      "Green Party": 0.07943104908032023,
+      "SNP": 0,
+      "Plaid Cymru": 0,
+      "Restore Britain": 0,
+      "Independent": 0,
+      "Other": 0
+    },
+    "win_probability": {
+      "Reform UK": 0.2425,
+      "Conservative": 0.0635,
+      "Liberal Democrats": 0.66325,
+      "Green Party": 0.03075
+    },
+    "bands": {
+      "Reform UK": {
+        "p10": 0.08296129337518705,
+        "p50": 0.2672291665183597,
+        "p90": 0.49573082842799787
+      },
+      "Conservative": {
+        "p10": 0.03402847032884264,
+        "p50": 0.12608099345684476,
+        "p90": 0.3228991417295923
+      },
+      "Liberal Democrats": {
+        "p10": 0.21950527736938932,
+        "p50": 0.4571782237427803,
+        "p90": 0.6815386365723113
+      },
+      "Green Party": {
+        "p10": 0.01767218404016353,
+        "p50": 0.07603701192705545,
+        "p90": 0.2474495138729615
+      }
+    },
+    "winner": "Liberal Democrats",
+    "runner_up": "Reform UK",
+    "margin_pp": 22.607204242428953,
+    "leader_probability": 0.66325,
+    "too_close_to_call": false,
+    "sigma_inflation": 1.75,
+    "caveats": [
+      "Priced from an entry prior, not from this ward: Reform UK (median of 93). A party with no prior result here is given the median share it took where it first entered a comparable contest. That median carries the era and the entry pattern and nothing about this ward, so it is the weakest number on this page."
+    ],
+    "unpriced_parties": [],
+    "entry_priced_parties": [
+      "Reform UK"
+    ],
+    "cannot_see": [
+      "Candidate quality and local name recognition, which decide more local by-elections than national swing does.",
+      "Any ward-level campaign, and which parties actually knocked on doors.",
+      "Turnout, which across the 1145 council by-elections we hold a figure for has run from 5% to 78%, median 28%. A small electorate moves fast and nothing here has a view on who turns out."
+    ]
+  },
+  "no_forecast_reason": null,
   "result": {
     "declared": true,
     "seats_contested": 1,
@@ -270,7 +405,13 @@
     "total_votes": 1041,
     "source": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
     "outcome": "Liberal Democrats gain from Independent",
-    "grading": null,
+    "grading": {
+      "graded_against": "current_rebuild",
+      "note": "No snapshot of the projection as published exists for this contest, so it is graded against the current rebuild. That grade can move as older by-elections are ingested into the swing corpus.",
+      "projected_winner": "Liberal Democrats",
+      "call_correct": true,
+      "mae_pp": 6.011883717198301
+    },
     "checked_at": "2026-12-13",
     "accessed_at": "2026-12-13",
     "review_status": "hand_verified_declaration",
@@ -280,8 +421,7 @@
   "sources": [
     {
       "label": "Returning officer declaration (verified)",
-      "url": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5",
-      "accessed_at": "2026-12-13"
+      "url": "https://www.dacorum.gov.uk/docs/default-source/council-democracy/elections-and-voting/declaration-of-results---tring-central-ward-by-election.pdf?sfvrsn=5719159e_5"
     },
     {
       "label": "Democracy Club, EveryElection",
@@ -291,7 +431,5 @@
       "label": "Democracy Club, candidates",
       "url": "https://candidates.democracyclub.org.uk/elections/local.dacorum.tring-central.by.2026-12-10/"
     }
-  ],
-  "result_updated_at": "2026-12-13",
-  "results_updated_at": "2026-12-13"
+  ]
 }
