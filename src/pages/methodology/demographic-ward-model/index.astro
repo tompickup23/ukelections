@@ -8,11 +8,12 @@ const dp = JSON.parse(
   readFileSync(path.join(ROOT, "data/predictions/lancashire-unitaries/demographic-propensity.json"), "utf8")
 );
 const v = dp.snapshot.validation;
+const scoredOn = new Date(dp.snapshot.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
 
 <BaseLayout
   title="Methodology, demographic ward model"
-  description="A machine-learning model of Reform UK's local vote built from Census 2021 ward demographics alone: support vector machine + gradient boosting ensemble, walk-forward validated at 4.4pp share error and 84.7% win accuracy on the unseen May 2026 results."
+  description={`A machine-learning model of Reform UK's local vote built from Census 2021 ward demographics alone: support vector machine + gradient boosting ensemble, walk-forward validated at ${v.share_mae_pp}pp share error and ${(v.win_accuracy * 100).toFixed(1)}% win accuracy on unseen May 2026 results.`}
 >
   <section class="page-hero">
     <p class="eyebrow">Methodology</p>
@@ -43,7 +44,7 @@ const v = dp.snapshot.validation;
     <h2>Headline accuracy, tested the honest way</h2>
     <p>
       The model was trained only on 2024 and 2025 contests (2,056 ward-elections where Reform stood) and then asked
-      to predict all <strong>2,625 wards Reform fought in May 2026</strong>, results it had never seen, in a cooler
+      to predict <strong>2,625 wards Reform fought in May 2026</strong>, results it had never seen, in a cooler
       national environment than the May 2025 peak. On that unseen test:
     </p>
     <ul>
@@ -52,6 +53,10 @@ const v = dp.snapshot.validation;
       <li>Every prediction carries a <strong>90% interval of ±{v.interval_90_half_width_pp}pp</strong>; {(v.interval_90_coverage * 100).toFixed(1)}% of the unseen results landed inside their interval.</li>
       <li>Win probabilities are calibrated: wards scored 50-60% were won 58.8% of the time, wards scored 20-30% were won 24.2% of the time.</li>
     </ul>
+    <p>
+      This test was run on the May 2026 results we held on {scoredOn}. It has not been run again since results for
+      other wards were added, and some corrected, in December 2026.
+    </p>
     <p>
       A further forward test against <strong>38 English local by-elections from 25 June to 16 July 2026</strong>,
       later than any training or test data, held the ranking power completely (AUC 0.914, accuracy 81.6%). It also

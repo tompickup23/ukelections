@@ -5,8 +5,8 @@ import { geoMercator, geoPath } from "d3-geo";
 import { rewindFeatures } from "../../../lib/geoRewind";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import StatCard from "../../../components/StatCard.astro";
-import { loadMay7Control, partyColour } from "../../../lib/predictions";
-import { shortPartyLabel } from "../../../lib/siteData";
+import { partyColour } from "../../../lib/predictions";
+import { loadMay7ScheduledCouncils, shortPartyLabel } from "../../../lib/siteData";
 
 const SLUG_TO_LAD = JSON.parse(
   readFileSync(resolve(process.cwd(), "data/identity/council-slug-to-lad24.json"), "utf8"),
@@ -21,7 +21,9 @@ const rawLads = JSON.parse(
 // feature reads as its own complement. See src/lib/geoRewind.ts.
 const lads = { ...rawLads, features: rewindFeatures(rawLads.features) };
 
-const ctl = loadMay7Control();
+// Scheduled elections only. With same-day by-elections in, Wales was ranked
+// the weakest region on the map off two seats.
+const scheduledCouncils = loadMay7ScheduledCouncils();
 
 // Aggregate may7 results by region. Counts: seats won + total contested per
 // party per region; share = ref_seats_won / total_seats_won_in_region.
@@ -39,7 +41,7 @@ type RegionAgg = {
 };
 const byRegion = new Map<string, RegionAgg>();
 let unmapped = 0;
-for (const c of ctl.councils as any[]) {
+for (const c of scheduledCouncils) {
   const slug = c.council_slug as string;
   const lad = (SLUG_TO_LAD[slug] || {}).lad24cd as string | undefined;
   if (!lad) {
@@ -129,7 +131,7 @@ for (const f of lads.features) {
 
 const description =
   `Regional aggregation of the 7 May 2026 council elections. Reform UK seat share by ` +
-  `English region and devolved country, rendered as a tinted LAD choropleth.`;
+  `English region, rendered as a tinted LAD choropleth.`;
 ---
 
 <BaseLayout title="Reform share by region. 7 May 2026 results" description={description}>
@@ -138,7 +140,7 @@ const description =
     <h1>Reform UK by region, 7 May 2026</h1>
     <p class="lede">
       Each local authority is shaded by its region's overall Reform UK seat share on 7 May 2026.
-      Twelve regions covered: nine ONS English regions plus Wales, Scotland and Northern Ireland.
+      It covers scheduled council elections, which on that day were held only in England. By-elections held the same day are left out.
     </p>
   </section>
 
@@ -250,8 +252,7 @@ const description =
       </tbody>
     </table>
     <p class="caption">
-      Regional aggregation uses the ONS 2024 LAD-to-Region lookup for England, plus a synthetic
-      "region" for each devolved nation. {unmapped} councils were excluded because they couldn't be
+      Regional aggregation uses the ONS 2024 LAD-to-Region lookup for England. {unmapped} councils were excluded because they couldn't be
       matched to an LAD24CD (typically pending Local Government Reorganisation or county-tier
       slugs that don't have a direct LAD analogue). See
       <a href="/past-results/">the headline accuracy audit</a> for the per-council numbers.

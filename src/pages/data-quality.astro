@@ -82,7 +82,7 @@ const skillRows = skill ? [
         )}
         <article>
           <span class="big-number">{(prereg.major_party_mae_avg * 100).toFixed(2)}pp</span>
-          <p class="big-number-label">average gap between predicted and actual share for the five largest parties, locked forecast ({(live.major_party_mae_avg * 100).toFixed(2)}pp on polling day), across the post-audit's {n(prereg.ballots_evaluated)} ballots, which include six mayoralties</p>
+          <p class="big-number-label">average gap between predicted and actual share for the five largest parties, locked forecast ({(live.major_party_mae_avg * 100).toFixed(2)}pp on polling day), across the post-audit's {n(prereg.ballots_evaluated)} ballots, which include six mayoralties and the by-elections held the same day</p>
         </article>
       </div>
       <p class="caption">
@@ -129,8 +129,8 @@ const skillRows = skill ? [
         Only wards with a previous result are compared, because without one the simple rule has nothing to repeat and the
         three could not be scored on the same wards. The other {n(skill.wards_without_previous_result)} wards are left out of this
         block; across all {n(skill.wards_scored)} wards on the same yardstick the locked forecast called {n(skill.all_wards.locked_forecast_called)} and
-        the polling day forecast {n(skill.all_wards.polling_day_forecast_called)}. This yardstick pools every party outside the five largest as
-        "Others", so its totals differ slightly from the figures above. Sources: the forecast calls in the May 2026 post-audit, the previous result
+        the polling day forecast {n(skill.all_wards.polling_day_forecast_called)}, the same counts as at the top of this page. This yardstick pools every party
+        outside the five largest as "Others". Sources: the forecast calls in the May 2026 post-audit, the previous result
         recorded in Step 1 of the locked forecast, and the declared results. Data: <a href="https://github.com/tompickup23/ukelections/blob/main/data/transparency/may-2026-skill.json">may-2026-skill.json</a>,
         built by <code>scripts/build-may-2026-skill.mjs</code>.
       </p>
@@ -161,7 +161,7 @@ const skillRows = skill ? [
     <div class="accuracy-grid">
       <article>
         <span class="big-number">{(may.backtest_winner_accuracy * 100).toFixed(1)}%</span>
-        <p class="big-number-label">winners called correctly across {may.ward_count.toLocaleString()} wards in the May 2024 local elections</p>
+        <p class="big-number-label">winners called correctly across {n(may.backtest_contests)} contests in the May 2024 local elections</p>
         <p class="muted-row"><a href="/data-quality/2024-backtest/">See the full local backtest →</a></p>
       </article>
       <article>

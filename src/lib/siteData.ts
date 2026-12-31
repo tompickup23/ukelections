@@ -31,6 +31,8 @@ export interface MayHeadline {
   seats_total: number;
   seat_tallies: Array<{ party: string; seats: number; share: number }>;
   generated_at: string;
+  /** Contests the May 2024 back-test scored. Never ward_count, which is the May 2026 list. */
+  backtest_contests: number;
   backtest_winner_accuracy: number;
   backtest_major_party_mae: number;
 }
@@ -83,6 +85,7 @@ export function loadMayHeadline(): MayHeadline {
     seat_tallies: rankTallies(tallies, seatsTotal),
     generated_at: summary.snapshot.generated_at as string,
     backtest_winner_accuracy: backtest.winner_accuracy,
+    backtest_contests: backtest.totals.with_actual,
     backtest_major_party_mae: backtest.overall_mae.major_parties_avg,
   };
 }
@@ -176,20 +179,49 @@ export interface May7Headline {
   prereg_major_party_mae: number;
 }
 
+/**
+ * Councils that held their scheduled elections on 7 May 2026. The control
+ * record also holds councils where the only vote that day was a by-election.
+ * Counting those as elections won credited Reform UK with taking West
+ * Northamptonshire, which it had held since May 2025, off one by-election seat.
+ */
+export function loadMay7ScheduledCouncils(): any[] {
+  const scheduled = new Set(
+    (loadIdentity().wards as any[])
+      .filter((w) => w.tier === "local" && !w.ballot_paper_id.includes(".by."))
+      .map((w) => w.council_slug),
+  );
+  return (loadMay7Control().councils as any[]).filter((c) => scheduled.has(c.council_slug));
+}
+
+/** Seats won in the scheduled elections, by party slug. By-elections held the same day are left out. */
+export function loadMay7SeatsWon(): Record<string, number> {
+  const won: Record<string, number> = {};
+  for (const c of loadMay7ScheduledCouncils()) {
+    for (const [party, n] of Object.entries((c.may7_wins?.by_party || {}) as Record<string, number>)) {
+      won[party] = (won[party] || 0) + n;
+    }
+  }
+  return won;
+}
+
 export function loadMay7Headline(): May7Headline {
-  const ctl = loadMay7Control();
+  const councils = loadMay7ScheduledCouncils();
   const pa = loadMay7Postaudit();
-  const sum = ctl.summary;
-  const seats = sum.aggregate_seats || {};
-  const totalDeclared = (ctl.councils as any[]).filter((c) => c.may7_wins?.evaluated_ballots).length;
-  const totalTargeted = (ctl.councils as any[]).length;
+  const totalDeclared = councils.filter((c) => c.may7_wins?.evaluated_ballots).length;
+  const totalTargeted = councils.length;
+  const controlByParty: Record<string, number> = {};
+  for (const c of councils) {
+    if (c.control?.status !== "majority") continue;
+    controlByParty[c.control.controlling_party] = (controlByParty[c.control.controlling_party] || 0) + 1;
+  }
   return {
-    contesting_councils: sum.contesting_councils,
-    reform_majorities: sum.reform_outcomes?.majorities ?? 0,
-    reform_largest_noc: sum.reform_outcomes?.largest_party_noc ?? 0,
-    reform_seats_won: (seats.won && seats.won.ref) || 0,
-    control_by_party: sum.by_controlling_party || {},
-    noc_count: sum.control_outcomes?.no_overall_control ?? 0,
+    contesting_councils: councils.length,
+    reform_majorities: councils.filter((c) => c.reform?.has_majority).length,
+    reform_largest_noc: councils.filter((c) => c.reform?.is_largest && !c.reform?.has_majority).length,
+    reform_seats_won: loadMay7SeatsWon().ref || 0,
+    control_by_party: controlByParty,
+    noc_count: councils.filter((c) => c.control?.status === "no_overall_control").length,
     // The post-audit snapshot stores coverage_pct already multiplied by 100
     // (97.7). Read raw, then multiplied by 100 again on /past-results/, it
     // published "9770.0% of the target cohort". Convert at the boundary so

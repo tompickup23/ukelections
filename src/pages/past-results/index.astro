@@ -13,13 +13,17 @@ import {
 } from "../../lib/predictions";
 import {
   loadMay7Headline,
+  loadMay7ScheduledCouncils,
+  loadMay7SeatsWon,
   partySlugToName,
   shortPartyLabel,
 } from "../../lib/siteData";
 
 const ctl = loadMay7Control();
 const pa = loadMay7Postaudit();
-const wardsLive = loadModelRecord().tests.find((t: any) => t.id === "council-wards").live;
+const modelTests = loadModelRecord().tests;
+const wardsLive = modelTests.find((t: any) => t.id === "council-wards").live;
+const geBacktest = modelTests.find((t: any) => t.id === "westminster").backtest;
 const head = loadMay7Headline();
 const rescored = pa.snapshot?.rescored;
 const corrections = JSON.parse(readFileSync(path.resolve("data/results/may-2026/council-corrections.json"), "utf8"));
@@ -36,7 +40,7 @@ const addedText = Object.entries(addedByCouncil)
   .replace(/, ([^,]*)$/, " and $1");
 const addedCount = Object.keys(missingResults.results).length;
 
-const seatsWon = ctl.summary?.aggregate_seats?.won || {};
+const seatsWon = loadMay7SeatsWon();
 const seatsWonTotal = Object.values(seatsWon).reduce(
   (s: number, v: any) => s + ((v as number) || 0),
   0,
@@ -47,6 +51,8 @@ const rankedSeatsWon = Object.entries(seatsWon)
 
 const liveSummary = pa.live?.summary || {};
 const preregSummary = pa.prereg?.summary || {};
+const mayoralBallots = (pa.live?.rows || []).filter((r: any) => r.ballot_paper_id.startsWith("mayor.")).length;
+const sameDayByElections = (pa.live?.rows || []).filter((r: any) => r.ballot_paper_id.includes(".by.")).length;
 // The witnessed artifact lives in git history, not at HEAD: the nightly
 // pipeline rebuilds the forecast file in place. See prereg.artifact_ref.
 const preregRef = pa.prereg?.artifact_ref || null;
@@ -73,6 +79,10 @@ const perParty = pa.live?.per_party || {};
 // Compute the per-party MAE rows once in the frontmatter so the JSX
 // body doesn't try to parse `Array<[string, any]>` as a tag.
 const perPartyEntries = Object.entries(perParty);
+const biasText = (party: string) => {
+  const pp = (perParty[party]?.signed_bias || 0) * 100;
+  return `${pp >= 0 ? "+" : "\u2212"}${Math.abs(pp).toFixed(2)}pp`;
+};
 const maxPartyMae = perPartyEntries.length
   ? Math.max(...perPartyEntries.map(([, r]: [string, any]) => r.mae || 0))
   : 0;
@@ -86,7 +96,7 @@ const perPartyMaeRows = perPartyEntries
     annotationDirection: (row.signed_bias > 0 ? "up" : row.signed_bias < 0 ? "down" : "flat") as "up" | "down" | "flat",
   }));
 
-const reformMajorities = (ctl.councils as any[])
+const reformMajorities = loadMay7ScheduledCouncils()
   .filter((c) => c.reform?.has_majority)
   .map((c) => ({
     slug: c.council_slug,
@@ -101,13 +111,13 @@ const reformMajorities = (ctl.councils as any[])
 
 <BaseLayout
   title="7 May 2026 results. How the model did, who's in charge now"
-  description={`Post-audit of our 7 May 2026 forecast scored against ${pa.snapshot?.declared_ballots?.toLocaleString() || "n/a"} declared ballots (${((head.declared_coverage_share || 0) * 100).toFixed(1)}% of the target cohort). Live model winner accuracy ${(head.live_winner_accuracy * 100).toFixed(1)}%, major-party MAE ${(head.live_major_party_mae * 100).toFixed(2)}pp.`}
+  description={`Our 7 May 2026 council forecasts scored against the results. The polling-day version named the leading party in ${countWithShare(wardsLive.called, wardsLive.of)} wards; the version locked eleven days earlier, ${countWithShare(wardsLive.locked.called, wardsLive.locked.of)}.`}
 >
   <section class="page-hero">
     <p class="eyebrow">Past results · 7 May 2026</p>
     <h1>Results, and how we did</h1>
     <p class="lede">
-      Reform UK won {head.reform_majorities} council majorities and {head.reform_seats_won.toLocaleString()} seats.
+      Reform UK won {head.reform_majorities} council majorities and {head.reform_seats_won.toLocaleString()} of the {seatsWonTotal.toLocaleString()} seats in the {head.contesting_councils} councils that held scheduled elections.
       The forecast as it stood on polling day named the leading party in <strong>{countWithShare(wardsLive.called, wardsLive.of)}</strong> wards;
       the version locked eleven days earlier, <strong>{countWithShare(wardsLive.locked.called, wardsLive.locked.of)}</strong>
       (<a href="/forecast-record/">forecast record</a>, like-for-like scorecard).
@@ -123,13 +133,13 @@ const reformMajorities = (ctl.councils as any[])
       <StatCard
         icon="crown"
         value={String(head.reform_majorities)}
-        label="Reform UK overall majorities"
+        label="Reform UK overall majorities won"
         accent={partyColour("Reform UK")}
       />
       <StatCard
         icon="vote"
         value={head.reform_seats_won.toLocaleString()}
-        label="Reform UK seats won (across all contesting councils)"
+        label={`Reform UK seats won, of ${seatsWonTotal.toLocaleString()} filled in the scheduled elections`}
         accent={partyColour("Reform UK")}
       />
       <StatCard
@@ -141,7 +151,7 @@ const reformMajorities = (ctl.councils as any[])
       <StatCard
         icon="scale"
         value={String(head.noc_count)}
-        label="councils with no overall control"
+        label={`of the ${head.contesting_councils} councils have no overall control`}
       />
     </div>
 
@@ -172,9 +182,9 @@ const reformMajorities = (ctl.councils as any[])
       Two forecasts were live for 7 May 2026. The pre-registration (sha256-witnessed 11 days before polling day) and
       the as-served forecast, which added one extra step (a Reform realignment uplift) calibrated on the morning
       of polling day after we spotted a structural undershoot in northern unitaries.
-      The table is the ballot by ballot scoring first published on 10 May 2026: {liveSummary.ballots_evaluated?.toLocaleString()} ballots, six of them
-      mayoralties. The figures at the top of this page and on the <a href="/forecast-record/">forecast record</a> come from the
-      later like-for-like scorecard, which scores only the wards that voted in the scheduled elections and names the leading party by pooled vote share, so they differ slightly.
+      The table is the ballot by ballot scoring first published on 10 May 2026: {liveSummary.ballots_evaluated?.toLocaleString()} ballots, {mayoralBallots} of them
+      mayoralties and {sameDayByElections} of them by-elections held the same day. The figures at the top of this page and on the <a href="/forecast-record/">forecast record</a> come from the
+      later like-for-like scorecard, which scores only the {wardsLive.of.toLocaleString("en-GB")} wards that voted in the scheduled elections and names the leading party by pooled vote share, so they differ slightly.
     </p>
     {rescored && (
       <>
@@ -307,7 +317,7 @@ const reformMajorities = (ctl.councils as any[])
         <p class="caption">
           Bar width = MAE relative to the worst per-party error. A positive signed bias (red) means we
           predicted that party would win <em>more</em> share than they did; negative (blue) means we
-          ran them <em>cold</em>. Reform was +3.35pp (slightly hot); Greens were −4.04pp (cold).
+          ran them <em>cold</em>. Reform UK was {biasText("Reform UK")} and the Green Party {biasText("Green Party")}.
         </p>
       </>
     )}
@@ -358,7 +368,7 @@ const reformMajorities = (ctl.councils as any[])
   <section class="section">
     <div class="section-head">
       <p class="eyebrow">Reform UK majorities</p>
-      <h2>The {reformMajorities.length} councils Reform UK now runs outright</h2>
+      <h2>The {reformMajorities.length} councils where Reform UK won a majority</h2>
     </div>
     <table class="seat-table">
       <thead>
@@ -399,7 +409,7 @@ const reformMajorities = (ctl.councils as any[])
     <div class="feature-list">
       <article>
         <h3>2024 general election backtest</h3>
-        <p>Model replayed against the 4 July 2024 result, all 650 constituencies.</p>
+        <p>Model replayed against the 4 July 2024 result, {geBacktest.of} of the 650 constituencies.</p>
         <p><a href="/data-quality/ge-backtest/">See GE backtest →</a></p>
       </article>
       <article>

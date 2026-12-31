@@ -38,6 +38,7 @@ const predictive = data.predictive_backtest_2025_to_2026 as Record<string, any>;
 const bestIndicator = data.best_indicator_per_party as Record<string, any>;
 const n2025 = data.summary.n_councils_2025;
 const n2026 = data.summary.n_councils_2026;
+const resultsAsOf = new Date(data.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
 
 <BaseLayout
@@ -49,7 +50,7 @@ const n2026 = data.summary.n_councils_2026;
     <h1>What predicts vote share, and does it hold up across elections?</h1>
     <p class="lede">
       We ran the same demographic regression on the <strong>1 May 2025</strong>
-      county council elections (n={n2025} councils) and the <strong>1 May 2026</strong>
+      county council elections (n={n2025} councils) and the <strong>7 May 2026</strong>
       local elections (n={n2026} councils) for each major party. The headline:
       <strong>Reform UK's correlation with degree-holder share (r ≈ −0.85) is
       the single most stable, lawful demographic relationship in modern English
@@ -327,7 +328,7 @@ const n2026 = data.summary.n_councils_2026;
   <details class="section method-details">
     <summary>Methodology</summary>
     <ul class="plain-list">
-      <li><strong>Sample.</strong> 1 May 2025: 24 councils (11 unitaries + 14 county councils). 1 May 2026: 136 councils (all tier-local contests where a slug → LAD24 mapping resolves).</li>
+      <li><strong>Sample.</strong> 1 May 2025: {n2025} councils. 7 May 2026: {n2026} councils (every council with scheduled elections that day). The May 2026 results are as we held them on {resultsAsOf}, before the corrections and additions of December 2026, and the analysis has not been run again since.</li>
       <li><strong>Demographics.</strong> Population-weighted aggregation of constituent LAD24 demographics. IMD 2019 (mean of LSOA deciles), 2026 ethnic projections (linear interpolation between Census 2021 + 2031 ONS midpoint), Census 2021 (TS021/030/054/066/067/004) aggregated to LAD by resident-population weight.</li>
       <li><strong>Regression.</strong> OLS on the council panel. Predictors: intercept + IMD + white_british % + asian % + no_quals % + degree %. R², single-predictor Pearson correlations, and coefficient stability across years reported.</li>
       <li><strong>Predictive backtest.</strong> 2025 fitted coefficients applied to every 2026 council's demographics; predicted vote share compared to actual; MAE, RMSE, and Pearson r reported per party.</li>

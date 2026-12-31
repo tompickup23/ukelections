@@ -21,13 +21,13 @@ const topParty = headline.seat_tallies[0];
 
 <BaseLayout
   title={`7 May 2026 forecast: ${localCouncils.length} councils, Senedd and Holyrood`}
-  description={`Archive of our pre-election forecast for 7 May 2026: ${headline.seats_total.toLocaleString()} seats across ${headline.council_count} English councils. See how we did at /past-results/.`}
+  description={`Archive of our pre-election forecast for 7 May 2026: ${headline.seats_total.toLocaleString()} seats across ${headline.council_count} councils. See how we did at /past-results/.`}
 >
   <section class="page-hero">
     <p class="eyebrow">Archive · {cd.date_pretty}</p>
     <h1>What we forecast for 7 May 2026</h1>
     <p class="lede">
-      Our pre-election forecast covered {headline.council_count} English councils,
+      Our pre-election forecast covered {headline.council_count} councils,
       {headline.ward_count.toLocaleString()} wards, and {headline.candidate_count.toLocaleString()} candidates.
       {headline.seats_total.toLocaleString()} seats in total. The contests have all been counted.
     </p>
@@ -65,7 +65,7 @@ const topParty = headline.seat_tallies[0];
       <h2>Replayed on May 2024, then graded for real on May 2026</h2>
     </div>
     <p>
-      We replayed the same model against the real May 2024 contests across {headline.ward_count.toLocaleString()} wards.
+      We replayed the same model against {headline.backtest_contests.toLocaleString()} council contests of May 2024.
       The model called the winner correctly in <strong>{(headline.backtest_winner_accuracy * 100).toFixed(1)}%</strong> of contests
       with an average gap of <strong>{(headline.backtest_major_party_mae * 100).toFixed(2)}pp</strong> between predicted and actual party share.
     </p>
