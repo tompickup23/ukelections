@@ -219,7 +219,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     href: "/past-results/indicators/",
     title: "Demographic indicators, backtest 2025 → 2026",
     kind: "page",
-    description: "What predicts vote share for each major party across both the 1 May 2025 and 1 May 2026 council elections. Reform's degree-share correlation (−0.85) is the most stable lawful relationship in modern English local elections. Labour's coalition reshuffled hard between 2025 and 2026. Train-2025 predict-2026 MAE per party.",
+    description: "What predicts vote share for each major party across both the 1 May 2025 and 7 May 2026 council elections. Reform's degree-share correlation (−0.85) is the most stable lawful relationship in modern English local elections. Labour's coalition reshuffled hard between 2025 and 2026. Train-2025 predict-2026 MAE per party.",
     priority: 109
   },
   {
@@ -296,7 +296,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     href: "/past-results/",
     title: "Past Results. 7 May 2026",
     kind: "page",
-    description: "Locked 7 May 2026 forecast scored against actual count. Per-party MAE, Step 9b isolation audit, and the 15 Reform UK majorities.",
+    description: "Locked 7 May 2026 forecast scored against actual count. Per-party MAE, Step 9b isolation audit, and the councils where Reform UK won a majority.",
     priority: 101
   },
   {

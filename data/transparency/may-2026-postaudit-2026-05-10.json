@@ -9,8 +9,8 @@
     "coverage_pct": 100,
     "actuals_sha256": "5119fa5cfa871eb0cadcca6ca7a23dfe055b40cc57a3468ac019fd58f9b89fa5",
     "rescored": {
-      "on": "2026-12-28",
-      "reason": "68 missing ward results added (data/results/may-2026/missing-results.json)",
+      "on": "2026-12-31",
+      "reason": "party names matched: the nine wards where the forecast named the winner under another label now count as right",
       "first_published": {
         "actuals_sha256": "0c9fb4a44439009364b201101526062798456af4b743d076cf1cae1930a16316",
         "prereg": {
@@ -55,6 +55,29 @@
             "major_party_mae_avg": 0.09164977125603463,
             "brier_top_winner": 0.4977701471528798
           }
+        },
+        {
+          "on": "2026-12-28",
+          "reason": "68 missing ward results added (data/results/may-2026/missing-results.json)",
+          "actuals_sha256": "5119fa5cfa871eb0cadcca6ca7a23dfe055b40cc57a3468ac019fd58f9b89fa5",
+          "prereg": {
+            "ballots_evaluated": 2971,
+            "winner_accuracy": 0.49848535846516323,
+            "major_party_mae_avg": 0.10563264437725914,
+            "brier_top_winner": 0.5207673994406969
+          },
+          "live": {
+            "ballots_evaluated": 2971,
+            "winner_accuracy": 0.5553685627734769,
+            "major_party_mae_avg": 0.07289486186070117,
+            "brier_top_winner": 0.4797991944224968
+          },
+          "shadow": {
+            "ballots_evaluated": 2971,
+            "winner_accuracy": 0.5069000336587007,
+            "major_party_mae_avg": 0.09120282021704738,
+            "brier_top_winner": 0.4995785525185884
+          }
         }
       ]
     }
@@ -79,9 +102,9 @@
     },
     "summary": {
       "ballots_evaluated": 2971,
-      "winner_accuracy": 0.49848535846516323,
+      "winner_accuracy": 0.5008414675193538,
       "major_party_mae_avg": 0.10563264437725914,
-      "brier_top_winner": 0.5207673994406969
+      "brier_top_winner": 0.5187523933351462
     },
     "per_party": {
       "Labour": {
@@ -126,17 +149,11 @@
         "rmse": 0.02664736273271603,
         "signed_bias": 0.00835358411138538
       },
-      "Workers Party": {
-        "n": 57,
-        "mae": 0.06807350156884673,
-        "rmse": 0.1364191601857137,
-        "signed_bias": 0.06807350156884673
-      },
       "Workers Party of Britain": {
         "n": 57,
-        "mae": 0.0800958114538346,
-        "rmse": 0.12896204659861576,
-        "signed_bias": -0.0800958114538346
+        "mae": 0.05534973457335169,
+        "rmse": 0.07970253226015932,
+        "signed_bias": -0.01202230988498786
       },
       "Rejoin EU": {
         "n": 15,
@@ -536,33 +553,69 @@
       },
       "Havering Residents Association": {
         "n": 13,
-        "mae": 0.1070747909055283,
-        "rmse": 0.13535593763943304,
-        "signed_bias": 0.1070747909055283
+        "mae": 0.08781478344971289,
+        "rmse": 0.12928511090466926,
+        "signed_bias": 0.03306545917175925
       },
-      "Local": {
-        "n": 21,
-        "mae": 0.26394398722533763,
-        "rmse": 0.29826798862631315,
-        "signed_bias": -0.26394398722533763
+      "Havering Residents Association - Beam Park": {
+        "n": 1,
+        "mae": 0.19356872635561162,
+        "rmse": 0.19356872635561162,
+        "signed_bias": -0.19356872635561162
       },
       "Upminster and Cranham Residents Association": {
         "n": 2,
-        "mae": 0.45288752107109753,
-        "rmse": 0.4606880421933353,
-        "signed_bias": 0.45288752107109753
+        "mae": 0.09121615041861855,
+        "rmse": 0.09215602902667692,
+        "signed_bias": -0.013128122058149588
       },
       "Hornchurch Residents Association": {
         "n": 4,
-        "mae": 0.33119264868523846,
-        "rmse": 0.34360795255267423,
-        "signed_bias": 0.33119264868523846
+        "mae": 0.06545080827084465,
+        "rmse": 0.07596033426273215,
+        "signed_bias": -0.04175726006696259
       },
       "Harold Wood Hill Park Residents Association": {
         "n": 2,
-        "mae": 0.23268460928280843,
-        "rmse": 0.2538521995273387,
-        "signed_bias": 0.23268460928280843
+        "mae": 0.13623992199740975,
+        "rmse": 0.13633305381451677,
+        "signed_bias": -0.005038374393753334
+      },
+      "Local": {
+        "n": 1,
+        "mae": 0.2082375968002723,
+        "rmse": 0.2082375968002723,
+        "signed_bias": -0.2082375968002723
+      },
+      "Havering Residents Association - Harold Hill": {
+        "n": 1,
+        "mae": 0.13284491128961073,
+        "rmse": 0.13284491128961073,
+        "signed_bias": -0.13284491128961073
+      },
+      "Havering Residents Association - Marshalls/Rise Park": {
+        "n": 1,
+        "mae": 0.19747055674518205,
+        "rmse": 0.19747055674518205,
+        "signed_bias": -0.19747055674518205
+      },
+      "Havering Residents Association - Mawneys": {
+        "n": 1,
+        "mae": 0.07233446394337117,
+        "rmse": 0.07233446394337117,
+        "signed_bias": -0.07233446394337117
+      },
+      "Havering Residents Association - South Hornchurch": {
+        "n": 1,
+        "mae": 0.27008964955175224,
+        "rmse": 0.27008964955175224,
+        "signed_bias": -0.27008964955175224
+      },
+      "Havering Residents Association - Romford": {
+        "n": 2,
+        "mae": 0.10512917249966378,
+        "rmse": 0.1058680599676404,
+        "signed_bias": -0.10512917249966378
       },
       "Hayes Independent Party": {
         "n": 6,
@@ -926,9 +979,9 @@
       },
       "Local Alliance": {
         "n": 1,
-        "mae": 0.6145454545454545,
-        "rmse": 0.6145454545454545,
-        "signed_bias": 0.6145454545454545
+        "mae": 0.2179241736579104,
+        "rmse": 0.2179241736579104,
+        "signed_bias": 0.2179241736579104
       },
       "Leigh & Atherton Independents": {
         "n": 4,
@@ -952,14 +1005,14 @@
     "by_confidence": {
       "high": {
         "n": 1343,
-        "winner": 616,
-        "winner_accuracy": 0.45867460908414,
+        "winner": 617,
+        "winner_accuracy": 0.4594192107222636,
         "mae_avg": 0.11504020570882478
       },
       "medium": {
         "n": 1257,
-        "winner": 697,
-        "winner_accuracy": 0.5544948289578361,
+        "winner": 703,
+        "winner_accuracy": 0.5592680986475735,
         "mae_avg": 0.10429153061494832
       },
       "low": {
@@ -972,20 +1025,20 @@
     "by_region": {
       "other": {
         "n": 1544,
-        "winner": 728,
-        "winner_accuracy": 0.47150259067357514,
+        "winner": 729,
+        "winner_accuracy": 0.4721502590673575,
         "mae_avg": 0.1125298901179015
       },
       "london": {
         "n": 683,
-        "winner": 446,
-        "winner_accuracy": 0.6530014641288433,
+        "winner": 451,
+        "winner_accuracy": 0.6603221083455344,
         "mae_avg": 0.07937592363634148
       },
       "metropolitan": {
         "n": 744,
-        "winner": 307,
-        "winner_accuracy": 0.41263440860215056,
+        "winner": 308,
+        "winner_accuracy": 0.41397849462365593,
         "mae_avg": 0.12533939741215797
       }
     },
@@ -8491,8 +8544,8 @@
         "confidence": "medium",
         "region": "other",
         "predicted_winner": "Local Alliance",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Local Alliance",
+        "winner_match": true,
         "major_party_mae": 0.1675464172741026,
         "reform_pred": 0.04545454545454546,
         "reform_actual": 0.3668683812405446,
@@ -54053,8 +54106,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.054668492495387036,
         "reform_pred": 0.2650142993326978,
         "reform_actual": 0.3971080465925827,
@@ -55121,8 +55174,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.05147034900916888,
         "reform_pred": 0.2746440190983226,
         "reform_actual": 0.34380952380952384,
@@ -55773,8 +55826,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Harold Wood Hill Park Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Harold Wood Hill Park Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.04921972333258205,
         "reform_pred": 0.2893086999962828,
         "reform_actual": 0.2932708864246849,
@@ -56687,8 +56740,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Upminster and Cranham Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Upminster and Cranham Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.046190708161473575,
         "reform_pred": 0.16841724013038756,
         "reform_actual": 0.3162610555523441,
@@ -57184,7 +57237,7 @@
         "ward": "Calderdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Independent",
         "winner_match": false,
         "major_party_mae": 0.044063298220943584,
@@ -58671,9 +58724,9 @@
         "ward": "Rochdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.03573298860660625,
         "reform_pred": 0,
         "reform_actual": 0.05133928571428571,
@@ -59163,8 +59216,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Upminster and Cranham Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Upminster and Cranham Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.033113909536525175,
         "reform_pred": 0.3079056865464633,
         "reform_actual": 0.33290937996820347,
@@ -60654,9 +60707,9 @@
     "sha256_actual": "566868149ccbdf67015bcf8d70656f2f34a300b16bf3b964cd9835f8e00139e5",
     "summary": {
       "ballots_evaluated": 2971,
-      "winner_accuracy": 0.5553685627734769,
+      "winner_accuracy": 0.5583978458431504,
       "major_party_mae_avg": 0.07289486186070117,
-      "brier_top_winner": 0.4797991944224968
+      "brier_top_winner": 0.4777756266815763
     },
     "per_party": {
       "Labour": {
@@ -60701,17 +60754,11 @@
         "rmse": 0.026221524926310552,
         "signed_bias": 0.008248208858480916
       },
-      "Workers Party": {
-        "n": 57,
-        "mae": 0.06723937110151561,
-        "rmse": 0.14062646140556126,
-        "signed_bias": 0.06723937110151561
-      },
       "Workers Party of Britain": {
         "n": 57,
-        "mae": 0.0800958114538346,
-        "rmse": 0.12896204659861576,
-        "signed_bias": -0.0800958114538346
+        "mae": 0.05423685887980601,
+        "rmse": 0.07960953121030173,
+        "signed_bias": -0.01285644035231899
       },
       "Rejoin EU": {
         "n": 15,
@@ -61111,33 +61158,69 @@
       },
       "Havering Residents Association": {
         "n": 13,
-        "mae": 0.11445174064392777,
-        "rmse": 0.14366923166518267,
-        "signed_bias": 0.11445174064392777
+        "mae": 0.09518942049378959,
+        "rmse": 0.1339643949282204,
+        "signed_bias": 0.040442408910158746
       },
-      "Local": {
-        "n": 21,
-        "mae": 0.26394398722533763,
-        "rmse": 0.29826798862631315,
-        "signed_bias": -0.26394398722533763
+      "Havering Residents Association - Beam Park": {
+        "n": 1,
+        "mae": 0.19356872635561162,
+        "rmse": 0.19356872635561162,
+        "signed_bias": -0.19356872635561162
       },
       "Upminster and Cranham Residents Association": {
         "n": 2,
-        "mae": 0.45452711116323696,
-        "rmse": 0.45886797307237487,
-        "signed_bias": 0.45452711116323696
+        "mae": 0.06976597337211074,
+        "rmse": 0.07070556843199906,
+        "signed_bias": -0.011488531966010102
       },
       "Hornchurch Residents Association": {
         "n": 4,
-        "mae": 0.3522799755386258,
-        "rmse": 0.3648975161247401,
-        "signed_bias": 0.3522799755386258
+        "mae": 0.055798332294242026,
+        "rmse": 0.07026827818856367,
+        "signed_bias": -0.020669933213575298
       },
       "Harold Wood Hill Park Residents Association": {
         "n": 2,
-        "mae": 0.25154665955496336,
-        "rmse": 0.2732770038945379,
-        "signed_bias": 0.25154665955496336
+        "mae": 0.13093066689152968,
+        "rmse": 0.13165839717789296,
+        "signed_bias": 0.013823675878401637
+      },
+      "Local": {
+        "n": 1,
+        "mae": 0.2082375968002723,
+        "rmse": 0.2082375968002723,
+        "signed_bias": -0.2082375968002723
+      },
+      "Havering Residents Association - Harold Hill": {
+        "n": 1,
+        "mae": 0.13284491128961073,
+        "rmse": 0.13284491128961073,
+        "signed_bias": -0.13284491128961073
+      },
+      "Havering Residents Association - Marshalls/Rise Park": {
+        "n": 1,
+        "mae": 0.19747055674518205,
+        "rmse": 0.19747055674518205,
+        "signed_bias": -0.19747055674518205
+      },
+      "Havering Residents Association - Mawneys": {
+        "n": 1,
+        "mae": 0.07233446394337117,
+        "rmse": 0.07233446394337117,
+        "signed_bias": -0.07233446394337117
+      },
+      "Havering Residents Association - South Hornchurch": {
+        "n": 1,
+        "mae": 0.27008964955175224,
+        "rmse": 0.27008964955175224,
+        "signed_bias": -0.27008964955175224
+      },
+      "Havering Residents Association - Romford": {
+        "n": 2,
+        "mae": 0.10512917249966378,
+        "rmse": 0.1058680599676404,
+        "signed_bias": -0.10512917249966378
       },
       "Hayes Independent Party": {
         "n": 6,
@@ -61501,9 +61584,9 @@
       },
       "Local Alliance": {
         "n": 1,
-        "mae": 0.423498371729221,
-        "rmse": 0.423498371729221,
-        "signed_bias": 0.423498371729221
+        "mae": 0.026877090841676887,
+        "rmse": 0.026877090841676887,
+        "signed_bias": 0.026877090841676887
       },
       "Leigh & Atherton Independents": {
         "n": 4,
@@ -61527,14 +61610,14 @@
     "by_confidence": {
       "high": {
         "n": 1343,
-        "winner": 763,
-        "winner_accuracy": 0.5681310498883098,
+        "winner": 766,
+        "winner_accuracy": 0.5703648548026806,
         "mae_avg": 0.06745580148962713
       },
       "medium": {
         "n": 1257,
-        "winner": 725,
-        "winner_accuracy": 0.5767700875099443,
+        "winner": 731,
+        "winner_accuracy": 0.5815433571996818,
         "mae_avg": 0.07458522358945371
       },
       "low": {
@@ -61547,20 +61630,20 @@
     "by_region": {
       "other": {
         "n": 1544,
-        "winner": 807,
-        "winner_accuracy": 0.5226683937823834,
+        "winner": 808,
+        "winner_accuracy": 0.5233160621761658,
         "mae_avg": 0.07486656038136577
       },
       "london": {
         "n": 683,
-        "winner": 476,
-        "winner_accuracy": 0.6969253294289898,
+        "winner": 481,
+        "winner_accuracy": 0.7042459736456809,
         "mae_avg": 0.07029498510563185
       },
       "metropolitan": {
         "n": 744,
-        "winner": 367,
-        "winner_accuracy": 0.4932795698924731,
+        "winner": 370,
+        "winner_accuracy": 0.49731182795698925,
         "mae_avg": 0.07417677175133668
       }
     },
@@ -92129,8 +92212,8 @@
         "confidence": "medium",
         "region": "other",
         "predicted_winner": "Local Alliance",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Local Alliance",
+        "winner_match": true,
         "major_party_mae": 0.06758819066902684,
         "reform_pred": 0.3390004457823423,
         "reform_actual": 0.3668683812405446,
@@ -100687,9 +100770,9 @@
         "ward": "Rochdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.05728203419622445,
         "reform_pred": 0.12158380281102572,
         "reform_actual": 0.05133928571428571,
@@ -108293,8 +108376,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.047756623679549824,
         "reform_pred": 0.2514646088028412,
         "reform_actual": 0.3971080465925827,
@@ -111382,8 +111465,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.04367014758389938,
         "reform_pred": 0.25519792781617034,
         "reform_actual": 0.34380952380952384,
@@ -111900,7 +111983,7 @@
         "ward": "Calderdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Independent",
         "winner_match": false,
         "major_party_mae": 0.042766932537639066,
@@ -112819,8 +112902,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Harold Wood Hill Park Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Harold Wood Hill Park Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.04127907401430992,
         "reform_pred": 0.2720968842482368,
         "reform_actual": 0.2932708864246849,
@@ -115052,9 +115135,9 @@
         "ward": "Rochdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.03750769979315581,
         "reform_pred": 0.13376673760801083,
         "reform_actual": 0.06546605013385252,
@@ -116629,8 +116712,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Upminster and Cranham Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Upminster and Cranham Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.034268295973410745,
         "reform_pred": 0.2878658927037371,
         "reform_actual": 0.33290937996820347,
@@ -117665,8 +117748,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Upminster and Cranham Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Upminster and Cranham Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.03194142543464743,
         "reform_pred": 0.20726877126267512,
         "reform_actual": 0.3162610555523441,
@@ -120552,9 +120635,9 @@
         "ward": "Bury",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.019857130952494532,
         "reform_pred": 0.2067234285769706,
         "reform_actual": 0.22098022355975924,
@@ -121214,9 +121297,9 @@
     "sha256_actual": "47ecb43bdec162592c07f71d2689950a94af06cfa99de3c3982d5d853e5f8c3b",
     "summary": {
       "ballots_evaluated": 2971,
-      "winner_accuracy": 0.5069000336587007,
+      "winner_accuracy": 0.5092561427128913,
       "major_party_mae_avg": 0.09120282021704738,
-      "brier_top_winner": 0.4995785525185884
+      "brier_top_winner": 0.49744655551675215
     },
     "per_party": {
       "Labour": {
@@ -121261,17 +121344,11 @@
         "rmse": 0.030506996474645522,
         "signed_bias": 0.011171006056051097
       },
-      "Workers Party": {
-        "n": 57,
-        "mae": 0.08293341802019112,
-        "rmse": 0.16982161963913192,
-        "signed_bias": 0.08293341802019112
-      },
       "Workers Party of Britain": {
         "n": 57,
-        "mae": 0.0800958114538346,
-        "rmse": 0.12896204659861576,
-        "signed_bias": -0.0800958114538346
+        "mae": 0.06619947075011662,
+        "rmse": 0.09633514666247654,
+        "signed_bias": 0.0028376065663565466
       },
       "Rejoin EU": {
         "n": 15,
@@ -121671,33 +121748,69 @@
       },
       "Havering Residents Association": {
         "n": 13,
-        "mae": 0.10824680129735685,
-        "rmse": 0.13567182672493666,
-        "signed_bias": 0.10824680129735685
+        "mae": 0.08904634192852562,
+        "rmse": 0.1300907752581615,
+        "signed_bias": 0.034237469563587815
       },
-      "Local": {
-        "n": 21,
-        "mae": 0.26394398722533763,
-        "rmse": 0.29826798862631315,
-        "signed_bias": -0.26394398722533763
+      "Havering Residents Association - Beam Park": {
+        "n": 1,
+        "mae": 0.19356872635561162,
+        "rmse": 0.19356872635561162,
+        "signed_bias": -0.19356872635561162
       },
       "Upminster and Cranham Residents Association": {
         "n": 2,
-        "mae": 0.4421431429402793,
-        "rmse": 0.44958424147735465,
-        "signed_bias": 0.4421431429402793
+        "mae": 0.0882565042938897,
+        "rmse": 0.09142815111030979,
+        "signed_bias": -0.023872500188967805
       },
       "Hornchurch Residents Association": {
         "n": 4,
-        "mae": 0.32813094531533976,
-        "rmse": 0.3397358683864763,
-        "signed_bias": 0.32813094531533976
+        "mae": 0.06343433953813256,
+        "rmse": 0.07490399861935416,
+        "signed_bias": -0.04481896343686127
       },
       "Harold Wood Hill Park Residents Association": {
         "n": 2,
-        "mae": 0.23463076040305458,
-        "rmse": 0.2542938749674216,
-        "signed_bias": 0.23463076040305458
+        "mae": 0.13967309270961042,
+        "rmse": 0.13970731788936702,
+        "signed_bias": -0.0030922232735071525
+      },
+      "Local": {
+        "n": 1,
+        "mae": 0.2082375968002723,
+        "rmse": 0.2082375968002723,
+        "signed_bias": -0.2082375968002723
+      },
+      "Havering Residents Association - Harold Hill": {
+        "n": 1,
+        "mae": 0.13284491128961073,
+        "rmse": 0.13284491128961073,
+        "signed_bias": -0.13284491128961073
+      },
+      "Havering Residents Association - Marshalls/Rise Park": {
+        "n": 1,
+        "mae": 0.19747055674518205,
+        "rmse": 0.19747055674518205,
+        "signed_bias": -0.19747055674518205
+      },
+      "Havering Residents Association - Mawneys": {
+        "n": 1,
+        "mae": 0.07233446394337117,
+        "rmse": 0.07233446394337117,
+        "signed_bias": -0.07233446394337117
+      },
+      "Havering Residents Association - South Hornchurch": {
+        "n": 1,
+        "mae": 0.27008964955175224,
+        "rmse": 0.27008964955175224,
+        "signed_bias": -0.27008964955175224
+      },
+      "Havering Residents Association - Romford": {
+        "n": 2,
+        "mae": 0.10512917249966378,
+        "rmse": 0.1058680599676404,
+        "signed_bias": -0.10512917249966378
       },
       "Hayes Independent Party": {
         "n": 6,
@@ -122061,9 +122174,9 @@
       },
       "Local Alliance": {
         "n": 1,
-        "mae": 0.6135770429941965,
-        "rmse": 0.6135770429941965,
-        "signed_bias": 0.6135770429941965
+        "mae": 0.21695576210665235,
+        "rmse": 0.21695576210665235,
+        "signed_bias": 0.21695576210665235
       },
       "Leigh & Atherton Independents": {
         "n": 4,
@@ -122087,14 +122200,14 @@
     "by_confidence": {
       "high": {
         "n": 1343,
-        "winner": 672,
-        "winner_accuracy": 0.5003723008190618,
+        "winner": 675,
+        "winner_accuracy": 0.5026061057334326,
         "mae_avg": 0.09038637047441317
       },
       "medium": {
         "n": 1257,
-        "winner": 674,
-        "winner_accuracy": 0.5361972951471758,
+        "winner": 678,
+        "winner_accuracy": 0.5393794749403341,
         "mae_avg": 0.09419852236142649
       },
       "low": {
@@ -122107,20 +122220,20 @@
     "by_region": {
       "other": {
         "n": 1544,
-        "winner": 730,
-        "winner_accuracy": 0.4727979274611399,
+        "winner": 731,
+        "winner_accuracy": 0.4734455958549223,
         "mae_avg": 0.09935918601496614
       },
       "london": {
         "n": 683,
-        "winner": 436,
-        "winner_accuracy": 0.6383601756954612,
+        "winner": 439,
+        "winner_accuracy": 0.6427525622254758,
         "mae_avg": 0.07143130184653351
       },
       "metropolitan": {
         "n": 744,
-        "winner": 340,
-        "winner_accuracy": 0.45698924731182794,
+        "winner": 343,
+        "winner_accuracy": 0.46102150537634407,
         "mae_avg": 0.09954749744125549
       }
     },
@@ -127544,8 +127657,8 @@
         "confidence": "medium",
         "region": "other",
         "predicted_winner": "Local Alliance",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Local Alliance",
+        "winner_match": true,
         "major_party_mae": 0.15675929984425022,
         "reform_pred": 0.06456769080993488,
         "reform_actual": 0.3668683812405446,
@@ -133893,7 +134006,7 @@
         "ward": "Manchester",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Green Party",
         "winner_match": false,
         "major_party_mae": 0.1266511658008227,
@@ -152900,9 +153013,9 @@
         "ward": "Bury",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.0861382613625932,
         "reform_pred": 0,
         "reform_actual": 0.22098022355975924,
@@ -172001,7 +172114,7 @@
         "ward": "Calderdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Independent",
         "winner_match": false,
         "major_party_mae": 0.051282901603362796,
@@ -172778,9 +172891,9 @@
         "ward": "Rochdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.04998119748592844,
         "reform_pred": 0,
         "reform_actual": 0.05133928571428571,
@@ -173951,9 +174064,9 @@
         "ward": "Rochdale",
         "confidence": "high",
         "region": "metropolitan",
-        "predicted_winner": "Workers Party",
+        "predicted_winner": "Workers Party of Britain",
         "actual_winner": "Workers Party of Britain",
-        "winner_match": false,
+        "winner_match": true,
         "major_party_mae": 0.04734407858399113,
         "reform_pred": 0,
         "reform_actual": 0.06546605013385252,
@@ -176675,7 +176788,7 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Reform UK",
-        "actual_winner": "Local",
+        "actual_winner": "Harold Wood Hill Park Residents Association",
         "winner_match": false,
         "major_party_mae": 0.04085245808208412,
         "reform_pred": 0.3436443249035326,
@@ -180087,8 +180200,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.02996936716293977,
         "reform_pred": 0.3182830410622791,
         "reform_actual": 0.3971080465925827,
@@ -180146,8 +180259,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Upminster and Cranham Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Upminster and Cranham Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.029651267434411398,
         "reform_pred": 0.21402237185927603,
         "reform_actual": 0.3162610555523441,
@@ -181021,8 +181134,8 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Hornchurch Residents Association",
-        "actual_winner": "Local",
-        "winner_match": false,
+        "actual_winner": "Hornchurch Residents Association",
+        "winner_match": true,
         "major_party_mae": 0.025309265280967042,
         "reform_pred": 0.3239394325472199,
         "reform_actual": 0.34380952380952384,
@@ -181361,7 +181474,7 @@
         "confidence": "medium",
         "region": "london",
         "predicted_winner": "Reform UK",
-        "actual_winner": "Local",
+        "actual_winner": "Upminster and Cranham Residents Association",
         "winner_match": false,
         "major_party_mae": 0.022425800896571504,
         "reform_pred": 0.36072200820250444,

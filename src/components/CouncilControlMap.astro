@@ -80,6 +80,14 @@ const legend = [
   ["ld", "Liberal Democrat majority"],
   ["green", "Green majority"],
 ].map(([slug, label]) => ({ label, colour: partyColour(partySlugToName(slug)) }));
+// A majority held by a party outside the five above is drawn on the map, so it
+// needs a key entry too (Aspire in Tower Hamlets).
+for (const council of councils) {
+  const control = council?.control;
+  if (control?.status !== "majority" || control.controlling_party !== "other") continue;
+  const label = `${controllingPartyName(control)} majority`;
+  if (!legend.some((item) => item.label === label)) legend.push({ label, colour: colourFor(council) });
+}
 ---
 
 <figure class="council-control-map">

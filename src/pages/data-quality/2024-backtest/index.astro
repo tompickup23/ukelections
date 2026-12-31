@@ -89,9 +89,9 @@ const majorMae = major.map((p) => ({ party: p, mae: b.overall_mae.per_party[p] |
     <p>
       Every forecast site claims accuracy. Few publish their errors. The
       <strong>{(b.overall_mae.major_parties_avg * 100).toFixed(2)}pp average share error</strong> and
-      <strong>{(b.winner_accuracy * 100).toFixed(1)}% winner accuracy</strong> on May 2024 are the credibility floor .
-      we'll publish the same backtest against May 2026 actuals after the count, so you can see whether the model
-      improves or degrades over time.
+      <strong>{(b.winner_accuracy * 100).toFixed(1)}% winner accuracy</strong> on May 2024 come from a
+      replay. The forecast published before the May 2026 elections did worse: its score is on the
+      <a href="/forecast-record/">forecast record</a>.
     </p>
     <p>
       Methodology: the model was given only ward history before May 2024, then asked to predict each 2024 ward

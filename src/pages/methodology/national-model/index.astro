@@ -1,9 +1,14 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { loadPredictions, loadBacktest } from "../../../lib/predictions";
+import { loadPredictions, loadBacktest, loadMay7Postaudit } from "../../../lib/predictions";
 
 const p = loadPredictions();
 const b = loadBacktest();
+// The London tier of Step 9b, read from the post-audit so this page and
+// /past-results/ cannot give different figures for the same wards.
+const london = loadMay7Postaudit().step9b.by_multiplier["0.50"];
+const pp = (x: number) => (Math.abs(x) * 100).toFixed(2);
+const signed = (x: number) => `${x >= 0 ? "+" : "\u2212"}${pp(x)}pp`;
 
 // Defensive accessors so a missing backtest field never renders as
 // "undefined" or "NaN%" in the headline-accuracy paragraph. If any of
@@ -212,10 +217,10 @@ const hasBacktestHeadline =
         Polling shows Reform there ~22%, slightly below the calibration
         source.</li>
       <li><strong>London boroughs</strong>, multiplier <strong>0.00</strong>.
-        The 7 May 2026 post-audit (n=218 London wards) found the previous
-        0.50 multiplier made Reform predictions hotter by an average of
-        6.66pp. Pre-uplift signed bias was +2.85pp (already slightly hot);
-        post-uplift bias was +9.51pp. Live MAE was 10.86pp vs shadow 7.43pp.
+        The 7 May 2026 post-audit ({london.n} London wards, rescored December 2026)
+        found the previous 0.50 multiplier raised Reform predictions by an average of
+        {pp(london.live_signed_bias - london.shadow_signed_bias)}pp. Signed bias was {signed(london.shadow_signed_bias)} without the uplift
+        and {signed(london.live_signed_bias)} with it; mean error was {pp(london.live_mae)}pp with it and {pp(london.shadow_mae)}pp without.
         London now falls through to the hard plausibility ceiling instead.</li>
     </ul>
     <p>
@@ -236,12 +241,9 @@ const hasBacktestHeadline =
     <p style="font-size: 0.95rem">
       The step is gated by an environment flag and is <strong>not</strong>
       enabled in the May 2024 backtest, because the May-2025 realignment
-      signal it borrows from did not yet exist. The 2024 backtest figures
-      reported on this site (winner accuracy 82.7%, MAE 5.69pp) therefore
-      remain the standard model's published accuracy, this step adds a
-      forward-looking correction for the post-2025 political landscape
-      and will itself be backtested against the 7 May 2026 declared
-      results in the post-election audit.
+      signal it borrows from did not yet exist, so the 2024 backtest figures at the
+      top of this page do not include it. How it did on 7 May 2026 is on
+      <a href="/past-results/">past results</a>.
     </p>
 
     <h2>Step 10. Reform UK demographic ceiling</h2>
