@@ -325,11 +325,27 @@ and is not in this repository.
 - Vintage 2 follows the statements of persons nominated (computed as 9 April
   2027, not yet verified) and vintage 3 is 26 to 30 April. Scoring follows
   section 3 of the protocol. Each vintage needs Tom's yes to publish.
-- Ward shares and the party named first are shown, on council and ward pages
-  and `/elections/2027/`. No win chances, seat counts or seat ranges: each was
+- Ward shares and the party named first are shown on each council's own 2027
+  page and on ward pages. No win chances, seat counts or seat ranges: each was
   tested and failed (addendum, terms 9 and F).
 - To preview an unlocked run, point `UKE_FORECAST_PREVIEW` at a file outside
   the repository. `scripts/audit-seo.mjs` rejects a build that holds one.
+
+## Council pages for 6 May 2027 (Jan 2027)
+
+`/elections/2027/<council>/`, one for each council in
+`data/identity/councils-2027.json`, all read through `src/lib/council2027.ts`.
+
+- These pages own "<council> council election 2027". The council page under
+  `/seats/` is results and history: its title never says 2027 or forecast, and
+  it links across through `Election2027Pointer.astro`. Do not put the forecast
+  back on it.
+- Only a page with a locked forecast is indexed (194 of 248), in
+  `sitemap-council-elections.xml`. The rest are `noindex,follow`, and so are the
+  placeholder council pages (`CouncilStub.astro`).
+- `ForecastWardMap.astro` draws nothing for the ten councils with new wards in
+  2027, until ONS publishes their boundaries.
+- `BUILD_OG=1 BUILD_OG_SCOPE=council-elections` renders only these 248 cards.
 
 ## Public changelog (Dec 2026)
 

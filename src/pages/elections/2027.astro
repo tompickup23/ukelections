@@ -51,11 +51,11 @@ const sources = (c: any) =>
     <p class="eyebrow">Thursday 6 May 2027 · Sources checked {checkedDates(data.checked_from, data.checked_at)}</p>
     <h1>Local elections 2027: who votes on 6 May?</h1>
     <p class="lede">
-      We have verified <strong>{councils.length} councils</strong> voting that day: {councils.filter(c => c.nation === "E").length} in England,
+      We have verified {councils.length} councils voting that day: {councils.filter(c => c.nation === "E").length} in England,
       {councils.filter(c => c.nation === "S").length} in Scotland and {councils.filter(c => c.nation === "W").length} in Wales.
-      <strong>{unverifiedCount} English councils remain unverified</strong> in this Great Britain list. {live
-        ? <strong>We have a ward by ward forecast for {forecasts} of the English councils.</strong>
-        : <strong>We have not published forecasts for them.</strong>}
+      {unverifiedCount} English councils remain unverified in this Great Britain list. {live
+        ? `We have a ward by ward forecast for ${forecasts} of the English councils.`
+        : "We have not published forecasts for them."}
     </p>
   </section>
 
@@ -65,7 +65,7 @@ const sources = (c: any) =>
       <p>Each council has a page with what is up for election, who runs it now and the source for each{live && ", and our forecast for every ward where we have one"}.</p>
     </div>
     {live?.rehearsal && <p data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
-    <div class="search" data-finder hidden>
+    <div class="search" data-finder>
       <label for="council-filter">Type a council's name</label>
       <input id="council-filter" type="search" autocomplete="off" placeholder="For example, Burnley" />
       <p class="caption" role="status" data-finder-status></p>
@@ -221,6 +221,9 @@ const sources = (c: any) =>
 </BaseLayout>
 
 <style>
+  /* This size wraps the same way in the fallback font, so nothing jumps when the web font arrives. */
+  .page-hero h1 { font-size: var(--text-h1); }
+  @media (scripting: none) { .search { display: none; } }
   .source-links { white-space: nowrap; font-size: var(--text-small, 0.875rem); }
   .conflict { border-left: 3px solid var(--border); padding-left: var(--space-md, 1rem); margin-block: var(--space-md, 1rem); }
   .columns { columns: 9.5rem; column-gap: var(--space-lg); list-style: none; margin: var(--space-sm) 0; padding: 0; }
@@ -237,7 +240,6 @@ const sources = (c: any) =>
   const input = box?.querySelector("input");
   const status = box?.querySelector("[data-finder-status]");
   if (box && input && status) {
-    box.hidden = false;
     const nations = [...document.querySelectorAll<HTMLDetailsElement>("[data-nation]")].map((el) => ({ el, open: el.open, items: [...el.querySelectorAll("li")] }));
     const plain = (text: string) => text.toLocaleLowerCase("en-GB").replace(/['\u2019]/g, "").replace(/&/g, "and");
     input.addEventListener("input", () => {
