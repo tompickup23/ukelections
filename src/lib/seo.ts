@@ -292,6 +292,8 @@ export function titleDate(iso: string, short = false): string {
 
 /** The guide every title aims for; longer ones are cut off in search results. */
 export const TITLE_LIMIT = 60;
+/** Past this a title is cut off mid-phrase, so a shorter label is worth taking. */
+export const TITLE_CUTOFF = 65;
 
 export interface PlaceTitleInput {
   /** The ward, division or other area the page is about. */
@@ -309,6 +311,11 @@ export interface PlaceTitleInput {
    * A title that still runs over is one whose place name alone is too long.
    */
   fit?: boolean;
+  /**
+   * A shorter label ("Result" for "By-election result"), used only when even the
+   * fitted title runs past TITLE_CUTOFF. The council still stays in the title.
+   */
+  shortLabel?: string;
 }
 
 /**
@@ -328,7 +335,13 @@ export function placeResultTitle(input: PlaceTitleInput): string {
   if (!input.fit) return full;
   const shortCouncil = input.council?.replace(/^(?:London Borough of|Royal Borough of) /, "");
   const ladder = [full, compose(input.council, short), compose(shortCouncil, short), compose(shortCouncil, year), compose(shortCouncil, "")];
+  const fitted = ladder.find((t) => t.length <= TITLE_LIMIT);
+  if (fitted) return fitted;
   // When even the undated form is too long, nothing is gained by dropping the
-  // year, so the title keeps it and runs over.
-  return ladder.find((t) => t.length <= TITLE_LIMIT) ?? ladder[ladder.length - 2];
+  // year, so the title keeps it and runs over, unless a shorter label saves it.
+  const dated = ladder[ladder.length - 2];
+  if (!input.shortLabel || dated.length <= TITLE_CUTOFF) return dated;
+  const stem = `${input.place}${shortCouncil ? `, ${shortCouncil}` : ""}. `;
+  const shorter = [`${stem}${input.shortLabel}${year ? `, ${year}` : ""}`, `${stem}${input.shortLabel}`];
+  return shorter.find((t) => t.length <= TITLE_CUTOFF) ?? dated;
 }

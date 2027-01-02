@@ -9,7 +9,7 @@
  * Inputs:
  *   data/identity/pcons-ge-next.json           — 2024 GE baseline for Makerfield
  *   data/results/may-2026/local-and-mayor.merged.json
- *                                              — 1 May 2026 council results
+ *                                              — 7 May 2026 council results
  *                                                for the 9 Wigan wards inside
  *                                                the Makerfield PCON boundary
  *   (no on-disk poll snapshot yet — Survation 15 May 2026 is captured inline
@@ -152,7 +152,7 @@ const CANDIDATES = [
   {
     party: "Reform UK",
     candidate: "Robert Kenyon",
-    status: "expected reselection (GE2024 runner-up; elected Wigan councillor 1 May 2026)",
+    status: "expected reselection (GE2024 runner-up; elected Wigan councillor 7 May 2026)",
     note: "Came second in Makerfield at GE2024 with 31.8%.",
   },
   {
@@ -256,7 +256,7 @@ function sha256(obj) {
 }
 
 // ---------------------------------------------------------------------------
-// Step 2 — Ward signal (1 May 2026 council results inside the PCON boundary)
+// Step 2 — Ward signal (7 May 2026 council results inside the PCON boundary)
 // ---------------------------------------------------------------------------
 const MAKERFIELD_WARDS = [
   "abram",
@@ -434,7 +434,7 @@ function buildScenarioB(wardSignal) {
       ward_to_survation_reform_lift_pp:
         survation["Reform UK"] - wardSignal.aggregate_shares["Reform UK"],
       note:
-        "Reform ceiling ~53% reflects by-election turnout collapse on disengaged Labour voters with no Burnham brand to mobilise them; consistent with Reform's GE2024 31.8% + the 13.4pp ward swing observed 1 May 2026 + an additional 7.8pp by-election protest amplification.",
+        "Reform ceiling ~53% reflects by-election turnout collapse on disengaged Labour voters with no Burnham brand to mobilise them; consistent with Reform's GE2024 31.8% + the 13.4pp ward swing observed 7 May 2026 + an additional 7.8pp by-election protest amplification.",
     },
     confidence_interval_pp: 8.0,
   };
@@ -520,7 +520,7 @@ function build() {
         step: 1,
         name: "120-year historical anchor",
         description:
-          "Makerfield and its predecessor Ince have returned a Labour MP at every general election since 1906. GE2024 produced the smallest Labour majority since 1931 (13.4pp). Treated as a soft prior; the contest fundamentals are dominated by the 1 May 2026 ward signal and the Burnham personal-vote shock.",
+          "Makerfield and its predecessor Ince have returned a Labour MP at every general election since 1906. GE2024 produced the smallest Labour majority since 1931 (13.4pp). Treated as a soft prior; the contest fundamentals are dominated by the 7 May 2026 ward signal and the Burnham personal-vote shock.",
         data: HISTORY,
       },
       {
@@ -532,7 +532,7 @@ function build() {
       },
       {
         step: 3,
-        name: "1 May 2026 ward signal",
+        name: "7 May 2026 ward signal",
         description:
           "Aggregated weighted vote share across the nine Wigan wards inside the Makerfield PCON boundary, contested on 7 May 2026. Reform won every ward. Reform 50.2% / Labour 24.3%, a 25.9pp Reform lead, identical in sign to John Curtice's published 22.9pp on a slightly different 8-ward perimeter. Average turnout 37.3%.",
         data: {
@@ -595,7 +595,7 @@ function build() {
         step: 10,
         name: "Scenario B: Burnham withdraws (contingency)",
         description:
-          "Anchored on Survation non-Burnham scenario (Britain Elects didn't publish one). Reform ceiling (~53%) consistent with the 1 May ward result (50.2%) plus by-election protest amplification. ±8.0pp 1-sigma.",
+          "Anchored on Survation non-Burnham scenario (Britain Elects didn't publish one). Reform ceiling (~53%) consistent with the 7 May ward result (50.2%) plus by-election protest amplification. ±8.0pp 1-sigma.",
         data: scenarioB,
       },
       {

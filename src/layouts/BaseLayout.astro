@@ -26,6 +26,8 @@ interface Props {
    * would be a single self-referential crumb.
    */
   breadcrumbs?: Crumb[];
+  /** False only for the 404 page, which has no address of its own to claim. */
+  hasCanonical?: boolean;
 }
 
 const {
@@ -35,7 +37,8 @@ const {
   noIndex = false,
   structuredData: pageStructuredData = [],
   mainClass,
-  breadcrumbs = []
+  breadcrumbs = [],
+  hasCanonical = true
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL(SITE_URL);
@@ -75,7 +78,7 @@ const structuredData = [
     "@type": "WebPage",
     name: pageTitle,
     description,
-    url: canonicalUrl,
+    ...(hasCanonical ? { url: canonicalUrl } : {}),
     inLanguage: "en-GB",
     isPartOf: {
       "@id": `${SITE_URL}/#website`
@@ -136,13 +139,13 @@ const structuredData = [
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={canonicalUrl} />
+    {hasCanonical && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:locale" content="en_GB" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {hasCanonical && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={socialImageUrl} />
     {socialImageMime && <meta property="og:image:type" content={socialImageMime} />}
     <meta property="og:image:width" content="1200" />

@@ -25,7 +25,8 @@ export function localMetadata(d: any, today?: string) {
   // Answer first, in the form ward pages use: "Huncoat, Hyndburn. By-election
   // result, 12 November 2026", shortened to 60 characters where the names allow.
   const label = declared ? "By-election result" : status === "Result awaited" ? "By-election result awaited" : "By-election candidates";
-  const title = placeResultTitle({ place: c.ward_name, council: c.council_name, label, date: c.polling_day, fit: true });
+  const shortLabel = declared ? "Result" : status === "Result awaited" ? "Result awaited" : "Candidates";
+  const title = placeResultTitle({ place: c.ward_name, council: c.council_name, label, shortLabel, date: c.polling_day, fit: true });
   const winner = result?.winner_candidate;
   const party = result?.winner_party;
   // Every description names the ward, the council and the polling day, so a

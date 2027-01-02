@@ -33,7 +33,7 @@ const wardLive = loadScoreboard().live.find((b: any) => b.forecaster === "uk-ele
 const RESEARCH_TREE = "https://github.com/tompickup23/ukelections/blob/main/research/ward-model-2026-11";
 const numberWord = (n: number) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? String(n);
 
-const description = `How the council by-election projections are built: the ward's own last result, moved by swing measured only from comparable by-elections (same era, same Reform-entry condition), with the full ${rec.n}-contest record and the pooled comparison published.`;
+const description = `How council by-election projections are built: the ward's own last result, moved by swing from comparable by-elections, with the ${rec.n}-contest record.`;
 ---
 
 <BaseLayout title="Methodology, council by-elections" description={description}>
