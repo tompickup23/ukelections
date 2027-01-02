@@ -53,7 +53,7 @@ describe("Makerfield by-election forecast", () => {
     expect(b["Reform UK"]).toBeGreaterThan(b["Labour"]);
   });
 
-  it("includes the 1 May 2026 ward signal across all nine Makerfield wards", () => {
+  it("includes the 7 May 2026 ward signal across all nine Makerfield wards", () => {
     expect(forecast.inputs.ward_signal_2026_05_07.ward_count).toBe(9);
     expect(forecast.inputs.ward_signal_2026_05_07.aggregate_shares["Reform UK"]).toBeGreaterThan(
       0.45,
@@ -116,7 +116,7 @@ describe("Makerfield by-election forecast", () => {
     expect(forecast.methodology.length).toBe(11);
     const names = forecast.methodology.map((m) => m.name);
     expect(names).toContain("GE2024 baseline");
-    expect(names).toContain("1 May 2026 ward signal");
+    expect(names).toContain("7 May 2026 ward signal");
     expect(names).toContain("Burnham personal-vote uplift (calibration)");
     expect(names).toContain("Probability-weighted blend");
     expect(names).toContain("Britain Elects 15 May 2026 adjusted forecast");

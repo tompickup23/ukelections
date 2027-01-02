@@ -14,7 +14,7 @@
  *     demographic axes best explain it.
  *  3. Comparator seats: the eight closest Labour-vs-Reform 2024 marginals.
  *     For each, aggregate council-election performance in the seat's host
- *     local authority on 1 May 2026 (LAD-level fallback where a precise
+ *     local authority on 7 May 2026 (LAD-level fallback where a precise
  *     pcon-ward overlap isn't immediately built).
  *
  * Output:
@@ -41,7 +41,7 @@ const MAKERFIELD_WARDS = [
 ];
 
 // Closest Labour-vs-Reform 2024 marginals (excluding Makerfield).
-// Pre-flight check: only those whose host LAD voted on 1 May 2026 are
+// Pre-flight check: only those whose host LAD voted on 7 May 2026 are
 // included in the comparator table; the rest are listed but flagged.
 const COMPARATORS = [
   { pcon_slug: "llanelli", name: "Llanelli", region: "Wales", maj_pct: 0.037, lad24cd: null, host_voted_2026: false, reason: "Welsh, different cycle + Plaid factor" },

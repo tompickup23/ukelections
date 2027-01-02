@@ -73,6 +73,21 @@ describe("every hard check can fail", () => {
     fire("noDesc");
   });
 
+  const notFound = (head: string) =>
+    GOOD("Not found", "", `<meta name="robots" content="noindex,follow">${head}`).replace(/<link rel="canonical"[^>]*>/, "");
+
+  it("lets the 404 page, and only the 404 page, go without a canonical", () => {
+    write("404.html", notFound(""));
+    expect(evaluate(auditDir(dist))).toEqual([]);
+    write("page/index.html", GOOD("Page", "").replace(/<link rel="canonical"[^>]*>/, ""));
+    fire("noCanonical");
+  });
+
+  it("canonicalOn404", () => {
+    write("404.html", notFound('<link rel="canonical" href="https://ukelections.co.uk/404/">'));
+    fire("canonicalOn404");
+  });
+
   it("noH1, the defect that was live on the homepage", () => {
     write("page/index.html", GOOD("Page", "").replace(/<h1>.*?<\/h1>/, "<h2>Page</h2>"));
     fire("noH1");

@@ -136,7 +136,7 @@ describe("by-election titles", () => {
       const t = titles[i];
       expect(t, d.slug).not.toMatch(DASHES);
       expect(t, d.slug).not.toContain(" | ");
-      if (isDeclared(d)) expect(t, d.slug).toMatch(/By-election result(,|$)/);
+      if (isDeclared(d)) expect(t, d.slug).toMatch(/(By-election result|\. Result)(,|$)/);
       // The council is never dropped: it is what tells two wards of one name apart.
       const council = d.contest.council_name.replace(/^(?:London Borough of|Royal Borough of) /, "");
       expect(t.startsWith(`${d.contest.ward_name}, ${council}. `), d.slug).toBe(true);
@@ -144,8 +144,9 @@ describe("by-election titles", () => {
       expect(m.description, d.slug).toContain(d.contest.council_name);
       expect(m.description.length, d.slug).toBeLessThanOrEqual(160);
       if (t.length > TITLE_LIMIT) {
-        // Only the form with the year alone is allowed to run over.
-        expect(t, d.slug).toMatch(/[a-z], \d{4}$/);
+        // Only the form with the year alone is allowed to run over, or the
+        // short label with the year given up to stay inside the cut-off.
+        expect(t, d.slug).toMatch(/([a-z], \d{4}|\. (Result|Result awaited|Candidates))$/);
       }
     }
   });

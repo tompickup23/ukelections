@@ -40,7 +40,7 @@ const since = loadTallyViews().find((v) => v.id === "since-may-2025") ?? null;
 
 <BaseLayout
   title="1 May 2025 council elections. Full review"
-  description={`Full review of the 1 May 2025 county council elections: ${national.councils_analysed} councils, ${national.total_seats_contested.toLocaleString()} seats, ${national.reform_majority_councils.length} Reform majorities, and the demographic indicators that explain ${(indicators.multiple_regression.r_squared * 100).toFixed(0)}% of cross-council Reform vote variance.`}
+  description={`1 May 2025 county council elections: ${national.councils_analysed} councils, ${national.total_seats_contested.toLocaleString()} seats, ${national.reform_majority_councils.length} Reform majorities, and demographics explaining ${(indicators.multiple_regression.r_squared * 100).toFixed(0)}% of Reform vote variance.`}
 >
   <section class="page-hero">
     <p class="eyebrow">Past results · 1 May 2025</p>

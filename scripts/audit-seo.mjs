@@ -50,6 +50,7 @@ const HARD = [
   "multiH1",
   "noCanonical",
   "canonicalNotAbsolute",
+  "canonicalOn404",
   "noLang",
   "noOgImage",
   "imgNoAlt",
@@ -108,7 +109,10 @@ export function auditDir(distDir) {
     if (h1s.length > 1) bump("multiH1", url);
 
     const canonical = html.match(/<link rel="canonical" href="(.*?)"/)?.[1];
-    if (!canonical) bump("noCanonical", url);
+    // The 404 page is served at whatever address was asked for, so it claims none.
+    if (url === "/404.html") {
+      if (canonical) bump("canonicalOn404", `${url} -> ${canonical}`);
+    } else if (!canonical) bump("noCanonical", url);
     else if (!canonical.startsWith(SITE)) bump("canonicalNotAbsolute", `${url} -> ${canonical}`);
 
     if (!/<html lang="en-GB"/.test(html)) bump("noLang", url);

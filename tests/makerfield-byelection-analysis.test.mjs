@@ -35,7 +35,7 @@ describe("Makerfield by-election analysis dossier", () => {
     expect(sorted[0][1]).toBeLessThan(-0.7); // strong negative
   });
 
-  it("includes 7+ Lab-Reform comparator seats, of which 3 voted on 1 May 2026", () => {
+  it("includes 7+ Lab-Reform comparator seats, of which 3 voted on 7 May 2026", () => {
     expect(analysis.comparators.length).toBeGreaterThanOrEqual(7);
     const withData = analysis.comparators.filter((c) => c.council_2026);
     expect(withData.length).toBe(3);

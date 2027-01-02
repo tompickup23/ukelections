@@ -2,6 +2,7 @@
 import { wardForecast2027 } from "../../lib/wardForecast2027";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadIdentity, loadWardDemographics } from "../../lib/predictions";
+import { splitLocalBallots } from "../../lib/coverageTiers";
 
 const identity = loadIdentity();
 const demographics = loadWardDemographics();
@@ -16,14 +17,15 @@ const totals = identity.wards.reduce(
 // Demographic coverage, counted from the files rather than typed: May 2026
 // local ballots whose ward code joins the ward Census table directly. Wards
 // matched by name (2026 placeholder codes) are not counted, so this is a floor.
-const localBallots = identity.wards.filter((w: any) => w.tier === "local" && !w.cancelled);
+const { english, welsh } = splitLocalBallots(identity.wards);
+const localBallots = english.filter((w: any) => !w.cancelled);
 const joinedByCode = localBallots.filter((w: any) => w.gss_code && demographics[w.gss_code]).length;
 const n = (x: number) => x.toLocaleString("en-GB");
 ---
 
 <BaseLayout
   title="Coverage: what UK Elections forecasts, and what it does not"
-  description="What UK Elections forecasts now: all 650 Westminster seats, parliamentary and council by-elections, and the May 2026 council, mayoral, Senedd and Holyrood elections it scored. What is out of scope, and why."
+  description="What UK Elections forecasts: all 650 Westminster seats, by-elections and the May 2026 council, mayoral, Senedd and Holyrood elections, and what it leaves out."
 >
   <section class="page-hero">
     <p class="eyebrow">Coverage</p>
@@ -77,7 +79,8 @@ const n = (x: number) => x.toLocaleString("en-GB");
       <table class="seat-table">
         <thead><tr><th>Tier</th><th class="num">Ballots</th><th>What was published</th></tr></thead>
         <tbody>
-          <tr><td>English councils</td><td class="num">{n(totals.byTier.local || 0)}</td><td>Ward forecasts with intervals, now scored on <a href="/past-results/">past results</a></td></tr>
+          <tr><td>English councils</td><td class="num">{n(english.length)}</td><td>Ward forecasts with intervals, now scored on <a href="/past-results/">past results</a></td></tr>
+          {welsh.length > 0 && <tr><td>Welsh council by-elections, same day</td><td class="num">{n(welsh.length)}</td><td>Ward forecasts with intervals, scored with the English ballots on <a href="/past-results/">past results</a></td></tr>}
           <tr><td>Mayoral</td><td class="num">{n(totals.byTier.mayor || 0)}</td><td>Aggregated ward model with wide intervals, on <a href="/forecasts/mayoral/">mayoral forecasts</a></td></tr>
           <tr><td>Senedd Cymru</td><td class="num">{n(totals.byTier.senedd || 0)}</td><td>An estimate under the new closed-list system, on <a href="/forecasts/senedd-2026/">Senedd 2026</a></td></tr>
           <tr><td>Scottish Parliament</td><td class="num">{n(totals.byTier.holyrood || 0)}</td><td>Constituency and regional list estimate, on <a href="/forecasts/holyrood-2026/">Holyrood 2026</a></td></tr>
