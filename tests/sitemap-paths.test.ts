@@ -44,10 +44,7 @@ describe.skipIf(!hasCorpus)("sitemap paths", () => {
     const elected = identity.wards.filter(
       (ward) => ward.tier === "local" || ward.tier === "mayor"
     );
-    // A council with a locked 2027 forecast has a page worth listing too, even
-    // with no result of its own on file.
-    const forecast = (lockedForecast()?.wards ?? []).map((ward) => ward.council_slug);
-    const councils = new Set([...elected.map((ward) => ward.council_slug), ...forecast]);
+    const councils = new Set(elected.map((ward) => ward.council_slug));
 
     const seatPaths = getSeatPaths({ includeAllWards: true });
 
@@ -99,6 +96,12 @@ describe.skipIf(!hasCorpus)("sitemap paths", () => {
     }
     // Sitemaps cap at 50,000 URLs; if the site ever passes that, split the file.
     expect(all.length).toBeLessThan(50_000);
+  });
+
+  it("lists the 2027 page of every council with a locked forecast, and no other", () => {
+    const listed = getAllSitemapPaths().filter((path) => /^\/elections\/2027\/[^/]+\/$/.test(path));
+    const forecast = new Set((lockedForecast()?.wards ?? []).map((ward) => `/elections/2027/${ward.council_slug}/`));
+    expect(new Set(listed)).toEqual(forecast);
   });
 
   it("includes standalone forecast and parliamentary by-election pages", () => {

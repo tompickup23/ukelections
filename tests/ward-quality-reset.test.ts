@@ -96,43 +96,24 @@ describe("council page title and snippet", () => {
     expect(long.length).toBeLessThan(160);
     expect(long).not.toContain("Next:");
   });
-  it("leads with the May 2027 forecast only where the page shows one", () => {
-    expect(councilTitle("Burnley", true, true)).toBe("Burnley council election 2027: forecast and 2026 results");
-    expect(councilTitle("Burnley", false, true)).toBe("Burnley election results 2026");
-    const input = { controlHeadline: "No overall control. Labour largest party", seatsUp: 15, nextLabel: "Thursday 6 May 2027", forecast2027: true };
-    const d = councilDescription({ councilName: "Burnley", ...input });
-    expect(d).toBe("Burnley votes on Thursday 6 May 2027. See our locked forecast of each party's vote share, ward by ward, and the 7 May 2026 results.");
-    for (const councilName of ["Bournemouth, Christchurch and Poole", "Royal Borough of Windsor and Maidenhead"]) {
-      const long = councilDescription({ councilName, ...input });
-      expect(long.length).toBeLessThan(160);
-      expect(long).toContain(`${councilName} votes on Thursday 6 May 2027.`);
-    }
-    expect(councilDescription({ councilName: "Burnley", ...input, nextLabel: null })).not.toContain("forecast");
-  });
-  it("shortens the 2027 title to fit a search result, keeping the council, the year and the forecast", () => {
-    for (const name of ["Burnley", "Newcastle upon Tyne", "Kingston upon Hull", "East Riding of Yorkshire", "Bournemouth, Christchurch and Poole"]) {
-      for (const byElection of [false, true]) {
-        const t = councilTitle(name, true, true, byElection);
+  it("leaves election 2027 to the council's own 2027 page", () => {
+    for (const name of ["Burnley", "North Tyneside Council", "Watford Borough Council", "Bournemouth, Christchurch and Poole"]) {
+      for (const byElectionOnly of [false, true]) {
+        const t = councilTitle(name, true, { votes2027: true, byElectionOnly });
         expect(t.startsWith(name)).toBe(true);
-        expect(t).toMatch(/2027.*forecast/);
-        expect([t, t.length <= 60 || t === `${name} election 2027 forecast`]).toEqual([t, true]);
+        expect(t).not.toMatch(/2027|forecast|next election|council council/i);
+        expect(t.length).toBeLessThanOrEqual(65);
       }
     }
-  });
-  it("does not say council twice", () => {
-    expect(councilTitle("North Tyneside Council", true, true)).toBe("North Tyneside Council election 2027 forecast");
-    expect(councilTitle("Watford Borough Council", true, true)).not.toMatch(/council council/i);
+    expect(councilTitle("Burnley", true, { votes2027: true })).toBe("Burnley council election results 2026 and history");
     expect(councilPhrase("Burnley")).toBe("Burnley council");
   });
   it("does not promise 2026 results where the council held only a by-election", () => {
-    expect(councilTitle("Chelmsford", true, true, true)).not.toContain("2026");
-    const d = councilDescription({ councilName: "Chelmsford", controlHeadline: "x", seatsUp: 1, nextLabel: "Thursday 6 May 2027", forecast2027: true, byElectionOnly: true });
-    expect(d).toContain("locked forecast");
-    expect(d).not.toContain("2026");
+    expect(councilTitle("Chelmsford", true, { votes2027: true, byElectionOnly: true })).not.toContain("2026");
   });
   it("is the only council title the component writes", () => {
     const src = read("src/components/CouncilDetail.astro");
-    expect(src).toContain("const title = councilTitle(councilName, nextKnown, has2027Forecast, byElectionOnly);");
+    expect(src).toContain("const title = councilTitle(councilName, nextKnown, { votes2027: Boolean(page2027), byElectionOnly });");
     expect(src).not.toContain("council seats and results, 2026");
     expect(src).not.toMatch(/May 7 2026 (result|council election)/);
   });
@@ -298,10 +279,11 @@ describe.skipIf(!built)("built site", () => {
     expect(counts.constituencies).toBe(650 + PARLIAMENT_REGIONS.length);
     expect(counts["by-elections"]).toBeGreaterThanOrEqual(contests);
     const wards = locs("sitemap-councils.xml").filter((u) => /\/seats\/[^/]+\/[^/]+\/$/.test(new URL(u).pathname));
-    // Every council with a 7 May 2026 contest, plus those listed for their locked 2027 forecast.
+    // Every council with a 7 May 2026 contest. The 2027 forecasts are on pages of their own, in their own group.
     const identity = JSON.parse(read("data/identity/wards-may-2026.json")).wards.filter((w: any) => w.tier === "local" || w.tier === "mayor");
-    const councils = new Set([...identity, ...(lockedForecast()?.wards ?? [])].map((w: any) => w.council_slug));
+    const councils = new Set(identity.map((w: any) => w.council_slug));
     expect(counts.councils - wards.length).toBe(councils.size);
+    expect(counts["council-elections"]).toBe(new Set(lockedForecast()!.wards.map((w) => w.council_slug)).size);
     expect(wards.length).toBeLessThan(100);
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     expect(total).toBeGreaterThan(950);

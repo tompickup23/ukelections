@@ -1,0 +1,173 @@
+---
+/**
+ * One council's 6 May 2027 election: when, what is up, who runs it now, and
+ * the locked ward forecast where there is one. Everything is read in
+ * src/lib/council2027.ts; docs/preregistration-2027.md bars win chances, seat
+ * counts by party, seat ranges and control calls, so none is here.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CouncilFacts2027 from "../../../components/CouncilFacts2027.astro";
+import MiniMap from "../../../components/MiniMap.astro";
+import PartyBars from "../../../components/PartyBars.astro";
+import PlaceLinks, { type PlaceLinkGroup } from "../../../components/PlaceLinks.astro";
+import SisterSiteLinks from "../../../components/SisterSiteLinks.astro";
+import WardForecast2027 from "../../../components/WardForecast2027.astro";
+import {
+  HUB_2027, POLLING_DAY_2027, council2027, council2027Description, council2027Heading, council2027Indexed, council2027Lede,
+  council2027Path, council2027Title, councils2027, hasForecast2027, may2026Seats, seatsNow, shortDay, votingNeighbours,
+} from "../../../lib/council2027";
+import { councilAreaNoun } from "../../../lib/councilAreaNoun";
+import { councilRecord } from "../../../lib/councilByElections";
+import { councilPhrase } from "../../../lib/councilPage";
+import { loadLocalContests, prettyElectionDate } from "../../../lib/byElections";
+import { councilNextRecord, longDate } from "../../../lib/nextElections";
+import { loadIdentity } from "../../../lib/predictions";
+import { contestsForCouncils } from "../../../lib/seatGeography";
+import { buildElectionEvent } from "../../../lib/seo";
+import { councilSisterLinks } from "../../../lib/sisterLinks";
+import { buildAbsoluteUrl } from "../../../lib/site";
+import { wardSlug } from "../../../lib/sitemapPaths";
+import { wardForecastForPage } from "../../../lib/wardForecast2027";
+
+export function getStaticPaths() {
+  return councils2027().map((c) => ({ params: { council: c.slug } }));
+}
+
+const slug = Astro.params.council!;
+const c = council2027(slug)!;
+const area = councilAreaNoun(c.name);
+const forecast = hasForecast2027(slug);
+const path = council2027Path(slug)!;
+const description = council2027Description(c);
+const today = new Date().toISOString().slice(0, 10);
+const lad = councilNextRecord(slug)?.lad24cd ?? undefined;
+const nation = { E: "England", S: "Scotland", W: "Wales" }[c.nation];
+
+// Keyed by the forecast's own code: some ward pages hold no ONS code (matchWardForecast).
+const wardHrefs = Object.fromEntries(loadIdentity().wards.flatMap((w: any) => {
+  const code = w.council_slug === slug && w.tier === "local" && wardSlug(w) ? wardForecastForPage(w)?.gss_code : null;
+  return code ? [[code, `/seats/${slug}/${wardSlug(w)}/`]] : [];
+}));
+
+const held = seatsNow(c);
+const heldTotal = held.reduce((n, r) => n + r.seats, 0);
+const most = Math.max(1, ...held.map((r) => r.seats));
+const last = may2026Seats(slug);
+const record = councilRecord(slug, c.name);
+const groups: PlaceLinkGroup[] = [
+  {
+    heading: `Council by-elections in ${c.name}`,
+    links: [
+      ...contestsForCouncils([slug], loadLocalContests(), today, 4).map((x) => ({
+        href: x.href,
+        label: x.label.replace(/, [^,]*$/, ""),
+        note: `${x.pollingDay >= today ? "polls" : x.declared ? "result," : "polled"} ${prettyElectionDate(x.pollingDay)}`,
+      })),
+      ...(record ? [{ href: `/seats/${slug}/#council-byelections`, label: record.contests.length === 1 ? "The one since 2016" : `All ${record.contests.length} since 2016` }] : []),
+    ],
+  },
+  {
+    heading: "Neighbouring councils that also vote",
+    links: votingNeighbours(slug).map((n) => ({ href: council2027Path(n.slug)!, label: n.name, note: hasForecast2027(n.slug) ? "forecast" : undefined })),
+  },
+  {
+    heading: "More",
+    links: [
+      { href: `/seats/${slug}/`, label: `${councilPhrase(c.name)} results and history` },
+      { href: HUB_2027, label: "Every council voting on 6 May 2027" },
+      { href: "/your-area/", label: `Find your ${area.one} by postcode` },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={council2027Title(c)}
+  description={description}
+  noIndex={!council2027Indexed(slug)}
+  breadcrumbs={[{ name: "Next elections", href: "/elections/" }, { name: "Local elections 2027", href: HUB_2027 }, { name: c.name, href: path }]}
+  structuredData={today <= POLLING_DAY_2027 ? [buildElectionEvent({
+    name: `${councilPhrase(c.name)} election 2027`, description, url: buildAbsoluteUrl(path), pollingDay: POLLING_DAY_2027, area: c.name, authority: councilPhrase(c.name),
+  })] : []}
+>
+  <section class="page-hero council-hero">
+    <p class="eyebrow">Local elections · {nation} · {longDate(POLLING_DAY_2027)}</p>
+    <h1>{council2027Heading(c)}</h1>
+    <p class="lede">{council2027Lede(c)}</p>
+  </section>
+
+  <CouncilFacts2027 council={c} />
+
+  {forecast ? (
+    <WardForecast2027 council={slug} areaNoun={area} hrefs={wardHrefs}>
+      <div slot="no-map">
+        <MiniMap focalKind="lad" focalCode={lad} detail="full" width={420} height={320} ariaLabel={`Map of ${c.name} and its neighbours`} />
+        <p class="caption">{c.name} votes on new {area.many} in 2027. The Office for National Statistics has not published their boundaries yet, so we cannot colour them on a map.</p>
+      </div>
+    </WardForecast2027>
+  ) : (
+    <section class="section" id="no-forecast">
+      <h2>Why there is no forecast here</h2>
+      <div class="two">
+        <div>
+          <p>
+            {c.nation === "S"
+              ? "Our ward forecast covers England only. Scottish councils elect several councillors in each ward by ranking candidates, and our model was not built or tested for that."
+              : "Our ward forecast covers England only. The population figures it relies on do not cover Wales."}
+            {" "}We do not plan to add one before polling day.
+          </p>
+          <p>Candidates are known once nominations close in April 2027. The council's notice of election, in March, sets out how to stand and vote.</p>
+          <p><a href="https://www.gov.uk/find-local-council">Find {c.name}'s own website</a>, or read <a href="https://github.com/tompickup23/ukelections/blob/main/docs/preregistration-2027.md">what our 2027 forecast covers</a>.</p>
+        </div>
+        <MiniMap focalKind="lad" focalCode={lad} detail="full" width={420} height={320} ariaLabel={`Map of ${c.name} and its neighbours`} />
+      </div>
+    </section>
+  )}
+
+  {(held.length > 0 || last) && (
+    <section class="section" id="now">
+      <h2>The council before the election</h2>
+      <div class="two">
+        {held.length > 0 && (
+          <div data-seats-now>
+            <h3>Seats held now</h3>
+            <ul class="held">
+              {held.map((r) => (
+                <li><span>{r.label}</span><span class="track"><i style={`width:${((100 * r.seats) / most).toFixed(1)}%;background:${r.colour}`}></i></span><b>{r.seats}</b></li>
+              ))}
+            </ul>
+            <p class="caption">
+              {heldTotal} seats, named as the council names them, read on {shortDay(c.checked_at)}.
+              Source: <a href={c.control!.source_url}>{c.control!.source_label}</a>.
+            </p>
+          </div>
+        )}
+        {last && (
+          <div data-last-result>
+            <h3>Seats won on 7 May 2026</h3>
+            <PartyBars rows={last.rows.map((r) => ({ party: r.party, pct: r.seats / last.seats, value: String(r.seats) }))} />
+            <p class="caption">
+              The last council election here, not a forecast of the next.{last.undeclared > 0 && ` ${last.undeclared} seats are not in our data yet.`}
+              <a href={`/seats/${slug}/`}>See every {area.one}'s result and a map</a>.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <PlaceLinks title="By-elections and nearby councils" groups={groups} />
+  <SisterSiteLinks links={councilSisterLinks(slug, c.name)} placeName={c.name} />
+</BaseLayout>
+
+<style>
+  .council-hero { padding-block: var(--space-xl) var(--space-md); }
+  .council-hero h1 { font-size: var(--text-h1); }
+  .council-hero .lede { margin-top: var(--space-sm); line-height: 1.5; }
+  [data-last-result] :global(.bar-label) { white-space: normal; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-lg) var(--space-2xl); align-items: start; }
+  .held { list-style: none; margin: 0; padding: 0; }
+  .held li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) var(--space-xl); gap: var(--space-xs); align-items: center; padding-block: var(--space-2xs); overflow-wrap: anywhere; }
+  .held b { text-align: right; font-variant-numeric: tabular-nums; }
+  .track { height: var(--space-sm); background: var(--surface-muted); border-radius: var(--space-2xs); overflow: hidden; }
+  .track i { display: block; height: 100%; }
+</style>

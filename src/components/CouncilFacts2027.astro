@@ -1,0 +1,38 @@
+---
+/** The ten-second answer: when, what is up, who runs it now, last poll. Each with the source it was read from. */
+import { POLLING_DAY_2027, controlFromResults, controlNow, may2026Seats, partialDate, seatsUp, shortDay, type Council2027, type Sourced } from "../lib/council2027";
+
+interface Props { council: Council2027 }
+const { council: c } = Astro.props;
+const up = seatsUp(c);
+const control = controlNow(c);
+const results = { label: "Results on this site", url: `/seats/${c.slug}/` };
+const after = control ? null : controlFromResults(c.slug);
+const last = partialDate(c.last_election?.date) || (may2026Seats(c.slug) ? "7 May 2026" : "");
+const src = (s?: { source_label?: string; source_url?: string }): Sourced | null => (s?.source_url ? { label: s.source_label || "Source", url: s.source_url } : null);
+const facts: Array<{ term: string; value: string; note: string; source: Sourced | null }> = [
+  { term: "Polling day", value: `Thursday ${shortDay(POLLING_DAY_2027)}`, note: "", source: c.year_source },
+  { term: "Seats up", value: up.value === null ? "Not sourced" : String(up.value), note: up.note, source: up.source },
+  { term: "Who runs it now", value: control ?? after ?? "Not sourced", note: control ? `As read on ${shortDay(c.checked_at)}` : after ? "After the 7 May 2026 election" : "We could not read this from the council's own pages", source: control ? src(c.control) : after ? results : null },
+  { term: "Last election", value: last || "Not sourced", note: "", source: c.last_election?.date ? src(c.last_election) : last ? results : null },
+];
+---
+<dl class="facts" data-facts-2027>
+  {facts.map((f) => (
+    <div>
+      <dt>{f.term}</dt>
+      <dd class="value">{f.value}</dd>
+      {f.note && <dd class="note">{f.note}</dd>}
+      {f.source && <dd class="source-line">Source: <a href={f.source.url}>{f.source.label}</a></dd>}
+    </div>
+  ))}
+</dl>
+
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-sm); margin: 0; }
+  .facts > div { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: var(--space-sm); background: var(--surface); }
+  dt { font-size: var(--text-small); color: var(--muted); }
+  dd { margin: 0; }
+  .value { font-family: var(--font-display); font-size: var(--text-h3); font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .note, .source-line { margin-top: var(--space-2xs); font-size: var(--text-eyebrow); color: var(--ink-soft); line-height: 1.4; overflow-wrap: anywhere; }
+</style>

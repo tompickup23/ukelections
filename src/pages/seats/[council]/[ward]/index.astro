@@ -251,7 +251,7 @@ const breadcrumbs: Crumb[] = [
       </p>
       <p class="caption">
         The result may be very different. In tests on past May elections this model named the right party in between {record2027[0]}% and {record2027[record2027.length - 1]}% of wards, depending on the year.
-        We give no chance of winning. <a href={`/seats/${ward.council_slug}/#forecast-2027`}>How it was made, how often it has been right, and the other {area.many}</a>.
+        We give no chance of winning. <a href={`/elections/2027/${ward.council_slug}/`}>How it was made, how often it has been right, and the other {area.many}</a>.
         Model {wardForecast2027()!.model_version}{wardForecast2027()!.vintage && `, version ${wardForecast2027()!.vintage}`}.
       </p>
     </section>

@@ -1,0 +1,25 @@
+---
+/**
+ * From a council's results page to its own 6 May 2027 page, which holds the
+ * date, the seats up and the forecast. This carries none of the forecast's
+ * figures, so the two pages do not answer the same search. The id keeps links
+ * made while the forecast sat on this page working.
+ */
+import { council2027, council2027Path, hasForecast2027, seatsUp } from "../lib/council2027";
+import { councilPhrase } from "../lib/councilPage";
+
+interface Props { council: string; areaNoun?: { one: string } }
+const { council, areaNoun = { one: "ward" } } = Astro.props;
+const c = council2027(council);
+const up = c && seatsUp(c).value;
+---
+{c && (
+  <section class="section" id="forecast-2027">
+    <h2>{councilPhrase(c.name)} votes on 6 May 2027</h2>
+    <p>
+      {c.cycle === "Thirds" ? "A third of the council is up for election" : "The whole council is up for election"}{up ? `, ${up} seats` : ""}.
+      {hasForecast2027(council) && ` Our forecast gives every party's vote share in each ${areaNoun.one}.`}
+    </p>
+    <p><a class="button primary" href={council2027Path(council)!}>{c.name} election 2027{hasForecast2027(council) ? ": see the forecast" : ""}</a></p>
+  </section>
+)}

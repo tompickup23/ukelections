@@ -1,0 +1,93 @@
+---
+/**
+ * A council's wards coloured by the party the locked 6 May 2027 forecast names
+ * first. Hatched where the first two are under 5 points apart. Each ward links
+ * to its own shares further down the page. Drawn at build time, no script.
+ *
+ * Nothing is drawn where the 2027 wards are new and ONS has no boundaries for
+ * them yet: the old wards, even those with the same name, are other places.
+ */
+import { geoMercator, geoPath } from "d3-geo";
+import { councilBoundaries } from "../lib/councilBoundaries";
+import { partyColour } from "../lib/predictions";
+import { shortPartyLabel } from "../lib/siteData";
+import { matchCouncilBoundaries } from "../lib/wardBoundaryJoin";
+import { isClose, orderedShares, type ForecastWard } from "../lib/wardForecast2027";
+
+interface Props { council: string; name: string; wards: ForecastWard[]; areaNoun: { one: string; many: string } }
+const { council, name, wards, areaNoun } = Astro.props;
+const rows = wards.filter((w) => w.forecast);
+const match = rows.length && rows.every((w) => w.boundaries !== "new" && w.gss_code)
+  ? matchCouncilBoundaries(rows, name, councilBoundaries("wd26-bgc.geojson"), councilBoundaries("ced26-bgc.geojson"))
+  : null;
+const altered = rows.filter((w) => w.boundaries === "altered_2027").length;
+const features = match?.features ?? [];
+const codeOf = (f: any) => f.properties[match!.codeField];
+
+// Fit to the width and let the height follow the council's own shape.
+const W = 560, PAD = 4, MAX_H = 560;
+const collection = { type: "FeatureCollection", features } as any;
+let H = MAX_H;
+let path: any = null;
+if (match) {
+  const b = geoPath(geoMercator().fitWidth(W - PAD * 2, collection)).bounds(collection);
+  H = Math.min(MAX_H, Math.ceil(b[1][1] - b[0][1] + PAD * 2));
+  path = geoPath(geoMercator().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], collection)).digits(1);
+}
+const voting = features.filter((f) => match!.byCode.has(codeOf(f))).length;
+const anyClose = rows.some(isClose);
+const hatch = `fwm-${council}`;
+const parties = [...new Set(rows.map((w) => w.forecast!.leader))].sort((a, b) => a.localeCompare(b, "en-GB"));
+---
+{match && path && (
+  <figure class="fwm" data-forecast-map>
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Map of ${name}: the party named first in each ${areaNoun.one}. The same information is listed below.`}>
+      <defs>
+        <pattern id={hatch} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" class="hatch" />
+        </pattern>
+      </defs>
+      {features.map((f) => {
+        const w = match.byCode.get(codeOf(f));
+        const d = path(f) || "";
+        if (!w) return <path d={d} class="none"><title>{f.properties[match.nameField]}: no election in 2027</title></path>;
+        const s = orderedShares(w);
+        const text = `${w.ward_name}: ${shortPartyLabel(s[0][0])} ${(s[0][1] * 100).toFixed(1)}%${s[1] ? `, ${shortPartyLabel(s[1][0])} ${(s[1][1] * 100).toFixed(1)}%` : ""}`;
+        return (
+          <a href={`#${w.id.split("/")[1]}`} aria-label={text}>
+            <title>{text}</title>
+            <path d={d} class="ward" fill={partyColour(w.forecast!.leader)} />
+            {isClose(w) && <path d={d} class="over" fill={`url(#${hatch})`} />}
+          </a>
+        );
+      })}
+    </svg>
+    <ul class="key" aria-label="How to read the map">
+      {parties.map((p) => <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="3" fill={partyColour(p)} /></svg>{shortPartyLabel(p)}</li>)}
+      {anyClose && <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="3" class="sample" /><rect width="18" height="18" rx="3" fill={`url(#${hatch})`} /></svg>First two under 5 points apart</li>}
+      {voting < features.length && <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" class="none" /></svg>No election in 2027</li>}
+    </ul>
+    <figcaption>
+      The party named first in each {areaNoun.one}. Tap one for its vote shares.
+      {altered > 0 && ` ${altered} ${altered === 1 ? `${areaNoun.one} has` : `${areaNoun.many} have`} slightly different boundaries in 2027 and ${altered === 1 ? "is" : "are"} drawn here as in 2026.`}
+      {" "}Boundaries: Office for National Statistics, May 2026.
+    </figcaption>
+  </figure>
+)}
+{!match && <slot />}
+
+<style>
+  .fwm { margin: 0; }
+  .fwm > svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+  .ward { stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+  .over { pointer-events: none; }
+  .hatch { stroke: var(--bg); stroke-width: 3; stroke-opacity: 0.6; }
+  .none { fill: var(--surface-muted); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .sample { fill: var(--ink-soft); }
+  a:hover .ward, a:focus-visible .ward { stroke: var(--ink); stroke-width: 3; }
+  a:focus-visible { outline: none; }
+  .key { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: var(--text-small); }
+  .key li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+  .key svg { width: 1.1em; height: 1.1em; }
+  figcaption { margin-top: var(--space-xs); font-size: var(--text-small); color: var(--ink-soft); }
+</style>
