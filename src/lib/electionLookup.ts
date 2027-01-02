@@ -23,6 +23,8 @@ export interface DistrictEntry {
   covered: boolean;
   /** Set only where a locked 6 May 2027 forecast exists. */
   forecast_2027?: boolean;
+  /** The council's own 6 May 2027 page, where it is on the verified list. */
+  href_2027?: string;
   /** "scheduled" (date verified), "abolished", or "unknown". */
   status: string;
   next_label: string;
@@ -109,7 +111,7 @@ export function councilNoticeForPostcode(
       kind: "council",
       name: district.name,
       secondary: district.status === "scheduled" ? `Council · next election ${district.next_label}` : "Council · next election not verified",
-      href: district.href,
+      href: district.href_2027 ?? district.href,
       code: district.code,
     },
     message,
@@ -145,7 +147,7 @@ export function voterIntentLinks(query: string): Array<{ name: string; secondary
     return [{name:'When is the next election?',secondary:'Every body we track, with the source for each date',href:'/elections/'}];
   }
   if (/\b2027\b/.test(text) && /election|vote|poll|when|^2027$/.test(text)) {
-    return [{name:'Who votes on 6 May 2027',secondary:'Councils, mayors and sources; no 2027 council forecasts yet',href:'/elections/2027/'}];
+    return [{name:'Who votes on 6 May 2027',secondary:'Find your council: seats up, who runs it now, and our ward forecasts in England',href:'/elections/2027/'}];
   }
   if (/\b(my|who|find)\b/.test(text) && /\b(mp|councillors?|mayor|representatives?)\b/.test(text)) {
     return [{name:'Find your MP, councillors and mayor',secondary:'Official representative directories',href:'/your-area/#representatives'}];
@@ -259,7 +261,7 @@ export function areaAnswer(
       district.status === "abolished"
         ? { body: `${district.name} council`, when: "Being abolished", date_iso: null, certainty: "none", href: district.href, note: "A successor council will hold its own elections." }
         : district.status === "scheduled"
-          ? { body: `${district.name} council`, when: district.next_label, date_iso: iso, certainty: "fixed", href: district.href }
+          ? { body: `${district.name} council`, when: district.next_label, date_iso: iso, certainty: "fixed", href: district.href_2027 ?? district.href }
           : { body: `${district.name} council`, when: "We have not confirmed the date", date_iso: null, certainty: "unverified", href: district.href, note: "Check the council's own election pages." },
     );
   }

@@ -627,3 +627,44 @@ export function councilByElectionSummary(c: CouncilByElectionInput): string[] {
   }
   return out;
 }
+
+/* ------------------------------------------------------------------ */
+/* One council's 6 May 2027 election                                   */
+/* ------------------------------------------------------------------ */
+
+export interface CouncilElection2027Input {
+  council: string;
+  nation: "E" | "S" | "W";
+  pollingDay: string;
+  thirds: boolean;
+  seatsUp: number | null;
+  area: { one: string; many: string };
+  /** From the locked file: areas forecast, where each party is named first, and how many are close. */
+  forecast: { wards: number; first: Array<{ party: string; wards: number }>; close: number } | null;
+}
+
+const SMALLER = "independents and smaller parties, counted together,";
+/** "the Conservatives are", "Labour is": the prose name ends in an s where it is a plural. */
+const isAre = (party: string) => (party === "Others" || /s$/.test(partyProse(party)) ? "are" : "is");
+
+/**
+ * The date, what is up, and where each party is named first, every one of
+ * them. It counts wards and never seats, and says nothing about who would run
+ * the council (docs/preregistration-2027.md, term 9 and F).
+ */
+export function councilElection2027Summary(c: CouncilElection2027Input): string[] {
+  const body = c.council.replace(/ Council$/, "");
+  const seats = c.seatsUp === null ? "" : `, ${c.seatsUp} seats,`;
+  const out = [`${body} votes on Thursday ${prettyDate(c.pollingDay)}. ${c.thirds ? "A third of the council" : "The whole council"}${seats} is up for election.`];
+  if (!c.forecast) {
+    out.push(`We publish no forecast for councils in ${{ E: "this part of England", S: "Scotland", W: "Wales" }[c.nation]}.`);
+    return out;
+  }
+  const f = c.forecast;
+  const phrases = f.first.map((r, i) => i === 0
+    ? `${r.party === "Others" ? SMALLER : partyProse(r.party)} ${isAre(r.party)} named first in ${r.wards} of the ${f.wards} ${c.area.many}`
+    : `${r.party === "Others" ? SMALLER : partyProse(r.party)} in ${r.wards}`);
+  out.push(`In our forecast ${phrases.length > 1 ? `${phrases.slice(0, -1).join(", ")} and ${phrases.at(-1)}` : phrases[0]}.`);
+  if (f.close) out.push(`The first two are under 5 points apart in ${f.close} ${f.close === 1 ? c.area.one : c.area.many}.`);
+  return out;
+}

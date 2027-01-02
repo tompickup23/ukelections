@@ -10,8 +10,7 @@ import { loadIdentity, loadGePredictions } from "./predictions";
 import { getIndexableSitePaths } from "./site";
 import { getParliamentRegionPaths } from "./parliamentRegions";
 import { wardIsIndexable } from "./wardIndexing";
-import { uncoveredCouncils } from "./nextElections";
-import { councilForecast2027, wardForecast2027 } from "./wardForecast2027";
+import { getCouncil2027Paths, HUB_2027 } from "./council2027";
 
 /**
  * Every URL the sitemap should carry.
@@ -75,11 +74,8 @@ export function getSeatPaths({ includeAllWards = false }: { includeAllWards?: bo
     if (!includeAllWards && !wardIsIndexable(ward).index) continue;
     paths.add(`/seats/${ward.council_slug}/${slug}/`);
   }
-  // A council outside the 7 May 2026 set is indexed only once it has a locked 2027 forecast (CouncilStub.astro).
-  const next = wardForecast2027();
-  if (next && !next.rehearsal) {
-    for (const record of uncoveredCouncils(councils)) if (councilForecast2027(record.slug)?.forecast) councils.add(record.slug);
-  }
+  // A council with no 7 May 2026 contest has a noindex placeholder here (CouncilStub.astro);
+  // its 2027 page carries the forecast and is listed by getCouncil2027Paths().
   for (const council of councils) {
     paths.add(`/seats/${council}/`);
   }
@@ -133,6 +129,7 @@ export function getAllSitemapPaths(): string[] {
     ...getByElectionDayPaths(),
     ...getTallyPaths(),
     ...getTallyPartyPaths(),
+    ...getCouncil2027Paths(),
     "/by-elections/archive/",
     "/by-elections/this-week/",
     ...archiveYears().filter((year) => isIndexedYear(year)).map(year => `/by-elections/archive/${year}/`),
@@ -145,10 +142,11 @@ export function getAllSitemapPaths(): string[] {
  * indexing per type and a fall in one (the ward pages, before the reset) is
  * visible rather than averaged away. Order matters only for the index file.
  */
-export type SitemapGroup = "core" | "councils" | "constituencies" | "by-elections" | "tally";
+export type SitemapGroup = "core" | "councils" | "constituencies" | "by-elections" | "tally" | "council-elections";
 /** The tally's group exists only while it has a page to list: an empty sitemap fails the build. */
 export const SITEMAP_GROUPS: readonly SitemapGroup[] = [
   "core", "councils", "constituencies", "by-elections", ...(getTallyPaths().length ? (["tally"] as const) : []),
+  ...(getCouncil2027Paths().length ? (["council-elections"] as const) : []),
 ];
 
 /** Listing pages that belong with the core hubs, not with what they list. */
@@ -170,7 +168,8 @@ const HUB_PATHS = new Set([
  * /seats/parliament/<x>/ (constituencies and the region hubs) are
  * constituencies; other /seats/<council>/... are councils (with any ward the
  * reset re-admits); the by-election tally has its own group, so its indexing is
- * reported on its own; contest pages under /by-elections/ are by-elections.
+ * reported on its own; contest pages under /by-elections/ are by-elections;
+ * one council's 2027 page is a council election.
  */
 export function sitemapGroupFor(path: string): SitemapGroup {
   if (HUB_PATHS.has(path)) return "core";
@@ -178,6 +177,7 @@ export function sitemapGroupFor(path: string): SitemapGroup {
   if (path.startsWith("/seats/")) return "councils";
   if (path.startsWith(TALLY_PATH)) return "tally";
   if (path.startsWith("/by-elections/")) return "by-elections";
+  if (path.startsWith(HUB_2027) && path !== HUB_2027) return "council-elections";
   return "core";
 }
 

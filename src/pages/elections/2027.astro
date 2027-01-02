@@ -1,21 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CALENDAR, longDate } from "../../lib/nextElections";
-import { loadIdentity } from "../../lib/predictions";
-import { councilForecast2027, wardForecast2027 } from "../../lib/wardForecast2027";
+import { council2027Path, hasForecast2027, partialDate } from "../../lib/council2027";
+import { wardForecast2027 } from "../../lib/wardForecast2027";
 import data from "../../../data/identity/councils-2027.json";
 
-const covered = new Set<string>(
-  loadIdentity().wards.filter((w: any) => w.tier === "local" || w.tier === "mayor").map((w: any) => w.council_slug),
-);
 const live = wardForecast2027();
-const forecasts = new Map((data.councils as any[]).map((c) => [c.slug, councilForecast2027(c.slug)] as const).filter(([, f]) => f?.forecast));
 const england = CALENDAR.find((r) => r.id === "local-council-2027")!;
 const niAssembly = CALENDAR.find(r => r.id === "ni-assembly")!;
 const unverifiedCount = data.not_verified.length;
 const mayors = CALENDAR.find((r) => r.id === "mayors-2027")!;
 const mhclg = england.sources[1];
 const councils: any[] = data.councils;
+const forecasts = councils.filter((c) => hasForecast2027(c.slug)).length;
 const t: any = data.totals;
 const rec: any = data.reconciliation;
 const ocd: any = rec.open_council_data;
@@ -25,18 +22,9 @@ const otherUnverified = data.not_verified.filter((c: any) => !c.conflict);
 const thanetSource = councils.find((c) => c.slug === "thanet")!.year_source;
 const n = (x: number) => x.toLocaleString("en-GB");
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function dateLabel(le: any): string {
-  if (!le?.date) return "";
-  const m = String(le.date).match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
-  if (!m) return String(le.date);
-  if (m[3]) return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
-  if (m[2]) return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
-  return m[1];
-}
 // The listed values were not all read on one day, so say from when to when.
 function checkedDates(from: string, to: string): string {
-  const [a, b] = [dateLabel({ date: from }), dateLabel({ date: to })];
+  const [a, b] = [partialDate(from), partialDate(to)];
   if (from === to) return b;
   return `${from.slice(0, 4) === to.slice(0, 4) ? a.replace(/ \d{4}$/, "") : a} to ${b}`;
 }
@@ -63,28 +51,72 @@ const sources = (c: any) =>
     <p class="eyebrow">Thursday 6 May 2027 · Sources checked {checkedDates(data.checked_from, data.checked_at)}</p>
     <h1>Local elections 2027: who votes on 6 May?</h1>
     <p class="lede">
-      We have verified <strong>{councils.length} councils</strong> voting that day: {councils.filter(c => c.nation === "E").length} in England,
+      We have verified {councils.length} councils voting that day: {councils.filter(c => c.nation === "E").length} in England,
       {councils.filter(c => c.nation === "S").length} in Scotland and {councils.filter(c => c.nation === "W").length} in Wales.
-      <strong>{unverifiedCount} English councils remain unverified</strong> in this Great Britain list. {live
-        ? <strong>We have a ward by ward forecast for {forecasts.size} of the English councils.</strong>
-        : <strong>We have not published forecasts for them.</strong>}
+      {unverifiedCount} English councils remain unverified in this Great Britain list. {live
+        ? `We have a ward by ward forecast for ${forecasts} of the English councils.`
+        : "We have not published forecasts for them."}
     </p>
   </section>
 
-  {live && (
-    <section class="section" id="forecasts">
-      <h2>Our forecast, council by council</h2>
-      {live.rehearsal && <p data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
-      <p>
-        Locked on {longDate(live.run_date)}, from polls to {longDate(live.last_poll)}. Each council's page gives every party's vote share in every ward and how often the model has been right.
+  <section class="section finder" id="find">
+    <div class="section-head">
+      <h2>Find your council</h2>
+      <p>Each council has a page with what is up for election, who runs it now and the source for each{live && ", and our forecast for every ward where we have one"}.</p>
+    </div>
+    {live?.rehearsal && <p data-forecast-rehearsal><strong>REHEARSAL.</strong> A test run, not a forecast. Do not publish or share.</p>}
+    <div class="search" data-finder>
+      <label for="council-filter">Type a council's name</label>
+      <input id="council-filter" type="search" autocomplete="off" placeholder="For example, Burnley" />
+      <p class="caption" role="status" data-finder-status></p>
+    </div>
+    {NATIONS.map(([code, nation]) => {
+      const rows = councils.filter((c) => c.nation === code);
+      return (
+        <details open={code === "E"} data-nation>
+          <summary>{nation}: {rows.length} councils{live && (code === "E" ? ", with ward forecasts" : ", no forecast")}</summary>
+          <ul class="columns">{rows.map((c) => <li><a href={council2027Path(c.slug)!}>{c.name}</a></li>)}</ul>
+        </details>
+      );
+    })}
+    {live && (
+      <p class="caption">
+        Forecasts locked on {longDate(live.run_date)}, from polls to {longDate(live.last_poll)}. They give each party's vote share in every ward and how often the model has been right.
         We give no seat totals and no chance of control, because the methods we tested were not reliable enough.
         There is no forecast for Scotland or Wales, or for the English councils whose election we have not verified.
       </p>
-      <ul class="columns">
-        {[...forecasts].map(([slug, f]) => <li><a href={`/seats/${slug}/#forecast-2027`}>{f!.name}</a></li>)}
-      </ul>
-    </section>
-  )}
+    )}
+  </section>
+
+  <section class="section" id="table">
+    <h2>Seats up, control and sources</h2>
+    <p>The full table for each nation, with a link to where we read every figure.</p>
+  {NATIONS.map(([code, nation]) => {
+    const rows = councils.filter((c) => c.nation === code);
+    return (
+      <details>
+        <summary>{nation}: all {rows.length} councils in a table</summary>
+        <div class="table-scroll" role="region" aria-label={`${nation} councils voting on 6 May 2027`} tabindex="0">
+          <table class="seat-table">
+            <thead><tr><th>Council</th><th>Cycle</th><th>Seats up</th><th>Control now</th><th>Last election</th><th>Sources</th></tr></thead>
+            <tbody>
+              {rows.map((c) => (
+                <tr>
+                  <td><a href={council2027Path(c.slug)!}>{c.name}</a></td>
+                  <td>{c.cycle || ""}</td>
+                  <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted">{c.cycle === "All out" ? ` (${c.total_seats.value} now)` : ` of ${c.total_seats.value}`}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
+                  <td title={c.control?.basis || c.control?.note || ""}>{controlLabel(c.control) || <span class="muted">Not sourced</span>}</td>
+                  <td>{partialDate(c.last_election?.date) || <span class="muted">Not sourced</span>}</td>
+                  <td class="source-links">{sources(c).map(([k, s], i) => <>{i > 0 ? " · " : ""}<a href={s.url} title={s.label}>{k}</a></>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    );
+  })}
+  </section>
 
   <section class="section" id="northern-ireland">
     <h2>Northern Ireland councils and Assembly</h2>
@@ -93,8 +125,10 @@ const sources = (c: any) =>
     <p>Northern Ireland is separate from the Great Britain council count above. We have no Northern Ireland council roster, seat counts or forecasts here. <a href="/elections/#ni-assembly">See the election calendar and statutory source</a>.</p>
   </section>
 
-  <section class="section">
-    <h2>How this list is built</h2>
+  <section class="section" id="checks">
+    <h2>How the list is made, and what is missing</h2>
+    <details>
+      <summary>How this list is built</summary>
     <p>
       A council is listed when its electoral change order, the statute or its own website puts its next election
       in 2027. For Thanet the source is the <a href={thanetSource.url}>Local Government Boundary Commission for England</a>, which reviewed the council's wards. The seats up, the council's current control and its last election are each read from the council's own
@@ -107,10 +141,9 @@ const sources = (c: any) =>
       In reorganisation areas, the government's <a href={mhclg.url}>letter of 7 September 2026</a> says that "{mhclg.quote}".
       Its <a href="https://www.gov.uk/government/publications/local-government-reorganisation-review-update-letters-to-council-leaders">letter of 29 October 2026</a> keeps that position for the areas under review and adds that "the timetable is elections to new councils in May 2028 followed by vesting day on 1 April 2029" (page 3).
     </p>
-  </section>
-
-  <section class="section">
-    <h2>Checking the count</h2>
+    </details>
+    <details>
+      <summary>Checking the count</summary>
     <ul>
       <li>
         <strong>Our list:</strong> {councils.length} councils verified. Seats up are sourced for {t.councils_with_seats_up} of
@@ -131,39 +164,9 @@ const sources = (c: any) =>
         <strong>Pollcheck</strong> gives {rec.pollcheck.councils} councils and {n(rec.pollcheck.seats)} seats. We use that only as a check.
       </li>
     </ul>
-  </section>
-
-  {NATIONS.map(([code, nation]) => {
-    const rows = councils.filter((c) => c.nation === code);
-    return (
-      <section class="section">
-        <div class="section-head">
-          <p class="eyebrow">{nation} · {rows.length} councils</p>
-          <h2>{nation}: councils voting on 6 May 2027</h2>
-        </div>
-        <div class="table-scroll" role="region" aria-label={`${nation} councils voting on 6 May 2027`} tabindex="0">
-          <table class="seat-table">
-            <thead><tr><th>Council</th><th>Cycle</th><th>Seats up</th><th>Control now</th><th>Last election</th><th>Sources</th></tr></thead>
-            <tbody>
-              {rows.map((c) => (
-                <tr>
-                  <td>{covered.has(c.slug) || forecasts.has(c.slug) ? <a href={`/seats/${c.slug}/`}>{c.name}</a> : c.name}</td>
-                  <td>{c.cycle || ""}</td>
-                  <td title={c.seats_up?.value == null ? c.seats_up?.note || "" : ""}>{c.seats_up?.value != null ? <>{c.seats_up.value}{c.total_seats?.value != null && c.seats_up.value !== c.total_seats.value && <span class="muted">{c.cycle === "All out" ? ` (${c.total_seats.value} now)` : ` of ${c.total_seats.value}`}</span>}</> : <span class="muted">Not sourced{c.total_seats?.value != null && ` (${c.total_seats.value} seats in all)`}</span>}</td>
-                  <td title={c.control?.basis || c.control?.note || ""}>{controlLabel(c.control) || <span class="muted">Not sourced</span>}</td>
-                  <td>{dateLabel(c.last_election) || <span class="muted">Not sourced</span>}</td>
-                  <td class="source-links">{sources(c).map(([k, s], i) => <>{i > 0 ? " · " : ""}<a href={s.url} title={s.label}>{k}</a></>)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    );
-  })}
-
-  <section class="section">
-    <h2>{conflicts.length} councils whose own pages disagree</h2>
+    </details>
+    <details>
+      <summary>{conflicts.length} councils whose own pages disagree with the government</summary>
     <p>
       These councils' own pages say something different from the government letter of 7 September 2026, which says
       "{mhclg.quote}". We have not found an order that settles it, so they stay "Not verified". We quote each council's page where its site lets us read it automatically.
@@ -179,10 +182,9 @@ const sources = (c: any) =>
         {c.conflict.statutory && <p><strong>Statute:</strong> "{c.conflict.statutory.quote}" (<a href={c.conflict.statutory.source_url}>{c.conflict.statutory.source_label}</a>).</p>}
       </div>
     ))}
-  </section>
-
-  <section class="section">
-    <h2>English councils not yet verified</h2>
+    </details>
+    <details>
+      <summary>{otherUnverified.length} English councils not yet verified</summary>
     <p>
       We have no order or council page that sets these councils' next election, so we give no date. Check each council's own
       election notices.
@@ -190,6 +192,7 @@ const sources = (c: any) =>
     <ul class="columns">
       {otherUnverified.map((c: any) => <li>{c.name}</li>)}
     </ul>
+    </details>
   </section>
 
   <section class="section">
@@ -218,7 +221,42 @@ const sources = (c: any) =>
 </BaseLayout>
 
 <style>
+  /* This size wraps the same way in the fallback font, so nothing jumps when the web font arrives. */
+  .page-hero h1 { font-size: var(--text-h1); }
+  @media (scripting: none) { .search { display: none; } }
   .source-links { white-space: nowrap; font-size: var(--text-small, 0.875rem); }
   .conflict { border-left: 3px solid var(--border); padding-left: var(--space-md, 1rem); margin-block: var(--space-md, 1rem); }
-  .columns { columns: 16rem; }
+  .columns { columns: 9.5rem; column-gap: var(--space-lg); list-style: none; margin: var(--space-sm) 0; padding: 0; }
+  .columns li { padding-block: var(--space-2xs); break-inside: avoid; }
+  details { border-top: 1px solid var(--border); padding-block: var(--space-sm); }
+  summary { cursor: pointer; font-weight: 600; }
+  .search { max-width: 28rem; margin-block: var(--space-md); }
+  .search label { display: block; margin-bottom: var(--space-2xs); font-weight: 600; }
+  .search input { width: 100%; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--space-xs); background: var(--surface); color: var(--ink); font: inherit; }
 </style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-finder]");
+  const input = box?.querySelector("input");
+  const status = box?.querySelector("[data-finder-status]");
+  if (box && input && status) {
+    const nations = [...document.querySelectorAll<HTMLDetailsElement>("[data-nation]")].map((el) => ({ el, open: el.open, items: [...el.querySelectorAll("li")] }));
+    const plain = (text: string) => text.toLocaleLowerCase("en-GB").replace(/['\u2019]/g, "").replace(/&/g, "and");
+    input.addEventListener("input", () => {
+      const wanted = plain(input.value.trim());
+      let found = 0;
+      for (const { el, open, items } of nations) {
+        let here = 0;
+        for (const li of items) {
+          const match = plain(li.textContent ?? "").includes(wanted);
+          li.hidden = !match;
+          if (match) here += 1;
+        }
+        el.hidden = here === 0;
+        el.open = wanted ? here > 0 : open;
+        found += here;
+      }
+      status.textContent = !wanted ? "" : found ? `${found} ${found === 1 ? "council" : "councils"}` : "Not on our list. It may have no election on 6 May 2027, or be one of the English councils we have not verified, named further down this page.";
+    });
+  }
+</script>

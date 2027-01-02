@@ -6,6 +6,7 @@ import { prettyElectionDate } from "./byElections";
 import councils2027 from "../../data/identity/councils-2027.json";
 import { loadScoreboard } from "./byelectionScoreboard";
 import { loadModelRecord } from "./forecastRecord";
+import { council2027Cards } from "./council2027";
 /**
  * ogEntries.ts. single source of truth for which pages get a
  * Satori-rendered Open Graph card, and what goes on it.
@@ -34,6 +35,7 @@ import { loadModelRecord } from "./forecastRecord";
  *   polling                            → /polling/
  *   past-results                       → /past-results/
  *   councils                           → /councils/
+ *   elections/2027/<council>           → each council voting on 6 May 2027
  *   seats/parliament/<slug>            → each of 650 PCONs
  *   seats/<council>                    → ~360 LADs
  *
@@ -199,12 +201,15 @@ function buildEntries(): OgEntry[] {
 
   // A scoped build validates the complete by-election card set without rendering unrelated cards.
   if (process.env.BUILD_OG_SCOPE === "by-elections") return byElectionResultCards();
+  if (process.env.BUILD_OG_SCOPE === "council-elections") return council2027Cards();
   const out: OgEntry[] = byElectionResultCards();
 
   // Hub pages and one card per by-election polling day: the pages shared on
   // a results morning were all falling back to the generic card.
   const pollingDays = loadPollingDays();
   out.push(...hubCards(pollingDays), ...pollingDays.map(pollingDayCard));
+  // One card per council voting on 6 May 2027.
+  out.push(...council2027Cards());
   // One card per tally page, made by the function that writes the page.
   out.push(...loadTallyViews().map((view) => view.card));
   out.push(...loadTallyParties().map((party) => party.card));

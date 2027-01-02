@@ -13,10 +13,8 @@
  * - Drawn only where the boundaries on file match the areas that voted
  *   (src/lib/wardBoundaryJoin.ts).
  */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { geoMercator, geoPath } from "d3-geo";
-import { rewindFeatures } from "../lib/geoRewind";
+import { councilBoundaries } from "../lib/councilBoundaries";
 import { partyColour } from "../lib/predictions";
 import { shortPartyLabel } from "../lib/siteData";
 import { councilAreaKind, matchCouncilBoundaries, normaliseAreaName } from "../lib/wardBoundaryJoin";
@@ -30,19 +28,6 @@ interface Props {
 }
 const { councilName, councilSlug, wards, resultsBy } = Astro.props;
 
-// The ONS BGC (generalised, 20m) wards and county electoral divisions as at
-// May 2026, the boundaries in force at the election this map reports, thinned
-// by scripts/fetch-council-boundaries-bgc.mjs. Drawn at build time with no
-// script, so the detail costs one parse per build and nothing in the browser.
-function boundaries(file: string): any[] {
-  const store = ((globalThis as any).__uke_council_bgc ??= {}) as Record<string, any[]>;
-  if (!store[file]) {
-    const raw = JSON.parse(readFileSync(resolve(process.cwd(), `data/geography/${file}`), "utf8"));
-    store[file] = rewindFeatures(raw.features);
-  }
-  return store[file];
-}
-
 interface Row { ward: any; lead: WardLead }
 const rows: Row[] = wards
   .map((ward) => ({ ward, lead: wardLead(resultsBy[ward.ballot_paper_id]?.candidates) }))
@@ -51,15 +36,15 @@ const rows: Row[] = wards
 const match = matchCouncilBoundaries(
   rows.map((r) => ({ ...r, gss_code: r.ward.gss_code, ward_name: r.ward.ward_name })),
   councilName,
-  boundaries("wd26-bgc.geojson"),
-  boundaries("ced26-bgc.geojson"),
+  councilBoundaries("wd26-bgc.geojson"),
+  councilBoundaries("ced26-bgc.geojson"),
 );
 const drawable = match !== null;
 const features = match?.features ?? [];
 const byCode: Map<string, Row> = match?.byCode ?? new Map();
 const codeOf = (f: any) => f.properties[match!.codeField];
 // County councils elect by division; say so, whether or not a map is drawn.
-const noun = match?.kind ?? councilAreaKind(councilName, boundaries("ced26-bgc.geojson"));
+const noun = match?.kind ?? councilAreaKind(councilName, councilBoundaries("ced26-bgc.geojson"));
 const matchedCount = features.filter((f) => byCode.has(codeOf(f))).length;
 // A poll that was called off is not the same as an area with no election.
 const cancelled = new Set(wards.filter((w) => w.cancelled).map((w) => normaliseAreaName(w.ward_name)));

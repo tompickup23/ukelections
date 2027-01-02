@@ -1,4 +1,4 @@
-import { councilForecast2027 } from "./wardForecast2027";
+import { council2027Path, hasForecast2027 } from "./council2027";
 import lookupCodes from "../../data/identity/parliament-lookup-codes.json";
 import { loadGePredictions, loadIdentity } from "./predictions";
 import type { DistrictEntry, LookupEntry, NationalRow, UpcomingContest } from "./electionLookup";
@@ -48,17 +48,18 @@ export function loadAreaLookup() {
         covered,
         status: next.status,
         next_label: next.label,
-        ...(councilForecast2027(record.slug)?.forecast ? { forecast_2027: true } : {}),
+        ...(council2027Path(record.slug) ? { href_2027: council2027Path(record.slug)! } : {}),
+        ...(hasForecast2027(record.slug) ? { forecast_2027: true } : {}),
       });
     }
     if (!covered && record.lad24cd) {
       councils.set(record.slug, {
         kind: "council",
         name: record.name,
-        secondary: councilForecast2027(record.slug)?.forecast ? "Council · May 2027 forecast" : "Council · no forecast yet",
+        secondary: hasForecast2027(record.slug) ? "Council · May 2027 forecast" : "Council · no forecast yet",
         council_slug: record.slug,
         tier: "none",
-        href: `/seats/${record.slug}/`,
+        href: council2027Path(record.slug) ?? `/seats/${record.slug}/`,
       });
     }
   }

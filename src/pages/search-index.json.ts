@@ -13,7 +13,8 @@ export const GET: APIRoute = () => {
     });
   }
   for (const district of index.districts) {
-    const entry = entries.get(district.href);
+    // A council listed by its 2027 page is filed under that address.
+    const entry = entries.get(district.href) ?? entries.get(district.href_2027 ?? "");
     if (entry) entry.district = district;
   }
   return new Response(JSON.stringify([...entries.values()]), {

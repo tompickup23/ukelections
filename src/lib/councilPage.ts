@@ -3,6 +3,21 @@
 
 import type { WardResultSummary } from "./may7WardResult";
 import { TITLE_LIMIT } from "./seo";
+import { controllingPartyName, partySlugToName } from "./siteData";
+
+/**
+ * Control after the 7 May 2026 results, or null where the seats still
+ * outstanding could change it. Newham once published "Green Party largest
+ * party" off 5 of its 66 seats; the control record decides, and leaves both
+ * party fields null when they could.
+ */
+export function controlAfterMay2026(row: any): string | null {
+  const control = row?.control;
+  if (control?.status === "undetermined") return null;
+  if (control?.controlling_party) return `${controllingPartyName(control)} majority`;
+  if (control?.plurality_party) return `No overall control. ${partySlugToName(control.plurality_party)} largest party`;
+  return "No overall control";
+}
 
 /** "Burnley council", but "Watford Borough Council" as it stands, not "Watford Borough Council council". */
 export function councilPhrase(councilName: string): string {
@@ -10,22 +25,20 @@ export function councilPhrase(councilName: string): string {
 }
 
 /**
- * "[Council] election results 2026 and next election" (quality reset,
- * register T13). The "next election" half is promised only where the date is
- * verified; an unverified council gets the results half alone, as PR 141 made
- * the snippet do.
+ * This page answers for results and history. A council voting on 6 May 2027
+ * has its own page for that election (src/lib/council2027.ts), so the title
+ * here makes no claim on "election 2027". For the rest, "[Council] election
+ * results 2026 and next election" stands (quality reset, register T13), the
+ * second half only where the date is verified.
  */
-export function councilTitle(councilName: string, nextKnown: boolean, forecast2027 = false, byElectionOnly = false): string {
-  // A council with a locked May 2027 forecast leads with it: that is the
-  // question people search for between now and polling day.
-  // The longest form that fits in a search result; a council that held only a
-  // by-election in May 2026 is not said to have 2026 results.
-  if (nextKnown && forecast2027) {
-    const forms = byElectionOnly
-      ? [`${councilPhrase(councilName)} election 2027: ward by ward forecast`, `${councilPhrase(councilName)} election 2027 forecast`]
-      : [`${councilPhrase(councilName)} election 2027: forecast and 2026 results`, `${councilName} election 2027: forecast and 2026 results`];
-    forms.push(`${councilName} election 2027 forecast`);
-    return forms.find((form) => form.length <= TITLE_LIMIT) ?? forms[forms.length - 1];
+export function councilTitle(councilName: string, nextKnown: boolean, { votes2027 = false, byElectionOnly = false } = {}): string {
+  if (byElectionOnly) {
+    const full = `${councilPhrase(councilName)}: by-election results and history`;
+    return full.length <= TITLE_LIMIT ? full : `${councilName}: by-election results`;
+  }
+  if (votes2027) {
+    const full = `${councilPhrase(councilName)} election results 2026 and history`;
+    return full.length <= TITLE_LIMIT ? full : `${councilName} election results 2026`;
   }
   return nextKnown
     ? `${councilName} election results 2026 and next election`
@@ -40,18 +53,7 @@ export function councilDescription(input: {
   nextLabel: string | null;
   /** "ward", or "division" on a county council (councilAreaNoun). */
   areaNoun?: string;
-  /** True only where the page shows the locked May 2027 forecast. */
-  forecast2027?: boolean;
-  /** True where the council's only May 2026 contest was a by-election. */
-  byElectionOnly?: boolean;
 }): string {
-  if (input.forecast2027 && input.nextLabel) {
-    const area = input.areaNoun ?? "ward";
-    const lead = `${input.councilName} votes on ${input.nextLabel}. See our locked forecast of each party's vote share, ${area} by ${area}`;
-    for (const candidate of [...(input.byElectionOnly ? [] : [`${lead}, and the 7 May 2026 results.`]), `${lead}.`]) {
-      if (candidate.length < 160) return candidate;
-    }
-  }
   const base = `${input.councilName}, 7 May 2026: ${input.controlHeadline}.`;
   const seats = ` ${input.seatsUp} seats contested, with each ${input.areaNoun ?? "ward"}'s result.`;
   const next = input.nextLabel ? ` Next: ${input.nextLabel}.` : "";

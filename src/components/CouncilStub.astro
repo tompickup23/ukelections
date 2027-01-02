@@ -3,8 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import MiniMap from "./MiniMap.astro";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
-import WardForecast2027 from "./WardForecast2027.astro";
-import { councilForecast2027, wardForecast2027 } from "../lib/wardForecast2027";
+import Election2027Pointer from "./Election2027Pointer.astro";
+import { council2027Path } from "../lib/council2027";
+import { councilPhrase } from "../lib/councilPage";
 import CouncilByElections from "./CouncilByElections.astro";
 import { councilRecord } from "../lib/councilByElections";
 import { tallyLinkGroup, contestPages } from "../lib/byElectionTally";
@@ -56,31 +57,31 @@ const placeGroups: PlaceLinkGroup[] = [
   },
   tallyLinkGroup(),
 ];
-const forecast = councilForecast2027(council);
-const isForecast = Boolean(forecast?.forecast) && !isAbolished;
-const description = isForecast
-  ? `${record.name}: our forecast for each ward on 6 May 2027, with every party's vote share, how it was made and how often it has been right.`
-  : isAbolished
+// The 6 May 2027 election has its own page; this placeholder stays out of search.
+const page2027 = council2027Path(council);
+const description = isAbolished
   ? `${record.name}: no further elections, the council is being abolished. No forecast published.`
+  : page2027
+  ? `${councilPhrase(record.name)}: its council by-elections since 2016, its constituencies, and where to find its 6 May 2027 election.`
   : `${record.name}: next election ${next.date_iso ? next.label : "not yet verified"}. No forecast published yet.`;
 ---
 <BaseLayout
-  title={isForecast ? `${record.name}: May 2027 election forecast` : `${record.name}: next council election`}
+  title={page2027 ? `${councilPhrase(record.name)}: by-elections and history` : `${record.name}: next council election`}
   description={description}
-  noIndex={!isForecast || wardForecast2027()!.rehearsal}
+  noIndex={true}
   breadcrumbs={[
     { name: "Councils", href: "/councils/" },
     { name: record.name, href: route },
   ]}
 >
   <section class="page-hero">
-    <p class="eyebrow">{nationLabel} · {isForecast ? "Votes on 6 May 2027" : "Council not covered"}</p>
+    <p class="eyebrow">{nationLabel} · {page2027 ? "Votes on 6 May 2027" : "Council not covered"}</p>
     <h1>{record.name}</h1>
     <p class="lede">
       {isAbolished
         ? `This council is being abolished, so it has no further ordinary elections. ${byElections ? "We publish no forecast for it. Its council by-elections since 2016 are below." : "We publish no results or forecast for it."}`
-        : isForecast
-          ? `${record.name} next votes on ${next.label}. Our forecast for each ward is below. The council had no contest on 7 May 2026.`
+        : page2027
+          ? `${record.name} next votes on ${next.label}. It had no contest on 7 May 2026${byElections ? ", and its council by-elections since 2016 are below" : ""}.`
         : byElections
           ? "We have not published a forecast for this council yet. It had no contest on 7 May 2026. Its council by-elections since 2016 are below."
           : "We have not published a forecast for this council yet. It had no contest on 7 May 2026, so we hold no recent results here either."}
@@ -111,7 +112,7 @@ const description = isForecast
     </div>
   </section>
 
-  {isForecast && <WardForecast2027 council={council} />}
+  <Election2027Pointer council={council} />
 
   <CouncilByElections council={council} councilName={record.name} latest={5} />
 

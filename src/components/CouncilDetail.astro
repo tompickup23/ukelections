@@ -19,8 +19,8 @@ import {
 } from "../lib/predictions";
 import { wardResultFor } from "../lib/wardResults";
 import { seatsWonLabel, resultSourceLabel } from "../lib/may7WardResult";
-import { councilTitle, councilDescription, councilPhrase, wardTableRow } from "../lib/councilPage";
-import { councilForecast2027, wardForecastForPage } from "../lib/wardForecast2027";
+import { controlAfterMay2026, councilTitle, councilDescription, councilPhrase, wardTableRow } from "../lib/councilPage";
+import { council2027Path, hasForecast2027 } from "../lib/council2027";
 import { councilAreaNoun } from "../lib/councilAreaNoun";
 import {
   shortPartyLabel,
@@ -32,8 +32,7 @@ import {
 } from "../lib/siteData";
 import SisterSiteLinks from "./SisterSiteLinks.astro";
 import PlaceLinks, { type PlaceLinkGroup } from "./PlaceLinks.astro";
-import WardForecast2027 from "./WardForecast2027.astro";
-import { wardSlug } from "../lib/sitemapPaths";
+import Election2027Pointer from "./Election2027Pointer.astro";
 import CouncilByElections from "./CouncilByElections.astro";
 import { councilRecord } from "../lib/councilByElections";
 import { tallyLinkGroup, contestPages } from "../lib/byElectionTally";
@@ -52,11 +51,6 @@ const cycles = loadCouncilCycles();
 const wards = identity.wards
   .filter((w: any) => w.council_slug === council && (w.tier === "local" || w.tier === "mayor"))
   .sort((a: any, b: any) => (a.ward_name || "").localeCompare(b.ward_name || ""));
-// Keyed by the forecast's own code: some page records hold no ONS code (matchWardForecast).
-const wardHrefs = Object.fromEntries(wards.flatMap((w: any) => {
-  const code = w.tier === "local" && wardSlug(w) ? wardForecastForPage(w)?.gss_code : null;
-  return code ? [[code, `/seats/${council}/${wardSlug(w)}/`]] : [];
-}));
 const tier = wards[0]?.tier || "local";
 const councilName = wards[0]?.council_name || council;
 // County councils elect by division; the map uses the same rule for its label.
@@ -116,17 +110,7 @@ const undeclaredSeats: number = ctlRow?.may7_wins?.undeclared_seats || 0;
 const vacantSeats: number = ctlRow?.may7_wins?.vacant_seats || 0;
 const seatsUp: number = ctlRow?.cycle?.seats_up || wards.length;
 
-const controlStatus: string | null = ctlRow?.control?.status || null;
-const controlHeadline = (() => {
-  // Newham published "Green Party largest party" off 5 of its 66 seats. A
-  // verdict is only stated where the seats still outstanding cannot change
-  // it; the control record decides that and leaves both fields null when
-  // they could.
-  if (controlStatus === "undetermined") return "Result not yet decided";
-  if (controllingParty) return `${controllingPartyName(ctlRow.control)} majority`;
-  if (pluralityParty) return `No overall control. ${partySlugToName(pluralityParty)} largest party`;
-  return "No overall control";
-})();
+const controlHeadline = controlAfterMay2026(ctlRow) ?? "Result not yet decided";
 
 // "ncc" is an OCD control status meaning no overall control, not a party.
 // partySlugToName has no case for it and returns the slug it was given, so
@@ -185,15 +169,11 @@ const seatProjectionRows: SeatProjRow[] = Object.entries(seatProjection as Recor
   }));
 
 const nextKnown = nextElection.status !== "unknown";
-// "[Council] election results 2026 and next election" since the quality reset
-// (register T13); the "next election" half only where the date is verified.
-// The one-off Essex and Colchester titles of 24 October are folded into it.
-// Where the page carries the locked May 2027 forecast, the title and snippet
-// lead with it. Both conditions are read from the records the page renders.
-const has2027Forecast = (councilForecast2027(council)?.forecast ?? 0) > 0 && nextKnown && nextElection.label.includes("6 May 2027");
+// The 6 May 2027 election has its own page; this one is results and history.
+const page2027 = council2027Path(council);
 // Ten councils are here for one by-election held that day, not a round of council elections.
 const byElectionOnly = wards.every((w: any) => /\.by\.2026-05-07$/.test(w.ballot_paper_id || ""));
-const title = councilTitle(councilName, nextKnown, has2027Forecast, byElectionOnly);
+const title = councilTitle(councilName, nextKnown, { votes2027: Boolean(page2027), byElectionOnly });
 // Leads with the council name: the previous form started with the control
 // headline and seat counts, which are identical across small councils and
 // collided on 20 pages. The next-election clause is stated only when it is
@@ -204,8 +184,6 @@ const description = councilDescription({
   seatsUp,
   nextLabel: nextKnown ? nextElection.label : null,
   areaNoun: area.one,
-  forecast2027: has2027Forecast,
-  byElectionOnly,
 });
 
 // One row per ward, from the same result helper the ward pages use, so the
@@ -245,7 +223,7 @@ const breadcrumbs: Crumb[] = [
       {relatedConstituency && <> For the Westminster seat, see the <a href={`/seats/parliament/${relatedConstituency.slug}/`}>{relatedConstituency.name} constituency forecast</a>.</>}
     </p>
     <div class="action-row">
-      {has2027Forecast && <a class="button" href="#forecast-2027">Forecast for 6 May 2027</a>}
+      {page2027 && <a class="button primary" href={page2027}>{hasForecast2027(council!) ? "Forecast for 6 May 2027" : "The 6 May 2027 election"}</a>}
       <a class="button" href="/councils/">← All councils</a>
       <a class="button" href="/your-area/">Find a {area.one}</a>
     </div>
@@ -325,7 +303,7 @@ const breadcrumbs: Crumb[] = [
     </section>
   )}
 
-  <WardForecast2027 council={council!} areaNoun={area} hrefs={wardHrefs} />
+  <Election2027Pointer council={council!} areaNoun={area} />
 
   {ballotsScored > 0 && (
     <section class="section">
